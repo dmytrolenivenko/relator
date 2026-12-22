@@ -47,6 +47,9 @@ export const VARIANTS = {
     [GAME]: [['const N_CARDS = 6, MIN_LINES = 1;', 'const N_CARDS = 4, MIN_LINES = 1;'], ['P.pq = P.bills.map(b => b.law); P.bi = 0;', 'P.bills = P.bills.slice(0, 6); P.pq = P.bills.map(b => b.law); P.bi = 0;']],
     [RULES]: [['N_FRENTE_BILLS = 2, N_FRENTE_DIZ = 3;', 'N_FRENTE_BILLS = 2, N_FRENTE_DIZ = 2;']] } },
   base: { label: 'Today (W_AUTHOR 1, HABIT 0.5)', patches: {} },
+  // How close counts as a tie (the result names two when the second is within CLOSE_POINTS of the first, on the shown points).
+  close1: { label: 'A tie only within 1 point', patches: { [RULES]: [['export const CLOSE_POINTS = 2,', 'export const CLOSE_POINTS = 1,']] } },
+  close0: { label: 'A tie only on equal shown points', patches: { [RULES]: [['export const CLOSE_POINTS = 2,', 'export const CLOSE_POINTS = 0,']] } },
   habit1: { label: 'HABIT 1 (a vote read against the party\'s full habit)', patches: { [PP]: [['export const HABIT = 0.5;', 'export const HABIT = 1;']] } },
   author2: { label: 'W_AUTHOR 2 (writing a law = two votes)', patches: { [PP]: [['export const W_AUTHOR = 1,', 'export const W_AUTHOR = 2,']] } },
   author2habit1: { label: 'W_AUTHOR 2 + HABIT 1', patches: { [PP]: [['export const W_AUTHOR = 1,', 'export const W_AUTHOR = 2,'], ['export const HABIT = 0.5;', 'export const HABIT = 1;']] } },
@@ -56,7 +59,7 @@ export const VARIANTS = {
   // Act 4: once 2 cards are answered, the next card is first sought among laws on which the current top 3 (the map's own ranking) split.
   leaders3: { label: 'Act 4 cards split the current top 3', patches: { [GAME]: [
     ['const close = said < 2 ? PARTIES : scoring.keepTop(PARTIES, scoring.scoreOf(PARTIES, P.ans.filter(Boolean)), 8);', 'const close = said < 2 ? PARTIES : ranked().slice(0, 3);'],
-    ['    for (const ok of prefs()) {\n      // The theme that is behind', '    for (const ok of [...(said >= 2 ? prefs().map(f => (l: Law): boolean => f(l) && scoring.spread(l, close) >= 2) : []), ...prefs()]) {\n      // The theme that is behind']
+    ['    for (const ok of prefsHere) {', '    for (const ok of [...(said >= 2 ? prefsHere.map(f => (l: Law): boolean => f(l) && scoring.spread(l, close) >= 2) : []), ...prefsHere]) {']
   ] } }
 };
 

@@ -596,15 +596,15 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     return wins[a].length && wins[b].length ? `<p class="bv-line bv-split"><b>Duas direções:</b> ${esc(a)} ${list(wins[a])}; ${esc(b)} ${list(wins[b])}.</p>` : '';
   }
   function verdictHtml(v: rules.Verdict): string {
-    const sc = total(), n = marked().length, nm = (p: string) => `<b>${esc(p)}</b>`;
+    const sc = total(), n = marked().length;
     if (v.kind === 'none') return `<p class="bv-line">Só ${pl(saidN(), 'resposta', 'respostas')} que mediram alguém: poucas para dizer quem está mais perto de ti.</p>`;
     if (v.kind === 'tie') {
       const [t1, t2] = [v.code, v.other], ws = resultWho().who;
-      return `<p class="bv-line">Estás entre ${ws.slice(0, -1).map(nm).join(', ')} e ${nm(ws[ws.length - 1])}.</p>${ws.length > 2 ? '' : splitSay(t1, t2)}`;
+      return ws.length > 2 ? '' : splitSay(t1, t2);
     }
     const lineTxt = n ? LineSay(v.code) : '';
     const runner = ranked(P.fin, sc).find(p => p !== v.code), split = runner ? splitSay(v.code, runner) : '';
-    if (v.kind === 'agree') return `<p class="bv-line">${nm(v.code)} é o mais perto de ti: ${fpts(sc[v.code].pts)}.${lineTxt ? ' ' + lineTxt : ''}</p>${split}`;
+    if (v.kind === 'agree') return `${lineTxt ? `<p class="bv-line">${lineTxt}</p>` : ''}${split}`;
     const o = v.overall, ox = crosses(o);
     return `<p class="bv-line"><b>Com as tuas linhas vermelhas: ${esc(v.code)}</b>, ${fpts(sc[v.code].pts)}. ${lineTxt}</p>
       <p class="bv-line"><b>Sem elas, o mais perto era ${esc(o)}</b>, ${fpts(sc[o].pts)}${ox ? `, mas votou contra ${pl(ox, 'linha tua', 'linhas tuas')}:` : '.'}</p>${ox ? crossedList(o) : ''}${split}`;
@@ -674,6 +674,27 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     for (const p of PARTIES.filter(q => P.alive.includes(q))) { if (b[p] < a[p] - 1.5) out[p] = 'clap'; else if (b[p] > a[p] + 1.5) out[p] = 'sad'; }
     return out;
   }
+  /**
+   * No two dots on top of each other (a dot hid its neighbour and its name on the result): pairs closer than `gap` (% of the map) turn
+   * apart round «Tu»; only when they sit on almost the same angle does the one already further step out. Distances keep their order.
+   */
+  function apart(dist: Record<string, number>, gap: number, wide: (p: string) => boolean = () => false): Record<string, { r: number; a: number }> {
+    const ps = [...PARTIES], r = ps.map(p => dist[p]), a = ps.map(p => P.ang[p] * Math.PI / 180), w = ps.map(p => wide(p) ? 3.5 : 0);
+    for (let it = 0; it < 60; it++) {
+      let hit = false;
+      for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+        const d = Math.hypot(r[i] * Math.cos(a[i]) - r[j] * Math.cos(a[j]), r[i] * Math.sin(a[i]) - r[j] * Math.sin(a[j]));
+        const g = gap + w[i] + w[j];
+        if (d >= g) continue;
+        hit = true;
+        const da = Math.atan2(Math.sin(a[j] - a[i]), Math.cos(a[j] - a[i])), s = da >= 0 ? 1 : -1, turn = (g - d) / Math.max(18, (r[i] + r[j]) / 2) * .35;
+        a[i] -= s * turn; a[j] += s * turn;
+        if (Math.abs(da) < .2) { const far = r[i] >= r[j] ? i : j; r[far] = Math.min(48, r[far] + (g - d) * .25); }
+      }
+      if (!hit) break;
+    }
+    return Object.fromEntries(ps.map((p, i) => [p, { r: r[i], a: a[i] * 180 / Math.PI }]));
+  }
   function radar(o: { named: boolean; flip?: boolean; big?: boolean; mini?: boolean; pin?: boolean; unmasked?: string[]; newest?: string; moods?: Record<string, Mood>; hop?: boolean; quiet?: boolean; pick?: string } = { named: false }): string {
     // While an act is being answered (the map pinned over the cards) it shows the act's opening snapshot and no ★: nothing slides as you click.
     const still = !!o.pin && !!P.mapSnap, sc = still ? P.mapSnap! : total(), any = PARTIES.some(p => sc[p].pts !== null);
@@ -685,15 +706,16 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     // Act 5 is marked blind: no dot fades or steps back while the lines are being chosen; who crossed them shows once the act is closed.
     const blind = CH() === 'linhas' && !P.cover;
     const threads: string[] = [];
+    const place = apart(dist, 17, p => p === o.pick || (!o.mini && p === lead) || (P.fin.includes(p) && finShown()));
     const dots = PARTIES.map((p, i) => {
       // 19..46 % from the centre: the closest never sits on top of «Tu».
-      const nm = o.named || !!o.unmasked?.includes(p), fl = o.flip || o.newest === p, gone = !P.alive.includes(p), v = sc[p].pts, r = dist[p], a = P.ang[p] * Math.PI / 180, m: Mood = gone ? '' : o.moods?.[p] ?? '';
+      const nm = o.named || !!o.unmasked?.includes(p), fl = o.flip || o.newest === p, gone = !P.alive.includes(p), v = sc[p].pts, r = place[p].r, a = place[p].a * Math.PI / 180, m: Mood = gone ? '' : o.moods?.[p] ?? '';
       // One style attribute: the place (animated between screens by anim) and the colours travel together.
       const pos = { left: (50 + r * Math.cos(a)).toFixed(1) + '%', top: (50 + r * Math.sin(a)).toFixed(1) + '%', '--nc': P.nc[p], '--c': colorOf(p), '--i': String(order.indexOf(p)), '--d': ((i * .53) % .3).toFixed(2) + 's' };
       const x = !blind && P.lines.length && marked().length ? crosses(p) : 0;
       // Os fios: one thread from «Tu» to the party; grey while masked, the party's colour once its mask is off; closer = thicker.
       const thick = gone ? 1 : v === null ? 1.5 : 1.5 + (1 - Math.min(1, (hi - v) / span)) * 3.5;
-      threads.push(`<i class="th ${nm ? 'named' : ''} ${gone ? 'gone' : ''}" ${anim(`th${P.angN}-${p}`, { width: r.toFixed(1) + '%', transform: `rotate(${P.ang[p]}deg)`, height: thick.toFixed(1) + 'px', '--tc': nm ? colorOf(p) : P.nc[p] })}></i>`);
+      threads.push(`<i class="th ${nm ? 'named' : ''} ${gone ? 'gone' : ''}" ${anim(`th${P.angN}-${p}`, { width: r.toFixed(1) + '%', transform: `rotate(${place[p].a.toFixed(1)}deg)`, height: thick.toFixed(1) + 'px', '--tc': nm ? colorOf(p) : P.nc[p] })}></i>`);
       // On the result (pick) each dot is a button: it opens that party's sheet under the map.
       const tag = o.pick !== undefined && !gone ? 'button' : 'span';
       return `<${tag} ${tag === 'button' ? `type="button" data-act="p-sel" data-arg="${esc(p)}" aria-pressed="${o.pick === p}"` : ''} class="rd ${o.pick === p ? 'sel' : ''} ${p === lead && !o.mini ? 'lead' : ''}${v === null ? 'none' : ''} ${gone ? 'gone' : ''} ${P.fin.includes(p) && finShown() ? 'fin' : ''} ${nm ? 'named' : ''} ${fl ? 'flip' : ''} ${m ? 'm-' + m : ''} ${m && o.hop ? 'new' : ''}" ${anim(`rd${P.angN}-${p}`, pos)} ${nm ? `title="${esc(nameOf(p))}${v === null ? '' : ` · ${fpts(v)}`}"` : ''}>
@@ -952,9 +974,9 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     // Round 19 (Pedro, Mika): «os 3 primeiros vão à final» with two more parties on the same points as the third, and nothing said.
     const cutTie = all.length > nf && nf > 0 && shownPts(all[nf - 1], sc) === shownPts(all[nf], sc) ? shownPts(all[nf], sc) : null;
     const row = (p: string, m: Mood, small = '') => `<li>${dot(p, m)}<b>${nm(p)}</b>${bar(p)}<span class="lx-s">${fp(sc[p]?.pts)}</span>${small ? `<small>${esc(small)}</small>` : ''}</li>`;
-    return `<div class="dec pt-lx"><p class="dec-k">Ato 4 · Linhas vermelhas</p><h2>${clean.length && clean.length <= 2 && PARTIES.length > 4 ? `Só ${list(clean.map(anonName))} ${clean.length === 1 ? 'respeitou' : 'respeitaram'} todas as tuas linhas` : !clean.length && PARTIES.length > 1 ? 'Todos pagaram pelas tuas linhas' : crossN ? `${pl(crossN, 'partido cruzou', 'partidos cruzaram')} as tuas linhas` : 'Ninguém cruzou as tuas linhas'}</h2>
+    return `<div class="dec pt-lx"><h2>${clean.length && clean.length <= 2 && PARTIES.length > 4 ? `Só ${list(clean.map(anonName))} ${clean.length === 1 ? 'respeitou' : 'respeitaram'} todas as tuas linhas` : !clean.length && PARTIES.length > 1 ? 'Todos pagaram pelas tuas linhas' : crossN ? `${pl(crossN, 'partido cruzou', 'partidos cruzaram')} as tuas linhas` : 'Ninguém cruzou as tuas linhas'}</h2>
       <ol class="lx-lines">${rows}</ol>
-      <h3 class="lx-h">Os pontos agora <small>· os ${nf} primeiros vão à final${cutTie !== null ? ' · no empate, entra quem as tuas respostas mediram mais vezes' : ''}</small></h3><ul class="lx-ps">${all.map((p, k) => `${k === nf ? '<li class="lx-cut" aria-hidden="true"></li>' : ''}${row(p, (sc[p]?.linha ?? 0) < 0 ? 'sad' : '', [(sc[p]?.linha ?? 0) < 0 ? `linhas ${fpp(sc[p], 'linha')}${-(sc[p]?.linha ?? 0) >= scoring.LINE_CAP ? ' (o máximo)' : ''}` : '', cutTie !== null && shownPts(p, sc) === cutTie ? 'empate no corte' : ''].filter(Boolean).join(' · '))}`).join('')}</ul>
+      <h3 class="lx-h">Os pontos agora</h3><ul class="lx-ps">${all.map((p, k) => `${k === nf ? `<li class="lx-cut" aria-label="Os ${nf} primeiros vão à final"><span>↑ final</span></li>` : ''}${row(p, (sc[p]?.linha ?? 0) < 0 ? 'sad' : '', [(sc[p]?.linha ?? 0) < 0 ? `linhas ${fpp(sc[p], 'linha')}${-(sc[p]?.linha ?? 0) >= scoring.LINE_CAP ? ' (o máximo)' : ''}` : '', cutTie !== null && shownPts(p, sc) === cutTie ? 'empate no corte' : ''].filter(Boolean).join(' · '))}`).join('')}</ul>
       <p class="pt-take">Quem são, sabes no ato 5.</p>
       <button class="btn primary wide" data-act="p-done">Seguir para o ato 5</button><button type="button" class="link" data-act="lx-back">Mudar as linhas</button></div>`;
   }
@@ -981,11 +1003,11 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     // Rounded so the three shown numbers add up (Jessica r13: «+12» over «+10 antes · +1 aqui»): before = shown total − shown duel.
     const before = was;
     const top = ranked(us, sc)[0], near = nearTop(us, sc), level = near.filter(p => shownPts(p, sc) === shownPts(top, sc)), tie = near.length > 1;
-    const side = (p: string, k: number) => `<div class="ff-side ${k ? 'r' : 'l'} ${(tie ? null : top) === p ? 'lead' : ''}" style="--c:${colorOf(p)}"><span class="ff-p" aria-hidden="true"><svg viewBox="0 0 64 62">${face(!tie && top === p ? 'clap' : !tie ? 'sad' : '', k)}</svg></span><b>${esc(p)}</b>${thin(p) ? '<span class="thin-t">pouca informação</span>' : ''}<span class="ff-s">${fp(sc[p]?.pts)}</span><small class="ff-t">${fp(before(p))} antes · ${fp(d[p]?.pts ?? 0)} aqui</small></div>`;
+    const side = (p: string, k: number) => `<div class="ff-side ${k ? 'r' : 'l'} ${(tie ? null : top) === p ? 'lead' : ''}" style="--c:${colorOf(p)}"><span class="ff-p" aria-hidden="true"><svg viewBox="0 0 64 62">${face(!tie && top === p ? 'clap' : !tie ? 'sad' : '', k)}</svg></span><b>${esc(p)}</b>${thin(p) && !P.fin.every(thin) ? '<span class="thin-t">pouca informação</span>' : ''}<span class="ff-s">${fp(sc[p]?.pts)}</span><small class="ff-t">${fp(before(p))} antes · ${fp(d[p]?.pts ?? 0)} aqui</small></div>`;
     // The headline is the total, never the duel alone (the panel: «CH ganhou o debate», then the result said a tie).
     const head = level.length > 1 ? `Empate: ${list(level)}, ${fp(shownPts(top, sc))} cada` : tie ? `${list(near)}: muito perto` : `${esc(top ?? us[0])} chega ao fim à frente`;
     const duelLine = win ? `No debate, ${esc(win)} fez mais: ${byDuel.map(p => `${esc(p)} ${fp(d[p]?.pts ?? 0)}`).join(' · ')}.` : `No debate, ${list(byDuel.filter(p => d[p].pts === d[byDuel[0]].pts))} fizeram os mesmos pontos (${fp(d[byDuel[0]].pts)}).`;
-    return `<div class="dec pt-ffend"><p class="dec-k">Ato ${actOf(P.ch)} · Fim do debate</p><h2>${head}</h2>
+    return `<div class="dec pt-ffend"><p class="dec-k">Fim do debate</p><h2>${head}</h2>
       <div class="ff-board" style="--n:${us.length}">${us.map((p, k) => side(p, k === us.length - 1 && k ? 1 : 0)).join('')}</div>
       <p class="pt-take">${duelLine}${level.length > 1 ? ' Um empate honesto: o jogo não força um vencedor.' : tie ? ` A ${rules.CLOSE_POINTS} pontos ou menos: o resultado mostra os dois primeiros.` : ''}</p>
       <button class="btn primary wide" data-act="ff-end">Ver o teu resultado</button></div>`;
@@ -1044,7 +1066,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     // The result and the day keep their cover clean: no race on the result's (it would give the answer away), none after it.
     const race = P.ch >= 1 && !solo && c.id !== 'boletim';
     const btn = solo ? 'Ver o resultado' : P.ch === 0 ? 'Começar' : c.id === 'boletim' ? 'Ver o meu resultado' : `Começar o ato ${k}`;
-    const title = solo ? 'Sem debate' : P.ch === 0 ? 'O teu percurso' : c.t, what = solo ? 'Só ficou um partido: não há final.' : P.ch === 0 ? `${N_ACTS} atos · frases e leis sem nome até ao ato 5` : c.what;
+    const title = solo ? 'Sem debate' : P.ch === 0 ? 'O teu percurso' : c.t, what = solo ? 'Só ficou um partido: não há final.' : P.ch === 0 ? `${N_ACTS} atos · cerca de 15 min · guarda onde paraste` : c.what;
     const kick = P.ch === 0 ? 'Antes de começar · 1 min' : `Ato ${k} de ${N_ACTS} · ${esc(c.m)}`;
     if (race) {
       // «O mapa mexe» (owner 17-12-2026): the map is the cover. The dots slide from where the act began; who came closer hops, who moved away sinks.
@@ -1212,7 +1234,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
         `<span><small>Votam</small> ${fpp(t, 'vota')}</span>`,
         lines ? `<span class="${x ? 'bad' : ''}"><small>Linhas</small> ${fpp(t, 'linha')}</span>` : '' // shownParts, so the row adds up to the total (round 19, Jimmy)
       ].join('');
-      return `<li class="${(o.lead ?? order[0]) === p ? 'top' : ''}" style="--c:${colorOf(p)}"><span class="fr-p" aria-hidden="true"><svg viewBox="0 0 64 62">${face(k === 0 ? 'clap' : '', k)}</svg></span><span class="fr-n"><b>${esc(p)}</b><small>${esc(nameOf(p))}</small>${thin(p) ? '<span class="thin-t">pouca informação</span>' : ''}<span class="fr-b">${bits}</span></span><span class="fr-t"><b>${fp(t.pts)}</b><small>pontos</small></span></li>`;
+      return `<li class="${(o.lead ?? order[0]) === p ? 'top' : ''}" style="--c:${colorOf(p)}"><span class="fr-p" aria-hidden="true"><svg viewBox="0 0 64 62">${face(k === 0 ? 'clap' : '', k)}</svg></span><span class="fr-n"><b>${esc(p)}</b><small>${esc(nameOf(p))}</small>${thin(p) && !P.fin.every(thin) ? '<span class="thin-t">pouca informação</span>' : ''}<span class="fr-b">${bits}</span></span><span class="fr-t"><b>${fp(t.pts)}</b><small>pontos</small></span></li>`;
     }).join('')}</ol>`;
   }
   /** Panel r7 (Jimmy, Jessica, Magdalena: «where is PS?»): everyone left out of the final, dim, with points and crossed lines, closest first. */
@@ -1239,10 +1261,10 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       const go = P.rv === 0 ? `<button class="btn primary wide" data-act="unmask-play">Tirar as máscaras</button>`
         : all ? `${betLine()}<button class="btn primary wide" data-act="unmask">Ver os finalistas</button>`
         : `<button class="btn primary wide" data-act="unmask-next">Tirar a próxima máscara <small>(${P.rv} de ${order.length})</small></button><button class="link" data-act="unmask-all">Ver todos</button>`;
-      return `<div class="dec pt-rev"><p class="dec-k">Ato ${actOf(P.ch)} · Caem as máscaras</p><h2>${head}</h2>${radar({ named: false, big: true, unmasked: off, newest: last, quiet: P.rv > 0 })}${all ? '' : why}${bet}${go}</div>`;
+      return `<div class="dec pt-rev"><h2>${head}</h2>${radar({ named: false, big: true, unmasked: off, newest: last, quiet: P.rv > 0 })}${all ? '' : why}${bet}${go}</div>`;
     }
     const n = P.fin.length;
-    return `<div class="dec pt-rev"><p class="dec-k">Ato ${actOf(P.ch)} · Os finalistas</p><h2>${n === 1 ? `Vai à final ${list(P.fin)}` : `Vão à final ${list(P.fin)}`}</h2>
+    return `<div class="dec pt-rev"><p class="dec-k">Os finalistas</p><h2>${n === 1 ? `Vai à final ${list(P.fin)}` : `Vão à final ${list(P.fin)}`}</h2>
       <p class="pt-lede">${n > 1 ? 'Ainda pode mudar.' : ''}</p>
       ${finRows(P.fin)}${outRow()}
       <button class="btn primary wide" data-act="dos-in">${duo() ? `O debate: ${list(duo()!)}` : 'Ver o resultado'}</button>${ruleBox(RULE_FUNIL + ' ' + RULE_POOL)}</div>`;
@@ -1421,7 +1443,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     // Percurso 10: a face-off, the two Pontos in their colours facing each other, the live points under each; the leader claps.
     if (ffEnd) return finalEnd();
     const lead = leadNow();
-    const board = `<div class="ff-board" role="group" aria-label="${two.map(p => `${esc(p)} ${fp(sc[p].pts)}`).join(' contra ')}">${two.map((p, k) => `${k && two.length === 2 ? '<span class="ff-vs" aria-hidden="true">vs</span>' : ''}<div class="ff-side ${k && k === two.length - 1 ? 'r' : 'l'} ${lead === p ? 'lead' : ''}" style="--c:${colorOf(p)}"><span class="ff-p" aria-hidden="true"><svg viewBox="0 0 64 62">${face(lead === p ? 'clap' : '', k)}</svg></span><b>${esc(p)}</b>${thin(p) ? '<span class="thin-t">pouca informação</span>' : ''}<span class="ff-s">${fp(sc[p].pts)}</span></div>`).join('')}</div>`;
+    const board = `<div class="ff-board" role="group" aria-label="${two.map(p => `${esc(p)} ${fp(sc[p].pts)}`).join(' contra ')}">${two.map((p, k) => `${k && two.length === 2 ? '<span class="ff-vs" aria-hidden="true">vs</span>' : ''}<div class="ff-side ${k && k === two.length - 1 ? 'r' : 'l'} ${lead === p ? 'lead' : ''}" style="--c:${colorOf(p)}"><span class="ff-p" aria-hidden="true"><svg viewBox="0 0 64 62">${face(lead === p ? 'clap' : '', k)}</svg></span><b>${esc(p)}</b>${thin(p) && !P.fin.every(thin) ? '<span class="thin-t">pouca informação</span>' : ''}<span class="ff-s">${fp(sc[p].pts)}</span></div>`).join('')}</div>`;
     if (P.ff === 0 && P.fds[P.fdi]) return finalDiz(board);
     if (P.ff === 1 && P.fbs[P.fbi]) return finalFaz(board);
     const law = P.fq[P.i], a = P.fans[P.i];
@@ -1485,11 +1507,12 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     const one = (p: string): string => {
       const co = dos.companyOf(ALL, p, S.UNITS_ALL, mine);
       if (!co.close.length) return '';
-      const it = (x: { p: string; pct: number; n: number }) => `${chip(x.p)} <b>${x.pct}%</b> <small>em ${x.n} votações</small>`;
-      return `<p><b>${esc(p)}</b> · mais: ${co.close.map(it).join(' · ')}${co.far ? ` · menos: ${it(co.far)}` : ''}</p>`;
+      // One bar per partner (final round: a sentence of percentages read as a wall of numbers): how often it voted like `p`, the far one last.
+      const it = (x: { p: string; pct: number; n: number }, far = false) => `<li class="${far ? 'far' : ''}" style="--c:${colorOf(x.p)}"><b>${esc(x.p)}</b><span class="co-bar"><i style="width:${x.pct}%"></i></span><span class="co-n">${x.pct}%<small> de ${x.n}</small></span></li>`;
+      return `<div class="co-g"><p class="co-h"><b>${esc(p)}</b> votou como…</p><ul class="co-l">${co.close.map(x => it(x)).join('')}${co.far ? it(co.far, true) : ''}</ul></div>`;
     };
     const body = who.map(one).join('');
-    return body ? `<section class="bw pt-co"><h3>Com quem vota ${list(who)}</h3>${body}</section>` : '';
+    return body ? `<section class="bw pt-co"><h3>Com quem vota ${list(who)}</h3>${body}<p class="small muted">Nas votações dos teus temas.</p></section>` : '';
   }
   /**
    * «Com quem chega a 116?» (percurso 10, Maioria inside the journey): the result's deputies today, and the reader adds partners with a tap
@@ -1526,11 +1549,12 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   /** The result's row (panel r4: «who is 3rd?» needed a tap per dot): the finalists 1.º to N.º, each a button that opens its sheet. */
   /** Thin evidence (panel r16: JPP on the podium with no programme and a handful of votes): no programme, or measured on fewer than THIN_N answers. */
   const THIN_N = 3;
+  /** Few answers measured this party. Beside the finalists it is shown only when it tells them apart (all three «pouca informação» said nothing). */
   const thin = (p: string): boolean => !programmeOf(p) || scoring.provaCounts(p, [...P.ans.filter(Boolean), ...finalAnswered()]).n < THIN_N;
   function rankRow(sel: string): string {
     const sc = total();
     return `<ol class="pt-rank" aria-label="Os finalistas, por pontos">${finOrder(sc).map((p, k) => { const x = marked().length ? crosses(p) : 0;
-      return `<li><button type="button" class="${p === sel ? 'sel' : ''} ${thin(p) ? 'thin' : ''}" data-act="p-sel" data-arg="${esc(p)}" aria-pressed="${p === sel}" style="--c:${colorOf(p)};--i:${k}"${thin(p) ? ' title="Pouca informação: sem programa ou poucas votações medidas"' : ''}><em>${k + 1}.º</em><i aria-hidden="true"></i><b>${esc(p)}</b><small>${fp(sc[p]?.pts)}${thin(p) ? '<span class="thin-t">pouca informação</span>' : ''}</small>${x ? `<s aria-label="cruzou ${pl(x, 'linha tua', 'linhas tuas')}">${xd(x)}</s>` : ''}</button></li>`; }).join('')}</ol>`;
+      return `<li><button type="button" class="${p === sel ? 'sel' : ''} ${thin(p) ? 'thin' : ''}" data-act="p-sel" data-arg="${esc(p)}" aria-pressed="${p === sel}" style="--c:${colorOf(p)};--i:${k}"${thin(p) ? ' title="Pouca informação: sem programa ou poucas votações medidas"' : ''}><em>${k + 1}.º</em><i aria-hidden="true"></i><b>${esc(p)}</b><small>${fp(sc[p]?.pts)}${thin(p) && !P.fin.every(thin) ? '<span class="thin-t">pouca informação</span>' : ''}</small>${x ? `<s aria-label="cruzou ${pl(x, 'linha tua', 'linhas tuas')}">${xd(x)}</s>` : ''}</button></li>`; }).join('')}</ol>`;
   }
   /**
    * One party's sheet under the result's map (panel r5, Magdalena: «tap PS and show why, with dots»): its place among the finalists, then one
@@ -1643,10 +1667,11 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
       const xs = all.filter(x => g.has(x.law)), n = xs.filter(x => x.a !== 'skip').length, sc = pp.ledger(votaEntries(xs), PARTIES), measured = n >= scoring.MIN_THEME;
       return { key: g.key, n, sc, measured, leaders: measured ? lead(sc) : [] };
     }), here = lifeRows.length ? 'aqui' : 'neste tema';
-    const themesSec = trows.length ? `<section class="bt"><h3>${lifeRows.length ? 'Para a tua vida' : 'Tema a tema'}</h3>${trows.map((t, k) => {
+    const themesSec = trows.some(t => t.measured) ? `<section class="bt"><h3>${lifeRows.length ? 'Para a tua vida' : 'Tema a tema'}</h3>${trows.map((t, k) => {
       // Final round (Jimmy: «Economia… 0 respostas» after three IRC proposals; Mika: «Primeiro neste tema: PS» with PS out): this row counts the cards only, and says when its first is out of the final.
       const lead = t.leaders[0], pc = (p: string) => fpts(t.sc[p].pts), outF = (ps: string[]) => ps.some(p => !P.fin.includes(p)) ? ' (fora da final)' : '';
-      const verdict = !t.measured ? `Só ${pl(t.n, 'carta tua', 'cartas tuas')} deste tema: poucas para dizer quem foi o primeiro nas cartas.`
+      if (!t.measured) return '';
+      const verdict = !t.measured ? ''
         : !w ? `Primeiro ${here}, nas cartas: ${list(t.leaders)} (${pc(lead)})${outF(t.leaders)}.`
         : t.leaders.includes(w) ? `${esc(w)} foi o primeiro ${here}: ${pc(w)}.`
         : `${lifeRows.length ? 'Aqui' : 'Neste tema'} o primeiro nas cartas foi ${list(t.leaders)} (${pc(lead)})${outF(t.leaders)}; ${esc(w)} fez ${pc(w)}.`;
@@ -1722,7 +1747,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
                 <div class="bv-who">${who.map(p => `<span>${esc(p)}</span>`).join('<i class="bv-and">e</i>')}</div>
         <p class="bv-full">${who.map(p => esc(nameOf(p))).join(' · ')}</p>${verdictHtml(verdict())}
         ${mainWhy}<p class="bv-cert">${certLine}</p>${lastLine()}${turned}${sameWay()}</section>
-      <section class="pt-ring" aria-label="O teu mapa, com nomes">${rankRow(sel)}${radar({ named: true, big: true, quiet: true, pick: sel })}${lineSwitches()}${P.lines.length ? '<button type="button" class="link pt-redo" data-act="redo-lines">Mudar as linhas vermelhas</button>' : ''}${sheet(sel)}</section>
+      <section class="pt-ring" aria-label="O teu mapa, com nomes">${rankRow(sel)}${radar({ named: true, big: true, quiet: true, pick: sel })}${lineSwitches()}${P.lines.length ? '<button type="button" class="link pt-redo" data-act="redo-lines">Mudar as linhas vermelhas</button>' : ''}${selP ? sheet(sel) : ''}</section>
       ${parPlate()}
       <details class="pt-fold pt-all" data-keep="tudo"><summary>Ver tudo</summary><div class="pt-fold-b pt-more">
         ${fold('porque', w ? `Porque ${esc(w)}` : 'Porquê', whyBody + pull + provas(who))}
@@ -1772,9 +1797,7 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
   /** From act 2 to act 4 the map stays at the top and the card comes under it (plan §9.3, option A «O mapa é o palco»). */
   const pinned = (): boolean => !P.cover && (CH() === 'prometem' || CH() === 'queres' || CH() === 'cartas' || (CH() === 'linhas' && !P.lx));
   function stage(): string {
-    const at = CH(), n = marked().length;
-    const where = at === 'prometem' ? `Frases ${Math.min(P.pmi + 1, Math.max(1, rounds().length))} de ${Math.max(1, rounds().length)}` : at === 'queres' ? `Proposta ${Math.min(P.bi + 1, P.bills.length)} de ${P.bills.length}` : at === 'cartas' ? `${Math.min(P.i + 1, cardsMax())} de ${cardsMax()}` : `${n} de ${maxLines()} marcadas`;
-    return `<div class="pt-stage st-${at}"><p class="pt-act"><b>Ato ${actOf(P.ch)} · ${esc(CHAPTERS[P.ch].t)}</b><span>${where}</span></p>${radar({ named: false, pin: true, moods: P.rx, hop: P.rxNew })}<p class="small muted pt-still">O mapa mexe no fim do ato.</p></div>`;
+    return `<div class="pt-stage st-${CH()}">${radar({ named: false, pin: true, moods: P.rx, hop: P.rxNew })}<p class="small muted pt-still">O mapa mexe no fim do ato.</p></div>`;
   }
   /**
    * «Comparar com a última vez» (final round, all five asked for replay with a reason): the last finished journey's first three, kept on this
@@ -1799,11 +1822,12 @@ export function createPercurso(S: Shared): Game & { enter(): void; inProgress():
     /** Read only, for tools/sim/percurso-sim.mjs (simulated readers play the real journey through act()): the state, the one ranking and the verdict. */
     probe: (): PercursoProbe => ({ P, CH: CH(), parties: [...PARTIES], defReady: defState === 'done', rounds: rounds(), total: total(), verdict: verdict(), who: resultWho(), authorsOf, posOf: posU, mine, tags, lawsOf: lawsOfPick }),
     view(): string {
-      const step = P.cover ? (P.ch === 0 ? "Antes de começar" : `Ato ${actOf(P.ch)} de ${N_ACTS}`) : `${actOf(P.ch)} · ${CHAPTERS[P.ch].t}`;
+      const step = P.cover ? (P.ch === 0 ? "Antes de começar" : `Ato ${actOf(P.ch)} de ${N_ACTS}`) : CH() === 'boletim' ? CHAPTERS[P.ch].t : '';
       // Final round (Mika, Magdalena: «where am I?»): a thin six-part bar on every act screen, the act lit, the ones done filled.
-      const k = actOf(P.ch), prog = !P.cover && P.ch > 0 && CH() !== 'boletim' ? `<div class="pt-prog" role="img" aria-label="Ato ${k} de ${N_ACTS}"><ol>${Array.from({ length: N_ACTS }, (_, i) => `<li class="${i + 1 < k ? 'done' : i + 1 === k ? 'now' : ''}"></li>`).join('')}</ol><span>Ato ${k} de ${N_ACTS}</span></div>` : '';
-      const body = `<div class="scr pt">${prog}${P.cover ? cover() : screens[CH()]()}</div>`;
-      return bar('O teu percurso', step, 'Vota tu', P.ch > 0 || !P.cover) + (pinned() ? `<div class="pt-split">${stage()}${body}</div>` : body) + toast();
+      const k = actOf(P.ch), prog = !P.cover && P.ch > 0 && CH() !== 'boletim' ? `<div class="pt-prog" role="img" aria-label="Ato ${k} de ${N_ACTS}"><ol>${Array.from({ length: N_ACTS }, (_, i) => `<li class="${i + 1 < k ? 'done' : i + 1 === k ? 'now' : ''}"></li>`).join('')}</ol><span>Ato ${k} · ${esc(CHAPTERS[P.ch].t)}</span></div>` : '';
+      // One progress line: the six-part bar with the act's name, above the map and the card (the card keeps its own «1 de 3»).
+      const body = `<div class="scr pt">${pinned() ? '' : prog}${P.cover ? cover() : screens[CH()]()}</div>`;
+      return bar('O teu percurso', step, 'Vota tu', P.ch > 0 || !P.cover) + (pinned() ? `<div class="scr pt pt-progrow">${prog}</div><div class="pt-split">${stage()}${body}</div>` : body) + toast();
     },
     /** From the doors (or ?jogo=percurso): a journey in progress goes on where it was; otherwise a new one at its first cover. */
     enter(): void { if (!P.started) { P = fresh(); P.started = true; S.track('start:percurso'); } },

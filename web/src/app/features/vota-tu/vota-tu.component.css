@@ -1125,7 +1125,10 @@
 .vt .rd .rp { display: block; width: 40px; height: auto; overflow: visible; color: var(--nc); transition: color .5s; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .12)); }
 .vt .radar.big .rd .rp { width: 46px; }
 .vt .rd.none .rp { opacity: .35; }
-.vt .rd b { font-size: 12px; font-weight: 700; margin-top: -2px; padding: 0 4px; border-radius: 4px; background: var(--bg); white-space: nowrap; }
+/* The name sits inside its disc (a label under the dot covered the next dot on a full map): dark on a masked dot, white on a party colour. */
+.vt .rd b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; pointer-events: none; }
+.vt .rd.named b { color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+.vt .radar.mini .rd b { font-size: 9px; }
 .vt .rd.named .rp { color: var(--c); }
 /* The small map on the back of a card: it fits inside the card, on a phone and on a PC. */
 .vt .radar.mini { gap: 0; }
@@ -1133,7 +1136,7 @@
 .vt .radar.mini .rd .rp { width: 34px; }
 .vt .radar.mini .me { width: 28px; height: 28px; font-size: 12px; box-shadow: 0 0 0 4px rgba(28, 38, 33, .1); }
 @media (min-width: 760px) { .vt .radar.mini .rd-box { width: min(100%, 260px); } .vt .radar.mini .rd .rp { width: 38px; } }
-.vt .rd em { position: absolute; top: -8px; right: -10px; font: 700 12px/1 var(--sans); font-style: normal; color: #FFFFFF; background: var(--ink); border-radius: 7px; padding: 2px 3px; }
+.vt .rd em { position: absolute; top: -2px; right: -6px; font: 700 12px/1 var(--sans); font-style: normal; color: #FFFFFF; background: var(--ink); border-radius: 7px; padding: 2px 3px; }
 .vt .rd.flip .rp { animation: rd-flip .8s var(--ease-move, ease-in-out) both; animation-delay: calc(var(--i) * .22s + .3s); }
 .vt .rd.flip b { animation: rd-name .4s ease-out both; animation-delay: calc(var(--i) * .22s + .55s); }
 @keyframes rd-flip { 0% { color: var(--nc); transform: scale(1); } 45% { color: var(--nc); transform: scale(1.4) translateY(-8px); } 55% { color: var(--c); } 100% { color: var(--c); transform: scale(1); } }
@@ -1467,8 +1470,8 @@
 /* O teu percurso, acts 2 to 4: the map stays at the top, the card under it (a phone); on a PC the map is on the left and the card on the right. */
 .vt .pt-split { display: block; }
 .vt .pt-stage { position: sticky; top: calc(var(--header-h, 0px) + 46px); z-index: 6; background: var(--bg); padding: 8px 16px 6px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; justify-items: center; }
-.vt .pt-act { display: flex; justify-content: space-between; gap: 10px; width: 100%; margin: 0; font-size: 13px; color: var(--muted); }
-.vt .pt-act b { color: var(--ink); font-weight: 600; }
+.vt .pt-progrow { padding-bottom: 0; }
+.vt .pt-progrow .pt-prog { margin: 0; }
 .vt .radar.pin { gap: 0; }
 .vt .radar.pin .rd-box { width: min(100%, 31vh, 250px); }
 .vt .radar.pin .rd .rp { width: 28px; }
@@ -1818,8 +1821,11 @@
 
 /* The pinned map is one calm white panel in every act (percurso 10: the per-act tints read as stains); it gives the card room on a phone. */
 @media (max-width: 899px) {
-  .vt .radar.pin .rd-box { width: min(100%, 23vh, 190px); }
-  .vt .radar.pin .rd .rp { width: 24px; }
+  .vt .radar.pin .rd-box { width: min(100%, 19vh, 160px); }
+  .vt .radar.pin .rd .rp { width: 22px; }
+  /* A phone: the map does not move during an act, so it scrolls away with the page instead of holding a fifth of the screen. */
+  .vt .pt-stage { position: static; padding: 4px 16px 8px; }
+  .vt .pt-still { display: none; }
   .vt .radar.pin .me { width: 20px; height: 20px; font-size: 12px; }
 }
 /* PC: both columns use the top bar's 40px gutter and start at the same height, so the act line (left) and «Tema n de N» (right) sit on one line and the left edge matches «Vota tu» in the bar. */
@@ -2793,3 +2799,21 @@
   .vt .nm-c span { display: flex; align-items: baseline; gap: 5px; }
   .vt .nm-r { padding: 8px 12px; gap: 4px 12px; }
 }
+
+/* ---------- O teu percurso, «9» pass (22-12-2026) ---------- */
+/* «Com quem vota»: one bar per partner, the least alike last and grey. */
+.vt .co-g { margin: 8px 0 12px; }
+.vt .pt-co .co-h { margin: 0 0 6px; }
+.vt .co-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vt .co-l li { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
+.vt .co-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.vt .co-bar i { display: block; height: 100%; border-radius: 4px; background: var(--c); }
+.vt .co-l li.far .co-bar i { opacity: .45; }
+.vt .co-l li.far b { color: var(--muted); }
+.vt .co-n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.vt .co-n small { font-weight: 400; color: var(--muted); }
+/* Act 4: the dashed cut line says «final» itself. */
+.vt .lx-ps li.lx-cut { position: relative; margin: 14px 0; }
+.vt .lx-ps li.lx-cut span { position: absolute; right: 0; top: -10px; padding: 0 6px; background: var(--bg); font-size: 12px; font-weight: 700; color: var(--muted); }
+/* «Ler a iniciativa ↗»: a finger-sized target. */
+.vt a.src { display: inline-flex; align-items: center; min-height: 44px; }
