@@ -126,7 +126,7 @@ There is no spacing token scale. These values repeat, and a new layout picks fro
 
 | Width | What changes |
 |---|---|
-| **≤ 920** | The header menu folds behind the menu button. |
+| **≤ 920** | The header folds: the search box becomes the magnifier and «Menu» the three bars; the menu sheet opens inside the header. |
 | ≤ 900 | The home goes to its phone order. |
 | **≤ 720** | The section strip becomes a row of symbols. |
 | **≤ 640** | 16px gutters, Finanças rows stack, 40px invisible tap areas. |
@@ -298,7 +298,7 @@ has a greyed steel blue like the other two (user's decision). Finanças moved fr
 from every theme, party, section and awarding colour, the same margin Influência keeps from the slate theme (11.6). Every
 behaviour below reads `--sec` from `core/site/sections.ts`, so all three sections hover, choose and focus the same way. They appear
 in exactly five places:
-1. **The Acompanhar panel** (§6.3): the symbol before each section and screen. Since 31-10-2026 the sections are no longer in the
+1. **The menu sheet** (§6.3, Acompanhar's columns): the symbol before each section and screen. Since 31-10-2026 the sections are no longer in the
    header menu or the tab bar, so neither carries a tint any more: their chosen item is the site green.
 2. **The section landing pages and `/acompanhar`:** the symbol and the hover ring of each card (`--sec`).
 3. **The screen strip** (`vp-section-nav`): the band behind it, the chosen card's border and name, and the symbols.
@@ -453,12 +453,12 @@ addresses redirect to the screen, tab or open row that replaced them.
 
 | Where | Phone (≤560 / ≤720px) | PC |
 |---|---|---|
-| Sections | Bottom tab bar: 5 symbols with names (Início · Acompanhar · **Vota tu!** · Seguidos · Procurar); no header at the top; the chosen one in a filled square (green: the sections live one level down, in the strip and on `/acompanhar`). **Vota tu! is the raised round button in the middle** (§10). Procurar still opens with the six themes above the search field; a theme page lights Acompanhar | Header menu in capitals: Início · **Vota tu ▾** (green) · **Acompanhar ▾** · Seguidos, then the magnifier (04-12-2026: the two branches side by side, Vota tu first). Each opens its **panel** (§6.3): Vota tu its games and doors, Acompanhar every section and its screens, so no screen is further than one click; Acompanhar is underlined on every page of the sections and Temas, Vota tu on `/vota-tu` and `/o-que-defendem`. Up to 920px (folded menu) Vota tu stays the filled «Vota tu!» button on the row. The green/red flag line slides under the current item (brand). Sobre lives in the footer |
+| Sections | Bottom tab bar: 5 symbols with names (Início · Acompanhar · **Vota tu!** · Seguidos · Procurar); no header at the top; the chosen one in a filled square (green: the sections live one level down, in the strip and on `/acompanhar`). **Vota tu! is the raised round button in the middle** (§10). Procurar still opens with the six themes above the search field; a theme page lights Acompanhar | Header (23-12-2026, option D): brand · the search box · **«Vota tu!»** (the one filled button) · «Menu», which opens one sheet with everything: Vota tu first, then every section and its screens, so no screen is further than two clicks (§6.3). Up to 920px the search box is the magnifier and Menu the three bars. The green/red flag line sits under the current page's button (brand). Sobre lives in the footer |
 | Screens of a section | A slim band in the section's tint: "‹ Section", then one row of symbols; **only the chosen screen is named** | The same strip as cards: symbol + name + a few-word note + count; the chosen card in the tint, on the band |
 | Page title | Hidden (screen readers keep it): the strip already names the screen (`fin-head`, `parliament-tabs`) | Visible: name, question, lede |
 | Section landing | `.hub-cards.brief`: symbol in the tint + name + the screen's one-line `about`; no number, no chart | `.hub-cards`: symbol in the tint + name + one number + a small chart |
-| Acompanhar landing | `.hub-cards.tight` (home-layers with `hub`, Temas, Seguidos): symbol + name + the live number with its few-word label; the question and the line listing the screens go (31-10-2026) | Same cards in full |
-| Home «Vê o país em pormenor» | `.ask` in home-layers (07-12-2026, option A of docs/prototipos/home-pormenor-2026-12-07.html): each card in its section's soft colour (`--band`), the symbol in a filled circle, a bigger number | /acompanhar keeps `.hub-cards.tight` |
+| Acompanhar landing | The map (23-12-2026, owner: «we need a better menu here»; the number cards repeated the home and named no screen): one card per section, its symbol in a filled circle and its name on its `--band`, then every screen as a line; on a phone two screens to a row, name only | Four cards side by side (Parlamento · Finanças · Influência · Temas), each screen with its symbol in the tint and its `note`; Temas lists the six themes with their squares; Seguidos one line under them. No numbers: they are on the home and the section landings |
+| Home «Vê o país em pormenor» | `.lay-home` in home-layers (never `.ask`: that is the global accordion row, whose bottom rule drew a line under the «Acompanhar ›» button) (07-12-2026, option A of docs/prototipos/home-pormenor-2026-12-07.html): each card in its section's soft colour (`--band`), the symbol in a filled circle, a bigger number | /acompanhar is the map above |
 | Back | One "‹ Step back" link, 44px tall | The whole trail: "Deputados › … › Ana › Rui" |
 | Back, where it sits | On a page with the section's card band, the trail is the band's first line and replaces its "PARLAMENTO ›" line (same link); in a theme's band it replaces "TEMAS ›" the same way (on a phone the "‹ theme" line then gives way to it); with no band it stays loose above the page | Same |
 | Search | The Procurar tab | The magnifier button opens `/procurar` (no field expanding in the header) |
@@ -467,44 +467,38 @@ addresses redirect to the screen, tab or open row that replaced them.
 ### 6.3 The app shell (`app.component.ts`)
 
 - **The flag line.** A 5px strip on top of every page: 2/5 green and 3/5 red, the flag's real proportions. Its green part slides
-  under the current menu item and previews the one under the pointer (`.6s`, `--ease-move`). Invisible strips over the gaps
-  keep it sliding straight between items. While the Acompanhar panel is open it stays under Acompanhar, wherever the pointer
-  is in the panel, and goes back when the panel closes.
+  under the current page's button and previews the one under the pointer (`.6s`, `--ease-move`). While the menu sheet is open it
+  stays under Menu, wherever the pointer is in the sheet, and goes back when it closes.
 - **The masthead** is `position: fixed` inside a `.slot` that holds its height, so the shrink animation re-lays out the header
   only.
   - **On scroll it compacts:** "Relator.pt" folds to "R", the padding shrinks, and a shadow fades in (opacity on a
     pseudo-element, not `box-shadow`).
   - `--header-h` (the slim height) is published for sticky bars and anchors (`scroll-padding-top`).
 - **The brand:** "Relator" in ink and ".pt" in green, then a small flag mark (18 × 6, the same 2/5 · 3/5).
-- **The header row (PC):** brand · menu (caps, 13px, tracking .06em: Início · **Vota tu ▾** · Acompanhar ▾ · Seguidos) ·
-  magnifier (40px outlined). 04-12-2026 (owner: «the header looks focused on Acompanhar»): Vota tu is a menu entry like
-  Acompanhar, **before** it, a filled button in the game's green with its ballot symbol (`.acc.vt-menu`, «more defined», owner 04-12-2026), and the filled «Vota tu!» button (`.play`) shows only up to
-  920px, where the menu folds. The class is `vt-menu`, never `vt`: `.vt` is the Vota tu page's own root (`ViewEncapsulation.None`)
-  and its rules would hit the header button.
-  - **The Vota tu panel** (`#votatu-panel`, `VT_PANEL` in `app.component.ts`): the same white sheet as Acompanhar's, three columns
-    of two-line links (name, then what you do in it, from `catalogo.ts` `text`, and its minutes; testers 04-12-2026: «Às cegas» says nothing alone): **Começa aqui** (Rápido e simples, O teu percurso) · **Jogos** (the
-    other five) · **Ler e preparar** (Como funciona o Parlamento, the explainer, part of Vota tu (owner); O que defendem, Posso votar?, As tuas respostas). Foot: «Tudo em Vota tu ›» and «Para quem
-    vai votar e ainda não sabe em quem. Nada aqui é uma recomendação de voto.» Names and minutes come from `catalogo.ts`. A game
-    is a `?jogo=` link; because the Vota tu page reads `?jogo=` only when it opens, the click also calls
-    `VotaTuLobbyService.openGame`, so a game picked while the page is open still switches. Only one panel is open at a time; it
-    closes as the Acompanhar one does, and the flag line stays under Vota tu while it is open. (A Vota tu dropdown was tried on
-    11-11-2026 and removed the same day; this one is the owner's call, 04-12-2026.)
-  - **The Acompanhar panel.** Acompanhar is a button, not a link: a click opens a white sheet under the whole header row (the `.drop`
-    shadow, drops in from 4px in .14s) with four columns, Parlamento · Finanças · Influência · Temas. Each column is its landing
-    page (symbol in the section's tint, name in ink) and then its screens (symbol in the tint, name in ink). Hover and the current line take that line's own colour: its section's tint, or for a theme its
-    theme colour, with its square (user's decision, 31-10-2026; hover a faint fill, chosen a stronger one and bold). Its foot links to `/acompanhar` and to Seguidos. It closes on Escape (focus back on the button), on a click
-    outside, when focus leaves it, and on navigation. The chevron turns when it is open.
-  - Folded (≤920): the panel opens inside the menu list, under the Acompanhar row, as two columns of sections.
-  - At ≤920 the menu folds behind a menu button drawn in CSS (three bars that become an X). It opens as a list below the row,
-    and the chosen item gets a left border in its tint.
+- **The header row (PC), since 23-12-2026** (owner picked option D of `docs/prototipos/cabecalho-2026-12-23.html`: «Vota tu is what I
+  want to push»; the old row, Início · Vota tu split button ▾ · Acompanhar ▾ · Seguidos in capitals, read as too much): brand · **the
+  search box** (a link to `/procurar` drawn as a field, «Procura uma lei, um deputado, uma empresa») · **«Vota tu!»**, the one filled
+  button (`.play`, the game's green, its ballot symbol, 16px bold) · **«Menu»** (three bars and the word, 44px outlined). Sentence case, no
+  capitals. The flag line sits under «Vota tu!» on the Vota tu pages, under the search on Procurar, under Menu on every page of
+  Acompanhar and Seguidos and while the menu is open; elsewhere it keeps its 2/5. Início is the brand. The slim header's «Acompanhar ›
+  Orçamento» label and quick menu went with the Acompanhar button (the section strip already says where the reader is).
+  - **The menu sheet** (`#site-menu`): a white sheet under the whole header row (the `.drop` shadow, drops in from 4px in .14s).
+    **Vota tu first**, a band across it on `--green-soft`: every game, then the explainer, O que defendem, Posso votar? and As tuas
+    respostas, four to a row, two lines each (name, then what you do in it and its minutes, from `catalogo.ts`; testers 04-12-2026:
+    «Às cegas» says nothing alone). A game is a `?jogo=` link and also calls `VotaTuLobbyService.openGame`, so a game picked while the
+    Vota tu page is open still switches. Under it, Acompanhar's four columns, Parlamento · Finanças · Influência · Temas: each column is
+    its landing page (symbol in the section's tint, name in ink) and then its screens. Hover and the current line take that line's own
+    colour: its section's tint, or for a theme its theme colour, with its square (user's decision, 31-10-2026; hover a faint fill, chosen
+    a stronger one and bold). Foot: «Tudo em Acompanhar ›» and Seguidos. It closes on Escape (focus back on Menu), on a click outside,
+    when focus leaves it, and on navigation.
+  - Up to 920px: brand · magnifier (40px square) · «Vota tu!» · the three bars, on one row. The sheet opens inside the header, below the
+    row: Vota tu two to a row, then the sections as two columns.
   - At ≤560 there is no header at the top (since 30-10-2026): Início stands for the brand and Vota tu! is a tab in the tab bar;
     `--header-h` is the top safe area, so sticky bars sit at the top edge.
-- **The page-top line**, on every page:
-  - a dot followed by "Verificado a 27 out." (date only, the same on PC and phone), linking to the sources; the dot is green,
-    grey once the last check is over three days old;
-  - one (i) that holds everything else: the exact "Verificado na fonte a DD-MM-YYYY, HH:MM", how to check a number, and, only when the
-    last run published values the official files may have wrong, the note on the data (`vp-flags-notice`, no toggle of its own).
-    The (i) is small and grey (`--i-box`/`--i-size`/`--i-color` on `vp-info`); with a note it turns dark ink and is named "Sobre os dados". No coloured alarm.
+- **No date at the top of the page** (23-12-2026): when an official source stops publishing for days, a date up there reads as
+  Relator's own fault. When the data were collected is said once, in the footer («Dados recolhidos das fontes oficiais a …»).
+  - Nothing sits above the page. When the last run published values the official files may have wrong, the footer's date gets one
+    small (i) in ink, named "Sobre os dados", holding how to check a number and the note on the data (`vp-flags-notice`, no toggle of its own). No coloured alarm.
   - Every screen of a section reports the files it reads to `vp-checked` (the three hubs too: Parlamento, Influência, Finanças). The Finanças hub also prints one line with each source's own date, oldest first (`Contratos: ficheiro do Portal BASE de …`, `Concursos abertos: …`, `Orçamento: …`).
     It is closed by default, quiet, and grey (not yellow).
 - **A failed load** shows one banner in the shell (`.load-error`: white, red left border, and a sentence saying what to do). The
@@ -936,10 +930,10 @@ On a phone, Relator reads as an app, not a desktop page squeezed down. Everythin
 12. **No hover look sticks to a tap.** `--hover-ring` is transparent on touch, and a row's hover tint is cleared unless the row is
     open. There is no browser tap flash (`-webkit-tap-highlight-color: transparent`); every control has its own pressed look.
 13. **Tap targets:** at least 44px in a row of their own. Small inline controls (the (i), Fontes, `.clamp-toggle`, text buttons,
-    strip links, and since the 30-10-2026 sweep the small chips: `.checked`, `.ptag`, `.theme-chip`, `.open`, `.step-link`, `.more-link`, copy and reset) get an invisible 40px area. Chart dates and card rows are 40px tall.
+    strip links, and since the 30-10-2026 sweep the small chips: `.ptag`, `.theme-chip`, `.open`, `.step-link`, `.more-link`, copy and reset) get an invisible 40px area. Chart dates and card rows are 40px tall.
     **The test** (headless Edge, 390 and 320 wide, touch): no sideways scroll on 36 pages, no console errors, 15 tap flows (sheets, filters, accordions, rows) open without overflow.
 14. **Desktop-only extras may go:** the full trail (only "‹ step back" stays), the footer's source columns, `vp-flow`, the page
-    title under the strip, and the long "Verificado" line (it becomes "Verificado a 27 out., 10:45").
+    title under the strip.
 
 15. **A bar opens a card first** (§8, "A tap is not a click"): one tap names it, a tap on the card goes on. Names under columns never stand
     upright on a phone.
@@ -1017,7 +1011,7 @@ quiet as the «Outro tema» note). No new colours.
 
 Two levels (16-11-2026, `features/vota-tu/candidaturas.ts`; plan `docs/ToDo/plano-mascaras-fora.md` §6): **evidence is by group, places are by candidacy.** A vote card shows how every group voted (PSD and CDS-PP separately), but anything that hands out a place (a top five, three finalists, a winner, a ballot row) hands it to a candidacy: PSD and CDS-PP were one list (**AD**) on the 2025 ballot and take one place, with both counts shown (`AD · PSD 11 de 14 · CDS-PP 10 de 14`). No game names a party in code; the facts are `data/candidaturas.json`. Before the reveal nothing shows that two dots belong together. The deck is balanced by candidacy (`scoring.mostBalancing`): saying yes to everything, or no to everything, does not move anyone ahead.
 
-A game, not a section. Its entry on PC is **«Vota tu ▾» in the header menu, before Acompanhar, with its own panel** (04-12-2026, §6.3); up to 920px it is the filled «Vota tu!» button (caps, `--game`), a plain link to `/vota-tu` (the phone's raised disc is the same link; the dropdown menu of 11-11-2026 was removed the same day, and came back as the panel on 04-12-2026, owner's call). **The home (04-12-2026, owner) shows Vota tu twice**: first screen, and a block after Acompanhar (§6.5 «The home, top to bottom»); this overrides the 28-11-2026 rule below that nothing else on the home lists Vota tu. `/vota-tu` is the **three doors** page (below). On the home page (28-11-2026, after four tester rounds) the first screen leads with one button, «Responde a 10 perguntas · 3 min» (the Questionário), a line saying what it gives, and «Ou o percurso completo · 15 min»; the vote card says what a tap does («Fica só neste aparelho») and, on a phone, comes before the seats; the seats say they are not an election result. Nothing else on the home lists Vota tu: the three "ways in" cards and then a section and a row of links were each tried and each read as a repeat of `/vota-tu`. Its CSS is scoped under `.vt` (`ViewEncapsulation.None`).
+A game, not a section. Its entry in the header is **the filled «Vota tu!» button, the only filled one, a plain link to `/vota-tu`**, and the first band of the menu sheet lists every game (23-12-2026, owner: «Vota tu is what I want to push», §6.3; before that a «Vota tu ▾» split button with its own panel, 04-12-2026). The phone's raised disc is the same link. **The home (04-12-2026, owner) shows Vota tu twice**: first screen, and a block after Acompanhar (§6.5 «The home, top to bottom»); this overrides the 28-11-2026 rule below that nothing else on the home lists Vota tu. `/vota-tu` is the **three doors** page (below). On the home page (28-11-2026, after four tester rounds) the first screen leads with one button, «Responde a 10 perguntas · 3 min» (the Questionário), a line saying what it gives, and «Ou o percurso completo · 15 min»; the vote card says what a tap does («Fica só neste aparelho») and, on a phone, comes before the seats; the seats say they are not an election result. Nothing else on the home lists Vota tu: the three "ways in" cards and then a section and a row of links were each tried and each read as a repeat of `/vota-tu`. Its CSS is scoped under `.vt` (`ViewEncapsulation.None`).
 
 - **Three games renamed (28-11-2026, owner, after 4–5 of 5 testers found the names unclear):** Funil → **Linhas vermelhas**, Caso aberto → **Quem escreveu isto?** (retired 3-12-2026: six games now, see the shelf below), Às claras → **Palavras e votos** (its address is now `/vota-tu/palavras-e-votos`; `/vota-tu/as-claras` and the older ones redirect). Only what a reader sees changed: ids (`funil`, `quem`, `claras`), file and CSS names, and the case/funnel art inside each game stay. Older entries in this file use the old names.
 - **One list (28-11-2026, `catalogo.ts`):** every Vota tu name, question, line and minute count lives in `features/vota-tu/catalogo.ts` (the home still said «Cartas · 1 min» four days after Maioria). `/vota-tu`, top to bottom: the lede; **O teu percurso** (the dark door); **O que defendem** as one wide `.dr-tool` card, «não é um jogo» (no points, no result; grey Pontos with a speech mark, never party colours), with no heading of its own; **Jogos: um jogo, uma pergunta**: the *Sobre ti* group open (Questionário, Linhas vermelhas, Às cegas; the Questionário tile tagged «Começa aqui» in yellow, `.dr-start`), the *Sobre os partidos* and *A dois* groups behind one full-width «Ver mais 4 jogos» (`.dr-more`, `data-keep`), then «Jogar só com alguns partidos?» (the field picker, one quiet row); **Antes de decidir** (3 links, 3 across on PC); **O que guardaste** only once something is saved (a caderneta entry or the voting record), holding the field picker, «Resultados dos jogos» and «As tuas respostas», each with a one-line description. Every game tile leads with its question (green), its name and minutes a small tag above; on a phone each game is a row with a 92px picture. No jump-link row (it repeated the sections). Testers (5, pages only, 4 rounds, 28-11-2026): home 6.2 → 7.0 → 7.2 → 7.0, Vota tu 7.2 → 6.9 → 8.0 → 7.8, before the last round's one shared fix (the home's row of links, removed).

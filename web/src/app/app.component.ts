@@ -19,7 +19,7 @@ import { IconComponent } from './core/ui/icon.component';
 import { AutoRevealService } from './core/ui/auto-reveal.service';
 import { TapPeekService } from './core/ui/tap-peek.service';
 import { PageScroll } from './core/site/list-page';
-import { SECTIONS, SectionKey, THEME_STRIP, screenOf, sectionOf, segmentsOf, themePathOf } from './core/site/sections';
+import { SECTIONS, SectionKey, sectionOf, segmentsOf } from './core/site/sections';
 import { THEMES } from './core/site/themes';
 
 const AR_PAGES = 'https://www.parlamento.pt/Cidadania/Paginas/';
@@ -39,7 +39,7 @@ const FOLLOW = ['seguir'];
 const ACOMPANHAR = ['acompanhar', ...(Object.keys(SECTIONS) as SectionKey[]).flatMap(allSegments), 'empresas', 'temas', 'tema']
   .filter(s => !FOLLOW.includes(s));
 
-/** The Acompanhar panel (PC): one column per section, its landing page then its screens; Temas last, then its six themes. */
+/** The menu sheet's Acompanhar columns: one per section, its landing page then its screens; Temas last, then its six themes. */
 const PANEL = [
   ...Object.values(SECTIONS).map(s => ({ label: s.label, link: s.hub, icon: s.key as string, tint: s.tint,
     items: s.screens.map(x => ({ label: x.label, link: x.link, icon: x.key, segments: segmentsOf(x), tint: s.tint })) })),
@@ -49,10 +49,10 @@ const PANEL = [
 ];
 
 /**
- * The Vota tu panel (PC, 04-12-2026, owner: the header looked like an Acompanhar site): Vota tu is a menu entry like Acompanhar,
- * before it, with its own panel. Three columns: where to start (the 3-minute game, the journey), the other games, and what helps to
- * prepare (O que defendem, Posso votar?, the reader's own answers). Names and minutes come from catalogo.ts. A game is a
- * `?jogo=` link; on the Vota tu page itself the click also asks the open page to switch (VotaTuLobbyService.openGame).
+ * Vota tu's lines in the menu sheet (its first band, 23-12-2026), in this order: where to start (the 3-minute game, the journey), the
+ * other games, and what helps to prepare (the explainer, O que defendem, Posso votar?, the reader's own answers). Names and minutes come
+ * from catalogo.ts. A game is a `?jogo=` link; on the Vota tu page itself the click also asks the open page to switch
+ * (VotaTuLobbyService.openGame).
  */
 interface VtItem { label: string; note: string; link: string; jogo: string | null; plain?: boolean }
 /** A line's minutes, kept on one line with the number ("4 min", never "4 / min"). */
@@ -74,39 +74,6 @@ const VT_PANEL: { label: string; items: VtItem[] }[] = [
     { label: 'As tuas respostas', note: 'Todas as leis em que votaste', link: '/vota-tu/registo', jogo: null }
   ] }
 ];
-
-/**
- * Where the reader is inside Acompanhar, for the slim header (docs/design.md §6.3): the screen's name after "Acompanhar ›", and
- * the screens beside it for the quick menu. A section's screen or its detail page (screenOf), a section's landing page, or a theme
- * (its page, or one of its nine screens). Null anywhere else: the button then stays plain "Acompanhar".
- */
-interface WhereItem { key: string; label: string; note: string; link: string[]; icon: string; tint: string; on: boolean }
-interface Where { label: string; icon: string | null; square: string | null; pre: string | null; tint: string; band: string; headIcon: string | null; head: string; headLink: string[]; items: WhereItem[] }
-
-function whereOf(path: string): Where | null {
-  const segs = path.split('/').slice(1).filter(Boolean);
-  const at = screenOf(segs);
-  const fromSection = (key: SectionKey, current: string | null): Where => {
-    const s = SECTIONS[key];
-    const cur = s.screens.find(x => x.key === current);
-    return {
-      label: cur?.label ?? s.label, icon: cur?.key ?? s.key, square: null, pre: null, tint: s.tint, band: s.band, headIcon: s.key, head: s.label, headLink: [s.hub],
-      items: s.screens.map(x => ({ key: x.key, label: x.label, note: x.note, link: [x.link], icon: x.key, tint: s.tint, on: x.key === current }))
-    };
-  };
-  if (at) return fromSection(at.section.key, at.screen.key);
-  const hub = segs.length === 1 ? sectionOf(segs[0]) : null;
-  if (hub && SECTIONS[hub].hub === '/' + segs[0]) return fromSection(hub, null);
-  const th = themePathOf(segs);
-  const t = th ? THEMES.find(x => x.key === th.key) : undefined;
-  if (!th || !t) return null;
-  const cur = THEME_STRIP.find(x => x.key === th.screen);
-  return {
-    label: cur?.label ?? t.short, icon: null, square: t.color, pre: cur ? t.short : null, tint: 'var(--green)', band: 'var(--band)', headIcon: null, head: t.label, headLink: ['/tema', t.key],
-    items: THEME_STRIP.map(x => ({ key: x.key, label: x.label, note: x.note, link: x.themed ? ['/tema', t.key, x.link] : [x.link], icon: x.key,
-      tint: SECTIONS[x.section].tint, on: x.key === th.screen }))
-  };
-}
 
 /** Phones: the app's tab bar at the bottom of the screen (home, the Acompanhar branch, Vota tu, Seguidos and search; Sobre and the
  *  rest sit in the footer). On a phone there is no header at the top: the brand is Início, and Vota tu is the raised disc in the
@@ -152,141 +119,63 @@ const SOURCES = [
     <div class="flag" aria-hidden="true"><span class="g" [style.width.px]="split()"></span><span class="r"></span></div>
     <header><div class="top">
       <a class="brand" routerLink="/" aria-label="Relator.pt, página inicial"><span class="initial">R</span><span class="rest">elator<span class="tld">.pt</span></span><span class="mark" aria-hidden="true"></span></a>
-      <nav #nav id="site-menu" aria-label="Menu" [class.more]="navMore()" [class.open]="menuOpen()" (scroll)="onNavScroll()" (mouseleave)="placeFlag()">
-        <a routerLink="/" (mouseenter)="placeFlag($any($event.target))" [class.on]="section() === ''" [attr.aria-current]="section() === '' ? 'page' : null">Início</a>
-        <!-- Vota tu: a menu entry like Acompanhar, before it, in the game's green, with its own panel (04-12-2026, owner). Wide screens
-             only: up to 920px the filled «Vota tu!» button beside the menu button stays (see .play). -->
-        <!-- Two targets in one green button (04-12-2026, owner): the name goes to the Vota tu hub, the arrow part (own tint, a divider,
-             «Menu» in its tooltip and label) opens the panel. -->
-        <span #vtSplit class="vt-menu vt-split" [class.on]="section() === 'vota-tu' || section() === 'o-que-defendem'" [class.open]="vtOpen()" (mouseenter)="placeFlag(vtSplit)">
-          <a class="vt-go" routerLink="/vota-tu" (click)="vtOpen.set(false); votaTuLobby.open()" title="Ir para o Vota tu">
-            <vp-icon name="vota-tu" />Vota tu
-          </a>
-          <button #vtBtn type="button" class="vt-arrow" aria-controls="votatu-panel" aria-label="Abrir o menu do Vota tu" title="Abrir o menu do Vota tu"
-                  [attr.aria-expanded]="vtOpen()" (click)="toggleVt()">
-            <span class="chev" aria-hidden="true"></span>
-          </button>
-        </span>
-        <div id="votatu-panel" class="acc-panel vt-panel" [class.open]="vtOpen()" (focusout)="onPanelFocusOut($event)">
-          <div class="panel-in">
-            <div class="cols-3">
-              @for (c of vtPanel; track c.label) {
-                <div class="pcol">
-                  <p class="vh">{{ c.label }}</p>
-                  <ul>
-                    @for (x of c.items; track x.label) {
-                      @if (x.plain) {
-                        <li><a [href]="x.link"><b>{{ x.label }}</b><small>{{ x.note }}</small></a></li>
-                      } @else {
-                        <li><a [routerLink]="x.link" [queryParams]="x.jogo ? { jogo: x.jogo } : null" (click)="pickVt(x.jogo)"><b>{{ x.label }}</b><small>{{ x.note }}</small></a></li>
-                      }
-                    }
-                  </ul>
-                </div>
-              }
-            </div>
-            <div class="pfoot">
-              <a routerLink="/vota-tu" (click)="pickVt(null); votaTuLobby.open()">Tudo em Vota tu <span aria-hidden="true">›</span></a>
-              <span class="pnote">Para quem vai votar e ainda não sabe em quem. Nada aqui é uma recomendação de voto.</span>
-            </div>
-          </div>
-        </div>
-        <!-- Acompanhar: a button that opens the panel with every section and its screens (docs/design.md §6.3), so no screen is
-             further than one click. Underlined on every page of the sections and of Temas. -->
-        <!-- Slim header (scrolled): the button also says where the reader is ("Acompanhar › Orçamento") and opens the quick menu
-             of that section's screens instead of the whole panel; the strip that says it is out of view by then. -->
-        <button #accBtn type="button" class="acc" aria-controls="acompanhar-panel"
-                [attr.aria-expanded]="panelOpen()" [class.on]="inAcompanhar()" [class.open]="panelOpen()"
-                (click)="togglePanel()" (mouseenter)="placeFlag(accBtn)">
-          Acompanhar
-          <span class="chev" aria-hidden="true"></span>
-        </button>
-        @if (where(); as w) {
-          <!-- Slim header: where the reader is. Its own button, so a click on "Acompanhar" is always the full menu and a click here
-               is this section's screens (docs/design.md §6.3). It slides out from behind Acompanhar. -->
-          <button #whereBtn type="button" class="acc-w" [class.shown]="compact()" [class.open]="quickOpen()" [style.--sec]="w.tint"
-                  [attr.aria-expanded]="quickOpen()" aria-controls="acompanhar-quick" [attr.tabindex]="compact() ? null : -1" (click)="toggleQuick()">
-            <span class="acc-in"><span class="acc-sep" aria-hidden="true"></span>
-            @if (w.square) { <i class="acc-sq" [style.background]="w.square" aria-hidden="true"></i> }
-            @if (w.pre) { <span class="acc-pre">{{ w.pre }}</span><span class="acc-dot" aria-hidden="true">·</span> }
-            @if (w.icon) { <vp-icon [name]="w.icon" /> }<span class="acc-name">{{ w.label }}</span>
-            <span class="chev" aria-hidden="true"></span></span>
-          </button>
-          <div id="acompanhar-quick" class="acc-quick" [class.open]="quickOpen()" [style.left.px]="quickLeft()" [style.--sec]="w.tint" (focusout)="onPanelFocusOut($event)">
-            <!-- One column of the Acompanhar panel: the section as its head, one line per screen (docs/design.md §6.3). -->
-            <a class="q-hub" [routerLink]="w.headLink">
-              @if (w.headIcon) { <vp-icon [name]="w.headIcon" /> }@if (w.square) { <i class="acc-sq" [style.background]="w.square" aria-hidden="true"></i> }{{ w.head }}</a>
-            <ul>
-              @for (x of w.items; track x.key) {
-                <li><a class="q-card" [routerLink]="x.link" [style.--sec]="x.tint" [class.on]="x.on" [attr.aria-current]="x.on ? 'page' : null">
-                  <span class="q-l"><vp-icon [name]="x.icon" />{{ x.label }}</span><span class="q-n">{{ x.note }}</span></a></li>
-              }
-            </ul>
-            <div class="q-foot">
-              <button type="button" (click)="openFullPanel($event)">Todas as secções <span aria-hidden="true">›</span></button>
-              <a routerLink="/seguir">Seguidos <span aria-hidden="true">›</span></a>
-            </div>
-          </div>
-        }
-        <div id="acompanhar-panel" class="acc-panel" [class.open]="panelOpen()" (focusout)="onPanelFocusOut($event)">
-          <div class="panel-in">
-            <div class="cols-4">
-              @for (c of panel; track c.link) {
-                <div class="pcol" [style.--sec]="c.tint">
-                  <a class="ph" [routerLink]="c.link" [class.here]="c.link === here()"><vp-icon [name]="c.icon" />{{ c.label }}</a>
-                  <ul>
-                    @for (x of c.items; track x.link) {
-                      <li><a [routerLink]="x.link" [style.--sec]="x.tint" [class.here]="x.segments.includes(section()) || isHere(x.link)" [attr.aria-current]="x.segments.includes(section()) ? 'page' : null">
-                        @if (x.icon) { <vp-icon [name]="x.icon" /> } @else { <span class="dot" aria-hidden="true"></span> }{{ x.label }}</a></li>
-                    }
-                  </ul>
-                </div>
-              }
-            </div>
-            <div class="pfoot">
-              <a routerLink="/acompanhar">Tudo em Acompanhar <span aria-hidden="true">›</span></a>
-              <a routerLink="/seguir"><vp-icon name="seguir" />O que segue <span aria-hidden="true">›</span></a>
-            </div>
-          </div>
-        </div>
-        <a routerLink="/seguir" (mouseenter)="placeFlag($any($event.target))" [class.on]="section() === 'seguir'" [attr.aria-current]="section() === 'seguir' ? 'page' : null">Seguidos</a>
-      </nav>
-      <!-- The filled «Vota tu!» button: up to 920px only (brand, Vota tu, magnifier and menu button on one row). On wide screens
-           Vota tu is the menu entry with its panel, above (04-12-2026). It goes to the Vota tu page (docs/design.md §10.1). -->
-      <a #play class="play" routerLink="/vota-tu" (click)="votaTuLobby.open()" (mouseenter)="placeFlag(play)" (mouseleave)="placeFlag()" (focus)="placeFlag(play)" (blur)="placeFlag()"
-         [class.on]="section() === 'vota-tu'" [attr.aria-current]="section() === 'vota-tu' ? 'page' : null">Vota tu!</a>
-      <!-- The magnifier opens Procurar, where the search box is (no field that expands in the header). -->
-      <a #searchLink id="site-search" class="search" routerLink="/procurar" aria-label="Procurar" title="Procurar"
+      <!-- The header (23-12-2026, owner picked option D of docs/prototipos/cabecalho-2026-12-23.html: «Vota tu is what I want to push»):
+           three things. Procurar as a box that says what it finds (a link to /procurar, where the real field is), the filled «Vota tu!»
+           button, and «Menu», which opens one sheet with everything: Vota tu first, then Acompanhar's four columns (docs/design.md §6.3). -->
+      <a #searchLink id="site-search" class="search" routerLink="/procurar" aria-label="Procura uma lei, um deputado, uma empresa" title="Procurar"
          (mouseenter)="placeFlag(searchLink)" (mouseleave)="placeFlag()" (focus)="placeFlag(searchLink)" (blur)="placeFlag()"
          [class.on]="section() === 'procurar'" [attr.aria-current]="section() === 'procurar' ? 'page' : null">
         <svg class="lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+        <span class="sf" aria-hidden="true">Procura uma lei, um deputado, uma empresa</span>
       </a>
-      <button type="button" class="burger" aria-controls="site-menu" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
-        <span class="sr-only">{{ menuOpen() ? 'Fechar menu' : 'Abrir menu' }}</span><span class="bars" aria-hidden="true"></span>
+      <a #play class="play" routerLink="/vota-tu" (click)="votaTuLobby.open()" (mouseenter)="placeFlag(play)" (mouseleave)="placeFlag()" (focus)="placeFlag(play)" (blur)="placeFlag()"
+         [class.on]="inVotaTu()" [attr.aria-current]="section() === 'vota-tu' ? 'page' : null"><vp-icon name="vota-tu" />Vota tu!</a>
+      <button #menuBtn type="button" class="burger" aria-controls="site-menu" [attr.aria-expanded]="menuOpen()"
+              (click)="menuOpen.set(!menuOpen())" (mouseenter)="placeFlag(menuBtn)" (mouseleave)="placeFlag()">
+        <span class="bars" aria-hidden="true"></span><span class="m-label">Menu</span>
       </button>
+      <nav id="site-menu" class="menu-sheet" aria-label="Menu" [class.open]="menuOpen()" (focusout)="onMenuFocusOut($event)">
+        <div class="panel-in">
+          <div class="cols-5">
+            <!-- Vota tu first, a band across the sheet in its soft green: each game by what you do in it and its minutes (catalogo.ts). -->
+            <div class="pcol vtcol">
+              <a class="ph" routerLink="/vota-tu" [class.here]="inVotaTu()" (click)="pickVt(null); votaTuLobby.open()"><vp-icon name="vota-tu" />Vota tu</a>
+              <ul>
+                @for (x of vtItems; track x.label) {
+                  @if (x.plain) {
+                    <li><a [href]="x.link"><b>{{ x.label }}</b><small>{{ x.note }}</small></a></li>
+                  } @else {
+                    <li><a [routerLink]="x.link" [queryParams]="x.jogo ? { jogo: x.jogo } : null" (click)="pickVt(x.jogo)"><b>{{ x.label }}</b><small>{{ x.note }}</small></a></li>
+                  }
+                }
+              </ul>
+            </div>
+            @for (c of panel; track c.link) {
+              <div class="pcol" [style.--sec]="c.tint">
+                <a class="ph" [routerLink]="c.link" [class.here]="c.link === here()"><vp-icon [name]="c.icon" />{{ c.label }}</a>
+                <ul>
+                  @for (x of c.items; track x.link) {
+                    <li><a [routerLink]="x.link" [style.--sec]="x.tint" [class.here]="x.segments.includes(section()) || isHere(x.link)" [attr.aria-current]="x.segments.includes(section()) ? 'page' : null">
+                      @if (x.icon) { <vp-icon [name]="x.icon" /> } @else { <span class="dot" aria-hidden="true"></span> }{{ x.label }}</a></li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+          <div class="pfoot">
+            <a routerLink="/acompanhar">Tudo em Acompanhar <span aria-hidden="true">›</span></a>
+            <a routerLink="/seguir" [class.here]="section() === 'seguir'"><vp-icon name="seguir" />Seguidos <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
+      </nav>
     </div></header>
     </div></div>
     <main #main id="conteudo" tabindex="-1" [style.--amount]="amount()" [style.--amount-strong]="amount() ? 'color-mix(in srgb, ' + amount() + ' 75%, var(--ink))' : null" [class.load-failed]="loadError.failed()" [class.has-back]="!!back.crumbs() && !missing()">
       @if (loadError.failed()) {
         <p class="load-error" role="alert">Não foi possível carregar os dados. Verifica a ligação e recarrega a página.</p>
       }
-      <!-- One quiet line on every page: when its files were checked, and the note on the data when there is one. A page that names
-           no files of its own (a landing page, Temas, Procurar, 404) shows when the last run read the official files. -->
-      <div class="page-top">
-        @if (verified(); as t) {
-          <span class="checked-row" [class.warn]="flags.items().length > 0">
-            <a class="checked" [class.stale]="isStale(t)" routerLink="/sobre" fragment="fontes" [title]="checked.at() ? 'Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.' : 'Última recolha dos ficheiros oficiais. Ver todas as fontes.'">Verificado a <span class="nw">{{ t | date:'dd-MM-y':'':'pt' }}</span></a>
-            <!-- How to check anything yourself: on every page, for whoever doubts a number (the landing text stays short).
-                 The exact time lives here, not on the line: the date is what is read at a glance. -->
-            <!-- The note on the data lives in the same pop-up (one thing to open, not three), with a small mark on the (i) when there is one. -->
-            <vp-info [label]="flags.items().length ? 'Sobre os dados' : 'Como verificar'">
-              <span class="v-line">Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}. Todos os números vêm dos ficheiros públicos da Assembleia da República e do Tribunal Constitucional,
-              lidos diretamente. Cada «Fonte» abre o ficheiro, o campo e a regra de onde o número veio.</span>
-              <vp-flags-notice />
-            </vp-info>
-          </span>
-        }
-      </div>
+      <!-- Nothing above the page (user, 23 Dec 2026): when an official source stops publishing, a date up here reads as our fault.
+           When the data were collected, and the note on the data when there is one, are said once, in the footer. -->
       <!-- The trail back: where it started, "…", one step back, this page ("Deputados › … › Ana › Rui"). It comes from the address (BackService).
            One template, two homes: inside the section's card band when there is one (the strip takes it as [trail]), loose above the page otherwise. -->
       <ng-template #trail>
@@ -317,9 +206,17 @@ const SOURCES = [
         <div class="about">
           <a class="brand" routerLink="/">Relator<span>.pt</span></a>
           <p><strong>Não é uma recomendação de voto.</strong></p>
-          <!-- The same date as the line at the top of the page: one source, so the two never disagree. -->
+          <!-- When the data were collected: the one place the site says it. The note on the data, when the last run left one, sits in its (i). -->
           @if (verified(); as t) {
-            <p><a routerLink="/sobre" fragment="fontes">Dados recolhidos das fontes oficiais a <span class="nowrap">{{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</span></a></p>
+            <p class="checked-row"><a routerLink="/sobre" fragment="fontes">Dados recolhidos das fontes oficiais a <span class="nowrap">{{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</span></a>
+              @if (flags.items().length) {
+                <vp-info label="Sobre os dados">
+                  <span class="v-line">Todos os números vêm dos ficheiros públicos da Assembleia da República e do Tribunal Constitucional,
+                  lidos diretamente. Cada «Fonte» abre o ficheiro, o campo e a regra de onde o número veio.</span>
+                  <vp-flags-notice />
+                </vp-info>
+              }
+            </p>
           }
         </div>
         <nav aria-label="Páginas">
@@ -396,84 +293,44 @@ const SOURCES = [
     /* The brand mark: the flag again, small (2/5 green, 3/5 red). */
     .brand .mark { display: inline-block; width: 18px; height: 6px; margin-left: 8px; border-radius: 1px; background: linear-gradient(90deg, var(--green) 0 40%, var(--red) 40% 100%); }
     .compact .brand .mark { margin-left: 5px; }
-    .top nav { display: flex; flex-wrap: wrap; gap: 4px; }
-    /* The menu's own items (Início, the Acompanhar button, Seguidos); the panel's links are styled apart. */
-    .top nav > a, .top nav > .acc { font: 500 13px var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); text-decoration: none; padding: 10px 12px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; transition: padding .25s ease; }
-    .compact .top nav > a, .compact .top nav > .acc { padding-block: 8px; }
-    .top nav > a:hover, .top nav > .acc:hover, .top nav > .acc.open { color: var(--green); }
-    /* The current item underlined in the site green (docs/design.md §4.5: the sections' tints live one level down since 31-10-2026). */
-    .top nav > .on { color: var(--green); border-bottom-color: var(--green); font-weight: 600; }
-    .top nav > a:focus-visible, .top nav > .acc:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; border-radius: 4px; }
-    .top nav { margin-left: auto; }
-    /* Acompanhar: a button with the dropdown's green chevron, which turns when the panel is open. */
-    .acc { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
-    .acc .chev { width: 7px; height: 7px; border-right: 1.7px solid var(--green); border-bottom: 1.7px solid var(--green); transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--ease-move); }
-    .acc.open .chev { transform: translateY(1px) rotate(225deg); }
-    /*
-     * Where the reader is, after "Acompanhar" in the slim header: "› [symbol] Orçamento" in the section's tint, sentence case.
-     * It folds open from zero width as the header shrinks (and back), so the row re-lays out once, smoothly; hidden (and out of
-     * the accessible name) while folded. Wide screens only: the folded menu (≤1023) has no room for it.
-     */
-    .acc-w { padding: 0; border: 0; background: none; font-family: var(--sans); cursor: pointer; display: grid; grid-template-columns: 0fr; visibility: hidden;
-      margin-left: -4px; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; color: var(--sec);
-      transition: grid-template-columns .5s var(--ease-move), visibility 0s .5s; }
-    .compact .acc-w.shown { grid-template-columns: 1fr; visibility: visible; transition: grid-template-columns .5s var(--ease-move), visibility 0s; }
-    .acc-in { display: inline-flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; white-space: nowrap; }
-    .acc-in > * { flex: none; }
-    /* It is a drawer on Acompanhar's right edge: always opaque, only its width opens (the nav is right-aligned, so Acompanhar slides left as it grows). No fade, no travel: it never appears from nothing. */
-    .acc-w:hover .acc-name { text-decoration: underline; text-underline-offset: 3px; }
-    .acc-w:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
-    .acc-w .chev { width: 6px; height: 6px; margin-left: 3px; border-right: 1.7px solid currentColor; border-bottom: 1.7px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--ease-move); }
-    .acc-w.open .chev { transform: translateY(1px) rotate(225deg); }
-    .top nav > .acc:has(+ .acc-w) { padding-right: 6px; }
-    /* A thin divider, not an arrow: "⌄ ›" side by side read as two arrows. Slim and with a label beside it, Acompanhar's own chevron
-       folds away and the label's chevron is the only one (the panel still opens from Acompanhar's name). */
-    .acc-sep { width: 1px; height: 16px; background: var(--line-strong); margin: 0 3px 0 1px; }
-    .acc .chev { transition: transform .2s var(--ease-move), width .5s var(--ease-move), margin .5s var(--ease-move), opacity .3s ease; }
-    .compact .top nav > .acc:has(+ .acc-w) .chev { width: 0; margin-left: -8px; opacity: 0; }
-    .acc-w vp-icon { font-size: 17px; }
-    .acc-pre { color: var(--ink); }
-    .acc-dot { color: var(--muted); }
-    .acc-sq { flex: none; width: 10px; height: 10px; border-radius: 2.5px; }
-    .top nav > .acc.on .acc-w { font-weight: 600; }
-    @media (max-width: 1023px) { .acc-w { display: none; } }
-    @media (prefers-reduced-motion: reduce) { .acc-w, .compact .acc-w.shown { transition: none; } }
-    /* The quick menu: one column of the Acompanhar panel (.pcol), as its own small sheet under the slim header's button: the same
-       white sheet and shadow, the section's name as the column head, one line per screen (symbol in the tint, name in ink, the
-       strip's note beneath), hover and the current line in the section's tint, the panel's foot. No boxes inside it (design.md §1.7). */
-    /* It fades in both ways (not display: none, which would cut the close short); closed, it takes no clicks or focus. */
-    .acc-quick { position: absolute; top: calc(100% + 6px); z-index: 25; width: 320px; padding: 10px 10px 6px; background: var(--bg);
-      border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(28, 38, 33, .16);
-      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-4px);
-      transition: opacity .14s ease, transform .14s ease-out, visibility 0s .14s; }
-    .acc-quick.open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity .14s ease, transform .14s ease-out, visibility 0s; }
-    @media (prefers-reduced-motion: reduce) { .acc-quick, .acc-quick.open { transition: none; } }
-    @media (max-width: 1023px) { .acc-quick { display: none !important; } }
-    .acc-quick ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 1px; }
-    .q-hub, .q-card { --txt: color-mix(in srgb, var(--sec, var(--green)) 78%, #000); display: flex; align-items: center; gap: 10px; border-radius: 8px; color: var(--ink); text-decoration: none; transition: background-color .12s, color .12s; }
-    .q-hub { min-height: 36px; padding: 6px 10px; font-size: 16px; font-weight: 600; }
-    .q-hub vp-icon { font-size: 21px; color: var(--sec, var(--green)); }
-    .q-hub .acc-sq { margin: 0 4px; }
-    .q-hub::after { content: '›'; margin-left: auto; color: var(--muted); font-weight: 400; }
-    .q-card { display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; align-items: center; padding: 6px 10px; }
-    .q-l { display: contents; font-size: 15px; line-height: 1.3; }
-    .q-l vp-icon { grid-row: span 2; font-size: 18px; color: var(--sec, var(--green)); }
-    .q-n { grid-column: 2; font-size: 13px; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .q-hub:hover, .q-card:hover { color: var(--txt); background: color-mix(in srgb, var(--sec, var(--green)) 6%, #fff); }
-    .q-hub:focus-visible, .q-card:focus-visible { color: var(--txt); outline: 2px solid var(--sec, var(--green)); outline-offset: -2px; }
-    .q-card.on { color: var(--txt); font-weight: 600; background: color-mix(in srgb, var(--sec, var(--green)) 13%, #fff); }
-    .q-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
-    .q-foot button, .q-foot a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border: 0; border-radius: 8px; background: none;
-      color: var(--green); font: 600 14px var(--sans); text-decoration: none; cursor: pointer; }
-    .q-foot button:hover, .q-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .q-foot button:focus-visible, .q-foot a:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
-    /* The Acompanhar panel: a white sheet under the whole header row, four columns (docs/design.md §6.3). */
-    .acc-panel { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 25; background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 12px 32px rgba(28, 38, 33, .16); }
-    .acc-panel.open { display: block; animation: panel-in .14s ease-out both; }
+    /* The header row (23-12-2026, option D of docs/prototipos/cabecalho-2026-12-23.html): brand · the search box · «Vota tu!» · «Menu». */
+    .top { justify-content: flex-start; gap: 12px; }
+    /* Procurar: a box that reads as a field and says what it finds. */
+    .search { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; max-width: 440px; height: 44px; margin-left: auto; padding: 0 14px;
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; color: var(--muted); font-size: 15px; text-decoration: none;
+      transition: border-color .15s, box-shadow .15s, height .25s; }
+    .search:hover, .search.on, .search:focus-visible { border-color: var(--green); box-shadow: var(--hover-ring); outline: none; }
+    .sf { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .lens { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--green); stroke-width: 2.2; stroke-linecap: round; }
+    /* «Vota tu!»: the one filled button, what the header pushes (owner, 23-12-2026). */
+    .play { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; white-space: nowrap;
+      background: var(--game); color: var(--game-ink); font: 700 16px var(--sans); text-decoration: none; transition: background .15s, height .25s; }
+    .play vp-icon { font-size: 19px; }
+    .play:hover, .play.on { background: var(--game-2); }
+    .play:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    /* «Menu»: three bars drawn in CSS (an X when open) and its name. */
+    .burger { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 10px;
+      background: var(--surface); color: var(--ink); font: 700 15px var(--sans); cursor: pointer; transition: border-color .15s, box-shadow .15s, height .25s; }
+    .burger:hover, .burger[aria-expanded="true"] { border-color: var(--green); box-shadow: var(--hover-ring); }
+    .burger:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .burger .bars, .burger .bars::before, .burger .bars::after { display: block; width: 18px; height: 2px; background: var(--green); border-radius: 1px; transition: transform .2s ease, background .2s ease; }
+    .burger .bars { position: relative; }
+    .burger .bars::before, .burger .bars::after { content: ''; position: absolute; left: 0; }
+    .burger .bars::before { top: -6px; }
+    .burger .bars::after { top: 6px; }
+    .burger[aria-expanded="true"] .bars { background: transparent; }
+    .burger[aria-expanded="true"] .bars::before { transform: translateY(6px) rotate(45deg); }
+    .burger[aria-expanded="true"] .bars::after { transform: translateY(-6px) rotate(-45deg); }
+    .compact .search, .compact .play, .compact .burger { height: 36px; }
+    /* The menu sheet: white, under the whole header row (the .drop shadow, drops in from 4px), closes on Escape, a click outside,
+       focus leaving it and navigation. */
+    .menu-sheet { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 25; max-height: calc(100dvh - 100% - 8px); overflow-y: auto; overscroll-behavior: contain;
+      background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 12px 32px rgba(28, 38, 33, .16); }
+    .menu-sheet.open { display: block; animation: panel-in .14s ease-out both; }
     @keyframes panel-in { from { opacity: 0; transform: translateY(-4px); } }
-    @media (prefers-reduced-motion: reduce) { .acc-panel.open { animation: none; } .acc .chev { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .menu-sheet.open { animation: none; } }
     .panel-in { max-width: 1120px; margin: 0 auto; padding: 18px 20px 14px; }
-    .cols-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 24px; }
+    .cols-5 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; align-items: start; }
     .pcol ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 1px; }
     .pcol a { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 10px; border-radius: 8px; color: var(--ink); font-size: 15px; text-decoration: none; transition: background-color .12s, color .12s; }
     .pcol a vp-icon { font-size: 18px; color: var(--sec, var(--green)); }
@@ -489,90 +346,33 @@ const SOURCES = [
     .pcol a:focus-visible { color: var(--txt); outline: 2px solid var(--sec, var(--green)); outline-offset: -2px; }
     .pcol a.here { color: var(--txt); font-weight: 600; }
     .pcol a.here:not(.ph) { background: color-mix(in srgb, var(--sec, var(--green)) 13%, #fff); }
+    /* Vota tu: first, a band across the sheet on its soft green, its games four to a row, two lines each (name, then what you do in it and its minutes). */
+    .vtcol { grid-column: 1 / -1; padding: 6px; border-radius: 12px; background: var(--green-soft); }
+    .vtcol ul { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 8px; }
+    .vtcol a:not(.ph) { flex-direction: column; align-items: flex-start; gap: 0; padding-block: 6px; }
+    .vtcol a b { font-weight: 600; }
+    .vtcol a small { font-size: 13px; line-height: 1.35; color: var(--muted); }
+    .vtcol a:hover { background: var(--bg); }
     .pfoot { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
     .pfoot a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border-radius: 8px; color: var(--green); font-size: 14px; font-weight: 600; text-decoration: none; }
     .pfoot a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .pfoot a:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+    .pfoot a.here { color: var(--ink); }
     .pfoot vp-icon { font-size: 18px; }
-    /* Vota tu in the menu: a filled button in the game's green with its symbol (04-12-2026, owner: «Vota tu has to be more defined»),
-       before Acompanhar; its panel has three columns of two-line links (name, then what it is). */
-    /* Split button (04-12-2026): the name is a link to the hub, the arrow part (a darker tint, a divider) opens the panel. */
-    .top nav > .vt-split { display: inline-flex; align-items: stretch; margin: 0 6px; border-radius: 8px; background: var(--game); color: var(--game-ink); overflow: hidden; transition: background .15s; }
-    .top nav > .vt-split.on, .top nav > .vt-split.open { background: var(--game-2); }
-    .vt-go, .vt-arrow { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: inherit; font: 700 13px var(--sans); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; cursor: pointer; }
-    .vt-go { padding: 9px 12px 9px 14px; }
-    .vt-arrow { padding: 0 11px; border-left: 1px solid rgba(255, 255, 255, .45); background: rgba(0, 0, 0, .16); transition: background .15s; }
-    .compact .vt-go { padding-block: 7px; }
-    .vt-go:hover { background: var(--game-2); }
-    .vt-arrow:hover, .vt-split.open .vt-arrow { background: rgba(0, 0, 0, .32); }
-    .vt-arrow .chev { width: 7px; height: 7px; border-right: 1.7px solid currentColor; border-bottom: 1.7px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--ease-move); }
-    .vt-split.open .vt-arrow .chev { transform: translateY(1px) rotate(225deg); }
-    .vt-go vp-icon { font-size: 18px; }
-    .vt-go:focus-visible, .vt-arrow:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
-    .cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 24px; }
-    .vt-panel .vh { margin: 0; padding: 6px 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
-    .vt-panel .pcol a { flex-direction: column; align-items: flex-start; gap: 0; padding-block: 7px; }
-    .vt-panel .pcol a b { font-weight: 600; }
-    .vt-panel .pcol a small { font-size: 13px; color: var(--muted); line-height: 1.35; }
-    .vt-panel .pnote { align-self: center; padding: 6px 10px; font-size: 13px; color: var(--muted); }
-    /* Just above the menu button's width: tighter items so the entries stay on one row. */
-    @media (max-width: 960px) { .top nav > a, .top nav > .acc { padding-inline: 7px; letter-spacing: .03em; } }
-    /* "Vota tu": the one filled button in the header (the game's green), menu lettering, before the search. */
-    .play {
-      display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 6px; white-space: nowrap;
-      background: var(--game); color: var(--game-ink); font: 600 13px var(--sans); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; transition: background .15s, height .25s;
-    }
-    /* An invisible strip over the gap before the button: moving from the last menu item to the button never
-       leaves a hover target, so the flag line slides straight across, as between two menu items. */
-    .play { position: relative; }
-    .play::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 18px; }
-    .play:hover, .play.on { background: var(--game-2); }
-    .play:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-    .compact .play { height: 34px; }
-    /* Wide screens: Vota tu is the menu entry with its panel; the filled button is for the folded header only (04-12-2026). */
-    @media (min-width: 921px) { .play { display: none; } }
-    /* The menu button: phones only (see the media query). Three bars drawn in CSS, an X when open. */
-    .burger { display: none; align-items: center; justify-content: center; width: 40px; height: 38px; padding: 0; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); cursor: pointer; }
-    .burger:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
-    .burger .bars, .burger .bars::before, .burger .bars::after { display: block; width: 18px; height: 2px; background: var(--green); border-radius: 1px; transition: transform .2s ease, background .2s ease; }
-    .burger .bars { position: relative; }
-    .burger .bars::before, .burger .bars::after { content: ''; position: absolute; left: 0; }
-    .burger .bars::before { top: -6px; }
-    .burger .bars::after { top: 6px; }
-    .burger[aria-expanded="true"] .bars { background: transparent; }
-    .burger[aria-expanded="true"] .bars::before { transform: translateY(6px) rotate(45deg); }
-    .burger[aria-expanded="true"] .bars::after { transform: translateY(-6px) rotate(-45deg); }
-    /* The magnifier: a 40px button like the menu button (white, border, green; green ring on hover / on Procurar). */
-    .search {
-      display: inline-grid; place-items: center; width: 40px; height: 40px; position: relative;
-      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; transition: border-color .15s, box-shadow .15s;
-    }
-    .search:hover, .search.on, .search:focus-visible { border-color: var(--green); box-shadow: var(--hover-ring); outline: none; }
-    .lens { width: 18px; height: 18px; fill: none; stroke: var(--green); stroke-width: 2.2; stroke-linecap: round; }
-    /* A strip over the gap before it, as for the Vota tu button: the flag line slides straight across. */
-    @media (min-width: 921px) { .search::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 18px; } }
-    /*
-     * Up to 920px (the full menu needs ~860px on one row): brand, Vota tu, magnifier and menu button on one row;
-     * the button opens the menu as a list below it (closes on navigation and Escape). Compact: the same row, slimmer, with just "R".
-     */
+    /* Up to 920px: brand, the magnifier, «Vota tu!» and the three bars on one row; the sheet opens below as part of the header. */
     @media (max-width: 920px) {
       .top { gap: 8px; }
-      .search { order: 2; height: 38px; }
-      .play { order: 1; margin-left: auto; height: 38px; padding: 0 10px; letter-spacing: .04em; }
-      .burger { display: inline-flex; order: 3; }
-      .top nav { display: none; order: 4; flex-basis: 100%; flex-direction: column; gap: 0; margin: 0; border-top: 1px solid var(--line); }
-      .top nav.open { display: flex; }
-      .top nav > a, .top nav > .acc { padding: 12px 10px; min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
-      .top nav > .acc { width: 100%; justify-content: space-between; text-align: left; }
-      .top nav > .on { border-bottom-color: var(--line); border-left-color: var(--green); }
-      /* Folded: the panel opens inside the list, under its row, as two columns of sections. */
-      .acc-panel { position: static; box-shadow: none; border-top: 0; border-bottom: 1px solid var(--line); }
-      .acc-panel.open { animation: none; }
-      .panel-in { padding: 6px 0 10px; }
-      .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+      .search { flex: none; justify-content: center; width: 40px; height: 40px; max-width: none; padding: 0; }
+      .sf { display: none; }
+      .play { height: 40px; padding: 0 12px; font-size: 15px; }
+      .burger { justify-content: center; width: 40px; height: 40px; padding: 0; }
+      .m-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .menu-sheet { position: static; flex-basis: 100%; max-height: calc(100dvh - 72px); box-shadow: none; }
+      .menu-sheet.open { animation: none; }
+      .panel-in { padding: 10px 0 12px; }
+      .cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+      .vtcol ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pfoot { margin-top: 6px; }
-      /* Folded: Vota tu is the filled button on the row, so its menu entry and panel leave the list. */
-      .top nav > .vt-menu, .vt-panel, .vt-panel.open { display: none; }
     }
     /* Phones: a slimmer row and 16px side gutters. */
     @media (max-width: 640px) {
@@ -591,16 +391,9 @@ const SOURCES = [
       .burger { width: 36px; }
     }
     main { padding-block: 24px 72px; }
-    .page-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-bottom: 10px; font-size: 12px; }
-    .checked-row { display: inline-flex; align-items: center; gap: 4px; }
-    .checked { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; }
-    .checked::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
-    .checked:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    /* The dot is the freshness: green for a recent check, grey once the files have not been read for a few days. */
-    .checked.stale::before { background: var(--muted); }
-    /* A small, grey (i): the line is a whisper, the detail is for whoever asks. With a note on the data it turns dark, no coloured alarm. */
-    .checked-row vp-info { --i-box: 18px; --i-size: 13px; --i-color: var(--muted); margin-left: 0; }
-    .checked-row.warn vp-info { --i-color: var(--ink); }
+    .checked-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    /* The footer's (i), only when there is a note on the data: small, ink, no coloured alarm. */
+    .checked-row vp-info { --i-box: 18px; --i-size: 13px; --i-color: var(--ink); margin-left: 0; }
     .v-line { display: block; }
     .page-back { margin-bottom: 14px; font-size: 15px; }
     .page-back .trail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
@@ -615,7 +408,6 @@ const SOURCES = [
     .page-back.in-strip a { color: var(--sec, var(--green)); }
     .page-back.in-strip { margin: 0; font-size: 17px; line-height: 1.4; padding-block: 2px; }
     @media (max-width: 560px) {
-      .page-top { justify-content: center; margin-top: 8px; margin-bottom: 6px; }
       .page-back { margin-bottom: 4px; }
       .page-back .trail { display: none; }
       /* One back link on phones, 44px tall to tap. */
@@ -690,7 +482,7 @@ const SOURCES = [
 export class AppComponent {
   readonly loadError = inject(LoadErrorService);
   readonly panel = PANEL;
-  readonly vtPanel = VT_PANEL;
+  readonly vtItems = VT_PANEL.flatMap(c => c.items);
   readonly tabs = TABS;
   readonly footer = FOOTER;
   readonly back = inject(BackService);
@@ -733,9 +525,9 @@ export class AppComponent {
 
   private readonly router = inject(Router);
   private readonly zone = inject(NgZone);
-  private readonly nav = viewChild.required<ElementRef<HTMLElement>>('nav');
   private readonly searchLink = viewChild.required<ElementRef<HTMLElement>>('searchLink');
   private readonly playLink = viewChild.required<ElementRef<HTMLElement>>('play');
+  private readonly menuBtn = viewChild.required<ElementRef<HTMLElement>>('menuBtn');
 
   private readonly masthead = viewChild.required<ElementRef<HTMLElement>>('masthead');
   private readonly mainEl = viewChild.required<ElementRef<HTMLElement>>('main');
@@ -746,92 +538,32 @@ export class AppComponent {
   readonly split = signal<number | null>(null);
   /** Scrolled past the top: the header shrinks to one slim row. */
   readonly compact = signal(false);
-  /** Phones: the menu has more items to the right (shows a fade). */
-  readonly navMore = signal(false);
-  /** Phones: the menu list under the header is open (burger button). Closes on navigation and Escape. */
+  /** The menu sheet is open (docs/design.md §6.3). Closes on Escape, a click outside, focus leaving it, and navigation. */
   readonly menuOpen = signal(false);
+  /** The Vota tu pages: its button and its column light up. */
+  readonly inVotaTu = computed(() => this.section() === 'vota-tu' || this.section() === 'o-que-defendem');
 
-  /** The Acompanhar panel is open (docs/design.md §6.3). Closes on Escape, a click outside, focus leaving it, and navigation. */
-  readonly panelOpen = signal(false);
-  private readonly accBtn = viewChild.required<ElementRef<HTMLElement>>('accBtn');
-  private readonly whereBtn = viewChild<ElementRef<HTMLElement>>('whereBtn');
-
-  /** Where the reader is inside Acompanhar (null elsewhere): the slim header's label and the quick menu. */
-  readonly where = computed(() => whereOf(this.here()));
-  /** The quick menu (slim header, wide screens): the current section's screens under the button. */
-  readonly quickOpen = signal(false);
-  /** Its left edge, under the button's (the menu is absolute in the fixed header). */
-  readonly quickLeft = signal(0);
-  /** "Acompanhar" is always the whole menu; the quick menu belongs to the "› screen" button beside it. */
-  togglePanel(): void {
-    this.quickOpen.set(false);
-    this.vtOpen.set(false);
-    this.panelOpen.set(!this.panelOpen());
-  }
-
-  /** The Vota tu panel (wide screens): open at most one panel at a time. Closes like the Acompanhar one. */
-  readonly vtOpen = signal(false);
-  private readonly vtBtn = viewChild.required<ElementRef<HTMLElement>>('vtBtn');
-  toggleVt(): void {
-    this.panelOpen.set(false);
-    this.quickOpen.set(false);
-    this.vtOpen.set(!this.vtOpen());
-  }
-
-  /** The slim header's "› Leis": that section's screens. */
-  toggleQuick(): void {
-    this.panelOpen.set(false);
-    this.vtOpen.set(false);
-    if (this.quickOpen()) { this.quickOpen.set(false); return; }
-    const b = this.whereBtn()?.nativeElement;
-    if (b) this.quickLeft.set(Math.max(12, b.getBoundingClientRect().left - 6));
-    this.quickOpen.set(true);
-  }
-
-  /** "Todas as secções": from the quick menu to the whole panel, focus on its first line. */
-  openFullPanel(e: Event): void {
-    e.stopPropagation();
-    this.quickOpen.set(false);
-    this.panelOpen.set(true);
-    setTimeout(() => document.querySelector<HTMLElement>('#acompanhar-panel a')?.focus());
-  }
-
-  /** Escape closes the panel first (focus back on its button when it was inside), then the folded menu. */
+  /** Escape closes the menu (focus back on its button when it was inside). */
   @HostListener('document:keydown.escape')
   closeMenu(): void {
-    if (this.vtOpen()) {
-      const btn = this.vtBtn().nativeElement;
-      const inside = !!document.activeElement?.closest('#votatu-panel') || document.activeElement === btn;
-      this.vtOpen.set(false);
-      if (inside) btn.focus();
-      return;
-    }
-    if (this.panelOpen() || this.quickOpen()) {
-      const btn = this.accBtn().nativeElement;
-      const inside = !!document.activeElement?.closest('#acompanhar-panel, #acompanhar-quick') || document.activeElement === btn;
-      this.panelOpen.set(false);
-      this.quickOpen.set(false);
-      if (inside) btn.focus();
-      return;
-    }
+    if (!this.menuOpen()) return;
+    const btn = this.menuBtn().nativeElement;
+    const inside = !!document.activeElement?.closest('#site-menu') || document.activeElement === btn;
     this.menuOpen.set(false);
+    if (inside) btn.focus();
   }
 
-  /** A click anywhere outside the open menu (and its button), or outside the open panel (and its button), closes it. */
+  /** A click anywhere outside the open menu (and its button) closes it. */
   @HostListener('document:click', ['$event'])
   closeMenuOutside(e: Event): void {
     const el = e.target as Element | null;
-    if (this.panelOpen() && !el?.closest?.('#acompanhar-panel, .acc')) this.panelOpen.set(false);
-    if (this.vtOpen() && !el?.closest?.('#votatu-panel, .vt-menu')) this.vtOpen.set(false);
-    if (this.quickOpen() && !el?.closest?.('#acompanhar-quick, .acc-w')) this.quickOpen.set(false);
     if (this.menuOpen() && !el?.closest?.('#site-menu, .burger')) this.menuOpen.set(false);
   }
 
-  /** Keyboard: tabbing out of the panel (to anything but its own button) closes it. */
-  onPanelFocusOut(e: FocusEvent): void {
+  /** Keyboard: tabbing out of the menu (to anything but its own button) closes it. */
+  onMenuFocusOut(e: FocusEvent): void {
     const to = e.relatedTarget as Element | null;
-    if (to && !to.closest('#acompanhar-panel, #acompanhar-quick') && to !== this.accBtn().nativeElement && to !== this.whereBtn()?.nativeElement) { this.panelOpen.set(false); this.quickOpen.set(false); }
-    if (to && !to.closest('#votatu-panel') && to !== this.vtBtn().nativeElement) this.vtOpen.set(false);
+    if (to && !to.closest('#site-menu') && to !== this.menuBtn().nativeElement) this.menuOpen.set(false);
   }
 
   constructor() {
@@ -839,41 +571,14 @@ export class AppComponent {
     // same page keep their place (PageScroll).
     inject(PageScroll).start();
 
-    // The panel opening or closing (click, Escape, a click outside, focus leaving it) moves the split under Acompanhar and back.
-    // Only once the view is rendered: placeFlag() reads the menu's elements.
+    // The menu opening or closing moves the split under its button and back. Only once the view is rendered: placeFlag() reads it.
     const rendered = signal(false);
     afterNextRender(() => rendered.set(true));
-    effect(() => { this.panelOpen(); this.quickOpen(); this.vtOpen(); if (rendered()) untracked(() => this.placeFlag()); }, { allowSignalWrites: true });
+    effect(() => { this.menuOpen(); if (rendered()) untracked(() => this.placeFlag()); }, { allowSignalWrites: true });
 
-    // The slim header's "› Orçamento" changing to "› Contratos": the button eases from its old width to the new one (and the
-    // name fades in) instead of jumping, and the flag line rides along under it.
-    effect(() => {
-      const w = this.where(); const slim = this.compact();
-      if (!rendered()) return;
-      untracked(() => requestAnimationFrame(() => {
-        const el = this.whereBtn()?.nativeElement ?? null;
-        const label = slim ? w?.label ?? null : null;
-        const from = this.accWidth, changed = slim && this.accLabel !== null && label !== null && label !== this.accLabel;
-        this.accLabel = label;
-        if (!el) { this.accWidth = 0; return; }
-        const to = el.getBoundingClientRect().width;
-        this.accWidth = to;
-        // Folding open or shut takes .3s: the width to start the next change from is the one it settles at.
-        if (!changed) { setTimeout(() => this.accWidth = el.isConnected ? el.getBoundingClientRect().width : 0, 560); return; }
-        if (!from || Math.abs(from - to) < 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        el.animate([{ width: from + 'px' }, { width: to + 'px' }], { duration: 280, easing: 'cubic-bezier(.22, .8, .24, 1)' });
-        el.querySelector('.acc-name')?.animate([{ opacity: 0, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
-        this.followFlag(300);
-      }));
-    });
-
-    // After each navigation the underlined item has changed: bring it into view in the menu, move the split under it.
+    // After each navigation the menu closes and the split moves under the new page's button.
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => setTimeout(() => {
       this.menuOpen.set(false);
-      this.panelOpen.set(false);
-      this.quickOpen.set(false);
-      this.vtOpen.set(false);
-      this.revealActive();
       this.placeFlag();
     }));
 
@@ -886,7 +591,6 @@ export class AppComponent {
       const ro = new ResizeObserver(() => { if (this.animating) return; this.measure(); this.placeFlag(); });
       ro.observe(this.masthead().nativeElement);
       this.measure();
-      this.onNavScroll();
       this.listenForScroll();
     });
   }
@@ -895,7 +599,6 @@ export class AppComponent {
   onResize(): void {
     this.compactH = 0; // a breakpoint may have changed it; re-read the next time the header is slim
     this.placeFlag();
-    this.onNavScroll();
   }
 
   /** Shrinks after 60px of scroll, grows back above 10px (the gap stops it flickering at the threshold).
@@ -913,27 +616,14 @@ export class AppComponent {
     clearTimeout(this.settleTimer);
     this.settleTimer = setTimeout(() => { this.animating = false; this.measure(); this.placeFlag(); }, 350);
     this.compact.set(next);
-    // The button grows or loses "› Orçamento" over .3s: the flag line follows it frame by frame, not once it has settled.
-    if (this.where()) this.followFlag(520);
   }
-
-  /** Re-places the flag line every frame for `ms`: a menu item is changing width under it (a few frames, then it stops). */
-  private followFlag(ms: number): void {
-    cancelAnimationFrame(this.followRaf);
-    const end = performance.now() + ms;
-    const step = () => { this.zone.run(() => this.placeFlag()); if (performance.now() < end) this.followRaf = requestAnimationFrame(step); };
-    this.followRaf = requestAnimationFrame(step);
-  }
-  private followRaf = 0;
-  private accWidth = 0;
-  private accLabel: string | null = null;
 
   private animating = false;
   private settleTimer: ReturnType<typeof setTimeout> | undefined;
   private expandedH = 0;
   private compactH = 0;
 
-  /** The slot keeps the expanded height (the header is out of the page's flow); --header-h is the slim one once it has been seen. A phone's open menu overlays the page instead of pushing it. */
+  /** The slot keeps the expanded height (the header is out of the page's flow); --header-h is the slim one once it has been seen. An open folded menu overlays the page instead of pushing it. */
   private measure(): void {
     const el = this.masthead().nativeElement;
     const h = el.offsetHeight;
@@ -943,60 +633,35 @@ export class AppComponent {
     // Which state the header is physically in, read from the DOM: the signal can already say "expanded" while the class
     // has not been applied yet, and the slim height would then be stored as the expanded one (the slot too short, the
     // page's first lines hidden under the header).
-    if (el.classList.contains('compact')) this.compactH = h;
+    if (el.classList.contains('compact')) { if (!this.menuOpen()) this.compactH = h; }
     else if (!this.menuOpen()) this.expandedH = h;
     if (this.expandedH) root.setProperty('--slot-h', this.expandedH + 'px');
     root.setProperty('--header-h', (this.compactH || this.expandedH) + 'px');
   }
 
-  onNavScroll(): void {
-    const n = this.nav().nativeElement;
-    this.navMore.set(n.scrollLeft + n.clientWidth < n.scrollWidth - 4);
-    this.placeFlag();
-  }
-
-  /** Phones: scroll the menu so the current page's item is visible. */
-  private revealActive(): void {
-    const n = this.nav().nativeElement;
-    const a = n.querySelector<HTMLElement>(':scope > .on');
-    if (!a || n.scrollWidth <= n.clientWidth) return;
-    if (a.offsetLeft < n.scrollLeft || a.offsetLeft + a.offsetWidth > n.scrollLeft + n.clientWidth) {
-      n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2;
-    }
-    this.onNavScroll();
-  }
-
-  /** Puts the split under the middle of `el`, else of the current page's menu item (the search on /procurar; on /vota-tu the Vota tu
-   *  menu entry on wide screens, the filled button up to 920px, whichever is shown). */
+  /** Puts the split under the middle of `el`, else of the current page's button: «Vota tu!» on the Vota tu pages, the search on
+   *  /procurar, «Menu» on every page of Acompanhar and Seguidos (and while the menu is open). Elsewhere the flag keeps its 2/5. */
   placeFlag(el?: Element | null): void {
-    // While a panel is open the split stays under its button: the pointer leaving the menu row for the panel
-    // must not send it back to the page's own item (or to the flag's 2/5 on a page outside the menu).
-    const shown = (x: Element | null | undefined) => x && x.getBoundingClientRect().width ? x : null;
+    const s = this.section();
     const target = el
-      ?? (this.vtOpen() ? this.vtBtn().nativeElement : null)
-      ?? (this.panelOpen() ? this.accBtn().nativeElement : null)
-      ?? shown(this.nav().nativeElement.querySelector(':scope > .on'))
-      ?? (this.section() === 'procurar' ? this.searchLink().nativeElement : null)
-      ?? (this.section() === 'vota-tu' ? this.playLink().nativeElement : null);
+      ?? (this.menuOpen() ? this.menuBtn().nativeElement : null)
+      ?? (this.inVotaTu() ? this.playLink().nativeElement : null)
+      ?? (s === 'procurar' ? this.searchLink().nativeElement : null)
+      ?? (this.inAcompanhar() || s === 'seguir' ? this.menuBtn().nativeElement : null);
     if (!target) { this.split.set(null); return; }
     const r = target.getBoundingClientRect();
-    if (!r.width) { this.split.set(null); return; } // phones, menu closed: the flag keeps its own 2/5
+    if (!r.width) { this.split.set(null); return; } // phones: no header, the flag keeps its own 2/5
     this.split.set(Math.max(0, Math.min(innerWidth, r.left + r.width / 2)));
   }
 
-  /** A line of the Vota tu panel: closes the panel; a game also asks an open Vota tu page to switch to it. */
+  /** A line of the Vota tu column: closes the menu; a game also asks an open Vota tu page to switch to it. */
   pickVt(jogo: string | null): void {
-    this.vtOpen.set(false);
+    this.menuOpen.set(false);
     if (jogo) this.votaTuLobby.openGame(jogo);
   }
 
   /** When the published data was built from the official files (one run builds every file). */
   readonly generatedAt = toSignal(inject(PartiesService).file$.pipe(map(f => f.generatedAt)), { initialValue: null });
-  /** The date on the page-top line and in the footer: the page's own check (vp-checked), else when the last run read the files. */
+  /** The date in the footer: the page's own check (vp-checked), else when the last run read the files. */
   readonly verified = computed(() => this.checked.at() ?? this.generatedAt());
-
-  /** Not read for three days: the run is overdue, so the dot stops saying "fresh". */
-  isStale(at: string | number | Date): boolean {
-    return Date.now() - new Date(at).getTime() > 3 * 24 * 3600 * 1000;
-  }
 }

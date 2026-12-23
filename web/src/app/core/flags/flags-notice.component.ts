@@ -7,7 +7,7 @@ import { FlagTextComponent } from './flag-text.component';
 
 /**
  * The note on the data while the last run published values the official files may have wrong. It has no toggle of its own:
- * app.component puts it inside the page-top (i) pop-up, so it is only seen when someone opens that.
+ * app.component puts it inside the footer (i) pop-up, beside the collection date, so it is only seen when someone opens that.
  * Every sentence comes from flags/flag-catalog.ts, filled with the values in flags.json.
  */
 @Component({
@@ -42,7 +42,7 @@ import { FlagTextComponent } from './flag-text.component';
     }
   `,
   styles: `
-    /* Lives inside the page-top (i) pop-up: a quiet block under the "how to verify" text, set off by a rule. */
+    /* Lives inside the footer (i) pop-up: a quiet block under the "how to verify" text, set off by a rule. */
     :host { display: contents; }
     .flags { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
     .lead:first-child { margin-top: 0; }

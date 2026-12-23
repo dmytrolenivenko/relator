@@ -85,9 +85,9 @@ export class BackService {
     document.addEventListener('click', e => {
       const t = e.target as Element | null;
       // The phone's tab bar too: a tab is a new start, never a step to come back from (it used to nest ?voltar= six deep).
-      // The page-top "Verificado" link too: it goes to the sources page like a menu item does, and used to leave "Início › Fontes" there
+      // The footer date link too: it goes to the sources page like a menu item does, and used to leave "Início › Fontes" there
       // while the same page opened from the tabs showed no trail.
-      this.clickedChrome = !!t?.closest?.('.masthead, footer, .page-back, vp-section-nav, .tabbar, .page-top');
+      this.clickedChrome = !!t?.closest?.('.masthead, footer, .page-back, vp-section-nav, .tabbar');
       this.clickedCard = !!t?.closest?.('vp-section-nav .sn-card');
     }, true);
     this.router.events.subscribe(e => {

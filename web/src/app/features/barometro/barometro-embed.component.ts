@@ -48,7 +48,6 @@ import { isEmbeddable } from './barometro.figures';
     body:has(vp-barometro-embed) vp-root .slot,
     body:has(vp-barometro-embed) vp-root .skip,
     body:has(vp-barometro-embed) vp-root footer,
-    body:has(vp-barometro-embed) vp-root .page-top,
     body:has(vp-barometro-embed) vp-root .page-back { display: none !important; }
     body:has(vp-barometro-embed) vp-root main { padding: 12px 12px 16px !important; max-width: none !important; }
   `
