@@ -7,8 +7,6 @@
 
   <vp-week [file]="f" [extraSrc]="totalItems()" [filter]="themeF()" [noCommittee]="noCommittee()" (pick)="pickWeek($event)" />
 
-  <!-- What the list shows: tabs on a wide screen, a dropdown on a phone (the official type names are long). -->
-  <vp-switch label="Tipo" [options]="kindOptions" [value]="kind()" (pick)="set(kind, $any($event))" />
 
   <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder" (changed)="onFilter($event)" (cleared)="reset()">
     <p hits class="count" id="lista" tabindex="-1">

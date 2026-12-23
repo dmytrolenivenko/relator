@@ -374,7 +374,7 @@ export class VotesComponent {
       { kind: 'select', key: 'other', label: 'Comparar com', group: g3, off: this.party() === 'all', options: [all('Nenhum'), ...parties.filter(p => p.value !== this.party())] },
       { kind: 'select', key: 'sense', label: 'Sentido', group: g3, off: this.party() === 'all' || this.other() === 'all', options: [all('Qualquer'), { value: 'mesmo', label: 'Mesmo sentido' }, { value: 'diferente', label: 'Sentido diferente' }] },
       { kind: 'toggle', key: 'unan', label: 'Esconder unânimes', group: g3 },
-      { kind: 'tag', key: 'kind', label: 'Tipo' },
+      { kind: 'select', key: 'kind', label: 'Tipo', group: g1, options: [all('Todos os tipos'), ...this.kindOptions.slice(1).map(o => ({ value: o.key, label: o.label }))] },
       { kind: 'tag', key: 'range', label: 'Período' }
     );
     return defs;
@@ -385,7 +385,7 @@ export class VotesComponent {
       query: this.query(), author: n(this.author()), deputy: n(this.deputy()), month: n(this.month()), result: n(this.result()), party: n(this.party()), position: n(this.position()),
       other: n(this.other()), sense: n(this.sense()), unan: this.hideUnanimous() ? 'on' : '', newest: this.newestFirst() ? '' : '1',
       tema: this.themeFixed ? (themeFilterLabel(this.themeF())?.label ?? '') : this.noCommittee() ? 'none' : themeToKey(this.themeF()),
-      kind: this.kind() === 'todas' ? '' : this.kindOptions.find(o => o.key === this.kind())?.label ?? '', range: this.from() || this.to() ? this.range() : ''
+      kind: this.kind() === 'todas' ? '' : this.kind(), range: this.from() || this.to() ? this.range() : ''
     };
   });
   readonly filterOrder: FilterOrder = { kind: 'toggle', key: 'newest', on: 'Mais antigas primeiro', off: 'Mais recentes primeiro' };
@@ -403,7 +403,7 @@ export class VotesComponent {
       case 'sense': this.set(this.sense, v); break;
       case 'unan': this.set(this.hideUnanimous, c.value !== ''); break;
       case 'newest': this.set(this.newestFirst, c.value === ''); break;
-      case 'kind': this.set(this.kind, 'todas'); break;
+      case 'kind': this.set(this.kind, c.value || 'todas'); break;
       case 'range': this.from.set(''); this.to.set(''); this.limit.set(PAGE); this.abrir.set(null); break;
       case 'tema': if (c.value === 'none') this.setNoCommittee(); else if (!c.value) this.clearTheme(); else this.setTheme(keyToTheme(c.value)); break;
     }

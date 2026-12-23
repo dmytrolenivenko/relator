@@ -30,7 +30,6 @@ import { FilterChange, FilterDef, FilterOrder, FilterValues, keyToTheme, themeTo
 import { TENDER_NOTE, TENDER_ORDERS, TenderOrder, dateText, daysWord, sortTenders, stillOpen, timeLeft, todayIso } from './concursos.rules';
 import { LIST_PAGE } from '../../core/site/list-page';
 import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterLabel, themeFilterOn, themeOf } from '../../core/site/themes';
-import { ThemeActiveComponent } from '../../shared/theme-pick.component';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/site/theme-route';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 import { MONTHS_SHORT, dateNum } from '../../core/format';
@@ -59,7 +58,7 @@ interface ContractRow {
 @Component({
   selector: 'vp-painel',
   standalone: true,
-  imports: [SectionHeadComponent, MoreComponent, RouterLink, ThemeActiveComponent, OrowComponent, OrowNameComponent, InfoComponent, SwitchComponent, FlowComponent, MonthStackComponent, RankCardComponent, TileMapComponent, FinHeadComponent, FinNextComponent, StatStripComponent, SourceChipComponent, FiltersComponent],
+  imports: [SectionHeadComponent, MoreComponent, RouterLink, OrowComponent, OrowNameComponent, InfoComponent, SwitchComponent, FlowComponent, MonthStackComponent, RankCardComponent, TileMapComponent, FinHeadComponent, FinNextComponent, StatStripComponent, SourceChipComponent, FiltersComponent],
   template: `
     <div class="fin-page">
     <vp-fin-head screen="oportunidades" [files]="[file(), tenders()]">
@@ -194,9 +193,12 @@ interface ContractRow {
       @if (tenders(); as tf) {
       <section class="sec" id="concursos" aria-labelledby="h-abertos">
         <vp-section-head id="h-abertos" title="Concursos abertos agora" [note]="cLabel()" [src]="tenderReceipts()" srcTitle="Concursos abertos" />
-        <vp-switch label="Ordenar" [options]="tenderOrders()" [value]="tOrder()" (pick)="set({ tordem: $event === 'prazo' ? null : $event })" />
-        <p class="hits" role="status"><b>{{ nf(openTenders().length) }}</b> {{ openTenders().length === 1 ? 'concurso aberto' : 'concursos abertos' }}@if (tenderEuros()) { · {{ eur(tenderEuros()) }} de preço base }@if (d()) { · de todo o país: os anúncios não dizem o distrito } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
-          <vp-info label="Sobre estes concursos">Concursos públicos anunciados no Diário da República (Portal BASE) com o prazo para propostas ainda a correr, de todos os compradores públicos. {{ tenderNote }} Anúncios publicados até {{ tf.newestNotice ? dateText(tf.newestNotice) : '—' }}.</vp-info></p>
+        <!-- The list's own bar (docs/design.md §6.5): search, category, base price, procedure, time left, theme, order. Its keys start
+             with t (?tq, ?tvalor, ?tmodelo, ?tprazo, ?tordem) so they never narrow the contracts above; category and theme are the page's. -->
+        <vp-filters [defs]="tenderDefs()" [values]="tenderValues()" [order]="tenderOrder()" (changed)="onTender($event)" (cleared)="clearTenders()">
+          <p hits class="hits" role="status"><b>{{ nf(openTenders().length) }}</b>@if (tenderFiltered()) { de {{ nf(allOpenTenders()) }} } {{ openTenders().length === 1 ? 'concurso aberto' : 'concursos abertos' }}@if (tenderEuros()) { · {{ eur(tenderEuros()) }} de preço base }@if (d()) { · de todo o país: os anúncios não dizem o distrito }
+            <vp-info label="Sobre estes concursos">Concursos públicos anunciados no Diário da República (Portal BASE) com o prazo para propostas ainda a correr, de todos os compradores públicos. {{ tenderNote }} Anúncios publicados até {{ tf.newestNotice ? dateText(tf.newestNotice) : '—' }}.</vp-info></p>
+        </vp-filters>
         <ol class="orows">
           @for (t of openTenders().slice(0, tLimit()); track t.id) {
             <li vp-orow [open]="openId() === 't:' + t.id" [key]="'t:' + t.id" [label]="t.name" (toggle)="toggleOpen('t:' + t.id)">
@@ -339,7 +341,7 @@ export class PainelComponent {
   readonly catShort = catShort;
 
   readonly file = toSignal(this.derived.painel$);
-  private readonly q = toSignal(this.route.queryParamMap.pipe(map(p => ({ d: p.get('d') ?? '', c: p.get('c') ?? '', k: p.get('k'), m: p.get('m') ?? '', lens: p.get('lens') ?? '', p: p.get('p') ?? '', ver: p.get('ver') ?? '', abrir: p.get('abrir') ?? '', q: p.get('q') ?? '', valor: p.get('valor') ?? '', ordem: p.get('ordem') ?? '', tordem: p.get('tordem') ?? '' }))), { initialValue: { d: '', c: '', k: null as string | null, m: '', lens: '', p: '', ver: '', abrir: '', q: '', valor: '', ordem: '', tordem: '' } });
+  private readonly q = toSignal(this.route.queryParamMap.pipe(map(p => ({ d: p.get('d') ?? '', c: p.get('c') ?? '', k: p.get('k'), m: p.get('m') ?? '', lens: p.get('lens') ?? '', p: p.get('p') ?? '', ver: p.get('ver') ?? '', abrir: p.get('abrir') ?? '', q: p.get('q') ?? '', valor: p.get('valor') ?? '', ordem: p.get('ordem') ?? '', tordem: p.get('tordem') ?? '', tq: p.get('tq') ?? '', tvalor: p.get('tvalor') ?? '', tmodelo: p.get('tmodelo') ?? '', tprazo: p.get('tprazo') ?? '' }))), { initialValue: { d: '', c: '', k: null as string | null, m: '', lens: '', p: '', ver: '', abrir: '', q: '', valor: '', ordem: '', tordem: '', tq: '', tvalor: '', tmodelo: '', tprazo: '' } });
   readonly endNote = END_NOTE;
 
   /** The old O meu mercado's choice (?o= a CPV division or group, ?distrito=) is this panel's category and district. */
@@ -507,11 +509,53 @@ export class PainelComponent {
   readonly tLimit = signal(LIST_PAGE);
   readonly listPage = LIST_PAGE;
   private readonly tenderLimitReset = effect(() => { this.c(); this.tOrder(); untracked(() => this.tLimit.set(10)); }, { allowSignalWrites: true });
-  readonly openTenders = computed((): Tender[] => {
+  /** Open, in the category and theme of the page: what the list's own filters narrow. */
+  private readonly baseTenders = computed((): Tender[] => {
     const pass = this.buyerPass();
-    const rows = (this.tenders()?.rows ?? []).filter(t => stillOpen(t, this.today) && (!this.c() || t.division === this.c()) && pass(t.nif));
+    return (this.tenders()?.rows ?? []).filter(t => stillOpen(t, this.today) && (!this.c() || t.division === this.c()) && pass(t.nif));
+  });
+  readonly allOpenTenders = computed(() => this.baseTenders().length);
+  readonly openTenders = computed((): Tender[] => {
+    const { tq, tvalor, tmodelo, tprazo } = this.q(), q = fold(tq).trim(), band = this.bands.find(b => b.key === tvalor);
+    const until = tprazo ? new Date(Date.parse(this.today) + Number(tprazo) * 86_400_000).toISOString().slice(0, 10) : '';
+    const rows = this.baseTenders().filter(t => (!q || fold(`${t.name} ${t.description} ${t.id}`).includes(q))
+      && (!band || (t.price !== null && t.price >= band.min && t.price < band.max))
+      && (!tmodelo || (tmodelo === 'urgente' ? t.urgent : t.model === tmodelo))
+      && (!until || t.deadline <= until));
     return sortTenders(rows, this.tOrder());
   });
+  readonly tenderFiltered = computed(() => { const x = this.q(); return !!(x.tq || x.tvalor || x.tmodelo || x.tprazo); });
+  /** The procedures the open notices name, most common first, with their counts. */
+  private readonly tenderModels = computed(() => {
+    const n = new Map<string, number>();
+    for (const t of this.baseTenders()) if (t.model) n.set(t.model, (n.get(t.model) ?? 0) + 1);
+    return [...n].sort((a, b) => b[1] - a[1]);
+  });
+  readonly tenderDefs = computed((): FilterDef[] => {
+    const f = this.file(), g = 'O concurso', urgent = this.baseTenders().filter(t => t.urgent).length;
+    const defs: FilterDef[] = [
+      { kind: 'search', key: 'tq', label: 'Procurar concurso', placeholder: 'Procurar quem compra ou o que compra', placeholderPhone: 'Comprador ou objeto' },
+      { kind: 'select', key: 'c', label: 'O que se compra', primary: true, group: g, options: [{ value: '', label: 'Todas as categorias' }, ...(f?.divisions ?? []).map(x => ({ value: x.code, label: catShort(x.code, x.name) }))] },
+      { kind: 'select', key: 'tvalor', label: 'Preço base', primary: true, group: g, options: [{ value: '', label: 'Todos os preços base' }, ...this.bands.map(b => ({ value: b.key, label: b.label }))] },
+      { kind: 'select', key: 'tmodelo', label: 'Procedimento', group: g, options: [{ value: '', label: 'Todos os procedimentos' }, ...this.tenderModels().map(([m, n]) => ({ value: m, label: m, count: n })), ...(urgent ? [{ value: 'urgente', label: 'Urgente', count: urgent }] : [])] },
+      { kind: 'select', key: 'tprazo', label: 'Prazo para propostas', group: g, options: [{ value: '', label: 'Qualquer prazo' }, { value: '7', label: 'Fecha nos próximos 7 dias' }, { value: '30', label: 'Fecha nos próximos 30 dias' }] }
+    ];
+    if (this.themeFixed()) defs.push({ kind: 'tag', key: 'tema', label: 'Tema' });
+    else defs.push({ kind: 'theme', key: 'tema', label: 'Tema', group: g });
+    return defs;
+  });
+  readonly tenderValues = computed((): FilterValues => {
+    const x = this.q();
+    return { tq: x.tq, c: this.c(), tvalor: x.tvalor, tmodelo: x.tmodelo, tprazo: x.tprazo, tordem: this.tOrder() === 'prazo' ? '' : this.tOrder(),
+      tema: this.themeFixed() ? (themeFilterLabel(this.themeF())?.label ?? '') : themeToKey(this.themeF()) };
+  });
+  readonly tenderOrder = computed((): FilterOrder => ({ kind: 'select', key: 'tordem', label: 'Ordenar por', default: '', options: this.tenderOrders().map(o => ({ value: o.key === 'prazo' ? '' : o.key, label: o.label })) }));
+  onTender(c: FilterChange): void {
+    if (c.key === 'tema') this.setTheme(keyToTheme(c.value));
+    else this.set({ [c.key]: c.value || null }, c.key === 'tq');
+    this.tLimit.set(LIST_PAGE);
+  }
+  clearTenders(): void { this.set({ tq: null, tvalor: null, tmodelo: null, tprazo: null, c: null, ...(this.themeFixed() ? {} : { tema: null, sub: null }) }); }
   readonly tenderEuros = computed(() => this.openTenders().reduce((s, t) => s + (t.price ?? 0), 0));
   timeLeft(t: Tender): string { return timeLeft(t, this.today); }
   tenderCat(t: Tender): string {

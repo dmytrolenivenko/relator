@@ -55,7 +55,8 @@ const pctText = (p: number): string => (p < 10 ? decUpTo(p, 1) : nf(p)) + '%';
   imports: [SectionHeadComponent, InfoComponent, SourceChipComponent, SwitchComponent, FiltersComponent, InitiativeListComponent],
   template: `
     <div class="card pt">
-      <vp-section-head level="3" title="O que quer mudar, por tema" [src]="receipt()" [srcTitle]="'Temas das iniciativas de ' + code()">
+      <!-- No «Fontes» of its own: it sat right under the section's (three in a row); its receipt joins the list's, under the bar. -->
+      <vp-section-head level="3" title="O que quer mudar, por tema">
         <vp-info label="Sobre este gráfico">
           Cada barra é a parte das iniciativas de {{ code() }} sobre um tema. O traço escuro é a mesma parte nas iniciativas de todos os
           outros grupos parlamentares: uma barra que passa o traço é um tema em que {{ code() }} insiste mais do que os outros.
@@ -91,9 +92,8 @@ const pctText = (p: number): string => (p < 10 ? decUpTo(p, 1) : nf(p)) + '%';
       <!-- The list follows the chart: same type, same theme; then its own filters. -->
       <!-- The site's list bar: pinned while the list scrolls; on a phone the search and "Filtros", the rest in a bottom sheet. -->
       <vp-filters [defs]="filterDefs()" [values]="filterValues()" (changed)="onFilter($event)" (cleared)="reset()">
-        <p hits class="hits pt-hits" role="status"><b>{{ list().length }}</b> {{ list().length === 1 ? 'iniciativa' : 'iniciativas' }}</p>
+        <p hits class="hits pt-hits" role="status"><b>{{ list().length }}</b> {{ list().length === 1 ? 'iniciativa' : 'iniciativas' }} · <vp-src [items]="receipt().concat(listReceipt())" [title]="listTitle()" /></p>
       </vp-filters>
-      <p class="strip-src"><vp-src [items]="listReceipt()" [title]="listTitle()" /></p>
       @for (k of [listKey()]; track k) {
         @if (list().length) {
           <vp-initiative-list [items]="list()" [initial]="page" [showHead]="false" [title]="listTitle()" [src]="file().src.themes" [votesByIni]="votesByIni()" [parties]="parties()" />

@@ -1,7 +1,7 @@
 import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ActivityFile } from '../../core/models/activity.models';
 import { SourceRef } from '../../core/models/party.models';
 import { Vote, VotesFile } from '../../core/models/vote.models';
@@ -58,7 +58,7 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
         <vp-section-head id="pweek-title" title="O que fez cada partido" [src]="[{ label: 'Votações do período', value: '' + w.votes.length, src: src() }]" srcTitle="Votações do período" />
         <!-- The period first (it frames every view), then what to see. -->
         <div class="sw-row">
-          <vp-switch label="Período" phone="sheet" [options]="periods" [value]="period()" (pick)="period.set($any($event))" />
+          <vp-switch label="Período" phone="sheet" [options]="periods" [value]="period()" (pick)="setPeriod($any($event))" />
           <vp-switch label="Ver" phone="sheet" [options]="views" [value]="view()" (pick)="view.set($any($event))" />
         </div>
         @if (view() === 'how' || view() === 'with') {
@@ -175,10 +175,14 @@ export class PartyWeekComponent {
     { key: 'with', label: 'Com quem votou' },
     { key: 'new', label: 'Novas propostas' }
   ];
-  readonly period = signal<Period>('week');
+  /** ?periodo=semana keeps the week; the month is the default (23-12-2026: a quiet last week drew nine columns of zeros). */
+  private readonly router = inject(Router);
+  private readonly qp = toSignal(inject(ActivatedRoute).queryParamMap);
+  readonly period = computed((): Period => this.qp()?.get('periodo') === 'semana' ? 'week' : 'month');
+  setPeriod(p: Period): void { void this.router.navigate([], { queryParams: { periodo: p === 'week' ? 'semana' : null }, queryParamsHandling: 'merge', replaceUrl: true, preserveFragment: true }); }
   readonly periods: { key: Period; label: string }[] = [
-    { key: 'week', label: 'Última semana' },
-    { key: 'month', label: 'Último mês' }
+    { key: 'month', label: 'Último mês' },
+    { key: 'week', label: 'Última semana' }
   ];
   /** "Com quem votou": the party the others are compared with (default: the first in the official order). */
   readonly ref = signal('');

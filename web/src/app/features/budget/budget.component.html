@@ -3,17 +3,11 @@
   <!-- The Finanças head (the same on the four screens): name, question, answer, then the year and its key numbers. -->
   <vp-fin-head screen="orcamento" title="Orçamento do Estado" [files]="checkedFiles()">
     <ng-container top>
-      <!-- The year (vp-switch carries its own «Ano») and the theme (a labelled field), bottoms aligned. -->
+      <!-- The year: it changes every block of the page, so it sits in the head. The theme is in the areas' filter bar below. -->
       <div class="head-row">
         <div class="year-field">
           <vp-switch label="Ano" [options]="yearOptions()" [value]="'' + y.year" (pick)="setYear(+$event)" />
         </div>
-        <!-- The site's one theme filter (docs/design.md §6.6); inside a theme page the path holds it. -->
-        @if (!themeFixed()) {
-          <div class="theme-field"><span class="theme-label">Tema</span>
-            <vp-theme-pick [value]="themeF()" [counts]="themeCounts" (themeChange)="setTheme($event)" />
-          </div>
-        }
       </div>
       <vp-stat-strip [cells]="findings()" />
     </ng-container>
@@ -48,13 +42,14 @@
       @for (t of themes(); track t.key) { <span><i class="sw" [style.background]="t.color"></i>{{ t.label }}</span> }
       <vp-info label="Sobre as cores">{{ themeRule }}</vp-info>
     </p>
-    @if (themeOn()) {
-      <p class="theme-line"><vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
-        @if (noArea()) { <span>O Orçamento não separa este assunto.</span> }</p>
-    }
-    @if (rows().length) {
-      <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'área' : 'áreas' }} · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button></p>
-    }
+    <!-- The one filter bar of the site (docs/design.md §6.5): search, theme, spent, order; every value is in the address. -->
+    <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder" (changed)="onFilter($event)" (cleared)="clearFilters()">
+      <p hits class="hits" role="status">
+        @if (noArea()) { O Orçamento não separa este assunto. }
+        @else if (rows().length) { <b>{{ rows().length }}</b>@if (filtered()) { de {{ allRows() }} } {{ allRows() === 1 ? 'área' : 'áreas' }} · {{ orderLabel() }} · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }
+        @else { Nenhuma área com estes filtros. }
+      </p>
+    </vp-filters>
     <ol class="orows areas" vpReveal>
       @for (r of rows(); track r.code; let i = $index) {
         <li vp-orow [id]="'area-' + r.code" [open]="open() === r.code" [key]="r.code" [label]="r.name" (toggle)="toggle(r.code)">
