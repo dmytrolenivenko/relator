@@ -1,0 +1,31 @@
+{
+ "id": "356844",
+ "tituloSimples": "Mudar as equipas e os meios das comissões de proteção de crianças e jovens",
+ "cardText": "As comissões de proteção de crianças e jovens teriam acesso a tradutores e mediadores e equipas com cinco áreas de formação obrigatórias. Terminar uma medida de proteção teria um prazo máximo indicativo de dois anos.",
+ "hoje": "As comissões de proteção de crianças e jovens dependem de técnicos cedidos por várias entidades, de forma desigual pelo país.",
+ "oQueMudaria": [
+  "Haveria uma bolsa de tradutores, intérpretes e mediadores, por acordo com o instituto do emprego. Caberia à Comissão Nacional garanti-los às comissões.",
+  "As comissões restritas teriam sempre pessoas formadas em serviço social, psicologia, direito, educação e saúde. Se faltasse alguma área, a comissão alargada pediria uma solução à Comissão Nacional.",
+  "Os técnicos receberiam uma compensação extra por trabalho fora do horário devido a processos urgentes, paga pela sua entidade de origem.",
+  "A Comissão Nacional faria acordos para a cedência de técnicos, obrigatórios para os da comissão restrita. As comissões teriam de acordar com o Governo a presença permanente de um agente de segurança, quando necessário.",
+  "O fim de uma medida, por decisão de revisão, teria um prazo máximo indicativo de dois anos. A ajuda económica a familiares que acolham a criança viria, quando necessária, de um subsídio previsto noutra lei.",
+  "Cada processo teria uma equipa gestora. As auditorias seriam feitas por iniciativa da Comissão Nacional, a pedido do Ministério Público ou das próprias comissões, com relatórios trimestrais publicados."
+ ],
+ "quemSeriaAfetado": "As crianças e jovens em perigo, as famílias, os técnicos das comissões e as entidades que os cedem.",
+ "porque": "Quem propõe diz que faltam técnicos, que a língua dificulta os pedidos de ajuda e que o fim das medidas de acolhimento se arrasta sem prazo.",
+ "quando": "Começaria a valer no dia seguinte à publicação, com efeitos a partir do Orçamento do Estado seguinte. No ano em curso, o Governo decidiria os efeitos financeiros, conforme o dinheiro disponível.",
+ "naPratica": "Uma família que não fala português pede ajuda a uma comissão.\nHoje: a língua pode impedi-la de compreender as medidas propostas.\nCom esta lei: a comissão poderia recorrer a um tradutor da bolsa.\nDiferença: haveria tradutores previstos para estes casos.",
+ "sha256": "323ee8e58d5ba7609b35d10bdc8917cd7bff89eba30080f5827405ec0a29a0e1",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-23",
+  "reason": "The text settles the doubts: effects start with the next budget, current-year financial effects are for the Government to decide, the two-year limit is indicative, and the team make-up and extra pay are mandatory.",
+  "lane": "source",
+  "strict": false
+ }
+}

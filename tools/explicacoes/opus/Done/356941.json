@@ -1,0 +1,30 @@
+{
+ "id": "356941",
+ "tituloSimples": "Recomendar ao Governo que reabra a Linha do Corgo entre Régua e Chaves",
+ "cardText": "A Linha do Corgo voltaria a ter comboios em todo o percurso entre Peso da Régua e Chaves, como projeto prioritário, e seria estudada uma ligação à rede espanhola. É uma recomendação ao Governo.",
+ "hoje": "A Linha do Corgo tinha cerca de 96 quilómetros e está fechada. O troço entre Vila Real e Chaves fechou em 1990. O troço entre Peso da Régua e Vila Real fechou em 2009 para obras, depois abandonadas. Em 2022, o Governo anunciou a inclusão da linha no Plano Ferroviário Nacional.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse os meios para reabrir toda a linha entre Peso da Régua e Chaves, como projeto prioritário da política ferroviária.",
+  "A reabertura faria parte da execução do Plano Ferroviário Nacional. O título da proposta fala também em integrar a linha na rede ferroviária nacional.",
+  "O dinheiro para estudos, projeto, construção e compra de comboios seria incluído nos planos financeiros e de investimento público.",
+  "A Infraestruturas de Portugal e outras entidades competentes fariam estudos técnicos, ambientais e económicos para reativar a linha e a ligar à rede espanhola.",
+  "O Governo trabalharia com autarquias, entidades regionais e organizações de cidadãos, para que a população participasse no processo."
+ ],
+ "quemSeriaAfetado": "As populações de Peso da Régua, Santa Marta de Penaguião, Vila Real, Vila Pouca de Aguiar e Chaves. Também o Governo, a Infraestruturas de Portugal e as autarquias da região.",
+ "porque": "Quem propõe diz que o fecho da linha aumentou a dependência da estrada, os custos das deslocações e as desigualdades entre litoral e interior. Diz também que a reabertura ajudaria a mobilidade, a economia, o turismo e a redução de emissões.",
+ "quando": "A proposta não marca datas para os estudos, as obras ou a reabertura.",
+ "naPratica": "Uma pessoa de Chaves quer ir de comboio a Peso da Régua.\nHoje: não pode, porque a linha está fechada.\nSe o Governo seguir a recomendação: a linha seria reaberta e a viagem poderia voltar a fazer-se de comboio.\nDiferença: passaria a ter essa opção, mas a recomendação não obriga o Governo.",
+ "sha256": "a00a4568000684273658834509dd8b0c23d87cf347d9bebe5e2b84a57c2613f0",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-23",
+  "reason": "The recommendation asks for integration in the execution of the Plano Ferroviário Nacional; only the title says Rede Ferroviária Nacional, and the package now states both.",
+  "lane": "source",
+  "strict": false
+ }
+}

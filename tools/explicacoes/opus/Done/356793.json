@@ -1,0 +1,30 @@
+{
+ "id": "356793",
+ "tituloSimples": "Recomendar ao Governo regras atualizadas e registo mais simples para os ultraleves",
+ "cardText": "Os donos de aeronaves ultraleves teriam registos mais simples, rápidos e baratos, e regras atualizadas. Os acordos com câmaras para vigiar incêndios rurais seriam reconhecidos, recomenda a Assembleia ao Governo.",
+ "hoje": "A lei dos ultraleves tem mais de vinte anos. Portugal só regista estas aeronaves até 450 kg à descolagem, embora a UE permita aos países ir até 600 kg. Há 383 registadas, segundo dados do Governo citados na proposta.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que agisse para a autoridade da aviação civil publicar, e manter atualizadas, as regras próprias do setor que a lei já prevê.",
+  "Recomendaria menos burocracia, mais serviços digitais, e custos e prazos menores no registo, certificação, inspeção e transferência de matrículas.",
+  "Recomendaria melhor diálogo entre essa autoridade e as associações do setor, com respostas em tempo útil.",
+  "Recomendaria que essa autoridade reconhecesse e aprovasse os acordos entre operadores e câmaras para vigiar e ajudar a detetar incêndios rurais no período crítico.",
+  "Nenhuma das recomendações refere a subida do limite de 450 kg."
+ ],
+ "quemSeriaAfetado": "Donos, pilotos, operadores e escolas de ultraleves. Também a autoridade da aviação civil e as câmaras municipais com acordos de vigilância.",
+ "porque": "Quem propõe diz que as regras estão desatualizadas e que os processos são demorados e caros, o que leva donos a registar aeronaves no estrangeiro. Diz também que os ultraleves vigiam incêndios com menor custo.",
+ "quando": "A proposta não fixa datas. Pede que as regras do setor saiam «sem mais demoras».",
+ "naPratica": "Uma pessoa quer registar em Portugal um ultraleve com menos de 450 kg.\nHoje: pode fazê-lo, mas, segundo quem propõe, o processo é muitas vezes demorado e mais caro do que noutros países europeus.\nSe o Governo seguir a recomendação: o registo teria menos burocracia, custos e prazos menores.\nDiferença: um processo mais simples. A recomendação não obriga o Governo.",
+ "sha256": "e0736bf78a31fb61e122db3613ee25c4a2750060c5d2ccbe79d5b87d041738bc",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-23",
+  "reason": "Clear resolution with four recommendations; none of them mentions the 450 kg mass limit, and the package says so.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "356997",
+ "tituloSimples": "Recomendar ao Governo que reveja carreiras, salários e condições nos registos",
+ "cardText": "Os trabalhadores dos registos teriam carreiras e salários revistos, e seriam recrutados pelo menos 270 conservadores e 2731 oficiais. O atendimento ao público teria mais privacidade, recomenda a Assembleia ao Governo.",
+ "hoje": "O instituto dos registos tinha 4398 trabalhadores em 2024, menos 144 do que em 2023. Segundo a proposta, conservadores e oficiais têm, em média, 61 anos. A tabela salarial vem do Decreto-Lei n.º 145/2019.",
+ "oQueMudaria": [
+  "Recomenda-se cumprir o acordo assinado em 2 de março de 2026 com cinco dos sete sindicatos, para rever as carreiras e, por fases, as tabelas salariais.",
+  "Isso incluiria eliminar as diferenças salariais criadas em 2019 e pagar valorizações salariais em dívida desde janeiro de 2000. A categoria de oficial especialista manter-se-ia, com concurso para as vagas.",
+  "Os pontos da avaliação de desempenho contariam para a progressão de quem estava no último escalão quando as regras de 2019 começaram a valer.",
+  "Recomenda-se um recrutamento mais rápido, para contratar com urgência pelo menos 270 conservadores e 2731 oficiais de registos.",
+  "O atendimento em muitas conservatórias, Espaços Registo e Lojas do Cidadão seria revisto, para assegurar a privacidade e a proteção dos dados pessoais.",
+  "Recomenda-se pagar abono para falhas (um valor para quem lida com dinheiro) a quem recebe as taxas. Haveria medicina do trabalho nos serviços externos e condições adequadas de higiene, segurança, saúde e climatização."
+ ],
+ "quemSeriaAfetado": "Os conservadores, os oficiais e outros trabalhadores dos registos. Também os cidadãos atendidos nestes serviços.",
+ "porque": "Quem propõe diz que o setor foi negligenciado nos últimos 25 anos, com falta de pessoal, salários desiguais e pouca privacidade no atendimento.",
+ "quando": "A proposta não fixa prazos. Pede urgência no recrutamento.",
+ "naPratica": "Uma funcionária de uma conservatória recebe as taxas pagas pelos cidadãos.\nHoje: não tem direito ao abono para falhas.\nSe o Governo seguir a recomendação: passaria a receber esse abono.\nDiferença: um valor a mais, que a proposta não quantifica. A recomendação não obriga o Governo.",
+ "sha256": "ae30070becfe07a3693522647ece5ed4a3502fd9493c2899fd9891888d0489e2",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-23",
+  "reason": "Text is clear and complete; the 2019 pay decree is named once so that the number 145 is kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356731",
+ "tituloSimples": "Recomendar ao Governo medidas para prevenir o suicídio nas forças de segurança",
+ "cardText": "Os polícias da PSP e os militares da GNR poderiam ter mais formação, mais divulgação das linhas SOS e, após avaliação, mais consultas de apoio psicológico. É uma recomendação ao Governo para prevenir o suicídio.",
+ "hoje": "Segundo um estudo sindical citado na proposta, 193 profissionais da PSP e da GNR suicidaram-se entre 2000 e 2025. Quem propõe diz que há gabinetes de apoio psicológico, mas só com consultas em Lisboa. As linhas SOS estão viradas para a emergência.",
+ "oQueMudaria": [
+  "O Governo criaria um grupo de trabalho para analisar os suicídios já ocorridos nas forças de segurança.",
+  "Seria feito um balanço dos planos de prevenção do suicídio da GNR e da PSP, com dificuldades, objetivos alcançados e aspetos a melhorar. Os resultados seriam públicos.",
+  "Passaria a haver formas de identificar casos e fatores de risco. Seriam recolhidos regularmente dados sobre suicídio, pensamentos suicidas e saúde mental destes profissionais.",
+  "Haveria uma campanha nacional contra ideias feitas sobre saúde mental. Haveria também formação para reconhecer cedo sinais de risco entre colegas.",
+  "O Governo avaliaria a possibilidade de haver mais gabinetes de apoio psicológico e mais consultas. As linhas SOS seriam mais divulgadas e passariam também a trabalhar na prevenção."
+ ],
+ "quemSeriaAfetado": "Os profissionais das forças de segurança, como a PSP e a GNR. As medidas seriam preparadas com as suas organizações, as ordens dos psicólogos e dos médicos e a comunidade científica.",
+ "porque": "Quem propõe diz que a taxa de suicídio nestas forças é quase o dobro da registada na população em geral. Diz também que faltam psicólogos e que o grupo de trabalho anunciado em fevereiro de 2025 não avançou.",
+ "quando": "A recomendação não fixa prazos. Quem propõe pede que o grupo de trabalho seja criado com urgência.",
+ "naPratica": "Um agente da PSP colocado fora de Lisboa procura apoio psicológico.\nHoje: segundo quem propõe, só há consultas em Lisboa, o que obriga a grandes deslocações.\nSe o Governo seguir a recomendação: seria avaliada a possibilidade de haver mais gabinetes e consultas, e os colegas teriam formação para reconhecer sinais de risco.\nDiferença: mais consultas seriam uma possibilidade, não uma garantia. A recomendação não obriga o Governo.",
+ "sha256": "29b1d31ee0275b6a75b25110569056415290438400fe870ed031b7c0bedafe3c",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-23",
+  "reason": "The source itself writes the rate as «por 100 mil habitantes» with a % sign, so the package uses only its clear statement that the rate is almost double that of the general population.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356878",
+ "tituloSimples": "Recomendar ao Governo um plano para a reforma aos 65 anos ou com 40 de descontos",
+ "cardText": "A idade normal da reforma desceria aos poucos para os 65 anos, e 40 anos de descontos dariam acesso à reforma sem cortes, em qualquer idade. É uma recomendação ao Governo.",
+ "hoje": "A idade normal da reforma é de 66 anos e 9 meses em 2026 e passa para 66 anos e 11 meses em 2027. Quem tem mais de 40 anos de descontos pode reformar-se mais cedo sem cortes.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que apresentasse um plano, para vários anos, para baixar aos poucos a idade normal da reforma para os 65 anos.",
+  "Recomendaria também que preparasse a reforma sem cortes após 40 anos de descontos, em qualquer idade. A aplicação seria gradual, com um estudo técnico do impacto nas contas das pensões.",
+  "O plano avaliaria as carreiras longas, as profissões de maior desgaste, os anos de vida com saúde, a pobreza entre reformados e as desigualdades na capacidade de trabalhar até à idade da reforma.",
+  "O Governo indicaria medidas para reforçar a Segurança Social: combater a fraude nos descontos, cobrar dívidas, promover emprego estável, ter mais descontos e valorizar salários."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores que descontam para a reforma, em especial os que têm carreiras longas. O Governo teria de decidir se segue a recomendação.",
+ "porque": "Quem propõe diz que trabalhar até perto dos 67 anos não pesa o mesmo para todos. Diz também que viver mais anos não significa vivê-los com saúde.",
+ "quando": "A proposta não fixa datas para o plano nem para a descida da idade. Prevê apenas que as mudanças sejam graduais.",
+ "naPratica": "Uma pessoa tem 63 anos de idade e 40 anos de descontos.\nHoje: a idade normal da reforma é de 66 anos e 9 meses, em 2026. Para a baixar sem cortes, precisa de mais de 40 anos de descontos.\nSe o Governo seguir a recomendação: prepararia regras para ela se poder reformar sem cortes.\nDiferença: bastariam os 40 anos de descontos. A recomendação não obriga o Governo.",
+ "sha256": "0d16963a31ba6100f328fa489bb7378d6e0e70279a728a0def53e7cfc1d769ee",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-23",
+  "reason": "The text is clear: a four-point recommendation to the Government, with all relevant ages and dates readable.",
+  "lane": "source",
+  "strict": false
+ }
+}

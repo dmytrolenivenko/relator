@@ -1,0 +1,28 @@
+{
+ "id": "356886",
+ "tituloSimples": "Aumentar a parte do salário que não paga IRS",
+ "cardText": "Os trabalhadores por conta de outrem poderiam descontar mais ao rendimento antes de se calcular o IRS: 10 vezes o valor de referência dos apoios sociais, em vez de 8,54 vezes.",
+ "hoje": "Quem trabalha por conta de outrem tem uma parte do rendimento que não paga IRS, chamada dedução específica. Esse valor é de 8,54 vezes o IAS (o valor de referência dos apoios sociais). Pode ser maior para quem paga quotas a uma ordem profissional.",
+ "oQueMudaria": [
+  "A dedução específica dos rendimentos do trabalho por conta de outrem subiria de 8,54 para 10 vezes o IAS. O imposto seria calculado sobre um rendimento menor.",
+  "Mudaria também o limite da dedução mais alta, ligada às quotas de ordens profissionais. A proposta não deixa claro qual seria o novo limite.",
+  "Essa dedução mais alta só valeria para quotas pagas pelo próprio trabalhador e indispensáveis à profissão, exercida exclusivamente por conta de outrem."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores por conta de outrem. Quem propõe diz que abrange também os pensionistas, mas a regra alterada só fala de rendimentos do trabalho.",
+ "porque": "Quem propõe diz que a habitação, os combustíveis e a alimentação estão mais caros e que a inflação pesa mais em quem ganha menos. Diz também que a medida baixaria o imposto e aumentaria o rendimento líquido.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à publicação da lei.",
+ "naPratica": "Uma trabalhadora ganha 20 000 € por ano. Para facilitar a conta, supõe-se um IAS de 500 € e nenhuma outra dedução.\nHoje: 8,54 × 500 € = 4 270 € que não pagam IRS.\nCom esta lei: 10 × 500 € = 5 000 €.\nDiferença: 5 000 € − 4 270 € = 730 € de rendimento que deixariam de contar para o imposto. O imposto não desce 730 €: desce uma parte desse valor.",
+ "sha256": "f7e9accb196042ee29a799bca83810fad3102b503cfb0aeb3ce4827603ab2ad5",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-23",
+  "reason": "8,54 to 10 IAS is confirmed by the explanatory text; the new ceiling for professional-order fees is ambiguous (old and new wording run together), so no figure is given, and the pensioner mismatch is stated.",
+  "lane": "source",
+  "strict": false
+ }
+}

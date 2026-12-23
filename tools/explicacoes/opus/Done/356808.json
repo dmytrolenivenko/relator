@@ -1,0 +1,27 @@
+{
+ "id": "356808",
+ "tituloSimples": "Impedir o uso do crime de incitação ao ódio para restringir a liberdade de expressão",
+ "cardText": "A liberdade de expressão, a liberdade académica e a objeção de consciência não poderiam ser restringidas com base no artigo do Código Penal ligado à incitação ao ódio.",
+ "hoje": "O artigo 240.º do Código Penal, ligado à incitação ao ódio, está em vigor. Quem propõe considera que está escrito de forma vaga e levanta dúvidas sobre o que é proibido. A Constituição protege a liberdade de expressão.",
+ "oQueMudaria": [
+  "O artigo 240.º passaria a ter um novo ponto 4. Diria que o artigo não pode ser usado para restringir a liberdade de expressão, a liberdade académica ou a objeção de consciência (recusar algo por convicção).",
+  "Os pontos 1, 2 e 3 do artigo ficariam como estão. A proposta não explica como se separaria a opinião protegida do crime."
+ ],
+ "quemSeriaAfetado": "Quem exprime opiniões, ensina, investiga ou invoca objeção de consciência. Também quem aplica este artigo, como os tribunais, e quem se queixa com base nele.",
+ "porque": "Quem propõe diz que o artigo é vago, cria insegurança e, na prática, trata opiniões como crime. Defende que isso viola a liberdade de expressão e a proibição de censura previstas na Constituição.",
+ "quando": "Começaria a valer no dia seguinte à publicação da lei.",
+ "naPratica": "Uma pessoa é acusada deste crime por uma opinião que publicou.\nHoje: pode defender-se invocando a liberdade de expressão que está na Constituição.\nCom esta lei: poderia invocar também o novo ponto 4 do próprio artigo.\nDiferença: o limite passaria a estar escrito no Código Penal. A proposta não diz que casos concretos ficariam de fora.",
+ "sha256": "0947f7320c85f5fd349f52a2bda4ccc93de4e16ff0a2266f14ec88886a13d8b0",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-23",
+  "reason": "Short, clear text: one new paragraph 4 in article 240 of the Penal Code; both numbers are kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

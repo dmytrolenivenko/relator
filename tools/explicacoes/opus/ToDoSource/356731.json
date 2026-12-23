@@ -1,6 +1,0 @@
-{
- "id": "356731",
- "sha256": "29b1d31ee0275b6a75b25110569056415290438400fe870ed031b7c0bedafe3c",
- "reason": "The package gives the suicide rates as «16,3% por 100 mil habitantes» and «9,7%», which mixes a percentage with a rate per 100 000. Only the source can say which unit is right, and these numbers cannot be rewritten without it.",
- "on": "2026-12-20"
-}

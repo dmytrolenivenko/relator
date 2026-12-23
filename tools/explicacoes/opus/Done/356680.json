@@ -1,0 +1,29 @@
+{
+ "id": "356680",
+ "tituloSimples": "Acabar com várias isenções de impostos dos partidos políticos",
+ "cardText": "Os partidos políticos perderiam várias isenções de impostos. Quem propõe dá como exemplos o IMI e o imposto automóvel, e quer manter os benefícios ligados à missão política e eleitoral.",
+ "hoje": "Os partidos têm regras fiscais próprias, na lei sobre o seu financiamento. Segundo quem propõe, estão isentos, por exemplo, de imposto do selo, IMT (imposto na compra de imóveis), IMI, imposto automóvel e custos dos tribunais.",
+ "oQueMudaria": [
+  "Os partidos perderiam cinco dos oito benefícios da lista que está na lei do seu financiamento.",
+  "Seria também eliminada outra regra do mesmo artigo sobre benefícios fiscais. A proposta não descreve o que ela diz.",
+  "Os outros três benefícios da lista continuariam. Quem propõe diz que aceita os que servem a missão política e eleitoral, como a campanha e o esclarecimento dos cidadãos.",
+  "A proposta não identifica, um a um, os benefícios que acabariam e os que ficariam."
+ ],
+ "quemSeriaAfetado": "Os partidos políticos, que perderiam essas isenções.",
+ "porque": "Quem propõe diz que as isenções criam uma desigualdade sem justificação entre partidos e cidadãos. Diz também que os outros contribuintes acabam por compensar o imposto que os partidos não pagam.",
+ "quando": "Começaria a valer no dia seguinte à publicação no Diário da República. A proposta não prevê um período de adaptação.",
+ "naPratica": "Um partido tem um imóvel.\nHoje: segundo quem propõe, está isento de IMI.\nCom esta lei: o objetivo de quem propõe é que pague IMI, como uma empresa ou um cidadão.\nDiferença: o partido passaria de isento a pagar o imposto.",
+ "sha256": "0cbbbe85ba0e57ba2b1a5fd6ac74a9277271679d58caa7aa70d9455982962ace",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-23",
+  "reason": "The text supports an honest explanation; the articles revoke benefits by letter only, so the package says the exact list is not described and attributes the examples to the proposers.",
+  "lane": "source",
+  "strict": false
+ }
+}

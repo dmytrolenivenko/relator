@@ -1,0 +1,30 @@
+{
+ "id": "356965",
+ "tituloSimples": "Isentar de IRS metade dos rendimentos de emigrantes portugueses que regressem",
+ "cardText": "Os emigrantes portugueses que voltassem a residir em Portugal, após pelo menos 15 anos sem cá serem residentes, teriam metade dos salários, rendimentos de trabalho independente e pensões isenta de IRS, com um limite de 250 000 €.",
+ "hoje": "A proposta altera uma regra que já existe no IRS, mas não explica como são hoje tributados os emigrantes que regressam. Refere que Portugal já teve um regime fiscal próprio para novos residentes, o do «residente não habitual».",
+ "oQueMudaria": [
+  "Metade dos rendimentos destes emigrantes ficaria isenta de IRS. A regra abrangeria salários, trabalho independente e pensões, incluindo as de reforma, invalidez e sobrevivência.",
+  "A pessoa teria de passar a ser residente em Portugal para efeitos fiscais e de ter os impostos em ordem.",
+  "Não poderia ter sido residente em Portugal em nenhum dos 15 anos anteriores, mas teria de o ter sido em algum período antes desses anos.",
+  "A isenção não poderia ultrapassar 250 000 €. A proposta não esclarece se o limite é anual, nem se conta sobre o rendimento ou sobre o imposto.",
+  "Quanto às pensões, um artigo fala das «obtidas no estrangeiro», mas a regra da isenção não repete essa condição."
+ ],
+ "quemSeriaAfetado": "Os emigrantes portugueses, trabalhadores ou pensionistas, que regressem e passem a ser residentes fiscais em Portugal.",
+ "porque": "Quem propõe diz que o regresso de emigrantes pode aumentar o consumo, dinamizar as economias locais, sobretudo no interior, e aliviar o envelhecimento da população. Defende que o efeito nas contas públicas tende a ser positivo.",
+ "quando": "Só começaria a valer com o Orçamento do Estado seguinte à publicação da lei. A proposta não diz durante quantos anos cada pessoa teria a isenção.",
+ "naPratica": "Uma pensionista portuguesa regressa após 20 anos no estrangeiro e tem os impostos em ordem. Se receber uma pensão de 10 000 € por ano:\nHoje: não tem esta isenção de 50%.\nCom esta lei: 10 000 € × 50% = 5 000 € isentos de IRS.\nDiferença: o IRS contaria com os outros 5 000 €. Se tivesse sido residente em Portugal há 10 anos, não teria esta isenção.",
+ "sha256": "381edaf467f0c78eb16669bfd9ff91a3a819a344eb653ddb375483313838e85e",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-23",
+  "reason": "The rule and its conditions are clear; the text leaves open what the 250 000 euro cap applies to, how long the exemption lasts and how returnees are taxed today, and the package says so.",
+  "lane": "source",
+  "strict": false
+ }
+}

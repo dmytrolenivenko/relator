@@ -1,0 +1,30 @@
+{
+ "id": "356993",
+ "tituloSimples": "Aumentar a pena mínima por violência doméstica e mudar a suspensão do processo",
+ "cardText": "Quem cometesse violência doméstica arriscaria pelo menos dois anos de prisão, em vez de um. Para suspender o processo, o pedido da vítima teria de ser livre, esclarecido e feito com advogado ou defensor.",
+ "hoje": "A forma base do crime dá prisão de um a cinco anos. Há penas mais altas para casos mais graves, mas a proposta não indica quais são hoje. O processo já pode ser suspenso provisoriamente a pedido da vítima.",
+ "oQueMudaria": [
+  "A forma base passaria a dar prisão de dois a cinco anos, salvo se outra lei previr pena mais grave.",
+  "Os casos agravados teriam prisão de dois a oito anos. A proposta não diz se este intervalo é diferente do atual.",
+  "Com ofensa física grave ou perigo para a vida, a pena seria de dois a dez anos. Em caso de morte, seria de doze a vinte e cinco anos.",
+  "Os tribunais deveriam também proibir o contacto com a vítima e o uso e porte de armas, por um a oito anos. Deveriam ainda obrigar a frequentar programas de prevenção da violência doméstica.",
+  "Nos casos não agravados pelo resultado, a suspensão exigiria um pedido livre e esclarecido da vítima, representada por advogado ou defensor oficioso. O juiz e o arguido teriam de concordar, e continuaria a haver outras condições legais."
+ ],
+ "quemSeriaAfetado": "As pessoas acusadas ou condenadas por violência doméstica e as vítimas deste crime. Também o Ministério Público, que conduz a acusação, e os tribunais.",
+ "porque": "Quem propõe diz que as penas ficam muitas vezes perto do mínimo e são suspensas, o que reduz o seu efeito dissuasor. Diz também que muitas vítimas pedem a suspensão do processo sob pressão do agressor.",
+ "quando": "Começaria a valer no dia seguinte à publicação no Diário da República.",
+ "naPratica": "Uma pessoa é condenada pela forma base do crime de violência doméstica.\nHoje: a pena de prisão vai de um a cinco anos.\nCom esta lei: iria de dois a cinco anos. O tribunal deveria também proibir o contacto com a vítima e o uso de armas.\nDiferença: o mínimo subiria um ano e o máximo ficaria igual.",
+ "sha256": "6d7c96d2dde40dee0764259d03bfbae449054ee41ed17023adc979f84251b86c",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-23",
+  "reason": "The text supports a full explanation; it gives today's range only for the basic form (1 to 5 years), so the other ranges are not presented as increases.",
+  "lane": "source",
+  "strict": false
+ }
+}

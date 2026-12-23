@@ -1,0 +1,29 @@
+{
+ "id": "356687",
+ "tituloSimples": "Recomendar ao Governo apoio mensal aos agricultores e compra pública de fertilizantes",
+ "cardText": "As explorações agrícolas poderiam receber um apoio mensal pelo aumento da despesa, ligado à subida dos combustíveis. Pequenos e médios agricultores e produtores pecuários poderiam comprar fertilizantes e rações a preço controlado, recomenda-se ao Governo.",
+ "hoje": "Segundo quem propõe, o apoio do Governo está limitado a cerca de 10 cêntimos por litro de combustível, que terá aumentado três ou quatro vezes mais. Os fertilizantes também estão mais caros.",
+ "oQueMudaria": [
+  "O Estado compraria e armazenaria produtos usados na agricultura, como adubos, fertilizantes, produtos para proteger as plantas, rações e componentes para rações.",
+  "Esses produtos seriam fornecidos a preço controlado aos pequenos e médios agricultores e produtores pecuários. A proposta não diz como seria fixado o preço.",
+  "As explorações agrícolas teriam um apoio financeiro extraordinário, igual ao aumento da despesa para consumos idênticos. Quem propõe liga este apoio aos combustíveis, mas a recomendação não especifica que despesas contam.",
+  "O apoio seria mensal. A compra dos produtos e o pagamento do apoio passariam pelo IFAP, o instituto público de financiamento da agricultura e pescas."
+ ],
+ "quemSeriaAfetado": "As explorações agrícolas, no caso do apoio mensal. Os pequenos e médios agricultores e produtores pecuários, no caso dos produtos a preço controlado.",
+ "porque": "Quem propõe diz que a guerra no Irão e a especulação encareceram a energia e outros produtos de que a agricultura precisa. Considera que os apoios atuais não chegam e que não se deve esperar por uma decisão europeia.",
+ "quando": "O apoio contaria desde que os combustíveis subiram mais de 10% face ao preço de referência, no início de março de 2026. A compra pública não tem data.",
+ "naPratica": "Uma exploração agrícola gastava 1 000 € por mês em combustível e mantém o mesmo consumo.\nHoje: segundo quem propõe, o apoio é de cerca de 10 cêntimos por litro.\nSe o Governo seguir a recomendação:\nSe o preço subir 5%, este apoio não começa.\nSe subir 20%, a despesa passa a 1 200 € e o apoio seria 1 200 € − 1 000 € = 200 € por mês.\nA recomendação não obriga o Governo.",
+ "sha256": "f4f95fd949116df289cbd7c997a7bde9ac0f62ac600389b6dc4af0589de69975",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-23",
+  "reason": "The 10% trigger refers to fuel prices only; the reference is «início de março de 2026», and the open wording on which expenses count is stated plainly.",
+  "lane": "source",
+  "strict": false
+ }
+}
