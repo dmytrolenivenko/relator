@@ -73,8 +73,9 @@ import { ExplMoreComponent } from './expl-more.component';
         @for (v of o.votes; track $index) {
           <div class="lod-txt">
             <p>@if (v.result) { <span class="result" [class.ok]="v.tone === 'ok'" [class.no]="v.tone === 'no'">{{ v.result }}</span> } {{ v.head }}</p>
+            @if (v.positions && parties().length) { <div class="lod-vis"><vp-vote-bar variant="parties" [positions]="v.positions" [parties]="parties()" /></div> }
             @if (v.line) { <p class="lod-line">{{ v.line }}</p> }
-            @else { <p class="lod-note">O ficheiro não traz a posição de cada partido nesta votação.</p> }
+            @else if (!v.positions) { <p class="lod-note">O ficheiro não traz a posição de cada partido nesta votação.</p> }
           </div>
         }
         @if (o.authors?.length) { <p class="lod-tags">@for (a of o.authors; track a) { <span class="ptag"><i [style.background]="color(a)"></i>{{ a }}</span> }</p> }

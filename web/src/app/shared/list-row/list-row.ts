@@ -1,5 +1,5 @@
 import { Stage } from '../../core/models/activity.models';
-import { VoteSummaryData } from '../../core/models/vote.models';
+import { Position, VoteSummaryData } from '../../core/models/vote.models';
 import { RowNum } from './row-num';
 
 /** The one number of a row: a typed model with a fixed vocabulary, see row-num.ts (docs/design.md §7.3). */
@@ -40,7 +40,9 @@ export type ListRowOpen =
   | { kind: 'hearing'; subject: string; who: string[]; facts: ListRowFact[] }
   | {
       kind: 'plenary';
-      votes: { head: string; result: string | null; tone: '' | 'ok' | 'no'; line: string | null }[];
+      /** `positions`: each group's vote, drawn as the one vote of the site (vp-vote-bar, parties); `line` then holds only what the
+       *  positions cannot (a deputy listed by name, a word the rules do not know). */
+      votes: { head: string; result: string | null; tone: '' | 'ok' | 'no'; line: string | null; positions?: Record<string, Position | null> | null }[];
       who: string[]; note: string | null; facts: ListRowFact[];
       /** The proposing parties (codes), drawn as party tags with their colour. */
       authors?: string[];
