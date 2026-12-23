@@ -1,0 +1,27 @@
+{
+ "id": "315913",
+ "tituloSimples": "Recomendar ao Governo que o Aeroporto do Porto Santo sirva de alternativa ao da Madeira",
+ "cardText": "Os voos para a Madeira poderiam indicar o Aeroporto do Porto Santo como alternativa, com um sistema de aterragem de precisão nessa ilha e um limite mínimo de descida de 300 pés. É uma recomendação ao Governo.",
+ "hoje": "O Aeroporto da Madeira, inaugurado em 1964 e ampliado em 2000, tem interrupções frequentes devido a ventos cruzados intensos. A ANAC (Autoridade Nacional da Aviação Civil) impede que o Porto Santo seja indicado como alternativa. Os voos têm de indicar aeroportos no continente ou nas Canárias.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma orientação estratégica, através do ministério competente, que sensibilizasse a ANAC para aceitar o Porto Santo como alternativa ao Aeroporto da Madeira no plano de voo.",
+  "Recomendaria diligências para instalar na ilha do Porto Santo um sistema de aproximação e aterragem por instrumentos de precisão.",
+  "Recomendaria baixar a altitude mínima de descida de 1.000 para 300 pés nas aproximações de tipo não-precisional (feitas sem sistema de precisão)."
+ ],
+ "quemSeriaAfetado": "Os residentes na Madeira e os passageiros que voam para o arquipélago. Também as companhias aéreas e o setor do turismo.",
+ "porque": "Quem propõe diz que a recusa da ANAC resulta de uma leitura estrita e injustificada das regras internacionais da aviação civil. Diz também que o Porto Santo tem uma pista de 3.000 metros e condições seguras, e que os desvios aumentam custos e consumo de combustível.",
+ "quando": "A proposta não indica prazos nem datas.",
+ "naPratica": "Um voo para o Funchal não consegue aterrar devido a ventos fortes.\nHoje: a alternativa indicada no plano de voo tem de ser um aeroporto no continente ou nas Canárias.\nSe o Governo seguir a recomendação e a ANAC aceitar: a alternativa indicada poderia ser o Porto Santo.\nDiferença: o desvio poderia ser para mais perto. A recomendação não obriga o Governo nem a ANAC.",
+ "sha256": "b74ee7829b438c3d6ec799e272e7d456e95fcdc31dd80eb8231924073be4bfe4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The card tied the 300-foot limit to the new landing system, a link the measures do not make. Also explained the technical terms, split long sentences and made the recommendation wording consistent.",
+  "strict": false
+ }
+}

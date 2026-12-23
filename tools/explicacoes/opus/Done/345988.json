@@ -1,0 +1,27 @@
+{
+ "id": "345988",
+ "tituloSimples": "Responsabilizar todas as seguradoras por acidentes de trabalhadores domésticos com vários empregadores",
+ "cardText": "Os trabalhadores domésticos com vários empregadores poderiam contar com as seguradoras de todos eles após um acidente de trabalho. A regra valeria quando o acidente os impedisse de trabalhar nos outros empregos.",
+ "hoje": "Quem emprega um trabalhador doméstico é obrigado a ter um seguro de acidentes de trabalho numa seguradora autorizada. Se o trabalhador tiver vários empregadores, o seguro daquele onde ocorre o acidente não cobre o rendimento perdido nos outros empregos.",
+ "oQueMudaria": [
+  "As seguradoras de todos os empregadores do trabalhador doméstico passariam a ser solidariamente responsáveis, ou seja, responderiam em conjunto pela reparação dos danos.",
+  "A reparação abrangeria os danos do trabalhador e dos seus familiares.",
+  "A regra só se aplicaria quando o acidente de trabalho impedisse o trabalhador de prestar trabalho aos outros empregadores."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores domésticos com mais de um empregador e os seus familiares. Também as seguradoras com seguros de acidentes de trabalho válidos para esses trabalhadores.",
+ "porque": "Quem propõe diz que a lei atual não prevê os casos em que um acidente num emprego impede de trabalhar nos outros. Diz também que segue uma recomendação do Livro Branco sobre Trabalho Doméstico Remunerado, para assegurar uma proteção social adequada.",
+ "quando": "A lei começaria a valer 30 dias após a sua publicação. O Governo teria 90 dias para a regulamentar.",
+ "naPratica": "Uma trabalhadora doméstica trabalha para duas famílias, cada uma com o seguro obrigatório. Tem um acidente numa das casas e fica sem poder trabalhar em ambas.\nHoje: só pode acionar o seguro da família em cuja casa teve o acidente.\nCom esta lei: as seguradoras das duas famílias responderiam em conjunto pelos danos.\nDiferença: a perda de rendimento na outra casa também passa a estar coberta.",
+ "sha256": "31f35289c5f959b925b9e2de9be8db6f1ab0a630b0945dbb5c452070e96288bf",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Rule is clear, but «solidariamente responsáveis» and «pluriemprego» were unexplained, there was a grammar slip and the title used a value verb; reworded in plain Portuguese.",
+  "strict": false
+ }
+}

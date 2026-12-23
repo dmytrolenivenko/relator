@@ -1,0 +1,29 @@
+{
+ "id": "346009",
+ "tituloSimples": "Recomendar ao Governo mais meios para a educação inclusiva e o ensino artístico",
+ "cardText": "As escolas públicas teriam mais meios para a educação inclusiva e uma rede de ensino artístico em todo o país. O valor por aluno pago a escolas privadas e cooperativas com contrato seria atualizado, recomenda-se ao Governo.",
+ "hoje": "Desde 2013, o Estado pode fazer contratos com escolas privadas e cooperativas para o ensino artístico e para alunos com necessidades educativas especiais. Segundo o texto, a educação especial privada teve protestos em janeiro de 2026 por falta de financiamento, com prejuízo para centenas de crianças e jovens. O ensino artístico público é escasso fora das grandes cidades.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que planeasse, a vários anos, a construção, criação e requalificação de escolas públicas de ensino artístico especializado, com cobertura de todo o país.",
+  "Recomendaria mais meios para a educação inclusiva na escola pública: professores de educação especial, assistentes operacionais, técnicos especializados e recursos pedagógicos.",
+  "Recomendaria formação especializada para todos os profissionais que trabalham diretamente com crianças na educação inclusiva, incluindo os de refeitórios, cantinas, bibliotecas e serviços administrativos.",
+  "Recomendaria a atualização do valor por aluno nos contratos de patrocínio e de cooperação (acordos em que o Estado financia estas escolas).",
+  "Esse valor deveria cobrir as necessidades das escolas, salários, despesas de funcionamento, material pedagógico e manutenção das infraestruturas."
+ ],
+ "quemSeriaAfetado": "As crianças e jovens do ensino artístico e da educação inclusiva. Também os profissionais das escolas públicas e as escolas com contratos de patrocínio ou de cooperação com o Estado.",
+ "porque": "Quem propõe diz que a escola pública sofre de falta de investimento e de condições. Defende que é urgente investir na rede pública e financiar bem os contratos existentes, para que nenhuma criança fique impedida de estudar.",
+ "quando": "A proposta não define prazos para o Governo aplicar as recomendações.",
+ "naPratica": "Uma escola privada com contrato de cooperação apoia crianças com necessidades educativas específicas.\nHoje: recebe do Estado um valor por aluno que, segundo quem propõe, não acompanha o custo de vida nem os salários.\nSe o Governo seguir a recomendação: esse valor seria atualizado para cobrir salários e funcionamento.\nDiferença: a escola passaria a ter financiamento atualizado. A recomendação não obriga o Governo.",
+ "sha256": "f2eb96e333cbcb9987a04e0fbe398b539a795dc22008c083919e3439826fa5cb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Long sentences and formal wording simplified, repetition cut, and the claim about outdated funding is now attributed instead of stated as fact.",
+  "strict": false
+ }
+}

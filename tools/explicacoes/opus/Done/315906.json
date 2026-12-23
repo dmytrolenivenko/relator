@@ -1,0 +1,30 @@
+{
+ "id": "315906",
+ "tituloSimples": "Recomendar que Portugal defenda na União Europeia a proibição dos químicos eternos não essenciais",
+ "cardText": "Os usos não essenciais dos químicos eternos, incluindo em brinquedos e artigos para bebés, seriam totalmente proibidos na União Europeia. É esta a posição que se recomenda ao Governo defender.",
+ "hoje": "As substâncias per e polifluoroalquil são conhecidas como químicos eternos. São usadas em vários produtos de consumo e industriais porque resistem à água e ao calor.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a defender na União Europeia a proibição total dos usos não essenciais destes químicos.",
+  "A recomendação pede que as proibições europeias incluam expressamente os brinquedos e os artigos de puericultura (produtos para bebés e crianças pequenas).",
+  "Recomenda também apoiar limites mais apertados para estas substâncias na água potável e nos alimentos.",
+  "Recomenda aplicar o princípio do poluidor-pagador: as empresas pagariam a limpeza da poluição.",
+  "Recomenda incentivar alternativas seguras e melhorar a rotulagem dos produtos.",
+  "Recomenda avaliar regras nacionais adicionais que antecipem as decisões europeias."
+ ],
+ "quemSeriaAfetado": "A população em geral, em especial as crianças, e as empresas que produzem ou utilizam estes químicos. Também os ecossistemas.",
+ "porque": "Quem propõe diz que estes químicos persistem e se acumulam no ambiente e no corpo humano, e que estão associados a graves problemas de saúde.",
+ "quando": "A proposta não indica prazos para aplicar as medidas.",
+ "naPratica": "Uma família compra brinquedos que podem conter químicos eternos.\nHoje: estes químicos continuam a circular enquanto não houver restrições europeias globais.\nSe o Governo seguir a recomendação: defenderia a sua proibição na União Europeia e avaliaria regras nacionais.\nDiferença: Portugal passaria a defender a proibição, mas a decisão final depende da União Europeia. A recomendação não obriga o Governo.",
+ "sha256": "83dbf1ed417cdb747eb69599e5258451352af2b31df7e3625bec17eb6cdb610a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The card spoke of a total ban while the body limits it to non-essential uses; title, card and example now match the body, and the wording is plainer.",
+  "strict": false
+ }
+}

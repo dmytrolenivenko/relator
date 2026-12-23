@@ -1,0 +1,29 @@
+{
+ "id": "335924",
+ "tituloSimples": "Recomendar um programa nacional para prevenir os maus-tratos na infância",
+ "cardText": "As crianças passariam a ter um programa nacional de prevenção dos maus-tratos, com equipas especializadas, campanhas de incentivo à denúncia e uma base de dados única, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo o texto, as comissões de proteção de crianças e jovens movimentaram 89 008 processos em 2024. Destacam-se as situações de negligência e de violência doméstica.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse um Programa Nacional para a Prevenção dos Maus Tratos na Infância, centrado na prevenção e na promoção dos direitos das crianças.",
+  "Recomendaria campanhas públicas de informação contra os maus-tratos e de incentivo à denúncia.",
+  "Recomendaria programas de luta contra a pobreza infantil e de apoio às famílias.",
+  "Recomendaria formação para os profissionais detetarem cedo os maus-tratos e a criação de equipas especializadas no terreno.",
+  "Recomendaria uma base de dados única, que juntasse os dados de várias entidades sobre violência contra crianças."
+ ],
+ "quemSeriaAfetado": "As crianças, os jovens e as suas famílias. Também os profissionais de saúde, as escolas, as forças de segurança e os serviços sociais.",
+ "porque": "Quem propõe diz que a violência contra crianças persiste em Portugal com números alarmantes. Defende uma resposta integrada, que aposte na prevenção, na deteção precoce e no apoio às famílias.",
+ "quando": "Não há prazo para a criação do programa.",
+ "naPratica": "Uma escola nota sinais de negligência numa criança.\nHoje: a resposta depende de vários organismos, com dados dispersos e processos complexos.\nSe o Governo seguir a recomendação: haveria um programa nacional, equipas especializadas no terreno e uma base de dados única.\nDiferença: a informação sobre estes casos ficaria reunida num só sítio, mas a recomendação não obriga o Governo.",
+ "sha256": "52ac48fa8d7c2bf66ff42b7d164ad9600d01738b98b2c6f4b58f47a3c387c60f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Several items read as if the measures would be carried out directly, although this is only a recommendation; strength corrected, card now opens with the effect, wording simplified.",
+  "strict": false
+ }
+}

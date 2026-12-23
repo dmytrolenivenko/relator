@@ -1,0 +1,29 @@
+{
+ "id": "345963",
+ "tituloSimples": "Recomendar ao Governo que condene a ação militar dos EUA contra a Venezuela",
+ "cardText": "Portugal passaria a condenar a ação militar dos EUA contra a Venezuela, a exigir a libertação do Presidente venezuelano e a denunciar o bloqueio económico e petrolífero, se o Governo seguir esta recomendação.",
+ "hoje": "Quem propõe critica a posição oficial do Governo português sobre a ação militar dos EUA na Venezuela, por deixar margem de interpretação.",
+ "oQueMudaria": [
+  "Recomenda ao Governo que condene o que quem propõe chama «agressão militar» dos EUA contra a Venezuela e «sequestro» do Presidente venezuelano e de uma deputada.",
+  "Recomenda que exija a libertação imediata e incondicional dos detidos e o respeito pela soberania do povo venezuelano.",
+  "Recomenda que denuncie as medidas coercivas (medidas de pressão), incluindo o bloqueio económico e petrolífero imposto pelos EUA.",
+  "Recomenda que a defesa da comunidade portuguesa na Venezuela passe por exigir o fim da agressão e o respeito pelos direitos do povo venezuelano.",
+  "Recomenda uma posição que, nas palavras de quem propõe, não «branqueie» a agressão, e que manifeste solidariedade ao povo venezuelano e à comunidade portuguesa."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem se dirige a recomendação, a comunidade portuguesa na Venezuela e o povo venezuelano.",
+ "porque": "Quem propõe diz que a agressão militar e o sequestro violam de forma gravíssima a Carta da ONU e o direito internacional. Diz também que provocaram mortos, destruição e piores condições de vida.",
+ "quando": "A recomendação foi apresentada em janeiro de 2026 e não fixa prazo ao Governo.",
+ "naPratica": "Um cidadão português vive na Venezuela e acompanha a posição de Portugal sobre o país.\nHoje: segundo quem propõe, a posição oficial do Governo deixa margem de interpretação.\nSe o Governo seguir a recomendação: condenaria a ação dos EUA e exigiria a libertação do Presidente venezuelano e o fim do bloqueio.\nDiferença: Portugal passaria a ter uma posição de condenação expressa. A recomendação não obriga o Governo.",
+ "sha256": "096501bc7e0330cde63aaecd15500177bf6b5fc07be6704e44e8c22a0e9a2181",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Named individuals, stated the proposers' charged wording as fact, and had an empty «hoje» although the package itself describes the criticised current position.",
+  "strict": false
+ }
+}

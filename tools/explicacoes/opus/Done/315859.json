@@ -1,0 +1,29 @@
+{
+ "id": "315859",
+ "tituloSimples": "Recomendar ao Governo mais rastreios auditivos e melhor acesso a tecnologias auditivas",
+ "cardText": "As pessoas com perda auditiva poderiam ter mais rastreios, mais entidades a prescrever produtos de apoio e apoio no acesso a tecnologias auditivas. É uma recomendação ao Governo.",
+ "hoje": "O Plano Nacional de Saúde 2021-2030 identifica a saúde auditiva como prioridade estratégica. Segundo quem propõe, continuam a existir falhas na cobertura e na igualdade de acesso, com custos humanos, sociais e económicos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo programas regulares de rastreio da audição ao longo da vida, articulados com os Planos Locais de Saúde e o Plano Nacional de Saúde 2030.",
+  "O Governo avaliaria formas de financiar tecnologias auditivas: a compra inicial, a reparação e a substituição de componentes essenciais.",
+  "Seria feito um levantamento atualizado das necessidades do país, com dados do sistema público de produtos de apoio e das receitas médicas eletrónicas.",
+  "O Sistema de Atribuição de Produtos de Apoio (SAPA) seria reorganizado na área da deficiência auditiva. Teria mais entidades a prescrever e a financiar, mais perto das comunidades, sobretudo no interior e em zonas com menor cobertura.",
+  "Haveria campanhas nacionais sobre prevenção, rastreio, reabilitação e apoios disponíveis no SNS e no SAPA."
+ ],
+ "quemSeriaAfetado": "As pessoas com perda auditiva ou em risco de a ter e os utentes do SNS. Também as entidades que prescrevem e financiam produtos de apoio.",
+ "porque": "Quem propõe diz que a perda auditiva é uma vulnerabilidade invisível, com impacto na comunicação, aprendizagem, emprego e saúde mental. Considera o rastreio e as tecnologias de apoio determinantes para a autonomia e a qualidade de vida.",
+ "quando": "A proposta não indica datas nem prazos.",
+ "naPratica": "Uma pessoa com perda auditiva precisa de um produto de apoio.\nHoje: recorre ao SAPA, com as entidades prescritoras atuais.\nSe o Governo seguir a recomendação: haveria mais entidades a prescrever e seriam avaliadas formas de financiar a compra e a reparação.\nDiferença: o serviço poderia ficar mais próximo, mas a recomendação não obriga o Governo.",
+ "sha256": "ab06a3b236f289fd8f4c34cfbf36a5d5e58bb1e1eedae324dcc71f0b03f7a3cd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The abbreviation SAPA was unexplained in the card, sentences were long and technical, and claims about today lacked attribution.",
+  "strict": false
+ }
+}

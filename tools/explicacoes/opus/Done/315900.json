@@ -1,0 +1,26 @@
+{
+ "id": "315900",
+ "tituloSimples": "Recomendar ao Governo que volte a integrar o internato médico na carreira médica",
+ "cardText": "Os médicos internos, que estão em formação, voltariam a ter o internato integrado na carreira médica. É uma recomendação ao Governo, a aplicar em articulação com as organizações que representam os médicos.",
+ "hoje": "O internato médico, período de formação dos médicos, não está integrado na carreira médica. Segundo quem propõe, os internos são cerca de um terço dos médicos do Serviço Nacional de Saúde e pesam cada vez mais nas urgências.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a voltar a integrar o internato médico na carreira médica.",
+  "A mudança seria preparada em articulação com as organizações que representam os médicos e os médicos internos, e com a Direção Executiva do Serviço Nacional de Saúde."
+ ],
+ "quemSeriaAfetado": "Os médicos internos e os médicos do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que a medida serve para manter médicos no Serviço Nacional de Saúde e travar a saída para o privado e o estrangeiro. Diz também que melhora a integração nas equipas e valoriza a formação.",
+ "quando": "A proposta não indica datas nem prazos para a aplicação.",
+ "naPratica": "Um médico interno trabalha num hospital público.\nHoje: faz a sua formação sem que o internato esteja integrado na carreira médica.\nSe o Governo seguir a recomendação: o internato passaria a fazer parte da carreira médica.\nDiferença: o tempo de internato ficaria dentro da carreira, mas a recomendação não obriga o Governo a agir.",
+ "sha256": "33d0f39bf5c4fa699828c3ef2d93ab8c6268ce3ea088e4b69adf7bc1c89d126f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The card ended in a garbled clause and hid that this is a recommendation; «hoje» did not state the current situation the change refers to.",
+  "strict": false
+ }
+}

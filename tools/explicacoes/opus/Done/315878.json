@@ -1,0 +1,25 @@
+{
+ "id": "315878",
+ "tituloSimples": "Suspender o prazo da comissão parlamentar de inquérito aos incêndios rurais",
+ "cardText": "O prazo de funcionamento da comissão parlamentar de inquérito aos incêndios rurais ficaria suspenso entre 19 de dezembro de 2025 e 12 de janeiro de 2026.",
+ "hoje": "A comissão parlamentar de inquérito aos incêndios rurais tem um prazo a decorrer para concluir os seus trabalhos.",
+ "oQueMudaria": [
+  "A contagem do prazo de funcionamento da comissão parlamentar de inquérito aos incêndios rurais ficaria suspensa entre 19 de dezembro de 2025 e 12 de janeiro de 2026."
+ ],
+ "quemSeriaAfetado": "Os deputados que integram a comissão parlamentar de inquérito.",
+ "porque": "Quem propõe diz que a suspensão foi pedida pela própria comissão de inquérito ao abrigo das regras do parlamento.",
+ "quando": "A suspensão abrangeria o período entre 19 de dezembro de 2025 e 12 de janeiro de 2026.",
+ "naPratica": "Uma comissão parlamentar de inquérito a meio dos seus trabalhos.\nHoje: o prazo continua a contar sem interrupções durante o final de dezembro e início de janeiro.\nCom esta decisão: a contagem para durante esse período e recomeça a 13 de janeiro de 2026.\nDiferença: o prazo total da comissão ganha mais alguns dias para terminar os trabalhos.",
+ "sha256": "a79a901f460ef53688f7d8a85a82091e69b821d7d45df1a7b173624eb7afab22",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "ok",
+  "on": "2026-12-23",
+  "reason": "Clear, neutral and short; dates are consistent across all sections.",
+  "strict": false
+ }
+}

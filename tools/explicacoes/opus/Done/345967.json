@@ -1,0 +1,27 @@
+{
+ "id": "345967",
+ "tituloSimples": "Recomendar ao Governo concursos para os postos de trabalhadores contratados com fundos do PRR",
+ "cardText": "Os postos ocupados por trabalhadores contratados através do Plano de Recuperação e Resiliência iriam a concurso público em 60 dias, com valorização da experiência nesses postos, recomenda a Assembleia ao Governo.",
+ "hoje": "Vários serviços públicos contrataram trabalhadores através do Plano de Recuperação e Resiliência (PRR), para gerir fundos europeus e apoiar serviços.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que concluísse, em 30 dias, um levantamento público dos trabalhadores contratados através do PRR.",
+  "Recomendaria que lançasse, em 60 dias, concursos públicos para os postos de trabalho ocupados por esses trabalhadores.",
+  "Recomendaria que os critérios de acesso aos concursos dessem uma valorização extra à experiência profissional nesses postos."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores contratados através do PRR e os serviços públicos onde trabalham.",
+ "porque": "Quem propõe diz que é preciso evitar a perda de trabalhadores qualificados e com experiência na execução de fundos europeus.",
+ "quando": "O texto foi apresentado em 12 de janeiro de 2026. Recomenda ao Governo prazos de 30 dias para o levantamento e de 60 dias para os concursos.",
+ "naPratica": "Um técnico superior foi contratado para um projeto pago por fundos europeus, que está perto do fim.\nHoje: não tem certeza de continuar a trabalhar para o Estado.\nSe o Governo seguir a recomendação: abriria um concurso público para o seu posto, em que a sua experiência seria valorizada.\nDiferença: passaria a poder concorrer ao posto que ocupa. A recomendação não obriga o Governo.",
+ "sha256": "149fa5a49be1d1a5af75e12ae59ed29e5bfb09cc51bf04a29c58ba53bc1e56da",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Removed jargon («majoração», «ao abrigo»), attached the competitions to the posts as in the body, and tightened the example.",
+  "strict": false
+ }
+}

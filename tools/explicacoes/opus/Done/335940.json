@@ -1,0 +1,29 @@
+{
+ "id": "335940",
+ "tituloSimples": "Recomendar ao Governo que reconheça a ilegitimidade do regime venezuelano",
+ "cardText": "Portugal reconheceria a ilegitimidade do regime venezuelano, apoiaria a transição democrática no país e reforçaria a proteção consular dos cidadãos portugueses, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, a Venezuela vive uma longa crise política, económica e humanitária, com perda do Estado de direito. Vários países e observadores não consideraram livres nem justas as eleições de 2024.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que defendesse uma transição democrática como solução para a crise. Essa transição seria liderada pelos representantes escolhidos nas eleições de 2024.",
+  "Pediria ao Governo que condenasse as violações dos direitos humanos na Venezuela, como detenções e tortura.",
+  "Recomendaria que Portugal defendesse na União Europeia a libertação imediata de todos os presos políticos.",
+  "Recomendaria que Portugal promovesse uma posição conjunta europeia. Essa posição reconheceria a ilegitimidade do regime e apoiaria eleições livres com observação internacional.",
+  "Pediria mais acompanhamento dos consulados aos portugueses e luso-descendentes na Venezuela, para proteger a sua segurança."
+ ],
+ "quemSeriaAfetado": "Os portugueses e luso-descendentes que vivem na Venezuela. Também o Governo português, que receberia recomendações sobre a sua política externa.",
+ "porque": "Quem propõe diz que Portugal não pode ficar passivo perante a crise na Venezuela. Diz também que deve defender os direitos humanos e a legitimidade democrática.",
+ "quando": "A recomendação teria efeito político logo após a aprovação pela Assembleia da República.",
+ "naPratica": "Um cidadão português vive na Venezuela.\nHoje: recebe o apoio consular geral.\nSe o Governo seguir a recomendação: o acompanhamento do consulado seria reforçado para proteger a sua segurança.\nDiferença: passaria a ter um apoio consular reforçado. A recomendação não obriga o Governo.",
+ "sha256": "30e2e60b5e4c5a3b21eabab61c50696d67745f5e39b25d273df6af4056763c19",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card opened with the Assembly, the crisis was stated as fact, recommendations read as certain changes, and the example mixed two cases.",
+  "strict": false
+ }
+}

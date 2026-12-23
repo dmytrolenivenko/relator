@@ -1,0 +1,28 @@
+{
+ "id": "346050",
+ "tituloSimples": "Recomendar apoios urgentes aos agricultores afetados pelas tempestades de janeiro de 2026",
+ "cardText": "Os agricultores afetados pelas tempestades do final de janeiro de 2026 poderiam ter apoios urgentes para repor a produção e compensar perdas de rendimento. Recomendação ao Governo, que inclui o reforço do seguro agrícola.",
+ "hoje": "Segundo quem propõe, a agricultura está exposta ao risco climático. As tempestades do final de janeiro de 2026 causaram perdas de produção e destruíram estufas, sistemas de rega, caminhos agrícolas e estruturas de suporte.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um levantamento urgente e coordenado dos prejuízos agrícolas, com critérios iguais para todos e um calendário curto.",
+  "Recomendaria acionar com urgência apoios para repor a capacidade de produção, com procedimentos simples e pagamentos rápidos. Abrangeriam estufas, coberturas, rega, muros, equipamentos e caminhos.",
+  "Recomendaria criar um apoio excecional e temporário para compensar perdas de rendimento, quando a exploração fique impossibilitada de produzir ou de vender.",
+  "Recomendaria reforçar o seguro agrícola, com maior adesão, cobertura de vários riscos e garantia pública, à semelhança do modelo espanhol."
+ ],
+ "quemSeriaAfetado": "Os agricultores e as explorações agrícolas afetados pelas tempestades do final de janeiro de 2026.",
+ "porque": "Quem propõe diz que a lentidão dos apoios agrava o risco de abandono da atividade nas explorações mais pequenas. Defende que a quebra de rendimento exige respostas excecionais, além da reparação das infraestruturas.",
+ "quando": "A proposta pede medidas urgentes, mas não fixa prazos exatos para as aplicar.",
+ "naPratica": "Um agricultor perdeu estufas e produção nas tempestades de janeiro de 2026.\nHoje: enfrenta a quebra de rendimento sem garantia de apoios rápidos.\nSe o Governo seguir a recomendação: os danos seriam levantados com urgência e poderia haver apoios para reconstruir as estufas e compensar o rendimento perdido.\nDiferença: poderia contar com apoios excecionais e mais rápidos. A recomendação não obriga o Governo.",
+ "sha256": "7f8610758bc76410ba6a6102a3ae7c55d6fa2760ee987368da9b08d28f4fa943",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Spanish spelling slip («expuesta»), jargon, repetitive openings and a card that did not start with the people affected; all reworded.",
+  "strict": false
+ }
+}

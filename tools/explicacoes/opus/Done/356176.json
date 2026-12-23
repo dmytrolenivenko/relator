@@ -1,0 +1,28 @@
+{
+ "id": "356176",
+ "tituloSimples": "Recomendar ao Governo que acelere o mapeamento de explorações agrícolas e florestais para responder a catástrofes",
+ "cardText": "As explorações agrícolas, pecuárias e florestais seriam mapeadas mais depressa, com apoio aos proprietários. Os dados ficariam ligados à proteção civil, para usar em catástrofes. É uma recomendação ao Governo.",
+ "hoje": "A georreferenciação (registar no mapa onde ficam os terrenos) faz-se através do Balcão Único do Prédio. Abrange cerca de 34% das matrizes (os registos dos terrenos) nos municípios aderentes. Só é obrigatória em atos específicos, como compra, venda ou determinados arrendamentos.",
+ "oQueMudaria": [
+  "A recomendação pede ao Governo que agilize a georreferenciação das explorações agrícolas, pecuárias e florestais. O objetivo é apoiar decisões em situações de risco e o salvamento de animais.",
+  "Os proprietários teriam apoio técnico ou financeiro para acelerar esse registo e detalhar as culturas e os animais.",
+  "O Estado divulgaria periodicamente dados georreferenciados, para planeamento e prevenção.",
+  "Os sistemas de georreferenciação ficariam ligados à Autoridade Nacional de Emergência e Proteção Civil, para esta atuar em tempo real."
+ ],
+ "quemSeriaAfetado": "Os proprietários de explorações agrícolas, pecuárias e florestais, e os serviços de proteção civil.",
+ "porque": "Quem propõe diz que as catástrofes naturais têm aumentado. Diz também que a falta de registo dos terrenos e de dados geográficos limita a gestão do território, a prevenção e o socorro rápido de pessoas e animais.",
+ "quando": "A proposta não indica datas nem prazos para aplicar as medidas.",
+ "naPratica": "Um agricultor tem terrenos e animais que ainda não estão georreferenciados.\nHoje: só é obrigado a fazer esse registo em atos específicos, como uma venda.\nSe o Governo seguir a recomendação: teria apoio técnico ou financeiro para registar os terrenos, as culturas e os animais.\nDiferença: o registo seria mais rápido e os dados ficariam ligados à proteção civil. A recomendação não obriga o Governo.",
+ "sha256": "9a67ecad7c6e161cf4014f40e222ecfe504ce1e56472f23f359aa92819a421ca",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Explains georeferencing in plain words, opens the card with the effect, and simplifies awkward sentences and the example.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "315856",
+ "tituloSimples": "Recomendar ao Governo que avalie a comparticipação de aparelhos para a apneia do sono",
+ "cardText": "Os doentes com apneia do sono encaminhados por especialistas poderiam vir a ter comparticipação do SNS nos dispositivos de avanço mandibular. Recomenda-se ao Governo que avalie essa possibilidade.",
+ "hoje": "Segundo quem propõe, a apneia obstrutiva do sono afeta cerca de 1 milhão de pessoas entre os 30 e os 69 anos em Portugal, e muitos casos estão por diagnosticar. O tratamento mais usado é o CPAP (pressão positiva contínua nas vias aéreas), mas muitos doentes não o toleram. Os dispositivos de avanço mandibular existem no privado, sem comparticipação do SNS.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que avaliasse a comparticipação, no SNS, dos dispositivos de avanço mandibular.",
+  "A avaliação abrangeria os doentes devidamente encaminhados por especialistas."
+ ],
+ "quemSeriaAfetado": "Os doentes com apneia obstrutiva do sono, em particular os que não respondem ao CPAP ou não o toleram, e os especialistas que os encaminham.",
+ "porque": "Quem propõe diz que a doença tem uma elevada taxa de mortalidade e impacto económico e laboral. Diz também que estes dispositivos são uma alternativa eficaz para doentes selecionados que não toleram o tratamento habitual.",
+ "quando": "A proposta não indica prazos para fazer a avaliação.",
+ "naPratica": "Uma pessoa com apneia do sono não tolera o CPAP e precisa de um dispositivo de avanço mandibular.\nHoje: compra-o no privado, sem comparticipação do SNS.\nSe o Governo seguir a recomendação: seria avaliada a comparticipação para doentes encaminhados por especialistas.\nDiferença: a comparticipação passaria a ser estudada, mas não ficaria garantida. A recomendação não obriga o Governo.",
+ "sha256": "f4cba9da29bd532c7c8db254264f8d9cee888577843e5bafb0e6b1d2a799075c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card and title made plainer, technical terms explained once, repetition cut; all numbers and conditions kept.",
+  "strict": false
+ }
+}

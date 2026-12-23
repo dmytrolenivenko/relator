@@ -1,0 +1,30 @@
+{
+ "id": "315898",
+ "tituloSimples": "Recomendar ao Governo um programa nacional de apoio às cooperativas de habitação",
+ "cardText": "As cooperativas de habitação poderiam receber terrenos públicos gratuitos por pelo menos 75 anos e financiamento com juros reduzidos até 80% do custo. Recomenda-se ao Governo que crie este programa em 2026.",
+ "hoje": "Não existe um programa nacional de apoio às cooperativas de habitação. Foram previstos projetos-piloto, mas, segundo quem propõe, não se sabe se foram executados.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a criar o programa em 2026, dando continuidade aos projetos-piloto, para promover habitação a custos controlados.",
+  "Poderiam candidatar-se cooperativas legalmente constituídas, com projetos de construção nova, reabilitação ou reconversão para habitação cooperativa permanente e com critérios ambientais.",
+  "O instituto público da habitação (IHRU) poderia ceder gratuitamente o direito de construir e usar terrenos públicos, por pelo menos 75 anos, e prestar apoio técnico.",
+  "O IHRU poderia ainda financiar até 80% do custo, com taxas reduzidas e pagamentos adiados no início, e dar garantias públicas a empréstimos.",
+  "Os edifícios seriam propriedade coletiva das cooperativas, sem poderem ser vendidos, no todo ou em parte.",
+  "Seriam promovidos acordos com as autarquias para ceder terrenos municipais, reduzir taxas urbanísticas e apoiar projetos."
+ ],
+ "quemSeriaAfetado": "As cooperativas de habitação, o IHRU e as autarquias locais.",
+ "porque": "Quem propõe diz que há uma crise estrutural na habitação e que as cooperativas são uma alternativa à especulação imobiliária. Diz também que promovem segurança na habitação e coesão social, dando ao património público um uso social duradouro.",
+ "quando": "A recomendação é que o programa seja criado em 2026.",
+ "naPratica": "Uma cooperativa quer construir casas para os seus membros.\nHoje: não tem um programa nacional a que recorrer.\nSe o Governo seguir a recomendação: poderia receber um terreno público gratuito por pelo menos 75 anos e financiamento até 80% do custo.\nDiferença: teria apoio nacional, mas não poderia vender os edifícios. A recomendação não obriga o Governo.",
+ "sha256": "e2cbaa7cdb7974a2911c044c6ad036f6f8394f0586aa9c4e3108e2c91658ef9c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The card and example dropped «pelo menos» from the 75 years; «hoje» was garbled, one item held four rules, and terms were unexplained.",
+  "strict": false
+ }
+}

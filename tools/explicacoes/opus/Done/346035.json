@@ -1,0 +1,29 @@
+{
+ "id": "346035",
+ "tituloSimples": "Recomendar ao Governo que mude o critério de renovação das licenças de pesca local",
+ "cardText": "A renovação automática das licenças de pesca local passaria a depender de vendas calculadas pelo valor de referência dos apoios sociais, não pelo salário mínimo. Recomendação ao Governo, que inclui anular penalizações de 2026.",
+ "hoje": "A renovação automática das licenças de pesca local e artesanal exige um mínimo de vendas em lota. Esse mínimo é igual ou superior a 14 vezes o salário mínimo nacional por tripulante.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que o mínimo de vendas para a renovação automática usasse o Indexante dos Apoios Sociais (IAS, o valor de referência dos apoios sociais), em vez do salário mínimo.",
+  "Para 2026, o mínimo recomendado por tripulante seria de 14 vezes o IAS, que é de 537,13 euros.",
+  "Recomendaria anular as penalizações a embarcações que operam sem licença válida desde 1 de janeiro de 2026 devido a atrasos administrativos.",
+  "Recomendaria mudar o processo de licenciamento, com critérios como os dias de mar e o registo de descargas. Contariam também fatores como o estado das barras e dos portos.",
+  "Recomendaria reforçar o pessoal operacional da direção-geral responsável pelos recursos marítimos (DGRM)."
+ ],
+ "quemSeriaAfetado": "Os armadores e pescadores da pesca local e artesanal. Também a Direção-Geral de Recursos Naturais, Segurança e Serviços Marítimos (DGRM).",
+ "porque": "Quem propõe diz que o mínimo de vendas atual é desadequado às dificuldades do setor. Aponta o mau tempo, a areia acumulada nas barras e a desvalorização do pescado em lota, que empurram embarcações para a ilegalidade.",
+ "quando": "O novo mínimo seria para 2026. A anulação abrangeria penalizações aplicadas desde 1 de janeiro de 2026.",
+ "naPratica": "Uma embarcação de pesca local com um tripulante.\nHoje: para renovar automaticamente a licença, precisa de vendas em lota de, pelo menos, 14 vezes o salário mínimo.\nSe o Governo seguir a recomendação: o mínimo em 2026 seria de 14 vezes o IAS, que é de 537,13 euros.\nDiferença: o valor de vendas exigido desceria. A recomendação não obriga o Governo.",
+ "sha256": "b5fc45cade2de16cb65cb2eab3b90222b39c374fa01f63ec8e6507e241b571cb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "One item read as if 14 times the IAS were 537,13 euros, while the example shows that figure is the IAS itself; also glossed the IAS, used one name for the DGRM, and cut repetition and judgment words.",
+  "strict": false
+ }
+}

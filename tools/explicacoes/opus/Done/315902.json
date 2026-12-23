@@ -1,0 +1,27 @@
+{
+ "id": "315902",
+ "tituloSimples": "Recomendar regras mais exigentes para abrir restaurantes e lojas turísticas, contra as «lojas de fachada»",
+ "cardText": "Abrir um restaurante ou bar passaria a exigir um parecer prévio da Junta de Freguesia. Haveria também controlo municipal prévio em centros históricos e lojas de recordações, segundo esta recomendação ao Governo.",
+ "hoje": "As regras do comércio, serviços e restauração vêm do Decreto-Lei n.º 10/2015, de 16 de janeiro. Substituíram licenças por uma mera comunicação prévia (um aviso feito antes de abrir), no chamado licenciamento zero.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a exigir um parecer prévio obrigatório da Junta de Freguesia para estabelecimentos de restauração e bebidas. O parecer avaliaria a localização face ao equilíbrio urbano, habitacional e social.",
+  "Recomenda criar controlo municipal prévio em zonas de elevado interesse histórico, patrimonial ou cultural, como os centros históricos, e nas lojas de recordações turísticas.",
+  "Recomenda dar aos municípios mais capacidade de intervenção no combate às chamadas «lojas de fachada»."
+ ],
+ "quemSeriaAfetado": "Os estabelecimentos de restauração e bebidas, as lojas de recordações e o comércio tradicional em zonas turísticas ou históricas. Também as Juntas de Freguesia e os municípios.",
+ "porque": "Quem propõe diz que simplificar as regras sem avaliação prévia gerou pressão urbanística, trabalho precário e exploração de trabalhadores. Diz também que surgiram «lojas de fachada» que ocultam redes ilegais.",
+ "quando": "A proposta é uma recomendação ao Governo, sem data concreta de aplicação.",
+ "naPratica": "Um empresário quer abrir um restaurante num centro histórico.\nHoje: pode avançar com uma comunicação prévia, sem controlo municipal prévio da localização.\nSe o Governo seguir a recomendação: seriam precisos um parecer prévio da Junta de Freguesia e um controlo municipal prévio.\nDiferença: a comunicação prévia deixaria de bastar. A recomendação não obriga o Governo.",
+ "sha256": "97f5fae7c20a7bf9c61501c8b46fe6b95827904b0078f8cf0552cdccdd5d715c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The title wrongly read as curbing traditional commerce; the example also added 'autorizações' not found in the body; the law number was kept because numbers may not be dropped.",
+  "strict": false
+ }
+}

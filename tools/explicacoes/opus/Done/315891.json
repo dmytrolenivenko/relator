@@ -1,0 +1,29 @@
+{
+ "id": "315891",
+ "tituloSimples": "Recomendar um levantamento nacional e a requalificação dos terminais rodoviários",
+ "cardText": "Os terminais de autocarros do país seriam inventariados, teriam padrões mínimos de qualidade e os mais degradados seriam requalificados, recomenda-se ao Governo.",
+ "hoje": "A melhoria dos terminais de autocarros depende de iniciativas isoladas dos municípios. A proposta não apresenta um diagnóstico nacional atualizado sobre o estado de todos os terminais.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a fazer um levantamento nacional de todos os terminais rodoviários, incluindo no interior e em zonas com pouca população.",
+  "Seria feito um diagnóstico técnico sobre o estado de conservação, a segurança e a acessibilidade de cada terminal.",
+  "Seriam definidos padrões mínimos de qualidade, como zonas de espera cobertas, casas de banho limpas, horários claros e acessibilidade para todos.",
+  "Haveria um plano de obras com prioridade para o interior e para os locais onde o autocarro é o único transporte.",
+  "A gestão seria articulada entre o Estado, as áreas metropolitanas e os municípios, e o plano ficaria ligado aos fundos europeus."
+ ],
+ "quemSeriaAfetado": "Os passageiros dos transportes públicos, as autarquias locais, as comunidades intermunicipais (associações de municípios) e o Governo.",
+ "porque": "Quem propõe diz que existe uma grande diferença na qualidade dos terminais de autocarros e que muitos estão degradados e sem condições básicas.",
+ "quando": "A proposta não indica datas nem prazos para o levantamento ou para as obras.",
+ "naPratica": "Um passageiro usa um terminal de autocarros sem abrigo para a chuva nem casas de banho a funcionar.\nHoje: a melhoria depende de iniciativas isoladas dos municípios.\nSe o Governo seguir a recomendação: haveria um levantamento e um plano nacional para requalificar os terminais prioritários.\nDiferença: passaria a haver regras e prioridades comuns. A recomendação não obriga o Governo a avançar com as obras.",
+ "sha256": "cb24567cf4e5e1c8f135bda9c64009ea249500287a665b431c4f7c6658436a59",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Made «hoje» informative using facts already in the package, opened the card with the effect, and cut the repeated «Recomendação para».",
+  "strict": false
+ }
+}

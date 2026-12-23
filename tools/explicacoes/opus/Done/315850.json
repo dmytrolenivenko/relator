@@ -1,0 +1,28 @@
+{
+ "id": "315850",
+ "tituloSimples": "Recomendar a proteção formal das Alagoas Brancas e a criação do Parque Natural da Cidade de Lagoa",
+ "cardText": "A zona húmida das Alagoas Brancas, em Lagoa, teria proteção efetiva e um parque natural criado pelo município até ao final de 2026, se o Governo seguisse esta recomendação.",
+ "hoje": "As Alagoas Brancas são uma zona húmida sazonal com cerca de nove hectares em Lagoa, no Algarve. Acolhem espécies protegidas, como o caimão e a planta Damasonium bourgaei. No final de 2023, o Fundo Ambiental acordou dar 3.670.000 € à Câmara de Lagoa para comprar os terrenos e criar um parque urbano natural. Previa-se ainda um apoio até 900.000 € para requalificação. Os terrenos foram comprados em junho de 2024, mas movimentos cívicos denunciam abandono e degradação.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a garantir a proteção urgente e efetiva das Alagoas Brancas. Para isso, pediria ao município que cumprisse o acordo e criasse o parque natural até ao final de 2026.",
+  "Recomenda-se limpeza, manutenção contínua e um plano de gestão com critérios ambientais rigorosos.",
+  "Recomenda-se uma discussão pública com organizações da sociedade civil, associações de ambiente e a comunidade local.",
+  "Recomenda-se um estudo técnico para atribuir o estatuto formal de área protegida. Seria promovido pelo Instituto da Conservação da Natureza e das Florestas, pela Agência Portuguesa do Ambiente e por peritos científicos."
+ ],
+ "quemSeriaAfetado": "A população e o município de Lagoa, as espécies da zona húmida e as entidades públicas de conservação da natureza.",
+ "porque": "Quem propõe diz que o Estado disponibilizou dinheiro público para comprar os terrenos. Por isso, defende que o investimento tem de proteger a biodiversidade e devolver o espaço natural à população.",
+ "quando": "O parque natural deveria estar criado até ao final de 2026.",
+ "naPratica": "Um habitante de Lagoa quer visitar as Alagoas Brancas.\nHoje: os terrenos já foram comprados, mas movimentos cívicos denunciam abandono e degradação.\nSe o Governo seguir a recomendação: pediria à câmara limpezas, manutenção e a criação do parque até ao final de 2026.\nDiferença: o habitante passaria a ter um parque natural com plano de gestão. A recomendação não obriga o Governo.",
+ "sha256": "27296ef56438187445ee0aa0afafedf48b721d3e2f5ebe3743cfddee14953d05",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card now opens with the effect, jargon such as 'instar' is removed, sentences are shorter, and the alleged neglect is attributed in the example instead of stated as fact.",
+  "strict": false
+ }
+}

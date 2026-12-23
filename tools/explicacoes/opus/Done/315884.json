@@ -1,0 +1,27 @@
+{
+ "id": "315884",
+ "tituloSimples": "Recomendar ao Governo que classifique a castanha como fruto fresco",
+ "cardText": "A castanha passaria a ser classificada como fruto fresco, e não como fruto seco, com regras fiscais, aduaneiras e de transporte adaptadas a um produto que se estraga. É uma recomendação ao Governo.",
+ "hoje": "A castanha está classificada como fruto seco em várias regras legais, fiscais e fitossanitárias (as que tratam da saúde das plantas).",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a classificar oficialmente a castanha como fruto fresco, de acordo com as suas características nutricionais, físicas e químicas.",
+  "As regras legais e fiscais seriam adaptadas a essa classificação. Isto inclui o IVA, os códigos usados nas alfândegas, as normas fitossanitárias e as regras de conservação e transporte.",
+  "As normas oficiais passariam a distinguir com clareza os frutos secos dos frutos de casca rija."
+ ],
+ "quemSeriaAfetado": "Os produtores de castanha, as empresas que a tratam depois da colheita e os distribuidores. Também as autoridades de fiscalização e controlo.",
+ "porque": "Quem propõe diz que a classificação atual está desatualizada e não respeita o teor de água e de gordura da castanha. Diz também que cria dificuldades logísticas e fiscais.",
+ "quando": "A proposta não indica prazos para aplicar estas recomendações.",
+ "naPratica": "Um produtor armazena castanha depois da colheita.\nHoje: aplicam-se as regras de fruto seco, que não obrigam a manter o produto refrigerado.\nSe o Governo seguir a recomendação: seriam aplicadas as regras de fruto fresco, com refrigeração e transporte ajustados.\nDiferença: a castanha passaria a ser tratada na lei como um produto que se estraga.\nA recomendação não obriga o Governo.",
+ "sha256": "9ac7d05976794886b89e8920955adc973fb8b002200915718d9507ea9069db25",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Content is clear, but technical terms were unexplained, the items did not read as recommendations, and the example had an obscure closing line.",
+  "strict": false
+ }
+}

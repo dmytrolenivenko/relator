@@ -1,0 +1,29 @@
+{
+ "id": "335954",
+ "tituloSimples": "Recomendar ao Governo medidas sobre os preços e a concorrência no gás engarrafado",
+ "cardText": "O gás engarrafado poderia ter margens máximas temporárias, se os preços o tornassem pouco acessível, e garrafas mais fáceis de trocar entre marcas. É uma recomendação ao Governo.",
+ "hoje": "Os preços médios das garrafas de gás estão acima dos valores eficientes estimados pelo regulador. Cada revendedor só pode guardar, na prática, cerca de 20 garrafas. Há diferenças técnicas entre marcas que dificultam a troca de fornecedor.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avaliasse a diferença entre os preços praticados e os valores eficientes estimados pelo regulador.",
+  "Recomendaria que ponderasse fixar margens máximas (um limite ao ganho de quem vende), de forma temporária, se os preços comprometerem o acesso ao gás engarrafado.",
+  "Recomendaria um plano por etapas para eliminar barreiras técnicas e aproximar os sistemas de ligação das garrafas. Essa aproximação seria voluntária.",
+  "Recomendaria que ponderasse aumentar o número máximo de garrafas que cada revendedor pode guardar.",
+  "Recomendaria que ponderasse reforçar o uso do painel digital de preços da energia."
+ ],
+ "quemSeriaAfetado": "Os consumidores de gás engarrafado, em especial nas zonas rurais e com pouca população, e as empresas e revendedores do setor.",
+ "porque": "Quem propõe diz que o mercado está muito concentrado e reage pouco aos custos internacionais. Diz também que isso agrava a pobreza energética das famílias que dependem deste gás.",
+ "quando": "A proposta não fixa prazos para o Governo aplicar as recomendações.",
+ "naPratica": "Uma família numa zona rural usa gás engarrafado para cozinhar e aquecer a casa.\nHoje: paga o preço do operador, sem margens máximas aplicadas pelo Estado.\nSe o Governo seguir a recomendação: os preços seriam avaliados e poderia haver margens máximas temporárias. Seria também mais fácil trocar de marca de garrafa.\nDiferença: poderia passar a haver um limite às margens, mas a recomendação não obriga o Governo.",
+ "sha256": "b2752da83fa20fe70fd17e174846e5b5b0f8aeac90ac00b4a91a189b563e1b06",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Title overstated the aim, some wording was loaded ('pressionar', 'instado'), and the card left out that margin caps would be temporary and conditional.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "345978",
+ "tituloSimples": "Criar consultas de menopausa e comparticipar tratamentos no Serviço Nacional de Saúde",
+ "cardText": "As mulheres na menopausa passariam a ter consultas específicas nos centros de saúde. Os tratamentos e suplementos receitados por médicos do Serviço Nacional de Saúde teriam comparticipação a 100%.",
+ "hoje": "Os centros de saúde oferecem planeamento familiar, mas os serviços de saúde sexual deixam de fora muitas mulheres que já não estão em idade de ter filhos. Os tratamentos e suplementos para a menopausa muitas vezes não são comparticipados (pagos em parte ou no todo pelo Estado).",
+ "oQueMudaria": [
+  "Todos os centros de saúde passariam a ter serviços de saúde sexual e reprodutiva para todas as idades e consultas específicas de menopausa.",
+  "Os centros de saúde passariam a ter consultas de nutrição e de psicologia e a prescrever exercício físico.",
+  "Os suplementos, hidratantes vaginais e tratamentos médicos para a menopausa teriam comparticipação a 100%, se receitados por médicos do Serviço Nacional de Saúde.",
+  "O Governo teria 30 dias para definir as regras da comparticipação. A agência do medicamento e a Direção-Geral da Saúde avaliariam os produtos e criariam normas clínicas.",
+  "Os centros de saúde passariam a contratar mais nutricionistas e psicólogos: pelo menos um nutricionista por cada 12 mil habitantes e um psicólogo por cada 5 mil habitantes."
+ ],
+ "quemSeriaAfetado": "As mulheres na menopausa ou pré-menopausa. Também os centros de saúde, que teriam novas consultas e mais profissionais.",
+ "porque": "Quem propõe diz que a menopausa é um processo natural pouco falado e com sintomas limitativos. Diz também que muitas mulheres não têm acesso a tratamentos, devido ao custo e à falta de resposta do sistema público.",
+ "quando": "A lei começaria a valer com o Orçamento do Estado seguinte ao da sua aprovação. As regras da comparticipação teriam de ser publicadas em 30 dias.",
+ "naPratica": "Uma mulher tem sintomas intensos de menopausa e dificuldade em dormir.\nHoje: vai ao centro de saúde, mas muitas vezes não encontra consultas dedicadas nem comparticipação para os produtos receitados.\nCom esta lei: teria consultas de menopausa, nutrição e psicologia. Os tratamentos e suplementos receitados por médicos do Serviço Nacional de Saúde teriam comparticipação a 100%.\nDiferença: passa a ter consultas próprias e deixa de pagar esses produtos.",
+ "sha256": "31088111a8c0c0caf889185bbee972700b12900507d8d3485ab9166e6df4bade",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Contradictory «gratuitos ou comparticipados», an unclear «hoje», unexplained «comparticipação» and value wording; reworded with all numbers and conditions kept.",
+  "strict": false
+ }
+}

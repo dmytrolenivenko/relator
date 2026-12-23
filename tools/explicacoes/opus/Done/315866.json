@@ -1,0 +1,29 @@
+{
+ "id": "315866",
+ "tituloSimples": "Proibir e punir a esterilização irreversível de pessoas com deficiência sem consentimento",
+ "cardText": "As pessoas com deficiência só poderiam ser esterilizadas de forma irreversível com o seu consentimento pessoal. Em menores ficaria proibida, salvo em situações urgentes com risco de vida. Violar estas regras seria crime.",
+ "hoje": "A esterilização de pessoas com deficiência e de menores é permitida em certas condições legais, por decisão de terceiros ou de um tribunal.",
+ "oQueMudaria": [
+  "A esterilização irreversível de pessoas com deficiência ou incapazes exigiria sempre o seu consentimento livre, informado e pessoal. Nem terceiros nem um tribunal poderiam decidir por elas.",
+  "O processo clínico seria acompanhado por uma equipa com um médico, um psicólogo e uma pessoa indicada pelo próprio. A informação teria de estar em formatos acessíveis.",
+  "Em menores de idade, a esterilização irreversível ficaria proibida, salvo em situações urgentes com risco de vida.",
+  "Fazer esterilizações fora destas regras seria punido como crime de ofensa à integridade física grave.",
+  "Todos os procedimentos de esterilização pendentes ficariam sem efeito e teriam de cumprir as novas regras de consentimento."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência, as pessoas consideradas incapazes e os menores de idade. Também os profissionais de saúde e os tribunais.",
+ "porque": "Quem propõe diz que a esterilização forçada viola os direitos fundamentais e a integridade física, e contraria os compromissos internacionais assumidos por Portugal.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa com deficiência profunda não consegue dar consentimento informado.\nHoje: pode ser esterilizada por decisão de um tribunal ou de terceiros, em certas condições.\nCom esta lei: a esterilização irreversível ficaria proibida e teriam de ser usados outros métodos terapêuticos.\nDiferença: ninguém poderia dar o consentimento em vez dela.",
+ "sha256": "1aa6f20257f1e1f7ec90a24930b1645cd08d09bfcd5f9e8c907a8be00e7c7b8e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Written as if already in force, the card blurred the ban for minors with the consent rule, and the example lacked its difference line; reworded with the same facts.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315851",
+ "tituloSimples": "Aumentar os prazos de prescrição nos crimes de corrupção e tráfico de influências",
+ "cardText": "Alguns crimes de corrupção e tráfico de influências passariam a prescrever ao fim de 18 anos. Os recursos dos arguidos passariam a suspender a contagem desse prazo, e a sua admissão a interrompê-la.",
+ "hoje": "A prescrição é o prazo a partir do qual um crime já não pode ser julgado. Em crimes como corrupção e tráfico de influências, varia entre 10 e 15 anos, conforme a gravidade da pena. Os recursos para tribunais superiores não suspendem nem interrompem obrigatoriamente esse prazo em todas as fases.",
+ "oQueMudaria": [
+  "O prazo de prescrição passaria para 18 anos em crimes específicos: corrupção, participação económica em negócio, recebimento ou oferta indevidos de vantagem e tráfico de influência.",
+  "Quando um arguido apresentasse recurso, a contagem do prazo ficaria suspensa enquanto o recurso estivesse a decorrer.",
+  "Quando um recurso fosse admitido, a contagem do prazo de prescrição do processo penal seria interrompida."
+ ],
+ "quemSeriaAfetado": "Os arguidos em processos por corrupção, tráfico de influências e crimes ligados a estes, bem como os tribunais e o sistema de justiça.",
+ "porque": "Quem propõe diz que Portugal tem falhas graves na integridade política e que a corrupção representa 8% a 10% do PIB (a riqueza produzida no país). Defende prazos maiores para que os crimes não prescrevam antes de uma investigação e decisão eficazes.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um arguido num processo por corrupção apresenta recurso a um tribunal superior.\nHoje: o recurso não para obrigatoriamente a contagem do prazo de prescrição em todas as fases.\nCom esta lei: a contagem ficaria suspensa enquanto o recurso decorresse e seria interrompida com a sua admissão.\nDiferença: a justiça teria mais tempo para julgar o caso antes de o crime prescrever.",
+ "sha256": "c1e78daefb81365b7a2aab5c1896195acf645217a468b9bdbd65594ed5a11030",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Explains 'prescrição' in plain words, aligns the card and example with the body (appeals by defendants; today's rule is not absolute), and splits long sentences.",
+  "strict": false
+ }
+}

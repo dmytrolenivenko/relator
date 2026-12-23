@@ -1,0 +1,29 @@
+{
+ "id": "346017",
+ "tituloSimples": "Recomendar ao Governo que cumpra por completo a Lei de Bases do Clima",
+ "cardText": "As medidas climáticas já previstas na lei seriam aplicadas mais depressa, com a neutralidade carbónica em 2045 e o fim dos subsídios a combustíveis fósseis até 2030. É uma recomendação ao Governo.",
+ "hoje": "Portugal assumiu metas de redução de emissões e o compromisso da neutralidade carbónica (não emitir mais gases do que os que são absorvidos). Várias medidas previstas na lei sofreram atrasos na aplicação.",
+ "oQueMudaria": [
+  "O Governo reafirmaria a meta de atingir a neutralidade carbónica em 2045.",
+  "Até ao final de 2026, seriam aprovados os orçamentos de carbono (limites às emissões), a estratégia de adaptação climática e a estratégia industrial verde.",
+  "Os subsídios e benefícios fiscais a combustíveis fósseis seriam eliminados pouco a pouco, até 2030.",
+  "Seriam identificados bens sustentáveis para abater ao IRS, no chamado «IRS verde». Os biocombustíveis e a biomassa seriam fiscalizados.",
+  "Haveria um portal público digital e gratuito da ação climática, para os cidadãos participarem, e o Governo apresentaria relatórios regulares."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem a recomendação se dirige, os cidadãos e as empresas.",
+ "porque": "Quem propõe diz que é preciso combater a crise climática e cumprir de facto a Lei de Bases do Clima, para proteger o ambiente.",
+ "quando": "A recomendação aponta prazos: final de 2026 para os orçamentos de carbono e as estratégias, 2030 para o fim dos subsídios e 2045 para a neutralidade carbónica.",
+ "naPratica": "Uma pessoa quer saber em que ponto estão as políticas do clima.\nHoje: os dados e os portais de acompanhamento estão dispersos.\nSe o Governo seguir a recomendação: haveria um portal público digital e gratuito, e relatórios regulares.\nDiferença: passa de procurar em vários sítios a ter um portal próprio da ação climática.\nA recomendação não obriga o Governo.",
+ "sha256": "b626544814675f8ba9cbd4333088a20310d218b152a78503ae57ec3cd9974750",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card opened with who recommends, the example treated a recommendation as a law, and technical terms were unexplained.",
+  "strict": false
+ }
+}

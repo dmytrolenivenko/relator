@@ -1,0 +1,29 @@
+{
+ "id": "335926",
+ "tituloSimples": "Recomendar mais meios contra o tráfico de pessoas e a exploração laboral",
+ "cardText": "As vítimas de tráfico de seres humanos e de exploração laboral teriam mais apoio nos centros de acolhimento, e as autoridades mais pessoal, tecnologia e cooperação para investigar, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, a situação administrativa frágil de cidadãos estrangeiros e a falta de vias rápidas de regularização facilitam a ação de redes criminosas de tráfico e exploração laboral.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reforçasse o pessoal e os meios das unidades da Polícia Judiciária que combatem o tráfico de seres humanos, com cobertura em todo o território nacional.",
+  "Recomendaria mais investimento em tecnologia de investigação. Serviria para analisar movimentos de dinheiro, contra o branqueamento de capitais, e para vigiar redes de recrutamento ilegal na internet.",
+  "Recomendaria formação especializada e contínua para magistrados, forças e serviços de segurança e inspetores do trabalho, para reconhecerem cedo os sinais de tráfico e as vítimas.",
+  "Recomendaria que a Polícia Judiciária, a autoridade do trabalho e a agência das migrações cooperassem e cruzassem dados sobre cadeias de subcontratação e empresas com práticas abusivas.",
+  "Recomendaria mais apoio aos Centros de Acolhimento e Proteção, com assistência médica, psicológica e jurídica especializada às vítimas. Pediria também formas rápidas de integração no mercado de trabalho formal."
+ ],
+ "quemSeriaAfetado": "As vítimas de tráfico de seres humanos e de exploração laboral. Também a Polícia Judiciária, a autoridade do trabalho, a agência das migrações, os magistrados, as forças e serviços de segurança e os centros de acolhimento.",
+ "porque": "Quem propõe diz que estes crimes são cada vez mais complexos. Defende uma resposta forte do Estado na investigação e humanista na proteção das vítimas.",
+ "quando": "Não há data nem prazo: trata-se de uma recomendação ao Governo.",
+ "naPratica": "Uma vítima de exploração laboral é sinalizada pelas autoridades.\nHoje: pode ter apoio especializado limitado e uma integração lenta.\nSe o Governo seguir a recomendação: teria assistência médica, psicológica e jurídica especializada num centro de acolhimento, e formas mais rápidas de chegar a um emprego formal.\nDiferença: o apoio seria reforçado, mas a recomendação não obriga o Governo.",
+ "sha256": "c056a05c5f6342f9838dea131d8584ea67187dc614c78c98ffd79e7022f798aa",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Content is usable but heavy, with a typo, jargon, an unexplained English term and long sentences; reworded in plain Portuguese with all recommendations kept.",
+  "strict": false
+ }
+}

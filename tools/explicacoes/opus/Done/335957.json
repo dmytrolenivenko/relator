@@ -1,0 +1,29 @@
+{
+ "id": "335957",
+ "tituloSimples": "Recomendar ao Governo que mantenha como prioridade a comunidade portuguesa na Venezuela",
+ "cardText": "A segurança, o bem-estar e a proteção dos portugueses na Venezuela continuariam a ser prioridade absoluta do Governo, com apoio consular e acompanhamento da situação com parceiros internacionais. É uma recomendação.",
+ "hoje": "Segundo o texto, a Venezuela vive instabilidade após uma operação militar dos Estados Unidos, a 3 de janeiro de 2026, e a detenção do líder venezuelano. O Governo português acompanha a situação através da Embaixada em Caracas e dos consulados. Portugal não reconheceu os resultados eleitorais de 2024.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que continuasse a acompanhar sempre a situação, em articulação com o Presidente da República, a União Europeia, parceiros europeus e países da região.",
+  "Recomendaria que mantivesse como prioridade absoluta a segurança, o bem-estar e a proteção da comunidade portuguesa. Isto incluiria informação regular, apoio consular e resposta a emergências.",
+  "Recomendaria que continuasse a defender o regresso à normalidade democrática, processos políticos livres, definidos pelo povo venezuelano, e o respeito pelos direitos humanos.",
+  "Recomendaria uma posição firme, com parceiros internacionais, pela redução das tensões e pelo respeito do Direito Internacional e da Carta das Nações Unidas.",
+  "Recomendaria que exprimisse o desejo de uma Venezuela desenvolvida, próspera e unida, com estabilidade e condições dignas para o seu povo e para a comunidade portuguesa."
+ ],
+ "quemSeriaAfetado": "Os portugueses e lusodescendentes que vivem na Venezuela. Também o Governo, a quem as recomendações se dirigem.",
+ "porque": "Quem propõe diz que proteger a numerosa comunidade portuguesa na Venezuela é uma responsabilidade permanente do Estado. Aponta a instabilidade persistente no país e a degradação das condições de vida.",
+ "quando": "A proposta não indica data de início nem prazo, por ser uma recomendação.",
+ "naPratica": "Um cidadão português que vive na Venezuela.\nHoje: pode contar com o acompanhamento da Embaixada e dos consulados portugueses.\nSe o Governo seguir a recomendação: esse apoio continuaria, com informação regular e resposta a emergências.\nDiferença: a proposta pede sobretudo que o Governo continue o que já faz. Não muda nenhuma lei nem obriga o Governo.",
+ "sha256": "19b4165ca6009382ce1856403671f4898e80ad11493cb661630ffd9e88c5cc42",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Removed a person's name, cut the repeated openings and long sentences, and made the example state the actual difference.",
+  "strict": false
+ }
+}

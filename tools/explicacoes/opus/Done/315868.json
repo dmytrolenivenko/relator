@@ -1,0 +1,27 @@
+{
+ "id": "315868",
+ "tituloSimples": "Recomendar ao Governo apoio à distribuição de jornais diários no interior",
+ "cardText": "A distribuição de jornais diários em oito distritos do interior teria apoio urgente, através de concurso público, e os idosos teriam um programa de literacia digital. É uma recomendação ao Governo.",
+ "hoje": "A única distribuidora de imprensa do país anunciou que pode deixar de entregar jornais diários em oito distritos do interior a partir de janeiro de 2026. Aponta quebras de vendas e custos altos. O Governo previu um apoio de 3,5 milhões de euros para estas zonas, ainda não concretizado.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que lançasse com urgência um concurso público para apoiar a distribuição de jornais em Beja, Évora, Portalegre, Castelo Branco, Guarda, Viseu, Vila Real e Bragança.",
+  "O concurso seguiria as regras do Código dos Contratos Públicos (as regras das compras do Estado), para permitir a entrada de novos distribuidores.",
+  "Recomendaria também um programa de literacia digital (aprender a usar meios digitais) para idosos destes distritos. O objetivo seria incentivar a leitura de notícias online com validação profissional."
+ ],
+ "quemSeriaAfetado": "Os leitores e residentes destes oito distritos, em especial os idosos. Também as empresas que distribuem jornais.",
+ "porque": "Quem propõe diz que o fim da distribuição ameaça a coesão territorial e abre espaço a notícias falsas. Diz ainda que pode obrigar os jornais a recorrer a empresas espanholas.",
+ "quando": "A proposta pede urgência no concurso, mas não fixa um prazo. As medidas dependeriam de o Governo decidir avançar.",
+ "naPratica": "Um idoso de Bragança lê todos os dias o jornal em papel.\nHoje: a entrega pode acabar a partir de janeiro de 2026.\nSe o Governo seguir a recomendação: haveria um concurso público para apoiar a distribuição e um programa de literacia digital.\nDiferença: a entrega do jornal teria apoio, mas a recomendação não obriga o Governo.",
+ "sha256": "1001976760c3a1faae374d52372cebb9559aeca1088b6e2858071d03a308b6e7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The example said papers have already stopped, while «hoje» says they may stop; also fixed the card opening, the recommendation wording and the «quando» line.",
+  "strict": false
+ }
+}

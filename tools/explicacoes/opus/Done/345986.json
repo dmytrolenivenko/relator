@@ -1,0 +1,28 @@
+{
+ "id": "345986",
+ "tituloSimples": "Alargar a proteção no desemprego e mudar os descontos no serviço doméstico",
+ "cardText": "Todos os trabalhadores do serviço doméstico passariam a ter direito a proteção no desemprego, qualquer que fosse o seu horário. Os descontos passariam a ser calculados com base no salário mínimo nacional.",
+ "hoje": "Os trabalhadores do serviço doméstico com horários parciais ou diários não têm proteção no desemprego. Os seus descontos são calculados com base no valor de referência dos apoios sociais, e não no salário mínimo.",
+ "oQueMudaria": [
+  "Todos os trabalhadores do serviço doméstico passariam a ter direito a proteção no desemprego e na adoção, qualquer que fosse o tipo de horário.",
+  "Os descontos passariam a ser calculados com base no salário mínimo, para quem trabalha à hora, ao dia ou ao mês.",
+  "A taxa total de descontos seria de 33,3%: 22,3% pagos pelo empregador e 11% pagos pelo trabalhador.",
+  "No prazo de um ano, as regras de proteção social do serviço doméstico teriam de ser revistas, para passarem a integrar o regime geral dos trabalhadores por conta de outrem."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores do serviço doméstico e os seus empregadores.",
+ "porque": "Quem propõe diz que o setor tem uma falta histórica de proteção social e está excluído do subsídio de desemprego. Diz que a situação é agravada por descontos calculados sobre valores inferiores ao salário mínimo.",
+ "quando": "A lei começaria a valer 30 dias após a sua publicação. O Governo teria 90 dias para a regulamentar. A integração no regime geral teria o prazo de um ano.",
+ "naPratica": "Uma trabalhadora doméstica a tempo parcial perde o trabalho.\nHoje: desconta com base no valor de referência dos apoios sociais e não tem proteção no desemprego.\nCom esta lei: descontaria com base no salário mínimo e teria direito a proteção no desemprego.\nDiferença: passa a estar protegida se perder o trabalho, e a base dos seus descontos muda.",
+ "sha256": "91efb57739bd99630c85551b45dfc9e8b3892510b3fff6f99d35927a15bcdaec",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Content is clear, but it used the present tense for a proposal, a value verb in the title and some technical wording; reworded in plain Portuguese with all rates and deadlines kept.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "345980",
+ "tituloSimples": "Reduzir os descontos de militares e polícias para a assistência na doença",
+ "cardText": "Os militares e os profissionais da Guarda Nacional Republicana e da Polícia de Segurança Pública passariam a descontar para os seus subsistemas de saúde sobre 12 meses por ano, sem contar os subsídios de férias e de Natal.",
+ "hoje": "Os profissionais das Forças Armadas, da Guarda Nacional Republicana e da Polícia de Segurança Pública descontam para os seus subsistemas de saúde. São a ADM (assistência na doença dos militares) e o SAD (assistência na doença da GNR e da PSP). O desconto é feito sobre 14 meses de rendimento por ano.",
+ "oQueMudaria": [
+  "Os descontos dos militares para a assistência na doença passariam a ser feitos apenas sobre 12 meses da remuneração mensal.",
+  "A mesma regra valeria para os descontos dos profissionais da Guarda Nacional Republicana e da Polícia de Segurança Pública.",
+  "Os subsídios de férias e de Natal ficariam expressamente fora do cálculo destes descontos."
+ ],
+ "quemSeriaAfetado": "Os militares das Forças Armadas e os profissionais da Guarda Nacional Republicana e da Polícia de Segurança Pública inscritos nestes subsistemas de saúde.",
+ "porque": "Quem propõe diz que estes profissionais descontam durante 14 meses, mas só usufruem da assistência durante 12 meses. Defende que a mudança corrige uma injustiça histórica e valoriza estes profissionais.",
+ "quando": "A lei começaria a valer com o Orçamento do Estado seguinte à sua aprovação.",
+ "naPratica": "Um militar com um vencimento base de 1 000 € por mês.\nHoje: o desconto é calculado sobre 14 meses, ou seja, 14 000 € por ano.\nCom esta lei: seria calculado sobre 12 meses, ou seja, 12 000 € por ano.\nDiferença: deixaria de descontar sobre os subsídios de férias e de Natal.",
+ "sha256": "f44a57fe0330ee0d3e6bd7553ab0fd459f17af6033ea62fca6aff18f1c6c5892",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Removed the start date repeated as a change, merged duplicate points, explained ADM and SAD, and made the example clearer.",
+  "strict": false
+ }
+}

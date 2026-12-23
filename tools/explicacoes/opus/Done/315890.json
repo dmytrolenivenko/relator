@@ -1,0 +1,28 @@
+{
+ "id": "315890",
+ "tituloSimples": "Recomendar regras para comprovar moradas de estrangeiros e informar municípios sobre novas lojas",
+ "cardText": "Os estrangeiros que pedem autorização de residência teriam de provar a morada com a propriedade do imóvel ou uma declaração do senhorio. As câmaras receberiam mais informação sobre novas lojas, recomenda-se ao Governo.",
+ "hoje": "Um estabelecimento comercial pode abrir pelo regime de «licenciamento zero», sem que a câmara municipal seja notificada. Na autorização de residência, a morada pode ser comprovada por atestado da junta de freguesia. Este baseia-se no conhecimento direto dos autarcas ou no testemunho de dois eleitores.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a adotar regras administrativas sobre a prova da morada indicada para obter autorização de residência.",
+  "A morada seria provada com a propriedade do imóvel ou com uma declaração do senhorio a confirmar a residência.",
+  "A Inspeção-Geral de Finanças (órgão que controla as contas e a legalidade pública) reforçaria a fiscalização das autarquias nos processos de autorização de residência de estrangeiros.",
+  "As câmaras municipais receberiam mais informação sobre a abertura de novos estabelecimentos comerciais na sua área."
+ ],
+ "quemSeriaAfetado": "Quem pede autorização de residência, os proprietários ou senhorios de imóveis, as juntas de freguesia, as câmaras municipais e a Inspeção-Geral de Finanças.",
+ "porque": "Quem propõe diz que há moradas falsas em massa e lojas de fachada ligadas à imigração ilegal e a outros crimes. Aponta como causas a falta de controlo prévio das autarquias e atestados de residência emitidos sem verificação.",
+ "quando": "A proposta não indica uma data de início, pois trata-se de uma recomendação ao Governo.",
+ "naPratica": "Uma pessoa estrangeira quer provar a sua morada para obter uma autorização de residência.\nHoje: pode apresentar um atestado da junta de freguesia baseado no testemunho de dois eleitores.\nSe o Governo seguir a recomendação: teria de provar que é dona do imóvel ou apresentar uma declaração do senhorio.\nDiferença: a prova da morada passaria a depender de documentos sobre o imóvel. A recomendação não obriga o Governo.",
+ "sha256": "cfb3ea7c59055be1f76393fd53748382e358aff7fa9cfc438daf8c0c6648e397",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Corrected «teria de garantir», which was too strong for a recommendation, opened the card with the effect, and simplified the title and long sentences.",
+  "strict": false
+ }
+}

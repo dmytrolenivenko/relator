@@ -1,0 +1,27 @@
+{
+ "id": "315903",
+ "tituloSimples": "Recomendar ao Governo a redução progressiva e a eliminação das propinas no Ensino Superior público",
+ "cardText": "Os estudantes do 1.º ciclo do Ensino Superior público pagariam propinas cada vez mais baixas, até à sua eliminação total. É uma recomendação ao Governo.",
+ "hoje": "O valor máximo das propinas no Ensino Superior público está fixado em 697 euros desde o ano letivo de 2020/2021. Antes disso, houve reduções desde 2019.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a promover um Ensino Superior público tendencialmente gratuito, ou seja, a caminhar para a gratuitidade.",
+  "Para isso, o valor das propinas do 1.º ciclo de estudos baixaria de forma gradual.",
+  "O objetivo final seria a eliminação total das propinas."
+ ],
+ "quemSeriaAfetado": "Os estudantes do 1.º ciclo de estudos do Ensino Superior público. A recomendação é dirigida ao Governo.",
+ "porque": "Quem propõe diz que reduzir e congelar as propinas permitiu a mais pessoas chegar ao Ensino Superior. Diz que inverter esse caminho abriria a porta à elitização e dificultaria a permanência dos estudantes, que já têm despesas com habitação e alimentação.",
+ "quando": "A proposta não indica datas nem prazos para começar ou concluir a redução.",
+ "naPratica": "Um estudante está inscrito no 1.º ciclo de uma universidade ou politécnico público.\nHoje: paga propinas até ao máximo de 697 euros.\nSe o Governo seguir a recomendação: o valor das propinas baixaria gradualmente, até à eliminação total.\nDiferença: pagaria cada vez menos. A recomendação não obriga o Governo a alterar o valor atual.",
+ "sha256": "ecfd8cf12ae471db3f00affb72c2140ea3f201be70284d3e674f6d712cb5804e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The example treated the 697-euro maximum as what every student pays; also shortened the text and opened the card with the students.",
+  "strict": false
+ }
+}

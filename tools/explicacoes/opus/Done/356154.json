@@ -1,0 +1,27 @@
+{
+ "id": "356154",
+ "tituloSimples": "Recomendar ao Governo mais formação em cuidados paliativos para profissionais de saúde",
+ "cardText": "Os profissionais de saúde passariam a ter conteúdos de cuidados paliativos na sua formação, para que os doentes sejam encaminhados a tempo para estes cuidados. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, cerca de 70% das pessoas que precisam de cuidados paliativos não têm acesso a eles em tempo útil. No caso das crianças, são 90%. A formação inicial nesta área é frequentemente reduzida e desigual.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que assegurasse conteúdos de cuidados paliativos, de forma sistemática, na formação inicial, especializada e contínua dos profissionais de saúde.",
+  "Recomendaria a definição de objetivos mínimos de competências nesta área, em articulação com as ordens profissionais e as instituições de ensino superior.",
+  "Recomendaria que se promovesse a referenciação atempada, ou seja, o encaminhamento a tempo das pessoas que precisam destes cuidados."
+ ],
+ "quemSeriaAfetado": "Os profissionais de saúde, os doentes que precisam de cuidados paliativos e as suas famílias.",
+ "porque": "Quem propõe diz que a formação insuficiente causa sofrimento evitável, internamentos prolongados e atrasos no encaminhamento dos doentes.",
+ "quando": "A proposta não indica uma data de início.",
+ "naPratica": "Um profissional de saúde acompanha num hospital um doente que precisa de cuidados paliativos.\nHoje: pode ter tido pouca formação inicial nesta área.\nSe o Governo seguir a recomendação: a formação dos profissionais de saúde incluiria conteúdos de cuidados paliativos.\nDiferença: estaria mais preparado para encaminhar o doente a tempo. A recomendação não obriga o Governo.",
+ "sha256": "5e8fccdf82d1ce20c5e396c2c254b9c5dab40bae924b725a6882e4c9f135dc3c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The example said the content would be included «obrigatoriamente», stronger than the recommendation; also explained «referenciação» and simplified the wording.",
+  "strict": false
+ }
+}

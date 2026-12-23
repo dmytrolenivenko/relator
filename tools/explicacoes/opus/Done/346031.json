@@ -1,0 +1,28 @@
+{
+ "id": "346031",
+ "tituloSimples": "Recomendar ao Governo que condene o golpe de Estado na Guiné-Bissau e apoie o regresso à democracia",
+ "cardText": "Portugal condenaria o golpe de Estado na Guiné-Bissau, exigiria a libertação dos opositores detidos e faria esforços diplomáticos pelo regresso à democracia, recomenda a Assembleia ao Governo.",
+ "hoje": "As eleições de 23 de novembro de 2025 na Guiné-Bissau foram interrompidas. Após o golpe de Estado de 26 de novembro, um autodenominado Alto Comando tomou o poder. Há detenções de opositores e restrições à liberdade de imprensa.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que condenasse formalmente o golpe de Estado. Repudiaria também a detenção de opositores políticos, magistrados e elementos das comissões eleitorais.",
+  "Recomendaria que exigisse a libertação imediata dos opositores detidos.",
+  "Recomendaria esforços diplomáticos e de cooperação com a Comunidade dos Países de Língua Portuguesa para restaurar a ordem constitucional.",
+  "Recomendaria que apelasse ao fim das restrições à liberdade de imprensa e ao direito de manifestação."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem seria recomendado agir por via diplomática. A recomendação refere-se à situação dos detidos e da população na Guiné-Bissau.",
+ "porque": "Quem propõe diz que Portugal tem o dever de acompanhar a situação e promover o regresso do Estado de direito. Invoca o papel de parceiro histórico e de membro da Comunidade dos Países de Língua Portuguesa.",
+ "quando": "A proposta não indica datas para o Governo cumprir a recomendação.",
+ "naPratica": "Um opositor político está detido na Guiné-Bissau depois do golpe de Estado.\nHoje: continua detido, e há restrições à liberdade de imprensa no país.\nSe o Governo seguir a recomendação: Portugal exigiria a sua libertação imediata.\nDiferença: haveria uma posição formal de Portugal, sem garantia de libertação. A recomendação não obriga o Governo.",
+ "sha256": "3b2fb422ee3e438eadc335468ded79be9d56c4b3bebc6aac9d90c2b390a89859",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The change items did not say they were recommendations and the example had no case or today line; reordered and reworded with the same facts.",
+  "strict": false
+ }
+}

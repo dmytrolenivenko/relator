@@ -1,0 +1,29 @@
+{
+ "id": "335938",
+ "tituloSimples": "Recomendar ao Governo que condene ameaças de anexação da Gronelândia e apoie a autodeterminação",
+ "cardText": "Portugal condenaria as ameaças de anexação da Gronelândia pelos Estados Unidos, reconheceria a autodeterminação do seu povo e defenderia na União Europeia uma posição firme sobre a integridade territorial, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, a administração dos Estados Unidos ameaçou anexar a Gronelândia, ignorando o Estatuto de Autonomia de 2009. Os governos da Gronelândia e da Dinamarca reagiram com urgência.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que condenasse com veemência as declarações do Presidente e da administração dos Estados Unidos sobre a anexação. Seriam qualificadas como ameaças à soberania nacional e ao direito internacional.",
+  "Pediria que reconhecesse o direito do povo da Gronelândia a decidir o seu futuro e a usufruir dos seus recursos naturais. Rejeitaria também tratar territórios e populações como mercadoria.",
+  "Pediria ao Governo que defendesse firmeza diplomática e a integridade territorial do Reino da Dinamarca. Fá-lo-ia junto do Conselho Europeu e do Alto Representante da União para os Negócios Estrangeiros.",
+  "Recomendaria o reforço do Conselho do Ártico como principal fórum entre países para gerir a região. Portugal opor-se-ia à militarização e à exploração predatória.",
+  "Pediria que Portugal expressasse formalmente solidariedade aos governos da Gronelândia e da Dinamarca perante as pressões dos Estados Unidos."
+ ],
+ "quemSeriaAfetado": "O Governo português, na sua ação diplomática. De forma indireta, os governos e as populações da Gronelândia e do Reino da Dinamarca.",
+ "porque": "Quem propõe diz que a pressão económica e militar dos Estados Unidos viola a Carta das Nações Unidas, o Estatuto de Autonomia de 2009 e o direito internacional. Considera-a uma ameaça à paz mundial e à soberania.",
+ "quando": "A proposta não indica uma data para cumprir a recomendação. Surge após declarações de 5 de janeiro de 2026.",
+ "naPratica": "Portugal participa numa discussão europeia sobre a Gronelândia.\nHoje: o Governo define a sua posição sem uma recomendação específica da Assembleia.\nSe o Governo seguir a recomendação: condenaria as ameaças de anexação e expressaria solidariedade à Dinamarca e à Gronelândia.\nDiferença: Portugal teria uma posição oficial contra a anexação. A recomendação não obriga o Governo.",
+ "sha256": "2b7fdc404bbc842f08fdea4b827e7d6bb21547bb03f1613a5f28b789711daa89",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Named a person, used loaded and heavy wording, and had sentences far over the length limit.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "346013",
+ "tituloSimples": "Recomendar a atualização dos apoios do Estado a escolas particulares e profissionais privadas",
+ "cardText": "As escolas particulares com contratos de cooperação, associação ou patrocínio e as escolas profissionais privadas teriam os apoios financeiros do Estado atualizados, recomenda a Assembleia ao Governo.",
+ "hoje": "O Estado apoia escolas particulares através de contratos de cooperação, de associação e de patrocínio, e apoia também cursos profissionais. Segundo quem propõe, estes valores estão congelados ou são insuficientes face à inflação e aos custos reais.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que definisse critérios objetivos para atualizar o apoio mensal por aluno nos contratos de cooperação, ligados ao ensino especial.",
+  "Recomendaria que atualizasse os valores por turma nos contratos de associação em vigor.",
+  "Recomendaria que atualizasse o apoio por aluno e por ano nos contratos de patrocínio com o ensino particular e cooperativo.",
+  "Recomendaria que atualizasse as tabelas dos valores anuais do subsídio por turma e curso nas escolas profissionais privadas."
+ ],
+ "quemSeriaAfetado": "As escolas particulares e cooperativas, as escolas profissionais privadas e os alunos abrangidos por estes apoios.",
+ "porque": "Quem propõe diz que a inflação e a longa falta de atualizações afastaram o financiamento público dos custos reais das escolas. Defende também maior previsibilidade.",
+ "quando": "Não há prazos concretos para o Governo aplicar as recomendações.",
+ "naPratica": "Uma escola profissional privada tem turmas cujo financiamento está congelado há vários anos.\nHoje: recebe o valor por turma e curso fixado em tabelas antigas.\nSe o Governo seguir a recomendação: receberia segundo tabelas atualizadas. A proposta não indica os novos valores.\nDiferença: o apoio deixa de seguir as tabelas antigas. A recomendação não obriga o Governo.",
+ "sha256": "291c8d38daed5ef39806492cb93aa37bf3a4693aaaf45f36ea4da144c6abec0d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Repetitive openings and «seria instado» replaced, the card now opens with the schools, the contract types are easier to tell apart, and the view on insufficient funding is attributed.",
+  "strict": false
+ }
+}

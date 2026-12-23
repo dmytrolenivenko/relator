@@ -1,0 +1,27 @@
+{
+ "id": "335950",
+ "tituloSimples": "Recomendar ao Governo mais financiamento para a RTP na Madeira e nos Açores",
+ "cardText": "Os centros regionais da RTP na Madeira e nos Açores teriam mais financiamento, integrado numa estratégia para vários anos, para produzir mais conteúdos regionais. É uma recomendação ao Governo.",
+ "hoje": "Os centros regionais da RTP na Madeira e nos Açores dependem muito do dinheiro do Estado central. Segundo quem propõe, têm dificuldades financeiras persistentes e a proposta de Orçamento do Estado para 2025 não previa medidas específicas de reforço.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reforçasse o financiamento dos centros regionais da RTP na Madeira e nos Açores, para cumprirem a sua missão de serviço público.",
+  "Esse reforço deveria traduzir-se em mais produção de conteúdos regionais, melhores meios técnicos e humanos e uma cobertura adequada da realidade local.",
+  "O financiamento passaria a fazer parte de uma estratégia estável, para vários anos, de valorização do serviço público de média nas Regiões Autónomas."
+ ],
+ "quemSeriaAfetado": "Os centros regionais da RTP na Madeira e nos Açores e as populações destas Regiões Autónomas.",
+ "porque": "Quem propõe diz que a falta de recursos limita a qualidade e a diversidade da programação. Diz também que a fragilidade financeira da RTP regional enfraquece a coesão nacional e territorial.",
+ "quando": "A proposta não indica datas para aplicar estas recomendações.",
+ "naPratica": "Uma pessoa que vive nos Açores acompanha a programação regional da RTP.\nHoje: o centro regional depende muito do dinheiro do Estado central e, segundo quem propõe, tem falta de recursos.\nSe o Governo seguir a recomendação: o centro teria mais financiamento, planeado para vários anos, para produzir conteúdos regionais.\nDiferença: mais meios para a programação local, mas a recomendação não obriga o Governo.",
+ "sha256": "348a42a3a43631ea85732602e7ba096ecdf9f6574e568e8d17b9a49cb92cd5ff",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Repetitive and formal; results were stated as guaranteed, the card did not open with the effect, and the example had no concrete case.",
+  "strict": false
+ }
+}

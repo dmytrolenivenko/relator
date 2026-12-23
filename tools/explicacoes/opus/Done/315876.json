@@ -1,0 +1,25 @@
+{
+ "id": "315876",
+ "tituloSimples": "Suspender o prazo da comissão parlamentar de inquérito ao instituto de emergência médica no fim do ano",
+ "cardText": "O prazo de funcionamento da comissão parlamentar de inquérito ao instituto de emergência médica ficaria suspenso entre 19 de dezembro de 2025 e 6 de janeiro de 2026.",
+ "hoje": "O prazo de funcionamento de uma comissão parlamentar de inquérito corre de forma contínua.",
+ "oQueMudaria": [
+  "A contagem do prazo da comissão parlamentar de inquérito ao instituto de emergência médica ficaria suspensa entre 19 de dezembro de 2025 e 6 de janeiro de 2026."
+ ],
+ "quemSeriaAfetado": "Os deputados que integram a comissão parlamentar de inquérito.",
+ "porque": "Quem propõe diz que foi a própria comissão a pedir a suspensão, segundo as regras dos inquéritos parlamentares e do funcionamento do Parlamento.",
+ "quando": "A suspensão abrangeria o período entre 19 de dezembro de 2025 e 6 de janeiro de 2026.",
+ "naPratica": "Uma comissão de inquérito está a investigar o instituto de emergência médica.\nHoje: o prazo continuaria a contar durante o fim do ano.\nCom esta resolução: a contagem pararia entre 19 de dezembro de 2025 e 6 de janeiro de 2026.\nDiferença: esses dias não contariam para o prazo da comissão.",
+ "sha256": "f4dfea5a433389b917ab81a4574cd00a8464871b5ded3fcf4fbec2e1aad0d068",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Title did not say which inquiry committee; removed legal jargon, used the conditional and made the example plainer.",
+  "strict": false
+ }
+}

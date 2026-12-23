@@ -1,0 +1,28 @@
+{
+ "id": "315909",
+ "tituloSimples": "Recomendar medidas para prevenir o desaparecimento de pessoas com demência",
+ "cardText": "As pessoas com demência teriam pulseiras de localização e vigilância obrigatória nos hospitais, e haveria um alerta rápido para desaparecimentos e fiscalização a lares e unidades de saúde, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, entre 200 000 e 205 000 pessoas vivem com demência em Portugal. A doença de Alzheimer causa 50% a 70% dos casos. Há cerca de 19,9 casos por mil habitantes, acima da média da OCDE (grupo de países desenvolvidos). Faltam dados organizados e respostas integradas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria que hospitais e unidades de saúde fossem obrigados a identificar, sinalizar e acompanhar sempre as pessoas com demência ou suspeita clínica. Isso incluiria pulseiras com localização, colocadas na triagem.",
+  "Estas pessoas não poderiam permanecer ou circular sem vigilância adequada nas unidades de saúde. As administrações seriam responsabilizadas em caso de falha.",
+  "Seria criado um sistema nacional de alerta e resposta rápida para casos de desorientação ou desaparecimento. Juntaria saúde, forças de segurança e proteção civil logo nas primeiras horas.",
+  "Haveria fiscalização às instituições de saúde e aos lares que falhem nos deveres de acompanhamento e proteção. A responsabilização deveria ser efetiva e dissuasora."
+ ],
+ "quemSeriaAfetado": "As pessoas com demência ou suspeita clínica, as suas famílias e os cuidadores informais. Também as administrações de unidades de saúde e de lares.",
+ "porque": "Quem propõe diz que a demência é uma crise de saúde pública, agravada pelo envelhecimento, pelo estigma e pela falta de informação. Defende que estes desaparecimentos não são inevitáveis e que são precisas regras para proteger direitos fundamentais.",
+ "quando": "A proposta não fixa datas nem prazos.",
+ "naPratica": "Uma pessoa com demência chega a um hospital e fica desorientada.\nHoje: segundo quem propõe, faltam respostas integradas para estes casos.\nSe o Governo seguir a recomendação: receberia uma pulseira com localização na triagem e teria acompanhamento permanente.\nDiferença: a vigilância passaria a ser obrigatória e a administração responderia por falhas. A recomendação, por si, não obriga o Governo.",
+ "sha256": "b9323b39bd6026bdd718b1524c61eab9de7a2b6c8256acdcdf968b9f147b100b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Replaced legal wording with plain words, attributed the figures, and made clear that the duties depend on the Government following the recommendation.",
+  "strict": false
+ }
+}

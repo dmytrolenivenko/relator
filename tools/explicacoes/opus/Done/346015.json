@@ -1,0 +1,29 @@
+{
+ "id": "346015",
+ "tituloSimples": "Incluir as metas do clima nas regras do Orçamento do Estado",
+ "cardText": "O Orçamento do Estado e a Conta Geral do Estado passariam a mostrar os gastos com políticas do clima e o seu efeito nas emissões. O Conselho para a Ação Climática daria parecer sobre a proposta de Orçamento.",
+ "hoje": "A Lei de Enquadramento Orçamental, que define as regras do Orçamento do Estado, não obriga formalmente a incluir previsões detalhadas de emissões, custos e impactos climáticos nos documentos do orçamento.",
+ "oQueMudaria": [
+  "As projeções e os documentos de programação do orçamento teriam de incluir cenários climáticos e previsões de emissões de gases com efeito de estufa. Teriam também de indicar o parecer do Conselho para a Ação Climática.",
+  "Os princípios da sustentabilidade e da equidade entre gerações passariam a ter em conta o impacto das alterações climáticas nas contas públicas e nos compromissos do Estado.",
+  "O relatório da proposta de Orçamento mostraria a despesa anual total em políticas climáticas. Estimaria também o contributo das medidas para as metas da Lei de Bases do Clima.",
+  "A Assembleia da República passaria a pedir ao Conselho para a Ação Climática um parecer sobre a proposta de Orçamento do Estado.",
+  "A Conta Geral do Estado, que mostra o que foi executado, identificaria as medidas climáticas realizadas, a sua execução total e a estimativa de redução de emissões."
+ ],
+ "quemSeriaAfetado": "O Governo, a Assembleia da República, o Conselho para a Ação Climática, o Tribunal de Contas e o Conselho das Finanças Públicas.",
+ "porque": "Quem propõe diz que é preciso acertar as regras do orçamento com a Lei de Bases do Clima. O objetivo indicado é dar transparência às medidas ambientais e permitir segui-las nas contas públicas.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "O Governo prepara a proposta de Orçamento do Estado para o ano seguinte.\nHoje: não é obrigado a incluir previsões detalhadas de emissões nem o custo das políticas climáticas.\nCom esta lei: teria de incluir essas previsões e a despesa total em políticas climáticas. A Assembleia pediria um parecer ao Conselho para a Ação Climática.\nDiferença: quem consultar o Orçamento passa a encontrar nele a informação sobre o clima.",
+ "sha256": "f44ea01163d3dfd9c1803b0a0ae2ce2c254ee56856a07d54be73aeccc6c9ae0d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Dense budget jargon put in plain words, long items split, and the start date moved from the present tense to the conditional.",
+  "strict": false
+ }
+}

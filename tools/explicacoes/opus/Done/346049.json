@@ -1,0 +1,27 @@
+{
+ "id": "346049",
+ "tituloSimples": "Recomendar que o instituto das florestas dependa exclusivamente do Ministério do Ambiente e Energia",
+ "cardText": "O Instituto da Conservação da Natureza e das Florestas deixaria de depender de dois ministérios e passaria a responder exclusivamente ao Ministério do Ambiente e Energia, recomenda a Assembleia ao Governo.",
+ "hoje": "O Instituto da Conservação da Natureza e das Florestas (ICNF) está sob a tutela (a supervisão do Governo) de dois ministérios: o do Ambiente e Energia e o da Agricultura e Mar.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo acabar com a dupla tutela do ICNF, que passaria a depender exclusivamente do Ministério do Ambiente e Energia.",
+  "Recomendaria rever também a tutela das florestas, tratando-as como património natural e parte da conservação da natureza.",
+  "A política florestal passaria a integrar uma estratégia ambiental de proteção dos ecossistemas e da biodiversidade."
+ ],
+ "quemSeriaAfetado": "O ICNF, o Ministério do Ambiente e Energia e o Ministério da Agricultura e Mar.",
+ "porque": "Quem propõe diz que a dupla tutela expõe os técnicos a orientações contraditórias e enfraquece a independência do ICNF. Considera ainda que submete a floresta a uma visão centrada na produção, que colide com os deveres de proteção ambiental.",
+ "quando": "A proposta não indica uma data para a mudança de tutela.",
+ "naPratica": "Uma associação ambientalista quer discutir a gestão de uma área florestal.\nHoje: o ICNF responde perante dois ministérios com missões diferentes, o do Ambiente e o da Agricultura.\nSe o Governo seguir a recomendação: o ICNF responderia exclusivamente ao Ministério do Ambiente e Energia.\nDiferença: a tutela ficaria concentrada num único ministério. A recomendação não obriga o Governo.",
+ "sha256": "7bea1554c4a2e45d197e1477f100d62e1c298f9e42cb5409b0ae23cdd42d8ddf",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "«Tutela» and the abbreviation were unexplained, and the changes read as decided rather than recommended; clarified in plain words.",
+  "strict": false
+ }
+}

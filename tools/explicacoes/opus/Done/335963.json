@@ -1,0 +1,25 @@
+{
+ "id": "335963",
+ "tituloSimples": "Recomendar ao Governo que reduza para 30 dias o prazo médio de pagamento a fornecedores",
+ "cardText": "As empresas que fornecem o Estado passariam a receber o pagamento das faturas num prazo médio de 30 dias, se o Governo seguir esta recomendação para agir rapidamente.",
+ "hoje": "Quem propõe considera que o Estado demora demasiado a pagar aos fornecedores. Diz que isso causa falta de dinheiro disponível nas empresas e as obriga a recorrer a crédito bancário.",
+ "oQueMudaria": [
+  "Recomenda ao Governo que tome rapidamente medidas para reduzir para 30 dias o prazo médio de pagamento das faturas aos fornecedores do Estado."
+ ],
+ "quemSeriaAfetado": "As empresas fornecedoras do Estado, com particular impacto nas pequenas e médias empresas, e os serviços e entidades da Administração Pública.",
+ "porque": "Quem propõe diz que a demora nos pagamentos é um encargo significativo para as empresas e afeta a sua saúde financeira. Diz ainda que pagar a tempo promove a disciplina orçamental, sem custos para os contribuintes.",
+ "quando": "A proposta não fixa uma data. Pede apenas que o Governo aja rapidamente.",
+ "naPratica": "Uma pequena empresa presta um serviço ao Estado e espera pelo pagamento da fatura.\nHoje: o pagamento pode demorar e, segundo quem propõe, levar a empresa a pedir crédito ao banco.\nSe o Governo seguir a recomendação: o prazo médio de pagamento passaria a ser de 30 dias.\nDiferença: a empresa poderia receber mais cedo. Os 30 dias são uma média, não um prazo garantido para cada fatura. A recomendação não obriga o Governo.",
+ "sha256": "eabad5f31e5df5782161b521cd92fa16085330919c51db9d4c8013a6af8f1e42",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The card and example stated the proposers' expected benefits as certain; reworded with attribution, and made clear that 30 days is an average.",
+  "strict": false
+ }
+}

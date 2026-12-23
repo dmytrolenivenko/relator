@@ -1,0 +1,26 @@
+{
+ "id": "346014",
+ "tituloSimples": "Recomendar um calendário para o Estado pagar a fornecedores em 30 dias, em média",
+ "cardText": "As empresas que fornecem o Estado passariam a conhecer um calendário para receberem num prazo médio de 30 dias. Haveria também um plano faseado para a conta-corrente das empresas com o Estado, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, o Estado acumula atrasos no pagamento a fornecedores e não cumpre o prazo médio de 30 dias. A conta-corrente das empresas com o Estado está limitada à Autoridade Tributária e Aduaneira. O alargamento prometido a toda a administração central não aconteceu.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um calendário detalhado, com metas intermédias, para o Estado pagar as faturas a fornecedores num prazo médio de 30 dias. O cumprimento seria acompanhado publicamente.",
+  "Recomendaria também um plano público e faseado para criar a conta-corrente das empresas com o Estado. O plano indicaria as entidades abrangidas, as mudanças na lei e a ligação entre sistemas informáticos."
+ ],
+ "quemSeriaAfetado": "As empresas fornecedoras do Estado, as micro, pequenas e médias empresas e os organismos da Administração Pública.",
+ "porque": "Quem propõe diz que os atrasos do Estado prejudicam a tesouraria das empresas, em particular das micro, pequenas e médias. Diz também que os compromissos do Governo têm sido sucessivamente adiados.",
+ "quando": "Não há prazo para o Governo apresentar o calendário ou o plano.",
+ "naPratica": "Uma pequena empresa presta serviços ao Estado e espera pelo pagamento há mais de 30 dias.\nHoje: não tem um calendário com metas que mostre quando o Estado passará a cumprir o prazo médio.\nSe o Governo seguir a recomendação: poderia consultar esse calendário e acompanhar o seu cumprimento.\nDiferença: passa a haver metas públicas. A recomendação não obriga o Governo.",
+ "sha256": "c7dc9146bcc2a150594228b027976ac5c7e62b12db223baf4eef9c87145f1fbb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The example lacked the today/after/difference shape, the title and card dropped that 30 days is an average, and the items did not read as recommendations.",
+  "strict": false
+ }
+}

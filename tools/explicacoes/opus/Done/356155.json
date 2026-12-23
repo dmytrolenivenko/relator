@@ -1,0 +1,29 @@
+{
+ "id": "356155",
+ "tituloSimples": "Recomendar ao Governo medidas para aumentar a dádiva de sangue",
+ "cardText": "Quem quer dar sangue poderia contar com horários alargados, recolhas em mais locais e campanhas regulares. A recomendação ao Governo inclui metas para os jovens e mais recursos para o Instituto Português do Sangue e da Transplantação.",
+ "hoje": "Segundo o texto, Portugal teve 200 965 dadores de sangue em 2024, menos 9 939 do que em 2017. As dádivas caíram de 324 053 em 2017 para 299 914 em 2024. A população dadora está a envelhecer e não se pode doar a partir dos 65 anos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma campanha nacional regular sobre quem pode dar sangue, como se faz e os benefícios para todos.",
+  "Recomendaria metas para aumentar os dadores regulares, com foco nos jovens.",
+  "Recomendaria canais de comunicação mais modernos, com linguagem clara e em línguas estrangeiras com expressão em Portugal.",
+  "Recomendaria identificar e reforçar as zonas com menos dádivas. Recomendaria também recolhas em horário pós-laboral, ao fim de semana e em locais de trabalho, ensino e serviços públicos.",
+  "Recomendaria mais pessoal e mais dinheiro para o Instituto Português do Sangue e da Transplantação."
+ ],
+ "quemSeriaAfetado": "Os dadores de sangue e quem possa vir a sê-lo, em especial os jovens, os trabalhadores e os estudantes. Também o Instituto Português do Sangue e da Transplantação.",
+ "porque": "Quem propõe diz que há menos dadores e menos dádivas, que os dadores estão a envelhecer e que há dificuldades de acesso. Diz que isso põe em causa as reservas de sangue de que o Serviço Nacional de Saúde precisa.",
+ "quando": "A proposta não indica uma data de início.",
+ "naPratica": "Uma pessoa quer dar sangue, mas trabalha durante o dia.\nHoje: tem dificuldade em conciliar a dádiva com o seu horário.\nSe o Governo seguir a recomendação: poderia dar sangue depois do trabalho, ao fim de semana ou no local de trabalho.\nDiferença: teria mais horários e locais à escolha. A recomendação não obriga o Governo.",
+ "sha256": "e35cef404478295401341c9955b0b56ef38037adf8bf3c43b1647000267ea7e6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Split the long sentences, opened the card with the people affected, used recommendation wording, and gave the example its missing today and difference lines.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356171",
+ "tituloSimples": "Recomendar a criação de um fundo nacional permanente contra catástrofes naturais",
+ "cardText": "Famílias, empresas e agricultores afetados por catástrofes naturais teriam apoios automáticos de um fundo permanente. Receberia pelo menos 0,5% da despesa do Orçamento do Estado e 2% de certos seguros, recomenda-se ao Governo.",
+ "hoje": "Segundo quem propõe, Portugal responde às catástrofes naturais com medidas avulsas e processos lentos e burocráticos. Diz também que falta um instrumento permanente de financiamento e apoio imediato.",
+ "oQueMudaria": [
+  "Recomendaria a criação do Fundo Nacional de Luta Contra as Catástrofes Naturais. Seria permanente, com regras próprias, e abrangeria todo o país, incluindo os Açores e a Madeira.",
+  "O Fundo receberia todos os anos pelo menos 0,5% da despesa efetiva do Orçamento do Estado. Esta verba seria obrigatória e não contingente, ou seja, não dependeria das circunstâncias.",
+  "As seguradoras teriam uma contribuição obrigatória de pelo menos 2% dos prémios brutos (o valor cobrado pelos seguros). Contariam os seguros do ramo não vida ligados a riscos sobre bens.",
+  "O Fundo mobilizaria também fundos europeus de proteção civil e coesão e teria uma reserva financeira para vários anos.",
+  "As famílias, empresas e agricultores afetados teriam apoios automáticos, simplificados e rápidos, ativados após a declaração de calamidade."
+ ],
+ "quemSeriaAfetado": "Famílias com danos na habitação própria e permanente, micro, pequenas e médias empresas e agricultores. Também as seguradoras, que contribuiriam para o Fundo.",
+ "porque": "Quem propõe diz que a frequência de fenómenos extremos revela falhas estruturais do Estado. Defende que a solidariedade não pode depender da atenção mediática ou da pressão do momento.",
+ "quando": "O Governo apresentaria uma proposta de lei no prazo máximo de 90 dias. A verba seria inscrita no próximo Orçamento do Estado.",
+ "naPratica": "Uma família tem a casa onde vive danificada por uma tempestade extrema.\nHoje: segundo quem propõe, espera por apoios demorados, que dependem de anúncios de emergência.\nSe o Governo seguir a recomendação: após a declaração de calamidade, o Fundo ativaria os apoios de forma automática.\nDiferença: o apoio viria de um fundo permanente, com dinheiro próprio. A recomendação não obriga o Governo.",
+ "sha256": "990cc2505f48fbb6a4758cbce0bb1fabe8cfff8dd3d992277cbcbbc0127ccb27",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Attributed the criticism in 'hoje', restored 'pelo menos' in the card, explained the insurance and budget terms and split the overloaded last item.",
+  "strict": false
+ }
+}

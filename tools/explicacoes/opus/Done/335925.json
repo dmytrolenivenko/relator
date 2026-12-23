@@ -1,0 +1,26 @@
+{
+ "id": "335925",
+ "tituloSimples": "Recomendar que o internato médico volte a ser categoria de entrada na carreira",
+ "cardText": "Os médicos em internato, a fase de formação prática, voltariam a estar numa categoria de entrada da carreira médica. A recomendação ao Governo inclui medidas para fixar médicos recém-licenciados no Serviço Nacional de Saúde.",
+ "hoje": "O internato médico (a formação prática dos médicos) não é uma categoria da carreira médica. Segundo o texto, os utentes sem médico de família passaram de 655 mil em outubro de 2019 para mais de 1,5 milhões no final de 2024. Nos concursos para recém-especialistas em medicina geral e familiar, ficam por preencher cerca de 70% das vagas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que o internato médico voltasse a ser a categoria de entrada na carreira médica, em articulação com as organizações representativas do setor.",
+  "Recomendaria também medidas para fixar os médicos recém-licenciados no SNS, evitando que saiam cedo e promovendo a formação específica."
+ ],
+ "quemSeriaAfetado": "Os médicos internos e os médicos recém-licenciados. Também os outros profissionais do SNS.",
+ "porque": "Quem propõe diz que a destruição das carreiras médicas levou profissionais experientes a sair para o setor privado ou para a reforma. Defende que integrar o internato na carreira ajuda a fixar médicos no SNS e valoriza a formação inicial.",
+ "quando": "Não há prazos para concretizar estas medidas.",
+ "naPratica": "Um médico recém-licenciado começa a formação prática num hospital do SNS.\nHoje: faz o internato sem que este conte como categoria da carreira médica.\nSe o Governo seguir a recomendação: o internato voltaria a ser a categoria de entrada na carreira.\nDiferença: passaria a estar na carreira desde a formação, mas a recomendação não obriga o Governo.",
+ "sha256": "fc448a39b6d4a224e52533be41e76431a4a163f3e8de71d9451ebb51ee6b17b3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Second item stated a recommendation as something the Government would do, the internato was not explained, and the example was long and repetitive; reworded with all figures kept.",
+  "strict": false
+ }
+}

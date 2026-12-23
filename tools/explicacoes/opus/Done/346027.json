@@ -1,0 +1,25 @@
+{
+ "id": "346027",
+ "tituloSimples": "Suspender o prazo da comissão parlamentar de inquérito aos incêndios rurais",
+ "cardText": "O prazo de funcionamento da comissão parlamentar de inquérito aos negócios dos incêndios rurais ficaria suspenso entre 23 de janeiro e 2 de março de 2026, a pedido da própria comissão.",
+ "hoje": "A comissão parlamentar de inquérito tem um prazo limite para funcionar e apresentar resultados.",
+ "oQueMudaria": [
+  "A contagem do prazo de funcionamento da comissão parlamentar de inquérito aos negócios dos incêndios rurais ficaria suspensa durante o período indicado."
+ ],
+ "quemSeriaAfetado": "A Comissão Parlamentar de Inquérito aos Negócios dos Incêndios Rurais.",
+ "porque": "Quem propõe diz que a suspensão foi pedida pela própria comissão.",
+ "quando": "A suspensão abrangeria o período entre 23 de janeiro e 2 de março de 2026.",
+ "naPratica": "A comissão de inquérito tem um prazo a correr para acabar o seu trabalho.\nHoje: o prazo continua a contar sem interrupções.\nCom esta decisão: a contagem pararia entre 23 de janeiro e 2 de março de 2026 e seria retomada depois.\nDiferença: os dias da suspensão não contariam para o prazo da comissão.",
+ "sha256": "950b436f4db7741552fff23694b6d2c53446ad31599e0ea9b4d333c5e3de463d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card no longer opens with who decides, the example now uses the actual committee and states the difference; no facts changed.",
+  "strict": false
+ }
+}

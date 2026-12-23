@@ -1,0 +1,27 @@
+{
+ "id": "315848",
+ "tituloSimples": "Recomendar ao Governo regras de trabalho e reforma antecipada para quem trabalha por turnos",
+ "cardText": "Quem trabalha por turnos poderia vir a ter regras próprias de trabalho e de reforma antecipada, sem penalizações, que considerem o risco e a dureza do trabalho, se o Governo seguisse esta recomendação.",
+ "hoje": "Segundo quem propõe, o trabalho por turnos e à noite afeta o descanso e causa problemas de saúde, como perturbações do sono. Estes trabalhadores não têm um regime de reforma específico para o risco e a penosidade (a dureza do trabalho).",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que inicie procedimentos para criar regras próprias de trabalho e de reforma, sem penalizações, para quem trabalha por turnos. Seriam definidas com os sindicatos.",
+  "Estas regras deveriam ter em conta o risco e a penosidade, sem impedir condições mais favoráveis já existentes.",
+  "Estes passos deveriam fazer parte de um processo mais amplo para profissões de risco ou penosidade, com reforma antecipada e maior contribuição das empresas."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores por turnos, quem tem profissões de risco ou penosidade e as empresas, que contribuiriam mais. Caberia ao Governo iniciar o processo.",
+ "porque": "Quem propõe diz que o trabalho noturno e por turnos causa danos graves à saúde e exige medidas urgentes de proteção.",
+ "quando": "A proposta não fixa prazos para aplicar estas medidas.",
+ "naPratica": "Um trabalhador de uma fábrica faz turnos rotativos, incluindo à noite.\nHoje: não tem um regime de reforma específico para o risco e a penosidade.\nSe o Governo seguir a recomendação: poderia vir a ter regras próprias de trabalho e de reforma antecipada, sem penalizações, definidas com os sindicatos.\nDiferença: passaria a haver regras pensadas para o trabalho por turnos. A recomendação não obriga o Governo.",
+ "sha256": "ad3070c591aaf3d4c4769d20028ef0c1e7bc52e2634b5210c03ea08932faab81",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Shortens and simplifies the wording, keeps recommendation strength in every item, moves the union role into the changes, and makes the example's difference line state the actual difference.",
+  "strict": false
+ }
+}

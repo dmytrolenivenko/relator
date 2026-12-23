@@ -1,0 +1,28 @@
+{
+ "id": "315847",
+ "tituloSimples": "Recomendar regras próprias de trabalho e de reforma para as profissões da saúde",
+ "cardText": "Os profissionais da saúde teriam regras próprias de trabalho e de reforma, sem penalização, negociadas e em execução até 30 de setembro de 2026, se o Governo seguisse esta recomendação.",
+ "hoje": "A proposta não refere regras específicas em vigor, de trabalho ou de reforma, que tenham em conta o risco e a penosidade (a dureza do trabalho) das profissões da saúde.",
+ "oQueMudaria": [
+  "Recomenda-se avaliar e identificar as profissões da saúde que envolvem complexidade, risco e penosidade.",
+  "Recomenda-se definir regras de trabalho próprias. Abrangeriam formação, valorização profissional, proteção social, doenças profissionais, saúde e segurança no trabalho, e condições de acesso à reforma.",
+  "Recomenda-se criar um regime de reforma específico, antecipado e sem penalização. Os empregadores contribuiriam mais para a Segurança Social ou para a Caixa Geral de Aposentações.",
+  "Estas medidas deveriam ser negociadas com as organizações que representam os trabalhadores."
+ ],
+ "quemSeriaAfetado": "Os profissionais da saúde, as organizações que os representam e os empregadores, que contribuiriam mais.",
+ "porque": "Quem propõe diz que estas profissões sofrem stress, pressão e desgaste físico e emocional, pelos ritmos de trabalho e pelo desinvestimento no Serviço Nacional de Saúde. Aponta ainda riscos de agressões e de exposição química, biológica e a radiações, e a penosidade dos turnos e da noite.",
+ "quando": "Os procedimentos deveriam estar concluídos e em execução até 30 de setembro de 2026.",
+ "naPratica": "Um profissional de saúde trabalha por turnos e de noite no Serviço Nacional de Saúde.\nHoje: aplicam-se-lhe as regras gerais de trabalho e de reforma.\nSe o Governo seguir a recomendação: teria regras próprias, negociadas com os representantes dos trabalhadores, e acesso antecipado à reforma sem penalização.\nDiferença: o risco e a penosidade passariam a contar para o trabalho e a reforma. A recomendação não obriga o Governo.",
+ "sha256": "a646b5f35d54566f67434f39cabf8c6ac764678230e5b87c45ce3b8dd78b78eb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card now opens with the people affected, the confusing 'hoje' sentence is made clear, items are worded as recommendations, and the long 'porque' sentence is split.",
+  "strict": false
+ }
+}

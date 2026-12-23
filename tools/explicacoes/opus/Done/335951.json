@@ -1,0 +1,29 @@
+{
+ "id": "335951",
+ "tituloSimples": "Recomendar ao Governo mais apoios aos criadores de raças autóctones",
+ "cardText": "Os criadores de raças autóctones (raças de animais próprias do país) teriam mais apoios financeiros, e as cantinas públicas, incluindo as das escolas, serviriam os seus produtos. É uma recomendação ao Governo.",
+ "hoje": "A Direção-Geral de Alimentação e Veterinária apoia a conservação genética das raças autóctones e ações de sensibilização. Muitos dos seus produtos têm nomes protegidos ligados à região de origem: Denominação de Origem Protegida (DOP) ou Indicação Geográfica Protegida (IGP).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reforçasse os apoios financeiros aos criadores de raças autóctones.",
+  "Recomendaria criar condições para que mais produtos destas raças tivessem certificação DOP ou IGP.",
+  "Recomendaria apoiar a promoção, a certificação e a venda destes produtos.",
+  "Recomendaria introduzir o consumo destes produtos nas cantinas do setor público, incluindo as das escolas.",
+  "Recomendaria investir na conservação genética e na investigação científica, com universidades, centros de investigação e associações de criadores."
+ ],
+ "quemSeriaAfetado": "Os criadores de raças autóctones e os produtores. Também as cantinas públicas, as escolas, os consumidores, as universidades e os centros de investigação.",
+ "porque": "Quem propõe diz que estas raças contam para a identidade rural, a coesão do território, o ambiente e a economia local. Diz que a perda de biodiversidade e a desertificação exigem mais compromisso das instituições.",
+ "quando": "A proposta foi apresentada em 8 de janeiro de 2026. Não indica uma data para aplicar as medidas.",
+ "naPratica": "Um criador de uma raça autóctone vende os seus produtos na região.\nHoje: pode ter produtos com nome protegido, DOP ou IGP.\nSe o Governo seguir a recomendação: teria apoios financeiros reforçados e os produtos destas raças entrariam nas cantinas públicas.\nDiferença: mais apoio e mais locais onde os produtos são consumidos, mas a recomendação não obriga o Governo.",
+ "sha256": "f27de3ae05f5e15928bb001b7671de9224a7e45abab43f0e288cb6cf86328e7a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Value words stated as fact in 'hoje', unexplained labels (DOP, IGP), a card that opened with the recommendation, and claims in the example that the other sections do not support.",
+  "strict": false
+ }
+}

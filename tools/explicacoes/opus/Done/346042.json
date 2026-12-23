@@ -1,0 +1,28 @@
+{
+ "id": "346042",
+ "tituloSimples": "Recomendar ao Governo um grupo de trabalho para avaliar o abate de sobreiros e azinheiras",
+ "cardText": "O abate de sobreiros e azinheiras em projetos ferroviários de utilidade pública passaria a ser acompanhado por um grupo de trabalho com organizações de ambiente, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, entre dezembro de 2025 e janeiro de 2026 o Governo autorizou 9464 abates de árvores, a maioria sobreiros. Destinavam-se a projetos públicos e privados, incluindo energias renováveis e a linha ferroviária de Vendas Novas. O texto refere a perda de um hectare de montado a cada duas horas e de 5 mil hectares por ano.",
+ "oQueMudaria": [
+  "O Governo criaria um grupo de trabalho para avaliar como são aplicadas as medidas de proteção e manutenção da área de sobreiro e azinheira.",
+  "O grupo acompanharia o abate de árvores em projetos ferroviários considerados de imprescindível utilidade pública (projetos que o Estado reconhece como indispensáveis).",
+  "O grupo avaliaria também se os projetos de compensação pelas árvores abatidas são adequados.",
+  "As organizações não-governamentais de ambiente teriam representação garantida no grupo."
+ ],
+ "quemSeriaAfetado": "O Governo, as organizações não-governamentais de ambiente e o Instituto da Conservação da Natureza e das Florestas.",
+ "porque": "Quem propõe diz que modernizar a ferrovia e apostar nas energias renováveis não pode destruir valores naturais. Defende que as compensações não podem ser acompanhadas apenas pelo instituto da natureza e florestas. Lembra que a Organização Mundial de Saúde recomenda 12 metros quadrados de espaços verdes por habitante.",
+ "quando": "O texto não indica uma data para a criação do grupo de trabalho.",
+ "naPratica": "Um projeto ferroviário de imprescindível utilidade pública prevê abater sobreiros.\nHoje: o instituto da natureza e florestas acompanha as medidas de compensação.\nSe o Governo seguir a recomendação: um grupo com organizações de ambiente avaliaria também o abate e a compensação.\nDiferença: as organizações de ambiente passariam a participar nessa avaliação. A recomendação não obriga o Governo.",
+ "sha256": "bdc692ee880114d53e9c3b67fae159d40ec135c0e30fdd6bb42f372ce4e0b658",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card and example called the group «independente», which the listed measures do not support; also plainer words and sigla explained.",
+  "strict": false
+ }
+}

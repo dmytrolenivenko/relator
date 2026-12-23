@@ -1,0 +1,30 @@
+{
+ "id": "315889",
+ "tituloSimples": "Recomendar ao Governo que reative os comboios de passageiros na Linha Setil–Vendas Novas",
+ "cardText": "Os comboios de passageiros voltariam com urgência à Linha Setil–Vendas Novas, com ligações diretas, infraestruturas modernizadas e financiamento estável. É uma recomendação ao Governo.",
+ "hoje": "A Linha Setil–Vendas Novas foi inaugurada em 1904 e tem cerca de sessenta e nove quilómetros. O serviço regular de passageiros acabou em 1990, por decisão política. Voltou entre 2009 e 2012, apenas no troço Setil–Coruche. Atualmente, a linha tem quarenta e oito quilómetros de via múltipla e doze estações dedicadas exclusivamente a mercadorias.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a reativar com urgência o serviço de passageiros em toda a linha. Recomenda-se também estudar a reativação do troço Coruche–Vendas Novas.",
+  "Haveria comboios diretos entre Lisboa, Setil e Vendas Novas, com horários ajustados às populações e a quem viaja todos os dias.",
+  "Seria avaliada a viabilidade de comboios diretos entre o Porto, Setil, Vendas Novas, Évora e Beja.",
+  "A Infraestruturas de Portugal, a empresa que gere a linha, teria financiamento estável. Serviria para modernizar, manter e adaptar estações, apeadeiros e condições de segurança.",
+  "Seria criado um Plano Intermunicipal de Mobilidade Ferroviária com os municípios servidos. A linha entraria no Plano Nacional Ferroviário e no Portugal 2030.",
+  "A Infraestruturas de Portugal publicaria no seu portal o calendário, os investimentos e o estado dos trabalhos."
+ ],
+ "quemSeriaAfetado": "As populações dos municípios servidos pela linha e quem viaja todos os dias para o trabalho ou para a escola. Também a empresa Infraestruturas de Portugal.",
+ "porque": "Quem propõe diz que o fim do serviço isolou e despovoou o interior. Diz também que a linha está operacional, já usada por mercadorias, e que reativá-la é essencial para a coesão territorial, a mobilidade e o ambiente.",
+ "quando": "A proposta pede urgência, mas não indica uma data de início. O calendário seria publicado pela Infraestruturas de Portugal.",
+ "naPratica": "Uma pessoa vive em Vendas Novas e desloca-se todos os dias a Lisboa.\nHoje: não tem comboio de passageiros nesta linha e usa outro meio de transporte.\nSe o Governo seguir a recomendação: teria comboios diretos, com horários ajustados a estas viagens.\nA recomendação não obriga o Governo.",
+ "sha256": "c4c5d662eb1d33393dd1e37879caf1df7736ae35f6a9bf612745c98decdf8877",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Clear content, but the wording was heavy, the funding point was only in the card, and the items did not read as recommendations.",
+  "strict": false
+ }
+}

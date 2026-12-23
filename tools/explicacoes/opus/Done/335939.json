@@ -1,0 +1,28 @@
+{
+ "id": "335939",
+ "tituloSimples": "Recomendar ao Governo melhor informação nos consulados sobre as eleições presidenciais",
+ "cardText": "Os portugueses no estrangeiro encontrariam na página inicial dos sites de todos os consulados informação clara, atualizada e uniforme sobre as eleições presidenciais e os locais de voto, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, os sites dos consulados muitas vezes omitem dados sobre as eleições presidenciais ou dão indicações confusas. Isso desmobiliza eleitores, e há quem não saiba que nestas eleições o voto presencial é obrigatório.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que obrigasse os consulados a destacar informação sobre as presidenciais na página inicial dos sites. Incluiria datas, horários, locais de voto, documentos necessários e regras sobre o voto por correspondência.",
+  "O Ministério dos Negócios Estrangeiros daria orientações obrigatórias aos consulados, para que todos comunicassem os mesmos dados em língua portuguesa.",
+  "Seria feita uma campanha nos canais oficiais e nas redes sociais sobre as condições para votar nas presidenciais.",
+  "O Ministério e a Comissão Nacional de Eleições trabalhariam mais em conjunto, para responder depressa a dúvidas e reclamações dos emigrantes."
+ ],
+ "quemSeriaAfetado": "Os portugueses que vivem no estrangeiro. Também os consulados e o Ministério dos Negócios Estrangeiros.",
+ "porque": "Quem propõe diz que as falhas de informação e de organização excluem centenas de milhares de eleitores no estrangeiro. Diz também que a transparência eleitoral é indispensável para a credibilidade da democracia.",
+ "quando": "A recomendação pede medidas imediatas, mas não define prazos.",
+ "naPratica": "Um português que vive no estrangeiro quer votar nas eleições presidenciais.\nHoje: pode não encontrar no site do consulado informação clara sobre o horário ou o local de voto.\nSe o Governo seguir a recomendação: encontraria esses dados na página inicial do site.\nDiferença: a informação para votar estaria reunida e em destaque. A recomendação não obriga o Governo.",
+ "sha256": "0472ec8cb49b6ad1d5ffc3e4823267138a11ba8f8cea2490be61895dee81354a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Sentences were too long, the proposers' claims were stated as fact, and the example promised guaranteed access.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315853",
+ "tituloSimples": "Recomendar ao Governo medidas de apoio à calçada portuguesa e à profissão de calceteiro",
+ "cardText": "Os calceteiros teriam mais qualificação profissional e maior estabilidade no trabalho, e a calçada portuguesa teria mais divulgação e apoio à candidatura à UNESCO, se o Governo seguir esta recomendação.",
+ "hoje": "A calçada portuguesa está presente em 290 dos 308 municípios. Há cerca de 700 calceteiros em 280 municípios e 55 pedreiras com 135 trabalhadores. Esta arte está no Inventário Nacional do Património Cultural Imaterial desde 2021. A candidatura à UNESCO, entregue em março de 2025, está pendente.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que usasse instrumentos de valorização da calçada portuguesa e divulgasse os modos tradicionais de a fazer.",
+  "Recomendaria que valorizasse a profissão de calceteiro, promovendo a qualificação profissional e a estabilidade no trabalho.",
+  "Recomendaria que apoiasse a candidatura da arte da calçada portuguesa a Património Cultural Imaterial da Humanidade da UNESCO."
+ ],
+ "quemSeriaAfetado": "Os calceteiros, os trabalhadores das pedreiras e os outros profissionais ligados à calçada portuguesa.",
+ "porque": "Quem propõe diz que o trabalho é árduo, mal pago, desgastante e pouco reconhecido. Por isso, atrai poucos jovens e está em declínio. Defende que os direitos destes trabalhadores são necessários para dar continuidade a este património.",
+ "quando": "A proposta não indica uma data de início.",
+ "naPratica": "Um jovem começa a trabalhar como calceteiro.\nHoje: segundo quem propõe, entra numa profissão exigente, com baixos salários e em declínio.\nSe o Governo seguir a recomendação: haveria medidas para promover a sua qualificação e a estabilidade no trabalho.\nDiferença: a profissão passaria a contar com medidas de apoio do Estado. A recomendação não obriga o Governo.",
+ "sha256": "aaa7f8ce613f7acc493b90b3aa69ac87c96f4244617f8ae7e38c86c3ad082bc8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Awkward passives and institutional wording replaced with plain Portuguese, reasons shortened, and the example made concrete; all figures kept.",
+  "strict": false
+ }
+}

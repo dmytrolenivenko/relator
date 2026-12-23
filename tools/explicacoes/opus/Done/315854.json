@@ -1,0 +1,28 @@
+{
+ "id": "315854",
+ "tituloSimples": "Recomendar ao Governo medidas de apoio à saúde das mulheres na menopausa",
+ "cardText": "As mulheres na menopausa teriam mais consultas nos centros de saúde e comparticipação em tratamentos receitados por médico. Recomenda-se também ao Governo um programa de informação e um estudo sobre o impacto no trabalho.",
+ "hoje": "Segundo quem propõe, a menopausa tem sido esquecida nas políticas públicas, centradas sobretudo no ciclo reprodutivo. Existem recomendações da Direção-Geral da Saúde para grupos de risco, mas não há uma resposta integrada nos cuidados de saúde primários.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reforçasse e alargasse as consultas de perimenopausa (a fase que antecede a menopausa) e de menopausa nos cuidados de saúde primários.",
+  "Recomendaria um regime especial de comparticipação para hidratantes vaginais e vulvares, com ou sem hormonas. Abrangeria outros tratamentos, com ou sem medicamentos, com evidência científica. Tudo teria de ser receitado por médico.",
+  "Recomendaria um Programa Nacional de Literacia em Menopausa, a cargo da Direção-Geral da Saúde, com metas, prazos e indicadores. Envolveria o Ministério da Educação e a sociedade civil.",
+  "Recomendaria um estudo sobre o impacto da menopausa e da andropausa na saúde e no local de trabalho."
+ ],
+ "quemSeriaAfetado": "As mulheres antes, durante e depois da menopausa, bem como os serviços públicos de saúde e educação.",
+ "porque": "Quem propõe diz que a menopausa é amplamente negligenciada e que os sintomas afetam a qualidade de vida de muitas mulheres. Por isso, considera urgente criar políticas públicas e cuidados específicos.",
+ "quando": "A proposta não indica prazos para aplicar estas recomendações.",
+ "naPratica": "Uma mulher na menopausa tem sintomas que exigem tratamento e acompanhamento médico.\nHoje: o acesso a consultas de proximidade é limitado e os produtos não têm um regime especial de comparticipação.\nSe o Governo seguir a recomendação: teria consultas reforçadas nos cuidados de saúde primários e comparticipação nos tratamentos abrangidos, se receitados por médico.\nDiferença: mais acompanhamento e apoio no custo dos tratamentos. A recomendação não obriga o Governo.",
+ "sha256": "c316ee35053e816817a0a55fa442b8600faafad5bf4e9eef79e6db8f04a46d9d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Items 2 to 4 read as if the Assembly itself would act; they are now clearly recommendations to the Government, in plainer words.",
+  "strict": false
+ }
+}

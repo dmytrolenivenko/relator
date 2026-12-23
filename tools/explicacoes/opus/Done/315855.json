@@ -1,0 +1,26 @@
+{
+ "id": "315855",
+ "tituloSimples": "Recomendar ao Governo maior acesso dos jovens à prevenção de doenças sexualmente transmissíveis",
+ "cardText": "Os jovens teriam maior acesso à prevenção de doenças sexualmente transmissíveis, para diminuir o número de infeções, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, as relações sexuais não protegidas estão entre os cinco fatores de risco que mais reduzem a esperança de vida. Os adolescentes portugueses têm a menor percentagem de uso do preservativo na Europa.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que garantisse aos jovens um maior acesso à prevenção de doenças sexualmente transmissíveis.",
+  "O objetivo seria diminuir estas infeções e doenças."
+ ],
+ "quemSeriaAfetado": "Os jovens e adolescentes, com especial atenção às raparigas, que segundo quem propõe são atingidas de forma desproporcional por estas infeções.",
+ "porque": "Quem propõe diz que o número de novos casos de HIV e de outras doenças sexualmente transmissíveis continua elevado. Diz também que os jovens usam pouco o preservativo e que muitos o trocam pela pílula, por confusão sobre a proteção que ela dá.",
+ "quando": "A proposta não indica datas nem prazos.",
+ "naPratica": "Um adolescente procura proteger-se de infeções sexualmente transmissíveis.\nHoje: segundo quem propõe, falta acesso universal e gratuito à prevenção e informação adequada.\nSe o Governo seguir a recomendação: teria maior acesso a meios de prevenção, com medidas de distribuição e sensibilização.\nDiferença: seria mais fácil obter proteção e informação. A recomendação não obriga o Governo nem fixa prazos.",
+ "sha256": "94d7870233256b6405d531b13de30ce1f5de9b6860257a3c8a3c1d620a65aff1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card now opens with the people affected, abbreviations and repetition removed, and the example no longer overstates what a recommendation guarantees.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356158",
+ "tituloSimples": "Recomendar uma tentativa de acordo entre a agência das migrações e os cidadãos",
+ "cardText": "Os cidadãos em conflito com a AIMA, a agência pública das migrações, poderiam tentar um acordo voluntário, mantendo o acesso aos tribunais. Recomenda-se também ao Governo que reforce os meios da agência.",
+ "hoje": "O Tribunal Administrativo de Círculo de Lisboa tem mais de 133 000 processos pendentes contra a AIMA (Agência para a Integração, Migrações e Asilo). Entram, em média, 500 processos por dia.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que promovesse um sistema de pré-mediação: uma tentativa voluntária de acordo entre a AIMA e os cidadãos. Seria feito em articulação com a Ordem dos Advogados.",
+  "Esta tentativa poderia acontecer antes de ir a tribunal ou como alternativa nos processos já pendentes.",
+  "O acesso aos tribunais administrativos continuaria plenamente garantido depois da decisão dessa fase prévia.",
+  "Recomendaria a contratação dos recursos humanos e técnicos necessários ao funcionamento da AIMA.",
+  "Recomendaria uma avaliação periódica do efeito das medidas no número de processos e no tempo de decisão."
+ ],
+ "quemSeriaAfetado": "Os cidadãos em conflito com a AIMA. Também a própria agência e os seus trabalhadores, os tribunais administrativos e a Ordem dos Advogados.",
+ "porque": "Quem propõe diz que o grande número de processos resulta de falhas e atrasos da administração. Acrescenta que milhares de ações repetitivas enchem os tribunais e poderiam ser resolvidas antes dessa fase.",
+ "quando": "A proposta não define prazos nem datas. É uma recomendação ao Governo.",
+ "naPratica": "Um cidadão espera há meses que a AIMA decida a renovação do seu título de residência.\nHoje: para obter uma resposta, recorre diretamente ao tribunal, em Lisboa.\nSe o Governo seguir a recomendação: poderia tentar primeiro um acordo com a AIMA, se quisesse.\nDiferença: teria mais uma via antes do tribunal, sem perder o direito de lá ir. A recomendação não obriga o Governo.",
+ "sha256": "0c46c1b5dbe80dce29939d642b81ca001ea75bb21f2772da8b69128ac40f073e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Explained pre-mediation in plain words, removed court jargon, corrected the verb form 'abriria-se' and opened the card with the people affected.",
+  "strict": false
+ }
+}

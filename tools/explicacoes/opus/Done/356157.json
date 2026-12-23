@@ -1,0 +1,27 @@
+{
+ "id": "356157",
+ "tituloSimples": "Recomendar apoios para as rádios locais e regionais emitirem em situações de catástrofe",
+ "cardText": "As rádios locais e regionais poderiam ter apoios para geradores e energia de emergência, para continuarem a emitir em catástrofes. Recomenda-se ao Governo que reveja os incentivos à comunicação social.",
+ "hoje": "Segundo quem propõe, tempestades e um apagão recente deixaram zonas do país sem energia nem comunicações. A rádio foi o único meio a funcionar para avisos da proteção civil. Comprar geradores e sistemas de emergência é um encargo significativo para as rádios locais e regionais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avaliasse e revisse os incentivos do Estado à comunicação social, com foco nas rádios locais e regionais.",
+  "Os apoios serviriam para estas rádios resistirem a crises e continuarem a emitir. Incluiriam geradores e alimentação elétrica de emergência.",
+  "Recomendaria que os organismos da comunicação social e da proteção civil trabalhassem em conjunto. Definiriam orientações e boas práticas para as rádios em situações de crise."
+ ],
+ "quemSeriaAfetado": "As rádios locais e regionais. Também outros órgãos de comunicação social, os organismos de proteção civil e as populações em situações de crise ou catástrofe.",
+ "porque": "Quem propõe diz que a rádio é essencial para informar e apoiar as populações em catástrofes e falhas de energia ou comunicações. Acrescenta que as rádios locais e regionais têm recursos limitados.",
+ "quando": "A proposta não define prazos.",
+ "naPratica": "Uma rádio local não tem dinheiro suficiente para comprar um gerador de emergência.\nHoje: a compra é um encargo significativo para a rádio.\nSe o Governo seguir a recomendação: a rádio poderia vir a ter apoio para instalar energia de emergência e continuar a emitir numa catástrofe.\nDiferença: poderia contar com apoio para essa despesa. A recomendação não obriga o Governo.",
+ "sha256": "180806b32e54a67b5fb28693022c342079c9843e1a402abdbdd9733e91d2aec9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Split the overlong 'hoje' sentence, simplified the wording, shortened the title and added the missing 'Hoje' and 'Diferença' lines to the example.",
+  "strict": false
+ }
+}

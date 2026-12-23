@@ -1,0 +1,27 @@
+{
+ "id": "315874",
+ "tituloSimples": "Aprovar nova convenção com o Reino Unido para evitar a dupla tributação",
+ "cardText": "Quem tem rendimentos ou mais-valias ligados a Portugal e ao Reino Unido passaria a ter uma nova convenção para evitar pagar imposto duas vezes, em substituição do acordo de 1968.",
+ "hoje": "As regras em vigor entre Portugal e o Reino Unido para evitar pagar impostos duas vezes datam de 1968. Abrangem o rendimento e as mais-valias (ganhos com a venda de bens).",
+ "oQueMudaria": [
+  "Seria aprovada a nova convenção entre Portugal e o Reino Unido, assinada em Londres a 15 de setembro de 2025.",
+  "A nova convenção substituiria o acordo de 1968 sobre os impostos sobre o rendimento e as mais-valias.",
+  "Passaria a haver procedimentos para prevenir a fraude e a evasão fiscais (fugir ao pagamento de impostos) e impedir o uso abusivo dos benefícios previstos."
+ ],
+ "quemSeriaAfetado": "Os cidadãos portugueses a viver no Reino Unido, os cidadãos britânicos a viver em Portugal e as empresas dos dois países.",
+ "porque": "Quem propõe diz que a medida visa facilitar e desenvolver as relações económicas entre os dois países. Diz também que reforça a cooperação fiscal sem criar oportunidades de evasão.",
+ "quando": "A data de início depende de os dois países concluírem os seus procedimentos internos de ratificação (a confirmação final da convenção).",
+ "naPratica": "Um cidadão português com rendimentos ou mais-valias ligados ao Reino Unido.\nHoje: aplica-se a convenção de 1968.\nCom a nova convenção: passariam a aplicar-se as regras assinadas em 2025, depois de concluídos os procedimentos nos dois países.\nDiferença: mudam as regras que evitam pagar imposto duas vezes e passa a haver procedimentos contra a fraude fiscal.",
+ "sha256": "1b4f091fd706fdd8fd69c5436c6e51a74c32609b5c2e4620b32240302a5f1dfb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Stated the approval as done instead of proposed; double taxation and capital gains were unexplained; the example had no difference line.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "335947",
+ "tituloSimples": "Recomendar ao Governo medidas para valorizar a produção e a transformação da lã",
+ "cardText": "Portugal manteria um lavadouro de lã a funcionar, com medidas urgentes, e teria uma estratégia nacional para o setor, da produção à venda. É uma recomendação ao Governo.",
+ "hoje": "A única empresa que lavava lã crua em Portugal encerrou o último lavadouro. Os produtores ficaram sem capacidade nacional para esta fase essencial.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo uma estratégia nacional para valorizar toda a fileira da lã, ou seja, todas as fases, da produção à comercialização.",
+  "Recomendaria também medidas urgentes para manter em funcionamento um lavadouro com certificação ambiental, através de empresas do Estado ou de cooperativas.",
+  "Recomendaria ainda um processo rápido e simples para certificar a lã produzida e transformada em Portugal."
+ ],
+ "quemSeriaAfetado": "Centenas de produtores de lã, operários e técnicos do setor têxtil em Portugal.",
+ "porque": "Quem propõe diz que o fecho do último lavadouro deixa os produtores dependentes do estrangeiro. Diz ainda que isso compromete a viabilidade económica do setor e a soberania nacional.",
+ "quando": "A proposta pede urgência nas medidas para manter um lavadouro em funcionamento, mas não indica uma data.",
+ "naPratica": "Um produtor de lã em Portugal precisa de lavar a lã crua.\nHoje: depende do estrangeiro, porque o último lavadouro nacional encerrou.\nSe o Governo seguir a recomendação: haveria um lavadouro a funcionar em Portugal e um processo simples para certificar a lã.\nDiferença: passaria a poder lavar a lã no país. A recomendação não obriga o Governo.",
+ "sha256": "6b9b8d6e2fdad9213b520b77552c59fc0e7d8e85916a05e83c90e844dce0bea5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card opened with the Government and used awkward wording («seria recomendado», «instado»); reworded in plain language, with the recommendation strength kept and the example's difference made concrete.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315896",
+ "tituloSimples": "Recomendar ao Governo que mude o tratamento dos atos consulares relativos a Taiwan",
+ "cardText": "Os atos consulares relativos a Taiwan, como vistos e registos civis, passariam de Macau para uma missão portuguesa num país seguro. O pessoal do Centro Económico e Cultural de Taipei teria um procedimento próprio, recomenda-se ao Governo.",
+ "hoje": "Os atos consulares de cidadãos portugueses e taiwaneses passam pelo Consulado de Portugal em Macau. O pessoal do Centro Económico e Cultural de Taipei é tratado pela agência pública das migrações como qualquer outro cidadão estrangeiro.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a escolher uma missão diplomática num país seguro para tratar dos atos consulares relativos a Taiwan. A preferência seria a Embaixada em Tóquio.",
+  "Registos civis, vistos, casamentos e pedidos de nacionalidade deixariam de passar obrigatoriamente pelo Consulado de Portugal em Macau.",
+  "O pessoal do Centro Económico e Cultural de Taipei teria um procedimento administrativo específico, articulado com o Ministério dos Negócios Estrangeiros.",
+  "Os cidadãos de Taiwan seriam identificados pela sua nacionalidade própria, e não como nacionais da República Popular da China."
+ ],
+ "quemSeriaAfetado": "Cidadãos portugueses com ligações a Taiwan, cidadãos taiwaneses e o pessoal do Centro Económico e Cultural de Taipei.",
+ "porque": "Quem propõe diz que o modelo atual é desajustado, expõe cidadãos a riscos desnecessários e gera atrasos graves na emissão de autorizações de residência.",
+ "quando": "A proposta não define prazos para estas medidas.",
+ "naPratica": "Um cidadão de Taiwan quer casar em Portugal.\nHoje: tem de recorrer ao Consulado de Portugal em Macau.\nSe o Governo seguir a recomendação: trataria dos atos consulares noutra missão diplomática, como a Embaixada em Tóquio.\nDiferença: deixaria de ser obrigatório passar por Macau. A recomendação não obriga o Governo.",
+ "sha256": "9760645f434aa91afcc2360229893a47e850c3e10cbdea6e84ea55538f862ad4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Removed judgment words, spelled out AIMA, kept every point as a recommendation, and stopped the example from giving citizens a procedure meant only for the Taipei centre's staff.",
+  "strict": false
+ }
+}

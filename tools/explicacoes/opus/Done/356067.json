@@ -1,0 +1,28 @@
+{
+ "id": "356067",
+ "tituloSimples": "Recomendar portagens gratuitas em lanços da A1 e devoluções após a tempestade Kristin",
+ "cardText": "Os lanços da A1 que servem municípios afetados pela tempestade Kristin ficariam temporariamente sem portagens. Seriam devolvidas portagens pagas entre 28 de janeiro e 4 de fevereiro de 2026 devido à emergência, recomenda-se ao Governo.",
+ "hoje": "O Governo aprovou a isenção temporária de portagens nas autoestradas A8, A17, A14 e A19, nas zonas afetadas. A isenção não inclui a A1 nem prevê a devolução de portagens já pagas.",
+ "oQueMudaria": [
+  "A isenção temporária de portagens em vigor passaria a incluir os lanços da A1 que servem os municípios afetados pela tempestade Kristin.",
+  "Seriam devolvidas por inteiro as portagens pagas entre as 00h00 de 28 de janeiro de 2026 e as 00h00 de 4 de fevereiro de 2026. A devolução abrangeria pagamentos devidos a cortes de estradas ou situações de emergência e proteção civil.",
+  "O Governo definiria com as concessionárias das autoestradas procedimentos simples e rápidos para identificar os períodos e devolver o dinheiro, sem encargos administrativos excessivos.",
+  "O Governo avaliaria a criação de regras para ativar automaticamente isenções temporárias de portagens em futuros fenómenos climáticos extremos ou situações de proteção civil."
+ ],
+ "quemSeriaAfetado": "Cidadãos, trabalhadores e empresas que circularam em vias com portagem nos municípios afetados, durante o período crítico da tempestade Kristin. Também as concessionárias das autoestradas.",
+ "porque": "Quem propõe diz que cobrar portagens numa situação de calamidade é um encargo injusto. Defende que o Estado e as concessionárias não devem lucrar com a catástrofe.",
+ "quando": "A devolução abrangeria pagamentos feitos entre as 00h00 de 28 de janeiro de 2026 e as 00h00 de 4 de fevereiro de 2026.",
+ "naPratica": "Um trabalhador pagou portagens entre 28 de janeiro e 4 de fevereiro de 2026, porque as estradas locais estavam cortadas.\nHoje: suporta esse custo, sem devolução prevista.\nSe o Governo seguir a recomendação: receberia de volta todo o valor dessas portagens.\nDiferença: recuperaria o dinheiro pago nesse período. A recomendação não obriga o Governo.",
+ "sha256": "abfa68aed4099f6d08a08b53341908c7a0a1bd9d529e9b6db2a7c3be538549e3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card and example suggested the whole A1 would be exempt, while the measure covers only the stretches serving affected municipalities; also shortened the title and replaced jargon.",
+  "strict": false
+ }
+}

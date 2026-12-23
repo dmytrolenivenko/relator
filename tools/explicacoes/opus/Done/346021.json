@@ -1,0 +1,30 @@
+{
+ "id": "346021",
+ "tituloSimples": "Recomendar ao Governo que condene as taxas aduaneiras anunciadas pelos Estados Unidos",
+ "cardText": "As taxas aduaneiras anunciadas pelos Estados Unidos seriam condenadas por Portugal, que chamaria o embaixador norte-americano e manifestaria solidariedade aos países visados e à Gronelândia. É uma recomendação ao Governo.",
+ "hoje": "Os Estados Unidos anunciaram a intenção de aplicar taxas aduaneiras (cobradas sobre produtos importados) de 25%. Abrangeriam produtos da Dinamarca, Finlândia, Suécia, Noruega, França, Alemanha e Reino Unido, devido a manobras militares na Gronelândia.",
+ "oQueMudaria": [
+  "Recomendar ao Governo que condene o anúncio das taxas de 25% sobre produtos daqueles sete países.",
+  "Pedir ao Governo que apresente um protesto formal à administração norte-americana.",
+  "Pedir que o embaixador dos Estados Unidos em Lisboa seja chamado de imediato, para lhe transmitir repúdio e pedir esclarecimentos.",
+  "Manifestar solidariedade aos governos visados e defender uma posição europeia firme.",
+  "Saudar as manifestações democráticas na Gronelândia e reconhecer o direito ao seu futuro político.",
+  "Reafirmar o compromisso de Portugal com a legalidade internacional e a diplomacia."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem a recomendação se dirige.",
+ "porque": "Quem propõe diz que estas taxas violam o direito internacional e a soberania dos Estados e são uma forma de coação económica.",
+ "quando": "A proposta não indica datas para cumprir as recomendações. O embaixador seria chamado de imediato.",
+ "naPratica": "O embaixador dos Estados Unidos em Lisboa representa o país que anunciou as taxas.\nHoje: as taxas de 25% foram anunciadas para produtos de sete países europeus.\nSe o Governo seguir a recomendação: chamaria o embaixador, pediria esclarecimentos e apresentaria um protesto formal.\nDiferença: Portugal condenaria publicamente o anúncio.\nA recomendação não obriga o Governo.",
+ "sha256": "a60453bbefedb72ba485ca780d0311f59fcaa2cfe4b251b17482f0712af68b52",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "'Exigir' was too strong for a recommendation, announced tariffs were described as imposed, and the example lacked the today/after structure.",
+  "strict": false
+ }
+}

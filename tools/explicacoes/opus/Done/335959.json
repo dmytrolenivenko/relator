@@ -1,0 +1,29 @@
+{
+ "id": "335959",
+ "tituloSimples": "Recomendar ao Governo que condene o fim das licenças de organizações humanitárias em Gaza",
+ "cardText": "Portugal condenaria o fim das licenças de organizações humanitárias em Gaza, exigiria pelo menos 600 camiões de ajuda por dia e suspenderia a cooperação militar e o comércio de armas com Israel. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, a Faixa de Gaza vive vinte e sete meses de campanha militar e uma crise de fome. Cerca de 95% da população sofre de insegurança alimentar aguda. Em janeiro de 2026, Israel revogou as licenças de 37 organizações não governamentais internacionais.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que condenasse a revogação das licenças das 37 organizações internacionais, classificando-a como arma de guerra.",
+  "Recomendaria que reconhecesse e denunciasse a natureza genocida da ofensiva militar em Gaza, seguindo relatórios da ONU de 2025.",
+  "Recomendaria que exigisse o fim do bloqueio e a abertura incondicional das passagens terrestres. Teriam de entrar, no mínimo, 600 camiões por dia com ajuda, combustível e medicamentos.",
+  "Recomendaria a suspensão da cooperação militar com Israel e do comércio de armas e de bens de duplo uso (civil e militar). Pediria também a suspensão do Acordo de Associação entre a UE e Israel.",
+  "Seria prestado tributo público a mais de 500 trabalhadores humanitários e a centenas de jornalistas mortos no conflito."
+ ],
+ "quemSeriaAfetado": "A população da Faixa de Gaza e as organizações humanitárias internacionais. Também o Governo português, a quem as recomendações se dirigem.",
+ "porque": "Quem propõe diz que a ofensiva militar e o afastamento de organizações como a Médicos Sem Fronteiras, a Oxfam e a Save the Children fazem parte de uma aniquilação sistemática. Fala em crime de genocídio e no uso da fome como arma de guerra.",
+ "quando": "A proposta foi apresentada a 9 de janeiro de 2026. Não fixa prazos para o Governo aplicar as recomendações.",
+ "naPratica": "Uma organização humanitária internacional que trabalha em Gaza.\nHoje: é uma das 37 a que Israel revogou a licença.\nSe o Governo seguir a recomendação: Portugal condenaria essa decisão e exigiria a entrada de, no mínimo, 600 camiões de ajuda por dia.\nDiferença: Portugal tomaria essa posição, mas a recomendação não obriga o Governo.",
+ "sha256": "c2e303df6cf5ad556a07f1fff6cc6271ab0e4ddde72179f606612e2c61b03204",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Recommendations were worded as demands, the example made an unsupported claim about Portugal's current relations with Israel, and sentences were too long.",
+  "strict": false
+ }
+}

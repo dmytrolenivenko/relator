@@ -1,0 +1,29 @@
+{
+ "id": "315869",
+ "tituloSimples": "Recomendar ao Governo mais meios para a inclusão de alunos com deficiência",
+ "cardText": "Os alunos com deficiência poderiam ter mais professores de educação especial, técnicos especializados e assistentes operacionais com formação específica, do pré-escolar ao ensino secundário. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, faltam professores de educação especial, técnicos especializados e assistentes operacionais com formação adequada. A oferta de formação contínua é limitada.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que abrisse concurso para ter mais professores de educação especial e técnicos especializados, distribuídos de forma equitativa pelo território.",
+  "Recomendaria também que garantisse assistentes operacionais com formação específica para acompanhar alunos com deficiência, respeitando a autonomia da pessoa.",
+  "Recomendaria formação inicial e contínua para pessoal docente e não docente, e ações de sensibilização para a comunidade escolar e as associações de encarregados de educação.",
+  "Recomendaria ações de sensibilização para assistentes pessoais sobre integração, participação e pedagogia no espaço escolar.",
+  "Recomendaria maior coordenação entre as áreas do Governo responsáveis por Educação, Igualdade, Trabalho, Solidariedade e Segurança Social e Saúde."
+ ],
+ "quemSeriaAfetado": "Os alunos com deficiência, do pré-escolar ao ensino secundário. Também os docentes, técnicos especializados, assistentes operacionais, assistentes pessoais e a restante comunidade escolar.",
+ "porque": "Quem propõe diz que há insuficiências graves de meios humanos e materiais, que comprometem a educação inclusiva e as obrigações internacionais do Estado português.",
+ "quando": "A proposta não indica prazos para aplicar estas medidas.",
+ "naPratica": "Uma escola precisa de apoio especializado para um aluno com deficiência.\nHoje: os diretores relatam falta de pessoal e de técnicos adequados.\nSe o Governo seguir a recomendação: abriria concurso para docentes e técnicos, e garantiria assistentes operacionais com formação.\nDiferença: a escola poderia contar com mais meios, mas a recomendação não obriga o Governo.",
+ "sha256": "2c90c4f64d1ffee160141256168c6d2312622fcc1c759565f5e23e4d42bdff27",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card did not open with the people affected and the items used heavy administrative wording; reworded in plain words, still as a recommendation.",
+  "strict": false
+ }
+}

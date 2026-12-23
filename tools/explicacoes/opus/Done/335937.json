@@ -1,0 +1,28 @@
+{
+ "id": "335937",
+ "tituloSimples": "Recomendar ao Governo que condene a intervenção militar dos Estados Unidos na Venezuela",
+ "cardText": "Portugal condenaria a intervenção militar dos Estados Unidos na Venezuela e defenderia a resolução pacífica dos conflitos nos fóruns internacionais, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, os Estados Unidos fizeram uma intervenção militar na Venezuela em 3 de janeiro de 2026. Refere ataques aéreos, movimentações militares e o rapto de duas pessoas, identificadas no texto.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que condenasse a intervenção militar dos Estados Unidos na Venezuela.",
+  "Reafirmaria o compromisso de Portugal com os princípios da Carta das Nações Unidas, como pilar da paz global.",
+  "Pediria que Portugal apelasse, nos fóruns internacionais, à resolução pacífica dos conflitos, rejeitando o uso da força ou da coação.",
+  "Recomendaria que Portugal se comprometesse com a defesa dos direitos humanos e das liberdades fundamentais."
+ ],
+ "quemSeriaAfetado": "O Governo português, que receberia recomendações sobre a sua ação diplomática internacional.",
+ "porque": "Quem propõe diz que a intervenção militar, o rapto e a ameaça de apropriação de recursos naturais violam o direito internacional. Defende que Portugal deve agir em defesa da Carta das Nações Unidas.",
+ "quando": "A proposta não indica datas nem prazos para cumprir as recomendações.",
+ "naPratica": "Portugal participa num fórum internacional onde se discute a Venezuela.\nHoje: o Governo define a posição que o país apresenta.\nSe o Governo seguir a recomendação: Portugal condenaria a intervenção militar e apelaria à resolução pacífica dos conflitos.\nDiferença: o país assumiria uma condenação expressa. A recomendação não obriga o Governo a mudar a sua política externa.",
+ "sha256": "f9a138c3b973222a2b2a9e002b1e4a6a3d5ceefe4684798ebf2ffc6a2f5b7300",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Named individuals, stated the proposers' account as fact, and the card opened with the Assembly instead of the effect.",
+  "strict": false
+ }
+}

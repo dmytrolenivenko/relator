@@ -1,0 +1,29 @@
+{
+ "id": "315892",
+ "tituloSimples": "Criar o estatuto de refugiado climático para quem foge de eventos extremos",
+ "cardText": "Pessoas forçadas a deixar o seu país por eventos climáticos extremos ou degradação lenta poderiam pedir refúgio em Portugal. Teriam direito a entrar, permanecer e aceder a serviços básicos.",
+ "hoje": "A lei de asilo portuguesa protege quem foge de perseguições políticas, raciais, religiosas ou por pertencer a um grupo social. Não inclui expressamente quem foge de catástrofes ligadas às alterações climáticas.",
+ "oQueMudaria": [
+  "Passaria a existir o estatuto de refugiado climático, para estrangeiros ou apátridas (pessoas sem nacionalidade) obrigados a abandonar o país de origem.",
+  "A causa da saída teria de ser um evento climático extremo e repentino ou um processo lento de degradação.",
+  "Estas pessoas teriam direito a entrar em Portugal e a ficar enquanto durassem as condições que as fizeram partir. Poderiam pedir proteção internacional.",
+  "O Estado passaria a prestar assistência e apoio à integração e a garantir o acesso a serviços básicos, como habitação, saúde, educação e trabalho.",
+  "O Governo teria 90 dias para definir as regras de aplicação e criar um procedimento simplificado para analisar estes pedidos."
+ ],
+ "quemSeriaAfetado": "Os estrangeiros e apátridas deslocados por catástrofes climáticas e as autoridades responsáveis pelo asilo em Portugal.",
+ "porque": "Quem propõe diz que a crise climática gera milhões de deslocados forçados, que ficam num vazio legal, e que Portugal deve cumprir obrigações humanitárias.",
+ "quando": "A lei começaria a valer com o Orçamento do Estado seguinte. O Governo teria 90 dias para definir as regras de aplicação.",
+ "naPratica": "Uma pessoa foge do seu país porque inundações extremas e prolongadas destruíram a zona onde vivia.\nHoje: a lei de asilo não prevê expressamente este motivo.\nCom esta lei: poderia pedir refúgio climático, entrar e permanecer em Portugal e receber assistência e apoio à integração.\nDiferença: a catástrofe climática passaria a ser um motivo previsto para pedir proteção.",
+ "sha256": "019664382ba471f85bc970eab8972f5545c706ac650e6e1bdfa5f17fee4699ce",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Replaced legal wording with plain words, included slow degradation in the card, moved integration support into the changes, and added the missing difference line to the example.",
+  "strict": false
+ }
+}

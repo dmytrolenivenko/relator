@@ -1,0 +1,27 @@
+{
+ "id": "315907",
+ "tituloSimples": "Recomendar a troca gradual do fogo de artifício tradicional por alternativas silenciosas",
+ "cardText": "Os municípios e as freguesias seriam incentivados a trocar, de forma progressiva, o fogo de artifício tradicional por alternativas de baixo ruído, e haveria uma campanha nacional de sensibilização, recomenda a Assembleia ao Governo.",
+ "hoje": "O lançamento de foguetes e fogo de artifício em espaços rurais já é proibido no período crítico de risco de incêndio.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que incentivasse municípios e freguesias a substituir, de forma progressiva, o fogo de artifício tradicional. As alternativas teriam baixo ruído, como pirotecnia silenciosa, jogos de luzes e projeções multimédia.",
+  "Recomendaria uma campanha nacional sobre os impactos negativos da pirotecnia tradicional nas pessoas, nos animais e no ambiente.",
+  "Recomendaria que municípios e freguesias divulgassem com antecedência os eventos com pirotecnia tradicional. Deveriam também adotar medidas para proteger as pessoas vulneráveis e os animais."
+ ],
+ "quemSeriaAfetado": "Os municípios e as freguesias. Também as pessoas vulneráveis, como crianças com autismo e idosos, e os animais domésticos e selvagens.",
+ "porque": "Quem propõe diz que o fogo de artifício ruidoso causa pânico e sofrimento a crianças com autismo e a idosos e assusta os animais. Aponta também poluição sonora e do ar e risco de incêndio.",
+ "quando": "A proposta não fixa data nem prazos.",
+ "naPratica": "Uma câmara municipal prepara a festa da cidade com fogo de artifício tradicional.\nHoje: não tem esta recomendação para escolher alternativas de baixo ruído.\nSe o Governo seguir a recomendação: a câmara seria incentivada a usar alternativas silenciosas. Se mantivesse o fogo tradicional, deveria avisar com antecedência e proteger pessoas vulneráveis e animais.\nDiferença: passaria a haver um incentivo à mudança. A recomendação não obriga o Governo nem a câmara.",
+ "sha256": "4ab0c29c562ff54e70d891f36f0925c5e971f6be5712eaca7690d663a857d1d1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Fixed the contradictory opening of 'hoje', removed an unsupported claim about sound rules from the example, and opened the card with the effect.",
+  "strict": false
+ }
+}

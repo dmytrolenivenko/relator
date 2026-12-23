@@ -1,0 +1,30 @@
+{
+ "id": "315879",
+ "tituloSimples": "Proibir a compra e venda de animais de companhia entre 1 de dezembro e 15 de janeiro",
+ "cardText": "Ficaria proibida a compra e venda de animais de companhia em lojas e na internet entre 1 de dezembro e 15 de janeiro de cada ano. Quem não cumprisse arriscava multa.",
+ "hoje": "É possível comprar animais de companhia em lojas e na internet em dezembro e janeiro. Estima-se que existam cerca de 1 milhão de animais errantes. Há mais de 4 milhões registados no Sistema de Informação de Animais de Companhia.",
+ "oQueMudaria": [
+  "Ficaria proibida a compra e venda de animais de companhia em lojas e plataformas online, entre 1 de dezembro e 15 de janeiro de cada ano.",
+  "A proibição abrangeria cães, gatos, furões, coelhos, aves, répteis e outros animais de companhia.",
+  "O Governo faria todos os anos uma campanha pública com o lema «animais não são presentes», em colaboração com associações de proteção animal.",
+  "A fiscalização caberia à Direção-Geral da Alimentação e Veterinária, à GNR, à PSP, a outras autoridades policiais e à Autoridade Tributária e Aduaneira (impostos e alfândegas).",
+  "As multas iriam de 200 € a 3 740 € para pessoas e de 500 € a 44 800 € para empresas. A multa seria superior ao lucro obtido.",
+  "A tentativa também seria punida. A licença do infrator poderia ser suspensa ou anulada."
+ ],
+ "quemSeriaAfetado": "As lojas e as plataformas online que vendem animais, e as pessoas que queiram comprar um animal de companhia.",
+ "porque": "Quem propõe diz que o abandono de animais é um problema grave. Diz também que a compra por impulso no Natal, sem pensar a longo prazo, causa sofrimento aos animais.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação. A proibição aplicava-se todos os anos, entre 1 de dezembro e 15 de janeiro.",
+ "naPratica": "Uma pessoa quer comprar um cão em dezembro para oferecer no Natal.\nHoje: pode comprá-lo numa loja ou na internet.\nCom esta lei: não o poderia comprar numa loja nem na internet entre 1 de dezembro e 15 de janeiro.\nDiferença: teria de fazer a compra antes ou depois desse período.",
+ "sha256": "3769afe6a75dee60d691f81f6f700e7a7005000964f0ff3bde4d29788633c527",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Judgment words («multas pesadas», «adoção ponderada»), present tense instead of conditional, an overloaded penalties item, and «hoje» did not state the current situation on sales.",
+  "strict": false
+ }
+}

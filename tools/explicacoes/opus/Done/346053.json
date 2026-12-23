@@ -1,0 +1,28 @@
+{
+ "id": "346053",
+ "tituloSimples": "Recomendar um programa nacional de distribuição de kits de emergência",
+ "cardText": "As famílias residentes em Portugal poderiam receber kits de emergência com bens essenciais para situações de crise. Recomendação ao Governo, que inclui também ações de sensibilização e simulacros para a população.",
+ "hoje": "A proposta não refere nenhum programa nacional que distribua kits de emergência. Aponta a vulnerabilidade a crises climáticas, falhas de energia e ameaças híbridas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo criar um programa nacional de distribuição de kits de emergência para as casas. A decisão seria conjunta dos membros do Governo responsáveis pela defesa e pela proteção civil.",
+  "Os kits teriam bens essenciais previstos na estratégia europeia de preparação para crises, como água, alimentos para 3 dias, rádio, lanterna, pilhas, powerbank e primeiros socorros.",
+  "Entre esses bens estão também produtos de higiene, velas, fósforos, documentos, dinheiro em numerário, agasalhos, impermeáveis e cobertores térmicos.",
+  "Recomendaria ações de sensibilização para a população e simulacros sobre como agir em situações de risco, catástrofes e ameaças híbridas."
+ ],
+ "quemSeriaAfetado": "As famílias residentes em Portugal e os responsáveis do Governo pela defesa e pela proteção civil.",
+ "porque": "Quem propõe diz que a preparação para crises deixou de ser teórica, face ao mau tempo extremo, às falhas de energia e às ameaças geopolíticas. Defende que Portugal siga a estratégia europeia, para que a população seja autossuficiente durante pelo menos 72 horas.",
+ "quando": "A proposta não fixa prazos para criar o programa.",
+ "naPratica": "Uma família quer preparar-se para uma falha de energia prolongada.\nHoje: reúne os materiais por iniciativa própria.\nSe o Governo seguir a recomendação: passaria a existir um programa público de distribuição de kits e ações de sensibilização.\nDiferença: a família poderia contar com um programa nacional. A recomendação não obriga o Governo.",
+ "sha256": "f5c5b518b8060112c6b68db193d29057277d066c9118ccbf57ad4d70c2303808",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Long, formal sentences and an overlong list item; reworded in plain Portuguese and split, with all numbers and items kept.",
+  "strict": false
+ }
+}

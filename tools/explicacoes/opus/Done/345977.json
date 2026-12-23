@@ -1,0 +1,28 @@
+{
+ "id": "345977",
+ "tituloSimples": "Alargar o acesso ao fundo que paga pensões de alimentos em falta a menores",
+ "cardText": "Mais crianças com pensão de alimentos em falta poderiam receber o apoio do Estado. O limite de rendimento por pessoa da família subiria para 1,5 vezes o valor de referência dos apoios sociais.",
+ "hoje": "O Estado tem um fundo que paga quando falha a pensão de alimentos (o valor para o sustento da criança). Para o receber, o rendimento por pessoa da família tem de ser inferior ao valor de referência dos apoios sociais (IAS). Segundo quem propõe, isto exclui quem ganha o salário mínimo.",
+ "oQueMudaria": [
+  "O limite de rendimento para ter acesso ao fundo passaria para 1,5 vezes o valor de referência dos apoios sociais, o que permitiria abranger quem recebe o salário mínimo.",
+  "No cálculo do rendimento por pessoa, a criança que recebe os alimentos passaria a contar tanto como quem pede o apoio.",
+  "O tribunal poderia fixar um valor a pagar pelo fundo superior ao da pensão em falta. O mínimo seria o valor da decisão judicial.",
+  "Depois de pagar a primeira prestação, a segurança social notificaria o devedor para reembolsar o valor em 60 dias úteis. Teria também de o informar de que é possível um acordo de pagamento."
+ ],
+ "quemSeriaAfetado": "As crianças e jovens com pensão de alimentos em falta e as famílias com quem vivem. Também quem deve essa pensão.",
+ "porque": "Quem propõe diz que as regras atuais usam critérios desatualizados e deixam de fora famílias com rendimentos baixos, como as de quem ganha o salário mínimo.",
+ "quando": "A lei começaria a valer com a aprovação do Orçamento do Estado seguinte à sua publicação. O Governo teria 30 dias para definir as regras de aplicação.",
+ "naPratica": "Uma mãe ganha o salário mínimo e vive com um filho, cuja pensão de alimentos não é paga.\nHoje: fica fora do fundo, porque o rendimento por pessoa ultrapassa o valor de referência dos apoios sociais.\nCom esta lei: poderia pedir o apoio, pois o limite passaria a ser 1,5 vezes esse valor.\nDiferença: passa de estar excluída a poder receber o apoio do Estado.",
+ "sha256": "6edcbb907e7ce91041b86d3cc0b8f81da0a004ccd0caf82ecb43dc5753230a2a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Judgment words stated as fact, present tense instead of conditional, and «alimentos» and the fund left unexplained; reworded without changing any rule.",
+  "strict": false
+ }
+}

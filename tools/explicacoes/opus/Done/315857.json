@@ -1,0 +1,26 @@
+{
+ "id": "315857",
+ "tituloSimples": "Recomendar ao Governo que avalie comparticipar aparelhos para controlar a coagulação em casa",
+ "cardText": "Os doentes que tomam anticoagulantes orais poderiam vir a ter aparelhos de autodiagnóstico comparticipados pelo Serviço Nacional de Saúde. A proposta recomenda ao Governo que avalie essa possibilidade.",
+ "hoje": "Quem toma anticoagulantes orais tradicionais (medicamentos que dificultam a formação de coágulos) precisa de controlar regularmente a coagulação do sangue. Isso obriga a ir à Unidade de Saúde Familiar. Segundo quem propõe, há aparelhos para usar em casa, mas o custo torna-os inacessíveis à maioria.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avaliasse a possibilidade de o SNS comparticipar (pagar uma parte de) aparelhos de autodiagnóstico para doentes que tomam anticoagulantes orais.",
+  "A avaliação seria feita em conjunto com o INFARMED, a autoridade nacional do medicamento e dos produtos de saúde."
+ ],
+ "quemSeriaAfetado": "Os doentes que tomam anticoagulantes orais e precisam de controlar a coagulação do sangue.",
+ "porque": "Quem propõe diz que as doenças cardiovasculares são a primeira causa de morte em Portugal e que esta medicação previne problemas causados por coágulos. Diz que os aparelhos facilitam a rotina do doente, mas que o custo impede o acesso da maioria.",
+ "quando": "A proposta não indica prazos para esta avaliação.",
+ "naPratica": "Um doente que toma anticoagulantes orais tradicionais quer controlar a coagulação em casa.\nHoje: vai regularmente à Unidade de Saúde Familiar ou paga o aparelho do próprio bolso.\nSe o Governo seguir a recomendação: seria avaliada a possibilidade de o SNS comparticipar o aparelho.\nDiferença: a comparticipação passaria a ser estudada, mas não ficaria garantida. A recomendação não obriga o Governo.",
+ "sha256": "ea46fc47a937ce29a492d1e07a2f8bda35ba9cc76dd65fe957f7ba70ca8f39ca",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Title overstated the measure (only an evaluation is recommended); medical terms are now explained and the card opens with the patients.",
+  "strict": false
+ }
+}

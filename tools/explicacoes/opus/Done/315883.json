@@ -1,0 +1,28 @@
+{
+ "id": "315883",
+ "tituloSimples": "Recomendar ao Governo regras anuais e sem efeitos retroativos nos apoios ao bem-estar animal",
+ "cardText": "As regras dos apoios ao bem-estar animal seriam publicadas até 31 de janeiro de cada ano, sem abranger despesas anteriores. As candidaturas rejeitadas em 2025 devido a novas regras seriam reanalisadas, recomenda-se ao Governo.",
+ "hoje": "O Estado apoia abrigos e associações de proteção animal através da Direção-Geral de Alimentação e Veterinária. As entidades gastam primeiro o seu próprio dinheiro e só depois pedem o reembolso.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a reanalisar as candidaturas rejeitadas em 2025 devido a novas regras repentinas. As entidades poderiam corrigir documentos até 15 de fevereiro de 2026.",
+  "Recomenda-se que todas as regras dos apoios sejam publicadas até 31 de janeiro de cada ano.",
+  "Recomenda-se que as novas regras nunca se apliquem a despesas feitas antes da sua publicação oficial.",
+  "Recomenda-se estudar a criação de contratos de financiamento de vários anos com as associações."
+ ],
+ "quemSeriaAfetado": "As associações de proteção animal e os centros de recolha oficial. A recomendação dirige-se ao Governo, através dos ministérios da área da agricultura.",
+ "porque": "Quem propõe diz que as regras mudam a meio do ano e sem aviso. Diz que isso prejudica associações que gastaram dinheiro a contar com os critérios antigos.",
+ "quando": "A partir de 2026. As regras seriam publicadas até 31 de janeiro de cada ano. A correção de documentos de 2025 iria até 15 de fevereiro de 2026.",
+ "naPratica": "Uma associação paga tratamentos veterinários a contar com o reembolso.\nHoje: se as regras mudarem depois, a despesa pode ser recusada.\nSe o Governo seguir a recomendação: as novas regras não se aplicariam a despesas feitas antes da sua publicação.\nDiferença: a associação saberia as regras antes de gastar. A recomendação não obriga o Governo.",
+ "sha256": "55c86c633d34ec9694ef11c8e8385db01290927df77d510e7630c043fcf5a0ab",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Judgment words in the title («mais justas»), «ministérios» left vague, long sentences, and the card did not say why the 2025 applications were rejected.",
+  "strict": false
+ }
+}

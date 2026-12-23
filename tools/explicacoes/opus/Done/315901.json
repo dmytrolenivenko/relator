@@ -1,0 +1,26 @@
+{
+ "id": "315901",
+ "tituloSimples": "Recomendar ao Governo que estude um financiamento estável para associações de apoio a vítimas de tráfico",
+ "cardText": "As associações que apoiam vítimas de tráfico de seres humanos poderiam vir a ter financiamento estável e de médio prazo, com reembolsos mais simples e rápidos. Recomenda-se ao Governo que estude essas mudanças.",
+ "hoje": "As associações que apoiam vítimas de tráfico de seres humanos dependem de apoios dados projeto a projeto. Segundo quem propõe, isso causa atrasos nos pagamentos, falta de dinheiro disponível e instabilidade financeira.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a estudar a criação de um modelo de financiamento estável e de médio prazo para estas associações.",
+  "Seria também aconselhado a avaliar formas de simplificar e acelerar o reembolso de despesas dos projetos em curso."
+ ],
+ "quemSeriaAfetado": "As organizações não-governamentais que apoiam e protegem vítimas de tráfico de seres humanos.",
+ "porque": "Quem propõe diz que o modelo atual, baseado em projetos, gera atrasos graves e orçamentos instáveis. Diz também que dificulta manter o apoio essencial às vítimas.",
+ "quando": "A proposta não indica prazos para o Governo cumprir estas recomendações.",
+ "naPratica": "Uma associação gere uma casa abrigo para vítimas de tráfico.\nHoje: candidata-se a fundos para cada projeto e pode esperar pelos reembolsos.\nSe o Governo seguir a recomendação: seria estudado um financiamento estável e de médio prazo, e avaliada uma forma mais rápida de reembolsar despesas.\nDiferença: o modelo atual seria revisto, mas a recomendação não obriga o Governo a mudá-lo.",
+ "sha256": "ff491e50d259ec4d0440a4f015ed8c78f8ae898940e0073a4afeb4526400b336",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The example promised stable funding, but the text only recommends studying a model; problems in «hoje» were stated as fact; wording made plainer.",
+  "strict": false
+ }
+}

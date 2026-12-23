@@ -1,0 +1,27 @@
+{
+ "id": "345968",
+ "tituloSimples": "Pagar o subsídio social de mobilidade sem verificar dívidas ao Fisco ou à Segurança Social",
+ "cardText": "Os residentes nos Açores e na Madeira passariam a receber o subsídio social de mobilidade das viagens aéreas mesmo com dívidas ao Fisco ou à Segurança Social.",
+ "hoje": "O subsídio social de mobilidade apoia viagens aéreas entre o continente e as regiões autónomas, e entre estas regiões. O pagamento estava dependente de se confirmar que o passageiro não tinha dívidas ao Fisco (Autoridade Tributária e Aduaneira) e à Segurança Social.",
+ "oQueMudaria": [
+  "O subsídio passaria a ser pago mesmo que o passageiro tivesse dívidas ao Fisco ou à Segurança Social.",
+  "Ficaria proibido exigir a confirmação da situação contributiva (se há ou não dívidas) como condição para receber o subsídio.",
+  "Deixariam de valer todas as normas que determinavam o contrário."
+ ],
+ "quemSeriaAfetado": "Os passageiros residentes nos Açores e na Madeira que viajem de avião para o continente ou entre as duas regiões.",
+ "porque": "Quem propõe diz que verificar as dívidas é uma condição injustificável para os residentes terem acesso a um preço justo nas viagens aéreas. Diz também que está em causa cumprir a continuidade territorial (a ligação entre as ilhas e o continente).",
+ "quando": "Começaria a valer no dia seguinte ao da publicação, com efeitos desde 7 de janeiro de 2026.",
+ "naPratica": "Um residente nos Açores com uma dívida fiscal antiga pede o subsídio para uma viagem ao continente.\nHoje: o pagamento depende de se confirmar que não tem dívidas.\nCom esta lei: o subsídio seria pago sem olhar a essas dívidas.\nDiferença: a dívida deixaria de impedir o pagamento do subsídio.",
+ "sha256": "647df08244573167a109455b07fc10959bd16692cbf08c658ace59bfe6f8cafb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Neutral title, conditional tense for a proposal, plainer words and a shorter example; no rule changed.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315895",
+ "tituloSimples": "Recomendar ao Governo que avalie abrir um escritório de representação em Taiwan",
+ "cardText": "Portugal poderia vir a ter um escritório de representação em Taipé, se o Governo avaliasse essa abertura, como se recomenda. Seriam também incentivados intercâmbios culturais, educativos e científicos com Taiwan.",
+ "hoje": "Os assuntos relativos a Taiwan são tratados a partir do Consulado de Portugal em Macau, um modelo dependente das autoridades da República Popular da China. Segundo dados do Ministério da Economia referentes a 2021, Portugal exportou para Taiwan quase cento e trinta e quatro milhões de euros e importou mais de quatrocentos e setenta milhões.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a facilitar e incentivar intercâmbios culturais e educativos com Taiwan, para promover a colaboração científica e académica.",
+  "O Governo é também aconselhado a avaliar a abertura de um escritório de representação de Portugal em Taipé.",
+  "Esse escritório serviria para promover a cultura e os interesses nacionais e para reforçar a presença portuguesa no Indo-Pacífico."
+ ],
+ "quemSeriaAfetado": "Os cidadãos portugueses e taiwaneses, investigadores, estudantes, empresários e trabalhadores que mantêm relações entre Portugal e Taiwan.",
+ "porque": "Quem propõe diz que Taiwan é uma economia inovadora, com forte relevância tecnológica e comercial. Diz também que o modelo gerido a partir de Macau gera entraves burocráticos e limitações de acessibilidade, segurança e autonomia.",
+ "quando": "A proposta não indica prazos para avaliar ou abrir o escritório.",
+ "naPratica": "Um investigador português precisa de tratar de um assunto ligado a Taiwan.\nHoje: o assunto é tratado a partir do Consulado de Portugal em Macau.\nSe o Governo seguir a recomendação: seria avaliada a abertura de um escritório em Taipé e haveria incentivos à colaboração científica.\nDiferença: poderia vir a existir uma representação portuguesa em Taiwan. A recomendação não obriga o Governo a abri-la.",
+ "sha256": "2d370e39d6db3e653c2d56a38e20fa87bb372004d7895b7400dae6177ec24e8e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Shortened the title, opened the card with the effect, and aligned the example with the recommendation, which covers cultural, educational and scientific exchanges and only an assessment of the office.",
+  "strict": false
+ }
+}

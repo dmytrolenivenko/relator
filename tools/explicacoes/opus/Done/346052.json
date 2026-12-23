@@ -1,0 +1,29 @@
+{
+ "id": "346052",
+ "tituloSimples": "Recomendar a regularização de trabalhadores e mais meios na RTP-Açores e RTP-Madeira",
+ "cardText": "Os trabalhadores precários com funções essenciais na RTP-Açores e na RTP-Madeira teriam a situação regularizada, e o tempo de serviço anterior contaria para a carreira. Recomendação ao Governo, que inclui reforço do financiamento.",
+ "hoje": "Segundo quem propõe, os centros da RTP nos Açores e na Madeira têm condições degradadas, falta de pessoal e cobertura incompleta. Na RTP-Madeira, o Tribunal da Relação de Lisboa determinou, em 12 de março de 2025, a regularização de 22 trabalhadores precários. A decisão ainda não foi plenamente executada.",
+ "oQueMudaria": [
+  "Recomendaria apresentar as estratégias plurianuais (planos para vários anos) dos centros regionais da RTP nos Açores e na Madeira, com o envolvimento dos Governos Regionais e da RTP.",
+  "Recomendaria reforçar o financiamento, para responder à falta de meios, à ausência de cobertura em todas as linhas e à necessidade de investir em equipamentos.",
+  "Recomendaria regularizar, de forma extraordinária, quem desempenha funções essenciais e responde a necessidades permanentes nos dois centros. Abrangeria vínculos diretos, recibos verdes e trabalho através de empresas prestadoras de serviços.",
+  "Os trabalhadores que passaram ou vão passar para os quadros da RTP ficariam em categorias profissionais adequadas às funções que desempenham.",
+  "Todo o tempo de serviço anterior na empresa contaria para progredir na carreira, qualquer que fosse o vínculo."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da RTP-Açores e da RTP-Madeira, incluindo os que têm vínculos precários ou prestam serviços. Também o Governo e a RTP.",
+ "porque": "Quem propõe diz que a rádio e a televisão públicas nas Regiões Autónomas são insubstituíveis para a pluralidade, a diversidade e a coesão social e territorial. Considera urgente combater a degradação das condições, a precariedade e a falta de investimento técnico.",
+ "quando": "A proposta não indica uma data para cumprir estas recomendações.",
+ "naPratica": "Um trabalhador a recibos verdes exerce funções essenciais e permanentes na RTP-Madeira.\nHoje: tem um vínculo precário.\nSe o Governo seguir a recomendação: a sua situação seria regularizada, com uma categoria adequada às funções.\nDiferença: o tempo de serviço anterior na empresa passaria a contar para a carreira. A recomendação não obriga o Governo.",
+ "sha256": "5c09e36182eb0d71e8429f065a1638c6ffab423b2014d31e04dbabb97f891c1f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Dense sentences, a grammar slip and no 'today' line in the example; simplified without changing facts or strength.",
+  "strict": false
+ }
+}

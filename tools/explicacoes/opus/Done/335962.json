@@ -1,0 +1,29 @@
+{
+ "id": "335962",
+ "tituloSimples": "Recomendar o regresso da Linha do Tua à rede ferroviária nacional e à CP",
+ "cardText": "A Linha do Tua voltaria à rede ferroviária nacional, com comboios da CP, automotoras reabilitadas e uma ligação estudada à futura linha Porto-Bragança, se o Governo seguir esta recomendação.",
+ "hoje": "A Linha do Tua tem 33 km entre Mirandela e Brunheda e está abandonada e coberta de vegetação. Outros 20 km, entre Brunheda e Foz Tua, ficaram submersos pela barragem concluída em 2017. O Metro de Mirandela deixou de operar em 2018.",
+ "oQueMudaria": [
+  "Recomenda ao Governo que reintegre a linha, de Brunheda a Mirandela e Carvalhais, na Rede Ferroviária Nacional, com manutenção a cargo da Infraestruturas de Portugal.",
+  "Recomenda que duas automotoras LRV2000 (comboios com motor próprio) voltem para a CP, empresa pública, e sejam reabilitadas nas suas oficinas.",
+  "Recomenda que a CP volte a operar na Linha do Tua, com as verbas adequadas.",
+  "Recomenda tentar recuperar eventuais verbas do Plano de Mobilidade do Vale do Tua que ainda estejam na posse da empresa Mystic Tua S.A.",
+  "Recomenda que os estudos da futura linha Porto-Bragança, incluindo os de procura, considerem uma estação de ligação à Linha do Tua em Carvalhais, em via métrica (carris mais estreitos)."
+ ],
+ "quemSeriaAfetado": "As populações dos cinco concelhos do Vale do Tua (Alijó, Carrazeda de Ansiães, Mirandela, Murça e Vila Flor) e a CP.",
+ "porque": "Quem propõe diz que as populações continuam sem comboio dezasseis anos após o plano de mobilidade associado à barragem, com mais de dezasseis milhões de euros gastos. Atribui o abandono a concessões privadas falhadas e a comboios turísticos inadequados.",
+ "quando": "A proposta não fixa datas nem prazos.",
+ "naPratica": "Um residente do Vale do Tua quer ir de comboio de Mirandela a Brunheda.\nHoje: não pode, porque o troço está abandonado e o comboio turístico privado está parado na estação.\nSe o Governo seguir a recomendação: a linha voltaria à rede nacional e a CP retomaria os comboios.\nDiferença: passaria a ter um serviço público de comboio. A recomendação não obriga o Governo.",
+ "sha256": "92356920e30304f80b888c3aaa9ff040b6e4f5da8186f30f76c0dd22ca8d0c76",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Split overlong sentences, explained technical terms, removed loaded wording such as «apodrece», and opened the card with the effect.",
+  "strict": false
+ }
+}

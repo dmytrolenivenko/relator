@@ -1,0 +1,29 @@
+{
+ "id": "315860",
+ "tituloSimples": "Recomendar ao Governo um projeto-piloto de informação sobre fertilidade e parentalidade",
+ "cardText": "As pessoas em idade fértil poderiam ter mais informação sobre fertilidade, ações locais com os municípios e incentivos à parentalidade. A proposta recomenda ao Governo que crie um projeto-piloto para isso.",
+ "hoje": "Segundo quem propõe, Portugal tem uma natalidade baixa e a maternidade chega tarde. Muitos jovens adultos desconhecem informações básicas sobre fertilidade, limites biológicos e alternativas médicas. Na procriação medicamente assistida (tratamentos para ajudar a engravidar), há longas listas de espera e acesso desigual.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um Projeto-Piloto de Literacia em Fertilidade e Parentalidade. Seria articulado com o Ministério da Saúde (através da Direção-Geral da Saúde), a Direção-Geral das Autarquias Locais e a Associação Nacional de Municípios Portugueses.",
+  "A população em idade fértil receberia informação sobre saúde reprodutiva, prevenção da infertilidade e planeamento familiar.",
+  "Haveria ações locais, programas educativos e campanhas de apoio à natalidade, com os municípios como agentes de proximidade.",
+  "Seriam incentivadas políticas locais de apoio à parentalidade, com medidas complementares como cheques-bebé, vales de apoio familiar e parcerias com o comércio local.",
+  "Saúde, educação e coesão territorial cooperariam mais, com ações concretas em escolas, centros de saúde e empresas."
+ ],
+ "quemSeriaAfetado": "A população em idade fértil, sobretudo os jovens adultos. Também seriam envolvidos municípios, escolas, centros de saúde e empresas.",
+ "porque": "Quem propõe diz que a baixa natalidade e a maternidade tardia são um desafio demográfico, agravado pela instabilidade, pela habitação e pela falta de informação. Diz que isso leva a decisões tardias e reduz a probabilidade de conceção natural.",
+ "quando": "A proposta não indica datas para criar o projeto ou aplicar as medidas.",
+ "naPratica": "Um casal em idade fértil desconhece os limites biológicos da fertilidade.\nHoje: segundo quem propõe, falta informação acessível sobre o tema.\nSe o Governo seguir a recomendação: o casal poderia encontrar informação em ações locais, escolas, centros de saúde ou empresas.\nDiferença: passaria a haver informação mais próxima, mas a recomendação não obriga o Governo.",
+ "sha256": "aece9c3bc9048c419fb9976720aa08db6eeeb42abe281a335e44a62ccf367b5d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card now opens with the people concerned, long sentences are split, terms are explained and repetition is cut.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "345982",
+ "tituloSimples": "Proibir apoios públicos a touradas e espetáculos com sofrimento animal",
+ "cardText": "As touradas e outros espetáculos com animais que causem sofrimento, lesões ou morte deixariam de poder receber apoios públicos, como subsídios, isenções de taxas ou cedência de recursos e espaços.",
+ "hoje": "A lei protege os animais contra violências injustificadas, mas autoriza as touradas regulamentadas. Há apoios públicos para comprar bilhetes, alugar animais e requalificar praças de touros. Há também subsídios a entidades promotoras e à atividade tauromáquica, pela Política Agrícola Comum (os apoios europeus à agricultura).",
+ "oQueMudaria": [
+  "Os organismos públicos ficariam proibidos de dar qualquer apoio institucional, subsídio ou isenção de taxa a estes espetáculos. Também não poderiam ceder-lhes recursos ou espaços.",
+  "A proibição valeria para espetáculos com animais que impliquem sofrimento físico ou psíquico, lesões ou morte.",
+  "Ficariam abrangidos a Presidência da República, o Governo, os Governos Regionais dos Açores e da Madeira, as autarquias locais e as comunidades intermunicipais.",
+  "Ficariam também abrangidos as empresas públicas e participadas, os institutos públicos e as entidades públicas independentes."
+ ],
+ "quemSeriaAfetado": "Quem promove touradas e outros espetáculos comerciais, desportivos ou beneméritos com animais. Também todos os organismos da administração pública central, regional e local.",
+ "porque": "Quem propõe diz que estes espetáculos são de outro tempo e não respeitam os animais como seres capazes de sentir. Aponta também mais agressividade, ansiedade e impacto emocional negativo nas crianças, referindo um alerta do Comité dos Direitos da Criança da ONU.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma sociedade tauromáquica pede à câmara um espaço gratuito e a isenção de taxas para um espetáculo com touros que implica sofrimento animal.\nHoje: a câmara pode ceder o espaço e isentar as taxas.\nCom esta lei: a câmara não poderia fazer nenhuma das duas coisas.\nDiferença: este apoio público deixaria de ser permitido.",
+ "sha256": "91c0c3f24b2315bd105aa27698172b422ace17ff5d32abe6b6dff3ba07ad301b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Content is coherent, but sentences were too long, some words too technical (anacronismo, sencientes, diploma) and the conditional was missing in places.",
+  "strict": false
+ }
+}

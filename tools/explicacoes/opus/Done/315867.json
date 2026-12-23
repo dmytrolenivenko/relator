@@ -1,0 +1,28 @@
+{
+ "id": "315867",
+ "tituloSimples": "Recomendar ao Governo que avalie a reforma antecipada para trabalhadores por turnos",
+ "cardText": "Quem tenha pelo menos 25 anos de turnos em regime de 24 horas, e 35 anos de descontos ou 60 de idade, poderia vir a reformar-se mais cedo, sem penalizações ou com penalizações reduzidas. Recomenda-se ao Governo que o avalie.",
+ "hoje": "Segundo quem propõe, as regras gerais da pensão de velhice e da reforma antecipada não refletem de forma adequada o desgaste do trabalho por turnos em serviços que funcionam sem parar.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que estudasse e apresentasse propostas de lei para reconhecer o trabalho por turnos em serviços de funcionamento permanente como atividade de desgaste rápido.",
+  "Recomendaria que avaliasse a reforma antecipada, sem penalizações ou com penalizações reduzidas. Seria para quem tenha pelo menos 25 anos de turnos em regime de 24 horas e pelo menos 35 anos de descontos ou 60 de idade.",
+  "Recomendaria um modelo para os trabalhadores por turnos com 55 ou mais anos poderem passar a funções sem turnos, mantendo a remuneração base e os direitos.",
+  "Recomendaria que analisasse o financiamento, ajustando as contribuições para a segurança social ligadas ao trabalho por turnos de 24 horas."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores por turnos em serviços de funcionamento permanente. O Governo teria a seu cargo os estudos e as propostas.",
+ "porque": "Quem propõe diz que o trabalho por turnos prolongado aumenta o risco de problemas de saúde e exaustão e afeta a esperança de vida. Diz ainda que a falta de reconhecimento deste desgaste gera um sentimento de injustiça.",
+ "quando": "A proposta não indica prazos para o Governo cumprir as recomendações.",
+ "naPratica": "Um trabalhador tem 61 anos de idade, 36 anos de descontos e 26 anos de turnos num serviço de 24 horas.\nHoje: aplicam-se as regras gerais da reforma, sem regime próprio para o desgaste dos turnos.\nSe o Governo seguir a recomendação e criar o regime: poderia reformar-se mais cedo, sem penalizações ou com penalizações reduzidas.\nDiferença: teria uma via própria para a reforma, mas a recomendação não obriga o Governo.",
+ "sha256": "ec025a84b272ad6d4d9c2684970d0874224957fcd899dd44462e5da0d46cc7d2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card overstated the measure (create, no penalties) while the body only asks to assess it, with none or reduced penalties; the example also claimed the worker already meets the general rules.",
+  "strict": false
+ }
+}

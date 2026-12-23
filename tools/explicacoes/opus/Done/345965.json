@@ -1,0 +1,27 @@
+{
+ "id": "345965",
+ "tituloSimples": "Recomendar ao Governo que divulgue parte do plano contra a radicalização e o terrorismo",
+ "cardText": "A nota justificativa e os princípios gerais do plano contra a radicalização e o terrorismo passariam a ser públicos, mantendo-se secretas as matérias de segurança operacional, recomenda a Assembleia ao Governo.",
+ "hoje": "O Plano de Ação de Prevenção da Radicalização e dos Extremismos Violentos e do Recrutamento para o Terrorismo é aprovado pelo Sistema de Segurança Interna. Está classificado como reservado. Segundo quem propõe, isso impede escolas, famílias e organizações de conhecerem os sinais de alerta.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que retirasse a classificação de reservado a uma parte do plano: a nota justificativa (as razões do plano) e os princípios gerais.",
+  "Recomendaria que essa parte fosse depois divulgada ao público.",
+  "Continuariam classificadas as matérias sobre o envolvimento das entidades e as ações específicas que possam comprometer a segurança operacional e os objetivos do plano."
+ ],
+ "quemSeriaAfetado": "O Governo, os órgãos de soberania, as escolas, as famílias e as organizações sociais.",
+ "porque": "Quem propõe diz que divulgar parte do plano é um imperativo de segurança pública, para a sociedade civil participar na resposta. Fala em combater o extremismo digital e o recrutamento de jovens, apontado pela Europol e pelo Relatório Anual de Segurança Interna.",
+ "quando": "A proposta não indica uma data, por ser uma recomendação ao Governo.",
+ "naPratica": "Uma escola quer conhecer o plano nacional contra a radicalização.\nHoje: não o pode consultar, porque está classificado como reservado.\nSe o Governo seguir a recomendação: poderia ler a nota justificativa e os princípios gerais.\nDiferença: passaria a conhecer as orientações gerais, mas não as matérias que continuariam secretas. A recomendação não obriga o Governo.",
+ "sha256": "eb1f5db177b90dc0e32fd13470a76431e3db573d97b0334fd0c0226e1be826ac",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Plainer words, claims about effects attributed to the proposers, and the example no longer repeats itself or implies the warning signs would be published.",
+  "strict": false
+ }
+}

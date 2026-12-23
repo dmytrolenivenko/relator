@@ -1,0 +1,26 @@
+{
+ "id": "315881",
+ "tituloSimples": "Apoiar o voto por procuração de deputadas europeias grávidas ou no pós-parto",
+ "cardText": "As deputadas europeias grávidas ou no pós-parto poderiam votar por procuração em sessão plenária. A Assembleia apoiaria esta alteração europeia e recomendaria ao Governo que votasse a favor no Conselho da União Europeia.",
+ "hoje": "As deputadas europeias grávidas ou no pós-parto não têm um regime específico de voto por procuração, ou seja, através de outra pessoa.",
+ "oQueMudaria": [
+  "A Assembleia daria parecer favorável à alteração do Ato Eleitoral Europeu, as regras das eleições europeias. A alteração permitiria o voto por procuração a deputadas grávidas e no pós-parto.",
+  "A Assembleia recomendaria ao Governo que votasse a favor desta medida no Conselho da União Europeia."
+ ],
+ "quemSeriaAfetado": "As deputadas do Parlamento Europeu grávidas ou no pós-parto. A recomendação dirige-se ao Governo.",
+ "porque": "Quem propõe diz que a medida protege os direitos das deputadas e reforça a igualdade de género. Critica, porém, a falta de medidas para a paternidade ou outras ausências.",
+ "quando": "A proposta foi apresentada em 16 de dezembro de 2025. A mudança dependeria ainda da votação no Conselho da União Europeia.",
+ "naPratica": "Uma deputada europeia grávida quer votar em sessão plenária sem estar presente.\nHoje: não existe um regime específico de voto por procuração para o seu caso.\nSe o Governo seguir a recomendação: Portugal votaria a favor da alteração que o permite.\nDiferença: a deputada poderia votar por procuração se a alteração europeia fosse aprovada. A recomendação não obriga o Governo.",
+ "sha256": "7d75e87899f7b41b060350133836682460320f35f26e03a502bcf1fab66fe966",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "«Hoje» was vague and judgmental, «porque» stated value claims loosely, «quando» gave a bare filing date, and proxy voting was not explained.",
+  "strict": false
+ }
+}

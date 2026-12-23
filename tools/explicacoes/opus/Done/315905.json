@@ -1,0 +1,25 @@
+{
+ "id": "315905",
+ "tituloSimples": "Criar o Dia Nacional do Combate à Moda Rápida a 24 de abril",
+ "cardText": "O dia 24 de abril passaria a ser o Dia Nacional do Combate à Moda Rápida e da Promoção dos Têxteis Sustentáveis e Circulares, para sensibilizar o público.",
+ "hoje": "A proposta não refere nenhum dia nacional sobre este tema. Diz que Portugal é um dos países europeus que mais consomem moda rápida por pessoa (roupa barata e de alta rotação). Na Europa, cada pessoa compra em média 26 quilos de têxteis por ano e deita fora 11 quilos. É reciclado 1%.",
+ "oQueMudaria": [
+  "O dia 24 de abril passaria a ser o Dia Nacional do Combate à Moda Rápida e da Promoção dos Têxteis Sustentáveis e Circulares."
+ ],
+ "quemSeriaAfetado": "Os cidadãos, as empresas, as escolas e as entidades públicas, através de ações de sensibilização e reflexão sobre o setor têxtil.",
+ "porque": "Quem propõe diz que a data assinala o colapso do edifício Rana Plaza, no Bangladesh, em 2013, que matou mais de 1 100 trabalhadores. Diz também que o dia serviria para sensibilizar o público e reforçar o compromisso com a transição ecológica e a economia circular.",
+ "quando": "O dia seria assinalado a 24 de abril. A proposta não diz em que ano começaria.",
+ "naPratica": "Uma escola quer falar do impacto ambiental e social da roupa.\nHoje: pode abordar o tema, mas sem uma data nacional dedicada ao assunto.\nCom esta resolução: poderia fazê-lo a 24 de abril, no dia nacional dedicado ao tema.\nDiferença: passaria a haver uma data oficial. A resolução não obriga o Governo a agir.",
+ "sha256": "ac46cef795d38c8118cead858f63932419bee14eb71ee083b9b07746300a4a96",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Long sentences split, repetition cut, and the example made clearer and conditional.",
+  "strict": false
+ }
+}

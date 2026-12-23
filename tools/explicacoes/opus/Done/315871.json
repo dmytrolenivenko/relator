@@ -1,0 +1,30 @@
+{
+ "id": "315871",
+ "tituloSimples": "Proibir a esterilização irreversível de menores e de pessoas com deficiência sem consentimento",
+ "cardText": "As pessoas com deficiência só poderiam ser esterilizadas de forma irreversível com o seu consentimento pessoal e livre. Em menores ficaria proibida, salvo em situações urgentes com risco de vida. Fazê-lo sem consentimento seria crime.",
+ "hoje": "As regras atuais permitem que a esterilização irreversível de pessoas com deficiência, incapazes ou menores seja decidida por outras pessoas, como pais ou tutores, ou por um tribunal.",
+ "oQueMudaria": [
+  "A esterilização irreversível exigiria sempre o consentimento livre, informado e pessoal da própria pessoa. Nem terceiros nem um tribunal poderiam decidir por ela.",
+  "Todo o processo clínico seria acompanhado por uma equipa com, pelo menos, um médico, um psicólogo e uma pessoa indicada pela pessoa com deficiência.",
+  "Se a pessoa não pudesse dar consentimento, a esterilização irreversível ficaria proibida. Teriam de ser usados outros métodos médicos, não permanentes.",
+  "Em menores, a esterilização irreversível ficaria proibida, exceto em situações urgentes com risco de vida.",
+  "Esterilizar sem consentimento, ou com consentimento obtido por ameaça, coação ou fraude em pessoas indefesas, seria punido como crime de ofensa à integridade física grave.",
+  "Os processos de esterilização pendentes ficariam sem efeito. Os procedimentos em curso teriam de respeitar as novas regras de consentimento."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência, as pessoas consideradas incapazes e os menores. Também os profissionais de saúde envolvidos nestes procedimentos.",
+ "porque": "Quem propõe diz que a esterilização forçada viola os direitos humanos fundamentais e a Convenção das Nações Unidas sobre os Direitos das Pessoas com Deficiência.",
+ "quando": "As regras começariam a valer 30 dias após a publicação da lei.",
+ "naPratica": "Uma família pede a esterilização irreversível de um menor com deficiência.\nHoje: o procedimento pode ser autorizado por terceiros, como os pais, ou por um tribunal.\nCom esta lei: ficaria proibido, salvo numa situação urgente com risco de vida.\nDiferença: nem a família nem o tribunal poderiam autorizá-lo.",
+ "sha256": "2ed9fd0ffffe8a47dfabf3017e3399fa7df7d3e08b1be6dce232cdc96b15c1db",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card and items blurred the ban for minors with the consent rule, and the example did not match «hoje»; reworded in plain words with the same facts.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315904",
+ "tituloSimples": "Recomendar apoios à reparação de roupa e calçado e medidas contra a moda rápida",
+ "cardText": "Reparar roupa e calçado passaria a ter apoio financeiro público, e as escolas teriam um programa sobre consumo responsável. São recomendações ao Governo, que incluem ainda um plano para os têxteis sustentáveis.",
+ "hoje": "Segundo a proposta, na Europa cada pessoa compra cerca de 26 quilos de têxteis por ano e deita fora 11 quilos. É reciclado 1%. Portugal é um dos países com maior consumo por pessoa.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a aprovar um plano de ação para aplicar a estratégia europeia para os têxteis sustentáveis e circulares, como prevê a Lei n.º 45-A/2024, de 31 de dezembro.",
+  "Recomenda criar o programa «Veste Consciência», com escolas e municípios. Teria oficinas e parcerias para sensibilizar crianças e jovens do ensino obrigatório para o consumo responsável.",
+  "Recomenda criar o programa «Cheque Repara & Reusa», pago pelo Fundo Ambiental, para apoiar a reparação e alteração de roupa e calçado.",
+  "Recomenda estudar a criação de incentivos fiscais para quem usa serviços de reparação de roupa e calçado."
+ ],
+ "quemSeriaAfetado": "Os alunos do ensino obrigatório, os consumidores, as pequenas empresas locais de reparação (como costureiras e sapateiros) e o setor têxtil.",
+ "porque": "Quem propõe diz que a moda rápida («fast fashion») gasta muita água e matéria-prima, emite carbono e polui. Diz também que estas medidas promovem a economia circular e apoiam o comércio local.",
+ "quando": "A proposta é uma recomendação ao Governo e não define prazos.",
+ "naPratica": "Uma pessoa quer mandar arranjar uns sapatos numa oficina local.\nHoje: paga o serviço inteiro, sem apoio financeiro do Estado.\nSe o Governo seguir a recomendação: poderia ter ajuda do «Cheque Repara & Reusa» para pagar o arranjo. Os incentivos fiscais seriam ainda estudados.\nDiferença: parte do custo poderia ter apoio público. A recomendação não obriga o Governo.",
+ "sha256": "b5b39d5cbf3816a9b49616a1778119129634c0de75f6bb1820603752765ea716",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Plainer wording, conditional tense, English terms explained, and the example no longer promises support as certain; the law number was kept because numbers may not be dropped.",
+  "strict": false
+ }
+}

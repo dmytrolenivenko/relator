@@ -1,0 +1,27 @@
+{
+ "id": "346016",
+ "tituloSimples": "Recomendar carreira e experiência no SNS a pelo menos dois administradores de cada hospital público",
+ "cardText": "Pelo menos dois membros da administração dos hospitais EPE e das Unidades Locais de Saúde teriam de ser da carreira de administração hospitalar, com 6 anos de experiência em gestão no SNS, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a gestão dos hospitais públicos empresariais (EPE) e das Unidades Locais de Saúde (ULS) está sujeita a ciclos políticos curtos e a mudanças de tutela. As regras atuais não têm exigências estritas de carreira para quem administra.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que avaliasse o modelo de gestão das ULS. O estudo olharia para a experiência dos conselhos de administração desde a aprovação do Estatuto do SNS.",
+  "Recomendaria também que o Governo entregasse à Assembleia e divulgasse um relatório sobre esse estudo, no prazo de 90 dias.",
+  "Recomendaria ainda mudar o Estatuto do SNS. Pelo menos dois membros do conselho de administração teriam de ser da carreira de administração hospitalar, com no mínimo 6 anos de experiência efetiva em gestão no SNS."
+ ],
+ "quemSeriaAfetado": "Os membros dos conselhos de administração dos hospitais EPE e das ULS, e os profissionais da carreira de administração hospitalar.",
+ "porque": "Quem propõe diz que a duração dos mandatos não chega para dar estabilidade e continuidade técnica à gestão dos hospitais. Defende administradores com percurso no SNS, para além dos ciclos políticos.",
+ "quando": "O relatório sobre o estudo deveria ser entregue e divulgado no prazo de 90 dias. Para a mudança do Estatuto do SNS não é indicada uma data.",
+ "naPratica": "Vai ser nomeado o conselho de administração de uma ULS.\nHoje: pode não haver nenhum membro com carreira de administração hospitalar e um tempo mínimo de experiência no SNS.\nSe o Governo seguir a recomendação: pelo menos dois membros teriam de ter essa carreira e 6 anos de experiência em gestão no SNS.\nDiferença: passa a haver um requisito de carreira e experiência. A recomendação não obriga o Governo.",
+ "sha256": "90105c465bdf59af417fb1691c48dfe19f71e5f50f36c3033faae5a5f2fb7ad3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "A recommendation was worded as a duty («teria de»), «vogais» did not match «membros», and «hoje» was heavy jargon that stated the proposers' view as fact.",
+  "strict": false
+ }
+}

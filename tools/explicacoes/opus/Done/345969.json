@@ -1,0 +1,26 @@
+{
+ "id": "345969",
+ "tituloSimples": "Mudar o Dia Nacional das Acessibilidades para a última quinta-feira de outubro",
+ "cardText": "O Dia Nacional das Acessibilidades passaria a ser celebrado na última quinta-feira de outubro. Deixaria de coincidir com o Dia Nacional da Pessoa com Paralisia Cerebral, a 20 de outubro.",
+ "hoje": "O dia 20 de outubro é, ao mesmo tempo, o Dia Nacional da Pessoa com Paralisia Cerebral e o Dia Nacional das Acessibilidades. As iniciativas dos dois dias acabam por se sobrepor.",
+ "oQueMudaria": [
+  "O Dia Nacional das Acessibilidades passaria a ser celebrado na última quinta-feira de outubro, em vez de no dia 20 de outubro.",
+  "O dia 20 de outubro ficaria exclusivamente para o Dia Nacional da Pessoa com Paralisia Cerebral."
+ ],
+ "quemSeriaAfetado": "As associações de pessoas com deficiência, as entidades que organizam iniciativas nestes dias e os cidadãos interessados nas acessibilidades.",
+ "porque": "Quem propõe diz que a coincidência das datas sobrepôs eventos em 2023 e 2024 e impediu a participação dos interessados. Diz também que houve acordo prévio no Conselho Consultivo da Estrutura de Missão para a Promoção da Acessibilidade.",
+ "quando": "A mudança aplicar-se-ia a partir da aprovação da resolução pela Assembleia da República.",
+ "naPratica": "Uma associação quer organizar uma iniciativa no Dia Nacional das Acessibilidades.\nHoje: a iniciativa calha a 20 de outubro, no mesmo dia das comemorações da paralisia cerebral.\nCom esta mudança: passaria para a última quinta-feira de outubro.\nDiferença: as datas deixam de se sobrepor e é possível participar nos dois eventos.",
+ "sha256": "b4eb6148e1cde273184d548be2e000fb9405151da21d0cb4d33f90e896ab26f4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Awkward card wording («coincidente data»), an overlong «porque», present tense and an unclear example; reworded with the same facts.",
+  "strict": false
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "346020",
+ "tituloSimples": "Autorizar a deslocação oficial do Presidente da República a Madrid",
+ "cardText": "O Parlamento aprovaria a deslocação oficial do Presidente da República a Madrid nos dias 5 e 6 de fevereiro para um encontro com o Rei de Espanha.",
+ "hoje": "O Presidente da República precisa da autorização do Parlamento para se ausentar do país em visitas oficiais.",
+ "oQueMudaria": [
+  "O Parlamento daria autorização para o Presidente da República se deslocar a Madrid nos dias 5 e 6 de fevereiro."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem serve para um encontro com o Rei de Espanha.",
+ "quando": "A viagem decorreria nos dias 5 e 6 de fevereiro.",
+ "naPratica": "O Presidente da República pretende viajar a Madrid.\nHoje: precisa de pedir autorização ao Parlamento.\nSe a autorização for aprovada: pode realizar a viagem oficial nas datas previstas.",
+ "sha256": "2069ad35284ebae373c95dc4e69226cc750fe4c840a9a762605bfbbb275bebb5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "ok",
+  "on": "2026-12-23",
+  "reason": "Short, clear and neutral; says who travels, where, when and why.",
+  "strict": false
+ }
+}

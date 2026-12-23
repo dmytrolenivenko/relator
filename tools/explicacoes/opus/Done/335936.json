@@ -1,0 +1,26 @@
+{
+ "id": "335936",
+ "tituloSimples": "Recomendar ao Governo a vacinação universal contra a tuberculose para todas as crianças",
+ "cardText": "Todas as crianças, e não só as de grupos de risco, voltariam a ter a vacina BCG, contra a tuberculose, no Programa Nacional de Vacinação, se o Governo seguir esta recomendação.",
+ "hoje": "A vacina BCG, contra a tuberculose, entrou no Programa Nacional de Vacinação em 1965. A vacinação universal foi suspensa em 2016. Desde então, a vacina é dada apenas a crianças de grupos de risco.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que voltasse a incluir a vacina BCG para todas as crianças no Programa Nacional de Vacinação.",
+  "A vacina deixaria de estar limitada às crianças de grupos de risco, se o Governo seguir a recomendação."
+ ],
+ "quemSeriaAfetado": "Todas as crianças em Portugal. Também o Governo, a quem é dirigida a recomendação.",
+ "porque": "Quem propõe diz que Portugal tem uma das taxas de tuberculose mais elevadas da Europa Ocidental. Refere também um aumento recente de casos e um controlo da doença estagnado.",
+ "quando": "A proposta não indica uma data para o regresso da vacina universal.",
+ "naPratica": "Uma família tem um recém-nascido que não pertence a um grupo de risco.\nHoje: a criança não recebe a vacina BCG pelo Programa Nacional de Vacinação.\nSe o Governo seguir a recomendação: a vacina passaria a ser dada também a esta criança.\nDiferença: deixaria de ser preciso pertencer a um grupo de risco. A recomendação não obriga o Governo.",
+ "sha256": "b0da6cd8293cb80fb045d55810db7833354d8c4b6485aee05c454de47aac144f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Content is clear; card now opens with the children affected, and the single change point is a full sentence with its contrast to today.",
+  "strict": false
+ }
+}

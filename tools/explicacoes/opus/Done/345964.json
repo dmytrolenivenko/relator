@@ -1,0 +1,29 @@
+{
+ "id": "345964",
+ "tituloSimples": "Recomendar ao Governo prioridade às aguardentes vínicas do Douro na produção de vinho do Porto",
+ "cardText": "O vinho do Porto passaria a usar cada vez mais aguardente vínica do Douro, durante um período transitório de cinco anos, e deixaria de poder usar aguardentes não vínicas, recomenda a Assembleia ao Governo.",
+ "hoje": "Os pequenos e médios viticultores do Douro enfrentam vendas baixas, stocks acumulados e preços baixos das uvas. É permitida a entrada de mostos (sumo de uva) e aguardentes de fora da região para a beneficiação, a junção de aguardente ao mosto do vinho do Porto.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que concretizasse a proposta da comunidade intermunicipal do Douro (CIM Douro), avaliando com as associações da região se é exequível e que impactos económicos teria.",
+  "Haveria um período transitório de cinco anos, com uso obrigatório e crescente, em 20% ao ano, de aguardente vínica de vinhos regionais do Douro. A medida seria avaliada após dois anos.",
+  "O vinho generoso usaria exclusivamente aguardentes vínicas (feitas de vinho), com a revogação do Decreto-Lei n.º 77/2013.",
+  "Na próxima vindima, ainda se poderiam usar as aguardentes não vínicas já armazenadas pelo comércio com registo no Instituto dos Vinhos do Douro e do Porto (IVDP).",
+  "Seriam criadas condições técnicas para a destilação, com financiamento a custos adequados aos viticultores para equipamentos, compra de vinhos para destilar e reforço de instalações."
+ ],
+ "quemSeriaAfetado": "Os pequenos e médios viticultores da Região Demarcada do Douro, as adegas e o comércio com registo no IVDP.",
+ "porque": "Quem propõe diz que usar aguardentes da região resolve o escoamento de excedentes e a acumulação de stocks. Diz também que não agrava excessivamente os custos de produção do vinho do Porto.",
+ "quando": "O período transitório seria de cinco anos, com aumento anual de 20% e avaliação após os primeiros dois anos.",
+ "naPratica": "Um viticultor do Douro tem vinho a mais para vender.\nHoje: o vinho do Porto pode levar aguardente de fora da região.\nSe o Governo seguir a recomendação: o uso obrigatório de aguardente do Douro subiria 20% ao ano, durante cinco anos.\nDiferença: o vinho da região teria prioridade para fazer essa aguardente. A recomendação não obriga o Governo.",
+ "sha256": "1e8bd3ee5f806efdc78249184da0ad983bb73473b6b77b11d979bcb0dcad0fab",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Explained the wine terms, restored recommendation wording throughout, and removed the overclaim that producers would have guaranteed sales.",
+  "strict": false
+ }
+}

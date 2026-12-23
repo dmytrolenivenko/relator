@@ -1,0 +1,27 @@
+{
+ "id": "346033",
+ "tituloSimples": "Recomendar ao Governo que inclua a nacionalidade de denunciados, condenados e vítimas nas estatísticas do crime",
+ "cardText": "As estatísticas oficiais do crime passariam a indicar a nacionalidade, a naturalidade e a autorização de residência de denunciados, condenados e vítimas, recomenda a Assembleia ao Governo.",
+ "hoje": "O Relatório Anual de Segurança Interna e as estatísticas do Ministério da Justiça sobre crimes registados não incluem a nacionalidade nem a naturalidade (o local de nascimento) dos denunciados e condenados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que esse relatório e essas estatísticas incluíssem a nacionalidade e a naturalidade de denunciados, condenados e vítimas. Indicariam também se têm autorização de residência.",
+  "Recomendaria identificar a nacionalidade e a naturalidade de denunciados e vítimas em futuros inquéritos. Seriam os inquéritos a vítimas de crimes e aqueles em que as pessoas relatam os crimes que cometeram.",
+  "Recomendaria ao Governo que fizesse o necessário para que os dados recolhidos pelas forças e serviços de segurança permitissem tratar a nacionalidade e a naturalidade de forma individualizada."
+ ],
+ "quemSeriaAfetado": "Os denunciados, condenados e vítimas, cujos dados passariam a constar das estatísticas. Também as forças e serviços de segurança, o Ministério da Justiça e as entidades responsáveis pelo relatório.",
+ "porque": "Quem propõe diz que o relatório e as estatísticas, como são feitos hoje, não refletem com fidelidade a realidade criminal. Diz também que criam uma imagem distorcida associada ao aumento da imigração.",
+ "quando": "A proposta não indica uma data para o Governo cumprir a recomendação.",
+ "naPratica": "Uma pessoa é condenada por um crime.\nHoje: as estatísticas oficiais não indicam a sua nacionalidade nem a sua naturalidade.\nSe o Governo seguir a recomendação: as estatísticas passariam a incluir esses dados e a autorização de residência.\nDiferença: os números oficiais do crime passariam a mostrar essa informação. A recomendação não obriga o Governo.",
+ "sha256": "e2c528ee62f3578ef6ec36629a93d43af6633f688815487fa93e72782628fba6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The title called reported people criminals, the example was out of order and wrongly said the recommendation was addressed to the Assembly; wording made plainer and shorter.",
+  "strict": false
+ }
+}

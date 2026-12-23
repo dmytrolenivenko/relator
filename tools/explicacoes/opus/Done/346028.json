@@ -1,0 +1,27 @@
+{
+ "id": "346028",
+ "tituloSimples": "Recomendar ao Governo que acompanhe a situação humanitária e os Direitos Humanos no Curdistão sírio",
+ "cardText": "A população curda do norte da Síria poderia ter mais apoio diplomático e humanitário de Portugal, que integraria uma delegação de observadores internacionais sobre violações de Direitos Humanos. É uma recomendação ao Governo.",
+ "hoje": "O texto relata confrontos em Alepo entre o exército sírio e as Forças Democráticas da Síria. Indica 82 mortos, 133 feridos, 278 desaparecidos, mais de 150 000 deslocados e 300 detenções arbitrárias. Refere a libertação de 3 500 jihadistas e a fuga de 1 500 membros do Estado Islâmico da prisão de al-Shaddadi, com 130 recapturados. Um acordo de cessar-fogo de 18 de janeiro de 2026 prevê que aquelas forças saiam de Raqqa e Deir ez-Zor num mês.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a acompanhar a situação humanitária no norte da Síria e nos territórios curdos, com a União Europeia e as Nações Unidas. Respeitaria a Resolução n.º 2254 do Conselho de Segurança da ONU, de 2015.",
+  "Seria também aconselhado a ativar meios diplomáticos e humanitários para apoiar e proteger a população curda e contribuir para um cessar-fogo efetivo.",
+  "Recomenda-se ainda que promova e integre uma delegação de observadores internacionais, sob a égide da ONU ou da União Europeia. A delegação acompanharia a situação humanitária e documentaria violações de Direitos Humanos no Curdistão sírio."
+ ],
+ "quemSeriaAfetado": "A população curda do norte da Síria, a quem se destinaria o apoio, e o Governo, a quem a recomendação é dirigida.",
+ "porque": "Quem propõe diz que Portugal tem o dever de repudiar violações de Direitos Humanos, promover a paz e defender o respeito pelas minorias e pela sua autonomia. Lembra que vários países europeus e a União Europeia tentam reatar laços diplomáticos com a Síria.",
+ "quando": "A proposta não indica uma data para o Governo aplicar as recomendações.",
+ "naPratica": "Uma família curda deslocada no norte da Síria.\nHoje: Portugal atua sem orientações específicas da Assembleia da República nesta matéria.\nSe o Governo seguir a recomendação: Portugal ativaria meios diplomáticos e humanitários para apoiar a população curda e integraria uma delegação de observadores internacionais.\nDiferença: passaria a haver um pedido expresso do Parlamento, mas a recomendação não obriga o Governo.",
+ "sha256": "7294cc5a9af5ac38566401fc995b049b7e2d68710f7f2731403ae52dbebad449",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card now opens with the people concerned, 'hoje' is split into short sentences, the Kurdish population is added to those affected, and the wording stays a recommendation throughout.",
+  "strict": false
+ }
+}

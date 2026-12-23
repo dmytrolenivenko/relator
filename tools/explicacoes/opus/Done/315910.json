@@ -1,0 +1,28 @@
+{
+ "id": "315910",
+ "tituloSimples": "Recomendar ao Governo que ajude a reduzir tensões entre a China e Taiwan",
+ "cardText": "Portugal passaria a liderar um esforço diplomático e a explorar formas de mediação para reduzir tensões entre a China e Taiwan, em articulação com parceiros internacionais, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, as tensões no mundo estão a agravar-se. Aponta o risco de um conflito militar entre a República Popular da China e a República da China (Taiwan). Diz que forças militares chinesas mantêm um cerco permanente à ilha.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que liderasse um esforço diplomático conjunto, para promover o diálogo e a resolução pacífica das tensões entre a China e Taiwan.",
+  "O Governo deveria usar o estatuto de Portugal como potência histórica para ajudar a reduzir a tensão política e militar.",
+  "Deveria explorar iniciativas de mediação, de facilitação do diálogo ou de promoção da confiança entre Pequim e Taipé.",
+  "Deveria fazê-lo com parceiros internacionais e outras partes interessadas, como Estados Unidos, União Europeia, Japão, Austrália, Coreia do Sul, Índia, Vietname e os principais Estados europeus."
+ ],
+ "quemSeriaAfetado": "O Governo, que receberia a recomendação. De forma indireta, as partes envolvidas nas relações entre a China e Taiwan.",
+ "porque": "Quem propõe diz que Portugal tem uma relação histórica singular com a região. Por isso, estaria em boa posição para fazer uma mediação discreta e construtiva entre visões opostas.",
+ "quando": "A proposta foi apresentada a 2 de janeiro de 2025. Não fixa data para começar nem para terminar.",
+ "naPratica": "A tensão militar entre a China e Taiwan aumenta.\nHoje: o Governo não tem esta recomendação da Assembleia para procurar uma mediação.\nSe o Governo seguir a recomendação: lideraria esforços diplomáticos e exploraria formas de mediação com parceiros internacionais.\nDiferença: passaria a haver um pedido formal da Assembleia. A decisão continuaria a ser do Governo, porque a recomendação não o obriga.",
+ "sha256": "e1e3fce1ec787918047f8dd1e5cafbec5ce3d3e781e56f88ed4fb11179c27a01",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Simplified heavy diplomatic wording, attributed the description of the situation, removed repetition and opened the card with the effect.",
+  "strict": false
+ }
+}

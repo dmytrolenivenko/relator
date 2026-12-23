@@ -1,0 +1,28 @@
+{
+ "id": "356156",
+ "tituloSimples": "Recomendar ao Governo mais vagas em lares e cuidados continuados para idosos",
+ "cardText": "Os idosos que ficam no hospital por falta de resposta social poderiam ter mais vagas em lares e cuidados continuados, com pelo menos 3000 novas vagas em lares em 2026. É uma recomendação ao Governo.",
+ "hoje": "Quem propõe diz que há milhares de idosos em internamento social. Isto significa que continuam no hospital por motivos sociais, por falta de vagas em lares e na rede de cuidados continuados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que fizesse um levantamento imediato das pessoas em internamento social e das listas de espera por respostas sociais.",
+  "Recomendaria a criação de pelo menos 3000 novas vagas em lares em 2026 e o reforço da rede de cuidados continuados do setor social e solidário.",
+  "Recomendaria o uso de património do Estado ou da Segurança Social para criar novos equipamentos públicos de apoio a idosos.",
+  "Recomendaria mais financiamento para os acordos com o setor social, incluindo mais trabalhadores contratados sem termo e a revisão das remunerações."
+ ],
+ "quemSeriaAfetado": "Os idosos, reformados e pensionistas, os utentes do Serviço Nacional de Saúde e as instituições de solidariedade social.",
+ "porque": "Quem propõe diz que as pessoas vivem mais tempo. Diz também que a degradação do Serviço Nacional de Saúde e a falta de lares públicos causam milhares de internamentos sociais inadequados.",
+ "quando": "As novas vagas em lares são apontadas para 2026 e o levantamento seria imediato. A proposta não fixa outros prazos.",
+ "naPratica": "Um idoso já teve alta médica, mas não tem vaga num lar.\nHoje: continua no hospital à espera de vaga.\nSe o Governo seguir a recomendação: o seu caso entraria no levantamento e haveria mais vagas em lares.\nDiferença: poderia ter uma alternativa ao hospital. A recomendação não obriga o Governo.",
+ "sha256": "5fabf6f0245d41a996d4f0f0421cc50f8f765151919e2b332c11b8620036bf20",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Attributed the claim about today, explained «internamento social», used recommendation wording throughout, and removed an overpromise («de imediato») from the example.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315873",
+ "tituloSimples": "Pedir ao Parlamento que avalie o decreto-lei sobre os portos de Lisboa, Setúbal e Sesimbra",
+ "cardText": "As novas regras de administração dos portos de Lisboa, Setúbal e Sesimbra, que afastam os municípios e a Área Metropolitana de Lisboa das decisões executivas, seriam avaliadas pelo Parlamento, que as poderia alterar ou revogar.",
+ "hoje": "Desde 2016, o modelo de gestão dos portos prevê a participação direta dos municípios e das estruturas metropolitanas nas decisões, com o Estado central e as administrações portuárias. Um decreto-lei do Governo, publicado em 13 de novembro de 2025, reconfigura a administração dos portos de Lisboa, Setúbal e Sesimbra.",
+ "oQueMudaria": [
+  "O Parlamento seria chamado a avaliar o decreto-lei do Governo e poderia, eventualmente, alterá-lo ou revogá-lo.",
+  "Em causa estão as regras que afastam os municípios e a Área Metropolitana de Lisboa das decisões executivas e deliberativas dos portos.",
+  "Este pedido não altera, por si só, as regras em vigor."
+ ],
+ "quemSeriaAfetado": "Os municípios, as associações de municípios, a Área Metropolitana de Lisboa e as administrações portuárias de Lisboa, Setúbal e Sesimbra.",
+ "porque": "Quem propõe diz que o decreto-lei afasta injustamente os municípios e a Área Metropolitana de Lisboa das decisões. Considera que troca uma gestão partilhada e transparente por um modelo centralizado e opaco, que desrespeita a administração local.",
+ "quando": "O pedido foi apresentado no Parlamento em 15 de dezembro de 2025. O decreto-lei em causa foi publicado em 13 de novembro de 2025.",
+ "naPratica": "Um município ribeirinho afetado por atividades portuárias.\nNo modelo de 2016: participa nas decisões e na designação de administradores, através da Área Metropolitana de Lisboa.\nCom o decreto-lei do Governo: os municípios passam a ter um papel apenas consultivo.\nCom esta iniciativa: o Parlamento avaliaria o decreto-lei.\nDiferença: as regras poderiam vir a mudar, mas o pedido, por si só, não as altera.",
+ "sha256": "51965c1aa4693b78c558f13702c6fc26488db8320b5bbf91cc78b2d51a60de8f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card opened with the procedure and the text was heavy and loaded; clarified that the decree-law made the change and this initiative only asks Parliament to examine it.",
+  "strict": false
+ }
+}

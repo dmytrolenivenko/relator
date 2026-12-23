@@ -1,0 +1,27 @@
+{
+ "id": "315882",
+ "tituloSimples": "Recomendar ao Governo que reveja a carreira dos inspetores do ambiente e da agricultura",
+ "cardText": "Os inspetores do ambiente e da agricultura teriam a carreira e os índices salariais revistos. Seria também avaliado um suplemento pago em 14 meses pelo risco e desgaste, recomenda-se ao Governo.",
+ "hoje": "A inspeção-geral da agricultura, do mar, do ambiente e do ordenamento do território (IGAMAOT) fiscaliza estas áreas e atua também como polícia criminal. Os seus inspetores têm uma carreira especial, sem atualização salarial há 20 anos e sem compensação específica pelo risco.",
+ "oQueMudaria": [
+  "Recomenda-se rever com urgência a carreira especial de inspeção, ajustando os índices que definem os salários e reduzindo os níveis da carreira.",
+  "Recomenda-se avaliar a criação de um suplemento de missão, um valor a mais no salário. Seria pago em 14 meses para compensar o risco e o desgaste físico e emocional.",
+  "Recomenda-se um plano de vários anos para reforçar e qualificar a carreira. Incluiria incentivos à formação, progressão mais rápida e conciliação entre trabalho e família."
+ ],
+ "quemSeriaAfetado": "Os inspetores da IGAMAOT. A recomendação dirige-se ao Governo.",
+ "porque": "Quem propõe diz que os inspetores enfrentam riscos elevados, forte pressão e salários desatualizados. Diz que isso causa desmotivação, perda de poder de compra e saída de profissionais qualificados.",
+ "quando": "A proposta não indica prazos para aplicar as medidas.",
+ "naPratica": "Um inspetor da IGAMAOT tem funções de polícia criminal e lida com riscos químicos e biológicos.\nHoje: recebe pela tabela da carreira especial, sem suplemento de missão.\nSe o Governo seguir a recomendação: a carreira e os índices salariais seriam revistos e o suplemento seria avaliado.\nDiferença: poderia vir a receber um suplemento em 14 meses. A recomendação não obriga o Governo.",
+ "sha256": "0d7d758b54ad40d829f0003d257573268dbe3af02bbaca3b4fe7a2adc0706a01",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The card, title and example said the supplement would be created, while the body only recommends assessing its creation; also jargon and an unexplained abbreviation.",
+  "strict": false
+ }
+}

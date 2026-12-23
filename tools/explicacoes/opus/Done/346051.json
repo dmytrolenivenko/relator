@@ -1,0 +1,27 @@
+{
+ "id": "346051",
+ "tituloSimples": "Recomendar uma ligação marítima regular por ferry entre a Madeira e o continente",
+ "cardText": "Passageiros e carga rodada (transportada em veículos) poderiam voltar a viajar regularmente por ferry entre a Madeira e o continente. Recomendação ao Governo para concretizar a ligação com caráter prioritário.",
+ "hoje": "A Madeira não tem uma ligação marítima estável de passageiros e carga rodada desde 2012, quando foi suspensa a operação privada entre o Funchal e Portimão. O Orçamento do Estado para 2025 prevê um concurso público internacional para a criar (artigo 154.º da Lei n.º 45-A/2024, de 31 de dezembro).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo cumprir integralmente o que o Orçamento do Estado para 2025 prevê, assegurando com caráter prioritário uma ligação regular por ferry entre a Madeira e o continente.",
+  "Recomendaria que a ligação fosse regular, fiável, acessível e sustentável no seu funcionamento. Deveria também adequar-se às necessidades permanentes dos cidadãos e da economia regional.",
+  "Recomendaria tratar a ligação como parte central da política de continuidade territorial (a ligação entre as várias partes do país), com acompanhamento, avaliação e manutenção a longo prazo."
+ ],
+ "quemSeriaAfetado": "Os cidadãos, os passageiros e os agentes económicos da Madeira, bem como o Governo.",
+ "porque": "Quem propõe diz que viver numa ilha cria dificuldades permanentes à mobilidade, à economia e ao acesso a bens. Defende que a ligação marítima é uma obrigação de coesão territorial do Estado, consagrada na Constituição.",
+ "quando": "A proposta não indica uma data para o início da ligação marítima.",
+ "naPratica": "Um habitante da Madeira quer ir de barco para o continente ou transportar carga rodada.\nHoje: não existe ligação marítima regular desde 2012.\nSe o Governo seguir a recomendação: seria criada uma ligação regular por ferry.\nDiferença: passaria a ter uma alternativa por mar. A recomendação não obriga o Governo.",
+ "sha256": "fa9ab575175a84eafab8b39f384f7e37cef37394e2a9680c77a4c441383bacbe",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Used «teria de» for a recommendation and heavy legal wording; strength corrected, text simplified, legal reference kept once so no number is lost.",
+  "strict": false
+ }
+}

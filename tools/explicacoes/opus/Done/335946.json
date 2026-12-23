@@ -1,0 +1,28 @@
+{
+ "id": "335946",
+ "tituloSimples": "Aprovar o prolongamento do acordo entre a União Europeia e países de África, Caraíbas e Pacífico",
+ "cardText": "O acordo de parceria entre a União Europeia e os países de África, Caraíbas e Pacífico veria aprovados em Portugal três prolongamentos, o último até 31 de dezembro de 2023.",
+ "hoje": "O acordo foi assinado em Cotonou em 2000, entrou em vigor em 2003 e terminaria em 2020. Como o novo acordo se atrasou, foi prolongado várias vezes pelo Comité de Embaixadores, o órgão conjunto das duas partes.",
+ "oQueMudaria": [
+  "Seria aprovada a Decisão n.º 1/2022, que prolongou o acordo até 30 de junho de 2023.",
+  "Seria aprovada a Decisão n.º 1/2023, que o prolongou até 31 de outubro de 2023.",
+  "Seria aprovada a Decisão n.º 2/2023, que o prolongou até 31 de dezembro de 2023.",
+  "Nos três casos, o prolongamento acabaria mais cedo se o novo acordo entrasse em vigor ou começasse a ser aplicado provisoriamente."
+ ],
+ "quemSeriaAfetado": "O Estado português, a União Europeia e os Estados de África, Caraíbas e Pacífico (Estados ACP).",
+ "porque": "Quem propõe diz que as negociações do novo acordo não terminaram a tempo. Diz que estas decisões evitam um vazio jurídico e mantêm previsível a relação com estes países.",
+ "quando": "A aprovação teria efeitos para trás no tempo, para abranger os períodos até 30 de junho, 31 de outubro e 31 de dezembro de 2023.",
+ "naPratica": "Portugal coopera com um país africano abrangido pelo acordo.\nHoje: o acordo inicial terminaria em 2020 e a cooperação continuou com base em prolongamentos temporários.\nCom esta resolução: Portugal aprovaria as três decisões que prolongaram as regras até, no máximo, 31 de dezembro de 2023.\nDiferença: esses prolongamentos passariam a ter aprovação formal em Portugal.",
+ "sha256": "f2d16eb4920f12c6bb4a78918f7ce3e905752286329c80c2e652ac6572b7a85d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Dense diplomatic wording, repetition and a «porque» that named the proposer; simplified and attributed neutrally, with every decision number, date and condition kept.",
+  "strict": false
+ }
+}

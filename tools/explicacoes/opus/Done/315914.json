@@ -1,0 +1,27 @@
+{
+ "id": "315914",
+ "tituloSimples": "Recomendar ao Governo que negoceie a integração do internato médico na carreira médica",
+ "cardText": "Os médicos internos poderiam passar a integrar a carreira médica do Serviço Nacional de Saúde, após negociação, e ter uma bolsa anual para formação. É uma recomendação ao Governo.",
+ "hoje": "O texto refere que o Serviço Nacional de Saúde tem dificuldade em reter profissionais. Aponta o elevado número de vagas de internato médico (a formação dos médicos internos) por preencher em 2025, nomeadamente em Medicina Geral e Familiar e Medicina Interna.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que promovesse um diálogo estruturado com a Ordem dos Médicos e as instituições formadoras.",
+  "Depois desse diálogo, recomendaria uma negociação com os sindicatos para integrar o internato médico na carreira médica.",
+  "Recomendaria a criação de uma bolsa anual para os médicos internos de formação específica. A bolsa apoiaria a participação em cursos, congressos e formação contínua."
+ ],
+ "quemSeriaAfetado": "Os médicos internos. Também as instituições formadoras, a Ordem dos Médicos e os sindicatos do setor.",
+ "porque": "Quem propõe diz que integrar o internato na carreira é fundamental para a sustentabilidade do Serviço Nacional de Saúde, para combater a precariedade e para fixar profissionais.",
+ "quando": "A proposta não indica prazos para as negociações nem para a criação da bolsa.",
+ "naPratica": "Um médico interno de formação específica quer participar num congresso.\nHoje: não tem uma bolsa anual própria para essa formação.\nSe o Governo seguir a recomendação: haveria uma bolsa anual para cursos e congressos, e seria negociada a integração do internato na carreira médica.\nDiferença: passaria a contar com esse apoio à formação. A recomendação não obriga o Governo.",
+ "sha256": "ebcc68c8c3c288f2fbb616c986b92cf628aea62a00aafcfafb1a32a4c628873b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The example promised integration into the career, while the measure only recommends negotiating it; the grant was worded as if created directly. Also explained «internato médico» and used plainer, more neutral words.",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "346023",
+ "tituloSimples": "Recomendar ao Governo um programa de apoio ao jornalismo sem fins lucrativos",
+ "cardText": "Projetos de jornalismo independente e sem fins lucrativos, sobretudo pequenos, locais ou regionais, poderiam receber apoio financeiro durante vários anos e apoio judiciário. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, a comunicação social vive uma crise estrutural. As receitas da publicidade e da venda em papel caem e o trabalho é mais precário. Aponta ainda o impacto da transição digital e o risco de desinformação.",
+ "oQueMudaria": [
+  "O Governo criaria um programa de apoio de vários anos, através da Estrutura de Missão #PortugalMediaLab. Seria para pessoas e organizações sem fins lucrativos com projetos jornalísticos independentes.",
+  "Os pequenos projetos teriam preferência, em especial os locais ou regionais.",
+  "Seriam definidos os critérios de escolha, independência, qualidade e avaliação. Também seriam definidos os intervalos de valores, a duração dos apoios e a composição dos júris.",
+  "Quem recebesse apoio teria apoio judiciário (ajuda em processos em tribunal) se fosse alvo de processos por causa do seu trabalho jornalístico.",
+  "Toda a informação sobre o programa ficaria numa plataforma pública e aberta a todos, em parceria com a Entidade Reguladora para a Comunicação Social.",
+  "Haveria formas de assegurar a independência editorial: seriam avaliados os estatutos editoriais, os códigos de conduta e a prevenção de interferências externas."
+ ],
+ "quemSeriaAfetado": "Pessoas e organizações sem fins lucrativos com projetos jornalísticos independentes, em especial pequenos projetos locais ou regionais.",
+ "porque": "Quem propõe diz que o jornalismo sem fins lucrativos é o mais caro de produzir, o menos lucrativo e o que mais contribui para a democracia. Considera urgente apoiá-lo, perante a crise e a precariedade do setor.",
+ "quando": "A proposta não indica uma data para a criação do programa.",
+ "naPratica": "Uma associação sem fins lucrativos faz jornalismo regional de investigação.\nHoje: trabalha num setor com receitas em queda.\nSe o Governo seguir a recomendação: poderia candidatar-se ao programa e seria avaliada pela independência e qualidade.\nDiferença: se fosse escolhida, receberia apoio financeiro e teria apoio judiciário em processos ligados ao seu trabalho.\nA recomendação não obriga o Governo.",
+ "sha256": "9294de925f85ec843981e03eee4ebf1f24096e5ba8758699b147e0439cb937a8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card opened with the recommendation, some terms were unexplained and the example had no 'today' line; reworded with the package's own facts.",
+  "strict": false
+ }
+}

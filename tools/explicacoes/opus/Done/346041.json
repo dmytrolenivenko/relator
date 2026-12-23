@@ -1,0 +1,27 @@
+{
+ "id": "346041",
+ "tituloSimples": "Recomendar passes de transporte e jornais digitais gratuitos para dadores de sangue até aos 30 anos",
+ "cardText": "Os dadores regulares de sangue até aos 30 anos, inclusive, poderiam ter passes de transporte e um jornal ou revista digital gratuitos, e ser avisados quando o seu sangue fosse usado. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, há menos dadores e menos dádivas de sangue. A maioria dos dadores tem entre 45 e 65 anos, e em 2025 houve menos quatro mil dadores do que em 2024. Os incentivos limitam-se à isenção de taxas moderadoras (pagas em cuidados de saúde) e à possibilidade de se ausentar temporariamente do trabalho.",
+ "oQueMudaria": [
+  "Os dadores regulares até aos 30 anos, inclusive, deixariam de pagar os passes de transporte público e o Passe Ferroviário Verde.",
+  "Esses dadores teriam também a assinatura anual de um jornal ou revista digital, de informação geral ou económica.",
+  "O instituto público do sangue e da transplantação promoveria um sistema de avisos por SMS ou plataforma digital. O dador saberia quando a sua dádiva fosse mobilizada para uso clínico."
+ ],
+ "quemSeriaAfetado": "Os dadores regulares de sangue até aos 30 anos, inclusive. Também o instituto público do sangue e da transplantação, que promoveria os avisos.",
+ "porque": "Quem propõe diz que é preciso travar a quebra de novos dadores jovens e renovar as gerações de dadores. Defende medidas inspiradas nas melhores práticas europeias de fidelização e reconhecimento.",
+ "quando": "O texto não indica uma data de início.",
+ "naPratica": "Uma pessoa de 25 anos dá sangue regularmente e usa um passe de transporte público.\nHoje: não paga taxas moderadoras e pode ausentar-se do trabalho para dar sangue, mas paga o passe.\nSe o Governo seguir a recomendação: teria o passe e uma assinatura digital gratuitos, e um aviso quando o seu sangue fosse usado.\nDiferença: deixaria de pagar o passe. A recomendação não obriga o Governo.",
+ "sha256": "bf90cbbfc36dc6aba64367a156bb83f5a6efb2178b6c9f85da09a691e9d1c10a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Title and card left out the age limit or opened with the recommendation; repetitive items and a value-laden example line were tightened.",
+  "strict": false
+ }
+}

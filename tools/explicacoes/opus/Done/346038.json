@@ -1,0 +1,27 @@
+{
+ "id": "346038",
+ "tituloSimples": "Recomendar ao Governo a criação de uma rede nacional de cuidados veterinários",
+ "cardText": "Os animais em risco poderiam ter acesso a uma rede nacional de cuidados veterinários e a cheques-veterinários para usar em centros privados, com apoio aos municípios e associações. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, os centros de recolha oficial recolheram 42 718 animais errantes em 2024. O primeiro censo nacional, de 2023, contou mais de 830 mil gatos e 100 mil cães nas ruas. A GNR registou 4 640 atropelamentos. O programa Cheque Veterinário, da Ordem dos Médicos Veterinários, já abrange cerca de 400 centros e 41 autarquias.",
+ "oQueMudaria": [
+  "O Governo criaria uma rede de cuidados veterinários com equipamentos municipais. Teria financiamento contínuo para manutenção, novas infraestruturas e pessoal qualificado.",
+  "A rede seria completada por um programa nacional de apoio à saúde dos animais de companhia em risco. O cheque-veterinário daria acesso a centros privados.",
+  "Seria feito um diagnóstico em cada município para identificar animais em risco, com as associações e os centros de recolha. Esse trabalho atualizaria um relatório oficial de setembro de 2017."
+ ],
+ "quemSeriaAfetado": "Os animais de companhia em risco ou errantes, os municípios e os centros de recolha oficial. Também as associações de proteção animal e os médicos veterinários.",
+ "porque": "Quem propõe diz que há milhares de animais abandonados sem cuidados de saúde. Acrescenta que as famílias e associações que os apoiam têm dificuldades económicas devido ao aumento dos preços.",
+ "quando": "O texto não indica uma data de início.",
+ "naPratica": "Uma associação acolhe um gato de rua que precisa de cuidados veterinários.\nHoje: depende dos meios locais disponíveis, porque não há uma rede nacional.\nSe o Governo seguir a recomendação: o gato poderia ser tratado na rede municipal ou, com um cheque-veterinário, num centro privado.\nDiferença: passaria a haver uma rede nacional a que recorrer. A recomendação não obriga o Governo.",
+ "sha256": "8e1e22a74acd12981a05f7134c1287a179b9a08d8dfab2092a0aceac3554d925",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "The example had a garbled phrase («cheios de veterinários»), the items had the wrong subject, and siglas were unexplained.",
+  "strict": false
+ }
+}

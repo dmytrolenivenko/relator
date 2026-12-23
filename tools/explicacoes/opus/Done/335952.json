@@ -1,0 +1,28 @@
+{
+ "id": "335952",
+ "tituloSimples": "Recomendar ao Governo mais fontes de financiamento para Évora Capital Europeia da Cultura 2027",
+ "cardText": "A recuperação de património público classificado no centro histórico de Évora poderia ser paga, no todo ou em parte, pelo Fundo de Salvaguarda do Património Cultural. É uma recomendação ao Governo.",
+ "hoje": "O financiamento público e europeu do projeto Évora Capital Europeia da Cultura 2027 está definido num protocolo (um acordo de cooperação). Foi assinado a 21 de junho de 2023 entre quatro áreas do Governo e o Município de Évora.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que usasse o Fundo de Salvaguarda do Património Cultural para pagar, no todo ou em parte, intervenções em património público classificado no centro histórico de Évora.",
+  "Recomendaria rever o protocolo de 2023 para permitir outras fontes de financiamento, incluindo para recuperar edifícios classificados como Monumento Nacional.",
+  "Essa revisão permitiria também captar fundos através da Lei do Mecenato (as regras sobre donativos à cultura).",
+  "O GEPAC, entidade de planeamento estratégico ligada ao Ministério da Cultura, poderia coordenar estas medidas com as entidades responsáveis."
+ ],
+ "quemSeriaAfetado": "O projeto Évora Capital Europeia da Cultura 2027, o Município de Évora, a Associação Évora 2027 e o património público classificado no centro histórico da cidade.",
+ "porque": "Quem propõe diz que é preciso reforçar e diversificar o financiamento acordado para executar todo o projeto. Diz também que o Fundo de Salvaguarda do Património Cultural se adequa a estas intervenções.",
+ "quando": "A proposta pede rapidez, porque os prazos do projeto para 2027 são curtos. Não fixa uma data para rever o protocolo.",
+ "naPratica": "Um edifício público classificado, no centro histórico de Évora, precisa de obras.\nHoje: o financiamento do projeto segue o protocolo de 21 de junho de 2023.\nSe o Governo seguir a recomendação: as obras poderiam ser pagas, no todo ou em parte, pelo Fundo de Salvaguarda do Património Cultural.\nDiferença: haveria mais fontes de financiamento possíveis, mas a recomendação não obriga o Governo.",
+ "sha256": "8888a989cf9fa8932a2fef11c134560aa29d714fdde23ff2450854632920de6d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Heavy official wording and unexplained terms; the card named a fund without saying what it would pay for, and the example had no concrete case.",
+  "strict": false
+ }
+}

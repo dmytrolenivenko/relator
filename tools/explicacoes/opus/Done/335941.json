@@ -1,0 +1,26 @@
+{
+ "id": "335941",
+ "tituloSimples": "Autorizar a deslocação do Presidente da República a Estrasburgo",
+ "cardText": "O Presidente da República ficaria autorizado a deslocar-se a Estrasburgo nos dias 20 e 21 de janeiro de 2026, para uma visita oficial ao Parlamento Europeu.",
+ "hoje": "O Presidente da República precisa da autorização do parlamento para sair do território nacional em visitas oficiais.",
+ "oQueMudaria": [
+  "A Assembleia da República daria o seu assentimento (a autorização) à deslocação do Presidente da República a Estrasburgo, nos dias 20 e 21 de janeiro de 2026.",
+  "A autorização seria para uma visita oficial ao Parlamento Europeu."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem ocorre a convite da presidente do Parlamento Europeu.",
+ "quando": "A deslocação decorreria nos dias 20 e 21 de janeiro de 2026.",
+ "naPratica": "O Presidente da República prepara uma visita oficial a Estrasburgo.\nHoje: precisa da autorização do parlamento para sair do país.\nCom esta decisão: o parlamento autorizaria a deslocação.\nDiferença: poderia fazer a visita nos dias 20 e 21 de janeiro de 2026.",
+ "sha256": "7f517ea3ecc1eb5e29e4e0e75d2c4d89f64deda81b4b8a975176287bb870dc60",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Content is clear, but «assentimento» is jargon and the card lacked the year; replaced with plain words and trimmed the repetition.",
+  "strict": false
+ }
+}

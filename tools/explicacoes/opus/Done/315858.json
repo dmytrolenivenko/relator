@@ -1,0 +1,27 @@
+{
+ "id": "315858",
+ "tituloSimples": "Recomendar ao Governo uma estratégia contra o assédio e a violência no trabalho",
+ "cardText": "Os trabalhadores poderiam contar com uma estratégia integrada de sensibilização, prevenção e apoio contra o assédio e a violência no trabalho, com financiamento adequado. É uma recomendação ao Governo.",
+ "hoje": "A lei do trabalho já obriga a adotar códigos de boa conduta para prevenir e combater o assédio. Obriga também a ter mecanismos internos de denúncia e acompanhamento.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo uma Estratégia Integrada de sensibilização, prevenção e apoio em situações de assédio ou violência no trabalho.",
+  "A estratégia teria financiamento adequado. A proposta não indica o valor.",
+  "Incluiria apoio, informação, investigação e atenção à saúde mental."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores, em especial quem enfrenta situações de assédio ou violência no trabalho.",
+ "porque": "Quem propõe diz que o assédio e a violência no trabalho violam direitos humanos, atentam contra a dignidade e prejudicam o bem-estar físe psicológico. Defende que as políticas públicas sigam uma estratégia integrada.",
+ "quando": "A proposta não indica prazos para aplicar a estratégia.",
+ "naPratica": "Um trabalhador é alvo de assédio no local de trabalho.\nHoje: conta com o código de boa conduta e os mecanismos internos de denúncia que a lei já exige.\nSe o Governo seguir a recomendação: haveria também uma estratégia pública com informação e apoio, incluindo na saúde mental.\nDiferença: poderia ter mais apoio, mas a recomendação não obriga o Governo.",
+ "sha256": "f33565cfbaf78064d7ae30d860aea7b4c4b543f631b868417f2fe6862d08c268",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Card now opens with the workers, the strategy's content is moved from the example into the changes, and wording is simplified.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315861",
+ "tituloSimples": "Condenar o golpe militar na Guiné-Bissau e apelar à normalidade constitucional",
+ "cardText": "O golpe militar de 26 de novembro de 2025 na Guiné-Bissau seria condenado pela Assembleia da República. O Parlamento apelaria também à libertação imediata dos detidos e à divulgação dos resultados eleitorais.",
+ "hoje": "Segundo quem propõe, o golpe de 26 de novembro de 2025 impediu a divulgação dos resultados das presidenciais de 23 de novembro de 2025. Um Alto Comando tomou o poder e foi nomeado um Governo de Transição. Haveria políticos, magistrados e membros de comissões de eleições detidos ilegalmente, sem visitas nem advogado.",
+ "oQueMudaria": [
+  "A Assembleia da República condenaria formalmente o golpe de Estado de 26 de novembro de 2025.",
+  "Condenaria a prisão, que considera arbitrária, do Presidente da Assembleia Nacional Popular (o parlamento guineense), de membros da oposição, de magistrados e de membros de comissões regionais de eleições.",
+  "Apelaria ao fim da violência e ao regresso à normalidade constitucional, com uma solução mediada que envolva os partidos da oposição.",
+  "Apelaria à divulgação dos resultados das presidenciais de 23 de novembro de 2025, com base nas atas de apuramento (os registos da contagem dos votos).",
+  "Apelaria à libertação imediata e sem condições de todos os detidos na sequência do golpe."
+ ],
+ "quemSeriaAfetado": "O apelo diz respeito aos detidos na sequência do golpe, aos cidadãos guineenses e aos órgãos de soberania da Guiné-Bissau.",
+ "porque": "Quem propõe diz que, pelos laços de amizade entre os dois países, a Assembleia da República não pode ficar indiferente. Refere a detenção de responsáveis políticos e a violação de direitos fundamentais.",
+ "quando": "A partir da aprovação da resolução pela Assembleia da República.",
+ "naPratica": "Um magistrado guineense foi detido na sequência do golpe.\nHoje: segundo quem propõe, há detidos sem visitas nem advogado.\nCom esta resolução: o Parlamento português condenaria o golpe e apelaria à libertação imediata dos detidos.\nDiferença: haveria uma posição política pública, que não obriga a Guiné-Bissau a agir.",
+ "sha256": "d7cc51d939ecadd8a93eebc59d9b0b7eac4e3df48e5d580f5bd0470e58d77727",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-23"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-23",
+  "reason": "Removed names of individuals, attributed contested claims, restored «apelar» instead of «exige», removed an unsupported claim about today and simplified the wording.",
+  "strict": false
+ }
+}
