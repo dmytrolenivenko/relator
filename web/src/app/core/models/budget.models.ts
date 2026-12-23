@@ -27,8 +27,8 @@ export interface BudgetVote {
 
 export interface BudgetYear {
   year: number;
-  /** Orçamento aprovado. */
-  plan: BudgetMoney;
+  /** Orçamento aprovado. Null for a budget already voted whose money the Entidade Orçamental has not published yet (vote and amendments only). */
+  plan: BudgetMoney | null;
   /** Conta Geral do Estado; or, for the current year, spending to the end of `untilMonth`. Null before any is published. */
   spent: (BudgetMoney & { untilMonth: number | null }) | null;
   /** D6: spending accumulated from January to the end of each month published (only the two budgets the screen shows; absent in older files). */
@@ -37,6 +37,11 @@ export interface BudgetYear {
   /** The year's State account (Conta Geral do Estado) as Parliament voted it (tools/lib/accounts.mjs). Absent until the file has it. */
   account?: Fact<BudgetAccount> | null;
 }
+
+/** A budget with its approved money published. */
+export type MoneyYear = BudgetYear & { plan: BudgetMoney };
+/** The budgets with their money, oldest first: what every money reading uses (the newest voted budget may have none yet). */
+export const moneyYears = (ys: readonly BudgetYear[] | null | undefined): MoneyYear[] => (ys ?? []).filter((y): y is MoneyYear => !!y.plan);
 
 /** One vote on a State account, as published: each group's position read from the official line, in seat order. */
 export interface BudgetAccountVote {

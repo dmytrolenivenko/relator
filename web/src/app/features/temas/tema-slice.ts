@@ -1,4 +1,4 @@
-import { BudgetFile } from '../../core/models/budget.models';
+import { BudgetFile, moneyYears } from '../../core/models/budget.models';
 import { TutelasFile } from '../../core/models/derived.models';
 import { Hearing, HearingGroup, InfluenceFile } from '../../core/models/influence.models';
 import { Vote, VotesFile } from '../../core/models/vote.models';
@@ -82,7 +82,7 @@ export function themeSlice(files: ThemeFiles, f: ThemeFilter, today: string): Th
 
   // Finanças: the newest budget's areas, then the ministries that run them.
   const codes = [...(filterAreas(f) ?? [])];
-  const y = budget?.years.at(-1) ?? null;
+  const y = moneyYears(budget?.years).at(-1) ?? null;
   const areas = y ? codes.map(code => ({ code, name: AREA_SHORT[code] ?? code, color: areaColor(code), plan: y.plan.byArea[code] ?? 0, spent: y.spent?.byArea[code] ?? null })) : [];
   const ministries: ThemeSlice['ministries'] = [], picked: TutelasFile['ministries'] = [];
   if (tutelas) for (const code of codes) for (const name of AREA_MINISTRIES[code] ?? []) {

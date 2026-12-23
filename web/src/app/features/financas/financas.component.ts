@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { moneyYears } from '../../core/models/budget.models';
 import { IconComponent } from '../../core/ui/icon.component';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -127,7 +128,7 @@ export class FinancasComponent {
 
   /** Orçamento: the newest budget's total, and its three biggest areas as shares of it; a bar opens its area (?area=). */
   readonly orcamento = computed(() => {
-    const f = this.budget(), y = f?.years.at(-1);
+    const f = this.budget(), y = moneyYears(f?.years).at(-1);
     if (!f || !y || !(y.plan.total > 0)) return null;
     const top = f.areas.map(a => ({ code: a.code, name: AREA_SHORT[a.code] ?? sentence(a.name.value), v: y.plan.byArea[a.code] ?? 0 }))
       .sort((a, b) => b.v - a.v).slice(0, 3);

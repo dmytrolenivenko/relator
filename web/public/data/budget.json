@@ -1938,6 +1938,88 @@
         }
       },
       "account": null
+    },
+    {
+      "year": 2027,
+      "plan": null,
+      "spent": null,
+      "months": [],
+      "vote": {
+        "law": {
+          "value": "Proposta de Lei 110/XVII",
+          "src": {
+            "source": "ar-iniciativas:d78e7767452f",
+            "field": "IniEventos[] (Fase \"Votação final global\") · Votacao[].data, resultado, detalhe"
+          }
+        },
+        "date": {
+          "value": "2026-11-24",
+          "src": {
+            "source": "ar-iniciativas:d78e7767452f",
+            "field": "IniEventos[] (Fase \"Votação final global\") · Votacao[].data, resultado, detalhe"
+          }
+        },
+        "result": {
+          "value": "Aprovado",
+          "src": {
+            "source": "ar-iniciativas:d78e7767452f",
+            "field": "IniEventos[] (Fase \"Votação final global\") · Votacao[].data, resultado, detalhe"
+          }
+        },
+        "line": {
+          "value": "A Favor: PSD, CDS-PP\nContra:CH, IL, L, PCP, BE, PAN\nAbstenção:PS, JPP",
+          "src": {
+            "source": "ar-iniciativas:d78e7767452f",
+            "field": "IniEventos[] (Fase \"Votação final global\") · Votacao[].data, resultado, detalhe",
+            "rule": "Posição de cada partido = a coluna da linha oficial onde a sigla aparece sem número (mesma regra das outras votações do site)."
+          }
+        },
+        "positions": {
+          "PSD": "F",
+          "CH": "C",
+          "PS": "A",
+          "IL": "C",
+          "L": "C",
+          "PCP": "C",
+          "CDS-PP": "F",
+          "BE": "C",
+          "PAN": "C",
+          "JPP": "A"
+        },
+        "dissent": [],
+        "counts": {},
+        "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=377352",
+        "seats": {
+          "value": {
+            "CH": 60,
+            "PS": 58,
+            "PSD": 89,
+            "IL": 9,
+            "BE": 1,
+            "CDS-PP": 2,
+            "L": 6,
+            "PAN": 1,
+            "PCP": 3,
+            "JPP": 1
+          },
+          "src": {
+            "source": "ar-base:d8efce9de6f0",
+            "field": "Deputados[] (DepSituacao, DepGP)",
+            "rule": "Deputados com situação em vigor no dia da votação a começar por «Efetivo» (DepSituacao), contados pelo grupo parlamentar em que estavam nesse dia (DepGP). Aprovado quando a favor > contra. «Decidiu»: um partido que se absteve e que, votando contra com todos os seus deputados, faria os votos contra igualar ou passar os a favor."
+          }
+        },
+        "tally": {
+          "for": 91,
+          "abstain": 59,
+          "against": 80,
+          "total": 230,
+          "majorityAlone": false,
+          "decisive": [
+            "PS"
+          ]
+        }
+      },
+      "account": null
     }
   ],
   "sources": [

@@ -8,7 +8,7 @@ import { downloadCsv } from '../../core/util/csv';
 import { BudgetService } from '../../core/data/budget.service';
 import { AmendmentsService } from '../../core/data/amendments.service';
 import { DerivedService } from '../../core/data/derived.service';
-import { BudgetAccount, BudgetAccountVote, BudgetYear } from '../../core/models/budget.models';
+import { BudgetAccount, BudgetAccountVote, BudgetYear, MoneyYear, moneyYears } from '../../core/models/budget.models';
 import { SourceRef } from '../../core/models/party.models';
 import { PartiesService } from '../../core/data/parties.service';
 import { InfoComponent } from '../../core/ui/info.component';
@@ -23,7 +23,7 @@ import { FinNextComponent } from '../financas/fin-next.component';
 import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
-import { MONTHS, eurMillions as eur } from '../../core/format';
+import { MONTHS, eurMillions as eur, nf } from '../../core/format';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 import { BudgetAmendmentsComponent } from './budget-amendments.component';
@@ -73,7 +73,7 @@ export class BudgetComponent {
     () => 'Para onde vai o dinheiro do Orçamento do Estado, área a área, e como cada partido votou cada Orçamento, com a fonte de cada número.'
   );
 
-  /** Only the last two budgets: last year and this year. */
+  /** Only the last two budgets: last year and this year (the newest may be voted, its money not published yet). */
   readonly years = computed(() => (this.file()?.years ?? []).slice(-2));
   readonly yearOptions = computed(() => this.years().map(x => ({ key: '' + x.year, label: '' + x.year })));
   /** The chosen year: ?ano= if it exists, otherwise the newest budget. */
@@ -81,7 +81,12 @@ export class BudgetComponent {
     const ys = this.years();
     return ys.find(x => String(x.year) === this.ano()) ?? ys.at(-1) ?? null;
   });
-  readonly prev = computed(() => { const ys = this.file()?.years ?? [], y = this.y(); return y ? ys.find(x => x.year === y.year - 1) ?? null : null; });
+  /** The chosen year with its approved money; null for a budget voted whose money the Entidade Orçamental has not published yet. */
+  readonly money = computed((): MoneyYear | null => { const y = this.y(); return y?.plan ? y as MoneyYear : null; });
+  /** The year before the chosen one, with its money (what «Face a» and the month comparison read). */
+  readonly prev = computed((): MoneyYear | null => { const y = this.y(); return y ? moneyYears(this.file()?.years).find(x => x.year === y.year - 1) ?? null : null; });
+  /** For a year without its money: the newest year that has it, to go and see. */
+  readonly lastMoney = computed(() => moneyYears(this.years()).at(-1) ?? null);
   setYear(year: number | string): void { this.go({ ano: String(year) }); }
 
   /** #quem-aprovou and #contratos (linked from the landing pages): the router does not scroll there by itself, so once the page is drawn, go. */
@@ -146,15 +151,15 @@ export class BudgetComponent {
   /* ---------- money */
   /** The spending the areas are read against: the month picked in «Mês a mês» (?mes=), else the latest published (or the year's account). */
   private readonly spentAt = computed(() => {
-    const y = this.y(), mes = this.mes(), m = mes ? y?.months?.find(x => String(x.month) === mes) : null;
+    const y = this.money(), mes = this.mes(), m = mes ? y?.months?.find(x => String(x.month) === mes) : null;
     return m ? { byArea: m.byArea, total: m.total, untilMonth: m.month } : y?.spent ?? null;
   });
   readonly until = computed(() => { const m = this.spentAt()?.untilMonth; return m ? MONTHS[m - 1] : null; });
-  readonly spentPct = computed(() => { const y = this.y(), s = this.spentAt(); return y && s ? Math.round(100 * s.total / y.plan.total) : null; });
+  readonly spentPct = computed(() => { const y = this.money(), s = this.spentAt(); return y && s ? Math.round(100 * s.total / y.plan.total) : null; });
 
   /** The ten areas of the chosen year, largest approved first; bar = approved, tick = spent, on one scale. */
   readonly rows = computed(() => {
-    const f = this.file(), y = this.y(), prev = this.prev();
+    const f = this.file(), y = this.money(), prev = this.prev();
     if (!f || !y) return [];
     const at = this.spentAt();
     // Under a theme only its areas, on their own scale.
@@ -196,13 +201,13 @@ export class BudgetComponent {
   readonly mes = input<string>();
   /** The chosen year's columns: January to its last month published (all twelve once the year is over); a month without a file stays empty. */
   readonly pace = computed(() => {
-    const y = this.y(), ms = y?.months ?? [];
+    const y = this.money(), ms = y?.months ?? [];
     if (!y || ms.length < 2) return null;
     const last = Math.max(...ms.map(m => m.month));
     // Under a theme only its areas (docs/design.md §6.6): spent and approved are summed over them.
     const on = this.themeOn(), codes = this.file()?.areas.map(a => a.code).filter(c => this.inTheme(c)) ?? [];
     const sum = (byArea: Record<string, number> | undefined, total: number) => on ? codes.reduce((t, c) => t + (byArea?.[c] ?? 0), 0) : total;
-    const plan = (x: BudgetYear) => sum(x.plan.byArea, x.plan.total);
+    const plan = (x: MoneyYear) => sum(x.plan.byArea, x.plan.total);
     const months: MonthItem[] = Array.from({ length: last }, (_, i) => {
       const m = ms.find(x => x.month === i + 1), v = m ? sum(m.byArea, m.total) : 0;
       return { key: String(i + 1), label: MONTHS[i].slice(0, 3), values: [v], text: m ? `${this.pctOf(v, plan(y))}%` : 'sem dados' };
@@ -225,22 +230,30 @@ export class BudgetComponent {
     this.go({ mes: on ? key : null });
   }
   /** An opened area's pace at the month «Mês a mês» reads (budget-area.util: the same numbers as the area's own page). */
-  areaPaceAt(code: string) { return areaPace(this.y(), this.prev(), this.pace()?.sel.month ?? null, code); }
+  areaPaceAt(code: string) { return areaPace(this.money(), this.prev(), this.pace()?.sel.month ?? null, code); }
   /** The opened area's parts (Eurostat groups), most money first, and its one line. */
   partsOf(code: string, includes: string[]): AreaPart[] { const f = this.file(); return f ? areaParts(f, code, includes) : []; }
   readonly partsLine = partsLine;
   readonly shareText = shareText;
   /** Euros (tutelas.json counts euros, budget.json millions). */
   readonly eurE = eurS;
-  monthItems(y: BudgetYear): ReceiptItem[] {
+  monthItems(y: MoneyYear): ReceiptItem[] {
     return (y.months ?? []).map(m => ({ label: `Gasto em ${y.year} até ao fim de ${MONTHS[m.month - 1]}`, value: `${eur(m.total)} · ${this.pctOf(m.total, y.plan.total)}% do aprovado`, src: m.src }));
   }
 
 
   /** The year's key numbers, as Deputados has them: approved, spent so far, against the year before. */
   readonly findings = computed((): StatCell[] => {
-    const y = this.y(), p = this.prev(), spent = this.spentPct();
-    if (!y) return [];
+    const v = this.y(), y = this.money(), p = this.prev(), spent = this.spentPct();
+    if (!v) return [];
+    // Voted, money not published yet: the vote and the amendments are what there is.
+    if (!y) {
+      const out: StatCell[] = [];
+      if (v.vote) out.push({ n: v.vote.result.value, label: `Votação final global, ${ptDate(v.vote.date.value)}` });
+      const t = this.amendments()?.budgets.find(b => b.year === v.year)?.total.value;
+      if (t) out.push({ n: nf(t.proposed), label: 'Propostas de alteração' }, { n: nf(t.approved + t.partial), label: 'Aprovadas (ou em parte)' });
+      return out;
+    }
     // Under a theme with areas, the same three numbers for the theme's areas only, named.
     const codes = filterAreas(this.themeF()), lbl = this.themeLabel()?.label;
     if (codes?.size && lbl) {
@@ -275,7 +288,7 @@ export class BudgetComponent {
   }
 
   /* ---------- receipts */
-  moneyItems(y: BudgetYear): ReceiptItem[] {
+  moneyItems(y: MoneyYear): ReceiptItem[] {
     const items: ReceiptItem[] = [{ label: `Orçamento aprovado de ${y.year}`, value: eur(y.plan.total), src: y.plan.src }];
     if (y.spent) items.push({ label: y.spent.untilMonth ? `Gasto em ${y.year} até ao fim de ${MONTHS[y.spent.untilMonth - 1]}` : `Gasto em ${y.year} (Conta Geral do Estado)`, value: eur(y.spent.total), src: y.spent.src });
     return items;

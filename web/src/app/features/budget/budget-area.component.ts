@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { BudgetService } from '../../core/data/budget.service';
 import { DerivedService } from '../../core/data/derived.service';
 import { InfoComponent } from '../../core/ui/info.component';
-import { BudgetYear } from '../../core/models/budget.models';
+import { MoneyYear, moneyYears } from '../../core/models/budget.models';
 import { pageTitle } from '../../core/site/page-title';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
@@ -194,8 +194,8 @@ export class BudgetAreaComponent {
   readonly file = toSignal(inject(BudgetService).file$);
   private readonly tutelas = toSignal(inject(DerivedService).tutelas$);
 
-  readonly years = computed(() => this.file()?.years ?? []);
-  readonly y = computed((): BudgetYear | null => { const ys = this.years(); return ys.find(x => String(x.year) === this.ano()) ?? ys.at(-1) ?? null; });
+  readonly years = computed(() => moneyYears(this.file()?.years));
+  readonly y = computed((): MoneyYear | null => { const ys = this.years(); return ys.find(x => String(x.year) === this.ano()) ?? ys.at(-1) ?? null; });
   readonly prev = computed(() => { const y = this.y(); return y ? this.years().find(x => x.year === y.year - 1) ?? null : null; });
   readonly gm = computed(() => this.file()!.groupMoney);
 
