@@ -189,21 +189,6 @@
    "n": 2,
    "sha256": "f83278dcb4cbe27d86e901905a3a162e2372bcee75ecc96d06ca5b22736d7d04",
    "last": "number(s) dropped from the whole package: 15, 2022. Keep every number, date and condition"
-  },
-  "356740": {
-   "n": 1,
-   "sha256": "b9833aded2beb75fb4253f2cd13d42a046857469237bc500bd00d55a0c07ff22",
-   "last": "the answer was not JSON"
-  },
-  "356772": {
-   "n": 1,
-   "sha256": "ded84e73c7d32710849adc70b2863252acc6c0402b069fc80d1befd0a2f57f7c",
-   "last": "the answer was not JSON"
-  },
-  "357033": {
-   "n": 2,
-   "sha256": "994ae65040fc8ffa6f51d9648df56b56c1ee9696edb93a63f32930deb0c1abb0",
-   "last": "number(s) the text does not support: 30. Use figures that are in the text (rounded naturally is fine, with «cerca de»); an invented figure is only allowed in the «Na prática» example"
   }
  },
  "runs": [
@@ -677,6 +662,22 @@
    "cost": 5.54,
    "tokensIn": 604288,
    "tokensOut": 187752,
+   "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-24T07:23:48.296Z",
+   "event": "schedule",
+   "lane": "source",
+   "ok": 0,
+   "fixed": 0,
+   "todo": 0,
+   "written": 14,
+   "human": 1,
+   "retry": 1,
+   "calls": 8,
+   "cost": 1.224,
+   "tokensIn": 156120,
+   "tokensOut": 26215,
    "stopped": "queue ended"
   }
  ]

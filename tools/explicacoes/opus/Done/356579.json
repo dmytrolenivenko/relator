@@ -1,0 +1,28 @@
+{
+ "id": "356579",
+ "tituloSimples": "Recomendar ao Governo que negoceie um subsídio de risco para os seguranças privados",
+ "cardText": "Os seguranças privados poderiam vir a ter um subsídio de risco, ajustado à realidade do seu trabalho. A Assembleia recomendaria ao Governo que o negociasse com os sindicatos e outros representantes destes profissionais.",
+ "hoje": "Segundo quem propõe, os seguranças privados não recebem qualquer subsídio de risco. Trabalham, por exemplo, em hospitais, tribunais, aeroportos e eventos, em complemento das forças de segurança pública. Em 2024, o setor empregava mais de 12 mil pessoas, em 77 empresas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que negociasse a aprovação de um subsídio de risco para os profissionais de segurança privada.",
+  "A negociação seria feita com os sindicatos e as outras entidades que representam estes profissionais.",
+  "O subsídio deveria corresponder à realidade do trabalho destes profissionais. A proposta não indica o valor nem diz quem o pagaria."
+ ],
+ "quemSeriaAfetado": "Os profissionais de segurança privada. Os sindicatos e as outras entidades que os representam participariam na negociação com o Governo.",
+ "porque": "Quem propõe diz que estes profissionais são muitas vezes os primeiros a enfrentar perigos, como agressões e ameaças. Refere também o desgaste de longas jornadas, com turnos de 14 horas, e considera injusto não terem subsídio de risco.",
+ "quando": "A proposta não marca prazo para a negociação nem data para o subsídio começar a ser pago.",
+ "naPratica": "Um segurança privado controla as entradas de um hospital.\nHoje: pode enfrentar ameaças ou agressões e não recebe subsídio de risco.\nSe o Governo seguir a recomendação: negociaria com os sindicatos a aprovação desse subsídio.\nDiferença: o subsídio passaria a ser negociado, mas o segurança só o receberia se fosse aprovado. A recomendação não obriga o Governo.",
+ "sha256": "5392472734907f44073b54520c237f238ab347fa9bca7ee32d02f31c4227701a",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "The text is clear; the turnover figure is literally «1 milhão e 200 mil euros» in the original but looks implausible, so it was left out.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "356589",
+ "tituloSimples": "Recomendar novas regras salariais nos concursos públicos de segurança privada",
+ "cardText": "As empresas de segurança privada teriam novas exigências salariais e laborais nos concursos do Estado, e os valores base subiriam pelo menos 15% no próximo ano, recomenda a Assembleia ao Governo.",
+ "hoje": "O Estado contrata vigilantes e porteiros a empresas privadas, por concurso. A lei já prevê um documento com os custos do trabalho, mas faltam regras concretas. Quando muda a empresa, os trabalhadores já devem manter contrato e direitos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que definisse, em seis meses, as regras do documento dos custos do trabalho. Ficariam excluídas propostas sem trabalhadores e horas pagas suficientes para cumprir a lei laboral.",
+  "Recomendaria subir pelo menos 15% os valores base dos concursos do Estado para segurança, vigilância e portaria, no próximo ano. As empresas que pagam melhores salários teriam mais pontos.",
+  "Os anúncios dos concursos deveriam exigir que a nova empresa mantivesse os contratos e direitos dos trabalhadores e assumisse os créditos laborais por pagar.",
+  "As regras de cada concurso deveriam referir preços mínimos por posto de trabalho, calculados com base no contrato coletivo aplicável.",
+  "Só deveriam ser admitidas empresas com contratação coletiva em vigor (acordos com sindicatos). Esta teria de prever aumentos acima da «inflação prevista para o ano anterior».",
+  "O Governo deveria também regular a formação especializada da inspeção do trabalho sobre a segurança privada."
+ ],
+ "quemSeriaAfetado": "Os vigilantes, seguranças e porteiros de empresas privadas que trabalham em serviços do Estado. Também as empresas do setor, as entidades públicas que as contratam e a inspeção do trabalho.",
+ "porque": "Quem propõe diz que os concursos favorecem muitas vezes as propostas mais baratas, à custa dos salários e direitos. Diz também que o Estado deve combater o dumping social (concorrência feita à custa das condições de trabalho).",
+ "quando": "As regras do documento de custos deveriam ficar prontas em seis meses, no máximo. O aumento de 15% seria para os concursos do próximo ano. As outras medidas não têm prazo.",
+ "naPratica": "Um serviço público abre um concurso de vigilância. Supomos um valor base de 100 000 €.\nHoje: o valor base é 100 000 €.\nSe o Governo seguir a recomendação: 100 000 € × 15% = 15 000 €; o valor base seria, no mínimo, 115 000 €.\nDiferença: pelo menos mais 15 000 € no valor base. A recomendação não obriga o Governo.",
+ "sha256": "7c64a483d91bc55f6fc27b2e7b9717068f823f5963c5d51dd955b69958d95cc8",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "The six recommendations are clear in the official text; the odd inflation reference is reported in the text's own terms.",
+  "lane": "source",
+  "strict": false
+ }
+}

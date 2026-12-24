@@ -1,0 +1,31 @@
+{
+ "id": "356647",
+ "tituloSimples": "Rever as regras das delegações do Parlamento a organizações internacionais",
+ "cardText": "As delegações de deputados a oito organizações parlamentares internacionais teriam entre 3 e 8 membros efetivos e entre 3 e 8 suplentes. Cada deputado só poderia pertencer a uma delegação.",
+ "hoje": "O Parlamento participa em oito organizações parlamentares internacionais. Uma resolução de 2015 seria substituída por esta. A proposta fala em ajustar regras, como o número de suplentes, mas não mostra quais são novas e quais se mantêm.",
+ "oQueMudaria": [
+  "As delegações à NATO e ao Conselho da Europa teriam, cada uma, 7 efetivos e 7 suplentes. A delegação à União Interparlamentar teria 8 e 8.",
+  "As delegações à CPLP, à OSCE (segurança e cooperação na Europa) e ao Fórum Ibero-Americano teriam, cada uma, 6 efetivos e 7 suplentes.",
+  "A delegação à Assembleia Parlamentar do Mediterrâneo teria 5 efetivos e 5 suplentes. A delegação à União para o Mediterrâneo teria 3 e 3.",
+  "Os grupos parlamentares escolheriam os deputados por legislatura, e cada um só poderia estar numa delegação. A composição asseguraria pelo menos «um terço da representatividade de um dos géneros», respeitando os estatutos aplicáveis.",
+  "As presidências e vice-presidências seriam repartidas pelos grupos parlamentares, na proporção dos seus deputados. A delegação à CPLP seria presidida pelo Presidente da Assembleia da República.",
+  "Cada delegação reuniria pelo menos uma vez antes de cada reunião plenária da organização. Se houvesse mais comissões do que efetivos, nenhum membro ficaria, em princípio, em mais de duas."
+ ],
+ "quemSeriaAfetado": "Os deputados que integram estas delegações e os grupos parlamentares que os escolhem.",
+ "porque": "Quem propõe diz que a Conferência de Líderes concordou que era preciso ajustar algumas regras das delegações, por exemplo o número de suplentes.",
+ "quando": "A proposta não indica a data de início. O Presidente da Assembleia da República fixaria o prazo para os grupos escolherem os deputados.",
+ "naPratica": "Um deputado é suplente na delegação à NATO e um membro efetivo não pode ir a uma reunião.\nHoje: aplica-se a resolução de 2015, cujas regras a proposta não descreve.\nCom esta resolução: o suplente, um de 7, substituiria o efetivo.\nNão poderia, porém, pertencer também a outra delegação.",
+ "sha256": "15920672aa34ad3c7e7463943f7452e2d26aedef13f0bb192107ccad517d2153",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "Written from the articles; says openly that the text does not show which rules are new, and drops the draft's entry-into-force date, which is not in the text.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356617",
+ "tituloSimples": "Fixar os lugares das delegações do Parlamento a oito organizações internacionais",
+ "cardText": "As oito delegações do Parlamento a organizações parlamentares internacionais ficariam com os lugares distribuídos por grupo parlamentar até ao fim da legislatura. Os nomes dos deputados seriam escolhidos depois por cada grupo.",
+ "hoje": "O Parlamento participa em organizações parlamentares internacionais através de delegações de deputados. A composição é fixada para cada legislatura. Na anterior, já se fixaram os lugares de cada grupo parlamentar, e não os nomes dos deputados.",
+ "oQueMudaria": [
+  "Ficariam definidos os lugares de oito delegações nesta legislatura, por exemplo ao Conselho da Europa, à NATO e à União Interparlamentar. Cada uma teria entre 3 e 8 membros efetivos, além de suplentes.",
+  "Os lugares, incluindo a presidência e as duas vice-presidências de cada delegação, seriam repartidos por três grupos parlamentares. Cada grupo escolheria os seus deputados.",
+  "Nas sessões plenárias da assembleia dos países de língua portuguesa, a delegação seria presidida pelo Presidente da Assembleia da República.",
+  "As escolhas dos grupos deveriam assegurar pelo menos um terço de representatividade de um dos géneros, respeitando os estatutos de cada organização."
+ ],
+ "quemSeriaAfetado": "Os grupos parlamentares com lugares nas delegações e os deputados que eles escolherem. Também o Presidente da Assembleia da República, na assembleia dos países de língua portuguesa.",
+ "porque": "Quem propõe diz que fixar lugares, e não nomes, evita problemas quando um deputado suspende ou renuncia ao mandato. Diz também que facilita o trabalho das delegações.",
+ "quando": "Valeria durante a XVII Legislatura, a atual. A proposta não indica um dia de início.",
+ "naPratica": "Um deputado que faz parte de uma delegação renuncia ao mandato.\nNa legislatura passada: o lugar já era do grupo parlamentar, não do deputado.\nCom esta deliberação: seria igual nesta legislatura, e o grupo escolheria outro deputado.\nDiferença: o modelo mantém-se, e ficam definidos os lugares de cada grupo para esta legislatura.",
+ "sha256": "3e5360d8ecdcb0c6d77ef13c5ff5a924cbc07bc20583d6ba2ee6d52bf66668b7",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "The text settles the doubt: seats per parliamentary group are fixed for the legislature, not names, and the same model was used in the previous legislature.",
+  "lane": "source",
+  "strict": false
+ }
+}

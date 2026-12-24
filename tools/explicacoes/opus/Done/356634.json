@@ -1,0 +1,29 @@
+{
+ "id": "356634",
+ "tituloSimples": "Permitir a greve aos polícias da PSP e a convocação de manifestações políticas",
+ "cardText": "Os polícias da PSP passariam a poder fazer greve e a convocar manifestações de caráter político. As restrições às reuniões e manifestações partidárias continuariam.",
+ "hoje": "Os polícias da PSP podem formar sindicatos e negociar coletivamente, mas estão proibidos de fazer greve. A lei também os proíbe de convocar manifestações de caráter político e limita as suas atividades partidárias.",
+ "oQueMudaria": [
+  "Os polícias da PSP deixariam de estar proibidos de fazer greve. A proposta não define regras próprias para os serviços mínimos (o trabalho que tem de continuar durante a greve).",
+  "Deixaria de ser proibido convocar reuniões ou manifestações de caráter político.",
+  "Continuaria a ser proibido convocar reuniões ou manifestações partidárias.",
+  "Participar em reuniões ou manifestações partidárias só seria permitido à civil, sem farda. Em atos públicos, o polícia também não poderia integrar a mesa, discursar ou exibir mensagens."
+ ],
+ "quemSeriaAfetado": "Os profissionais da Polícia de Segurança Pública (PSP).",
+ "porque": "Quem propõe diz que a Constituição não impede a greve na PSP e que a Polícia Judiciária já tem esse direito, sem prejuízo para as suas missões. Diz também que todas as manifestações têm caráter político.",
+ "quando": "Começaria a valer no dia seguinte à publicação da lei.",
+ "naPratica": "Um agente da PSP quer fazer greve por melhores condições de trabalho.\nHoje: não pode, porque a greve é proibida na PSP.\nCom esta lei: essa proibição acabaria e poderia aderir a uma greve.\nDiferença: passa de estar proibido de fazer greve a poder fazê-la.",
+ "sha256": "268e5dc5c51eac2016b3903b2370bd300685e451ceaafdff9f324355319feb8a",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "The text confirms the end of the strike ban and of the ban on calling political demonstrations; the clothing and «mesa» conditions are tied only to taking part in partisan events, as in the article.",
+  "lane": "source",
+  "strict": false
+ }
+}

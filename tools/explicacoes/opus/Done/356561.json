@@ -1,0 +1,30 @@
+{
+ "id": "356561",
+ "tituloSimples": "Isentar de taxas quem pede dispensa de documentos que o Estado já tem",
+ "cardText": "Cidadãos e empresas deixariam de pagar as taxas de um processo quando pedissem dispensa de documentos que o Estado já tem e o serviço não a garantisse, desde que a falha ficasse registada.",
+ "hoje": "O Estado não deve exigir documentos que já tem. A regra está no artigo 28.º-A do Decreto-Lei n.º 135/99, sobre modernização administrativa, e vigora desde 2015. Quem propõe diz que continuam a ser pedidos.",
+ "oQueMudaria": [
+  "Quem pedisse dispensa de documentos que o Estado já tem, e não a conseguisse, ficaria isento das taxas e outros encargos do processo. A isenção incluiria os custos de obter os documentos em falta.",
+  "A isenção dependeria de ficar registado no processo que o serviço não conseguiu obter os documentos, por exemplo com uma declaração sua. As compensações financeiras entre entidades públicas manter-se-iam.",
+  "O serviço teria de passar uma declaração que comprovasse a isenção e indicasse os documentos em falta.",
+  "A isenção teria efeito imediato, quaisquer que fossem as regras da taxa em causa. Continuaria a ser possível contestá-la pelos meios gerais.",
+  "O serviço teria de justificar a falha e comunicá-la à Agência para a Reforma Tecnológica do Estado. A agência analisaria os dados e informaria o Governo de seis em seis meses."
+ ],
+ "quemSeriaAfetado": "Os cidadãos e agentes económicos, como as empresas, que tratam de processos na Administração Pública. Também os serviços públicos e a agência que receberia as comunicações.",
+ "porque": "Quem propõe diz que a regra atual não é bem cumprida e que os cidadãos pagam pela desorganização do Estado. Diz também que a isenção incentivaria os serviços a cumprir.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação. A isenção só começaria com o Orçamento do Estado seguinte: segundo quem propõe, o Estado teria pelo menos até 1 de janeiro de 2027 para corrigir as falhas.",
+ "naPratica": "Uma pessoa trata de um processo num serviço público e pede dispensa de um documento que o Estado já tem. O serviço não o consegue obter.\nHoje: pode ter de entregar o documento e pagar para o obter.\nCom esta lei: registada a falha, não pagaria as taxas do processo nem o custo do documento.\nDiferença: deixa de suportar esses custos.",
+ "sha256": "aa29e851beb13382f38dddaa5e62541eb04c32b4c98b77e20d450fb9bb12917b",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "Text is complete and clear; the law reference (135/99, art. 28.º-A) is kept once in «hoje» because the checks require those numbers, and the draft's «o mais tardar» 2027 date is corrected to «pelo menos».",
+  "lane": "source",
+  "strict": false
+ }
+}

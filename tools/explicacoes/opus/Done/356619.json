@@ -1,0 +1,30 @@
+{
+ "id": "356619",
+ "tituloSimples": "Permitir o uso dos nomes dos doadores dos partidos para interesse público e investigação",
+ "cardText": "Os nomes e números de identificação de quem dá dinheiro aos partidos poderiam ser usados para fins de interesse público, investigação ou estatística. Partidos e candidaturas teriam de entregar a lista à entidade que fiscaliza as suas contas.",
+ "hoje": "Durante vinte anos, a entidade que fiscaliza as contas dos partidos deu as listas de doadores a jornalistas e investigadores. Recentemente deixou de identificar os doadores. Seguiu um parecer que manda retirar os dados pessoais antes de dar acesso aos documentos.",
+ "oQueMudaria": [
+  "A lei passaria a dizer expressamente que partidos e candidaturas entregam a lista de doadores à entidade fiscalizadora. A lista teria nomes, número de contribuinte ou de identificação civil e montantes.",
+  "Esses dados pessoais poderiam ser usados para fins de interesse público, investigação científica ou histórica, ou estatística, segundo as regras europeias de proteção de dados.",
+  "Os donativos em dinheiro teriam de ser feitos por meio bancário que mostre a origem e o montante. A lei passaria a referir os pagamentos eletrónicos imediatos, além de transferências e cheques.",
+  "As despesas dos partidos e das campanhas teriam de ser pagas por meio bancário que identifique o montante e quem recebe. Os pagamentos eletrónicos imediatos também seriam aceites.",
+  "Nas campanhas, haveria exceção para despesas abaixo do IAS (o valor de referência dos apoios sociais). No total, não poderiam passar 2 % dos limites de despesa da campanha."
+ ],
+ "quemSeriaAfetado": "Os partidos, as candidaturas eleitorais e os seus doadores. Também a entidade que fiscaliza as contas e quem usa estes dados, como jornalistas e investigadores.",
+ "porque": "Quem propõe diz que a lista completa deve ser acessível, para os cidadãos saberem quem financia a política. Diz também que, sem nomes, não é possível detetar conflitos de interesses.",
+ "quando": "Começaria a valer no dia seguinte à publicação da lei.",
+ "naPratica": "Uma investigadora quer estudar quem financia os partidos.\nHoje: pode receber os valores dos donativos, mas sem os nomes dos doadores.\nCom esta lei: os nomes e os montantes da lista poderiam ser usados para investigação científica, segundo as regras de proteção de dados.\nDiferença: a lei passa a prever o uso de dados que identificam os doadores.",
+ "sha256": "3e3e0fc7fc146dedebac7c1f6b7e5485bc2443b03532b7e6da7184efba842545",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "The donor-list and data-use rules are marked as new; the payment rules are described as wording that names accepted bank means, without presenting the whole bank-payment duty as new.",
+  "lane": "source",
+  "strict": false
+ }
+}

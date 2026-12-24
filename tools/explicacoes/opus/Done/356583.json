@@ -1,0 +1,31 @@
+{
+ "id": "356583",
+ "tituloSimples": "Tornar obrigatória a perda de responsabilidades parentais por violência doméstica contra descendentes",
+ "cardText": "Quem fosse condenado por violência doméstica contra filhos ou outros descendentes perderia obrigatoriamente o exercício das responsabilidades parentais, entre 1 e 10 anos. Haveria também novas regras para condenados por crimes sexuais.",
+ "hoje": "Na violência doméstica, o tribunal pode retirar o exercício das responsabilidades parentais (cuidar dos filhos e decidir por eles), mas não é obrigado. Quem propõe aponta também falhas nas proibições ligadas a crimes sexuais.",
+ "oQueMudaria": [
+  "Quem fosse condenado por violência doméstica contra descendentes, seus ou do cônjuge ou companheiro, perderia o exercício das responsabilidades parentais, da tutela ou do apoio legal a adultos acompanhados, entre 1 e 10 anos.",
+  "Nos outros casos de violência doméstica, o tribunal teria de retirar esse exercício, total ou parcialmente, quando necessário para proteger a criança. Em vez da retirada total, poderia limitá-lo, por exemplo com convívio supervisionado.",
+  "Nos crimes sexuais contra menores, seria obrigatório proibir, entre 5 e 20 anos, trabalhar em contacto regular com menores e tê-los a cargo, mesmo em relações já existentes.",
+  "Com vítimas adultas, essas proibições seriam possíveis, entre 2 e 20 anos, incluindo na violência sexual com imagens.",
+  "Nos crimes sexuais contra descendentes, seus ou do cônjuge ou companheiro, a perda do exercício das responsabilidades parentais seria obrigatória, entre 5 e 20 anos. Incluiria a violência com imagens.",
+  "Nas medidas por crimes sexuais, o tempo de prisão não contaria para o prazo. As proibições de trabalho subiriam um terço por abuso grave da profissão, sem ultrapassar o limite máximo das penas."
+ ],
+ "quemSeriaAfetado": "As pessoas condenadas por violência doméstica ou por crimes sexuais. Também as crianças e jovens vítimas ou expostos à violência, e os tribunais.",
+ "porque": "Quem propõe diz que quer proteger melhor as crianças e evitar que os crimes se repitam. Diz que a regra atual da violência doméstica não garante respostas iguais.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Um pai é condenado por violência doméstica contra o filho.\nHoje: o tribunal pode retirar-lhe o exercício das responsabilidades parentais, mas não é obrigado.\nCom esta lei: teria de o retirar, entre 1 e 10 anos.\nDiferença: a retirada passa de possível a obrigatória.",
+ "sha256": "88f08c1017ee772e66f5da74f640c3457fd76cfd093a8a63daafad7d2aa9b980",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "The text settles both doubts: 1 to 10 years for domestic violence, 5 to 20 for sexual crimes; the bans cover work and care of minors, not all contact.",
+  "lane": "source",
+  "strict": false
+ }
+}

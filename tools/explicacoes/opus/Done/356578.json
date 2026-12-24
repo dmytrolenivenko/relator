@@ -1,0 +1,30 @@
+{
+ "id": "356578",
+ "tituloSimples": "Recomendar ao Governo medidas contra a discriminação salarial entre homens e mulheres",
+ "cardText": "As diferenças salariais entre homens e mulheres teriam mais fiscalização e mais dados públicos todos os anos. Recomenda-se também ao Governo um relatório sobre a situação laboral das trabalhadoras nos últimos 15 anos.",
+ "hoje": "A Constituição e a lei já proíbem a discriminação salarial entre homens e mulheres. Segundo quem propõe, as mulheres ganham em média menos 14,4% do que os homens. No 4.º trimestre de 2025, a diferença era de 205 euros.",
+ "oQueMudaria": [
+  "O Governo tomaria medidas para fazer cumprir a proibição da discriminação salarial. Apesar do título, nenhuma recomendação prevê diretamente um aumento de salários.",
+  "A inspeção do trabalho e a comissão para a igualdade no trabalho teriam mais pessoal, meios técnicos e dinheiro. Seria dada prioridade a inspecionar e punir.",
+  "Seriam publicados todos os anos, nos sites destas entidades, dados sobre os vínculos e as remunerações dos trabalhadores. Esses dados seriam também enviados aos representantes dos trabalhadores.",
+  "O Governo apresentaria à Assembleia um relatório sobre a situação laboral das trabalhadoras nos últimos 15 anos. Incluiria salários, diferenças face aos homens e discriminações ligadas à maternidade.",
+  "O relatório anual sobre igualdade no trabalho seria entregue à Assembleia atualizado e dentro do prazo. Teria metas, em números, para reduzir a discriminação salarial."
+ ],
+ "quemSeriaAfetado": "As trabalhadoras dos setores público e privado. Também os empregadores, a inspeção do trabalho, a comissão para a igualdade no trabalho e os representantes dos trabalhadores.",
+ "porque": "Quem propõe diz que a discriminação salarial e a penalização da maternidade violam a Constituição e continuam porque a lei não é cumprida. Defende, por isso, uma intervenção do Estado.",
+ "quando": "A proposta não marca data para as medidas nem para o relatório sobre os últimos 15 anos. Os dados e o relatório sobre igualdade seriam anuais.",
+ "naPratica": "Uma trabalhadora ganha menos do que um colega homem por trabalho igual.\nHoje: a lei já proíbe essa discriminação.\nSe o Governo seguir a recomendação: a inspeção do trabalho teria mais meios e daria prioridade a inspecionar e punir estes casos.\nDiferença: a proibição é a mesma, mas haveria mais fiscalização. A recomendação não obriga o Governo.",
+ "sha256": "f74ba5e64422753b17b8050354f582d9025a454e80e5933890436243a5c6b980",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "The text is clear: the report covers the last 15 years, and none of the six recommendations directly provides for a wage rise despite the title.",
+  "lane": "source",
+  "strict": false
+ }
+}

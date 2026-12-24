@@ -1,0 +1,29 @@
+{
+ "id": "356740",
+ "tituloSimples": "Recomendar ao Governo que peça mais dados na inscrição no SNS",
+ "cardText": "Quem se inscreve no SNS passaria a ter de indicar mais dados, como o número de contribuinte e a morada ou «autorização de morada». Os registos duplicados seriam detetados e eliminados, recomenda-se ao Governo.",
+ "hoje": "Para ter número de utente basta um conjunto mínimo de dados: nome, sexo, data de nascimento, país de nacionalidade e país de naturalidade. Quem nasceu em Portugal indica também o distrito, o concelho e a freguesia.",
+ "oQueMudaria": [
+  "As regras de inscrição passariam a incluir o número de contribuinte e a «morada ou autorização de morada». A proposta não explica o que é esta autorização.",
+  "O Governo criaria formas automáticas de detetar e eliminar registos duplicados. Para isso, cruzaria dados com outras bases públicas, como as dos registos e notariado, da Segurança Social e da agência das migrações.",
+  "O número de utente assentaria em identificação única, estável e validada. O uso de identificações provisórias seria limitado, e estas teriam de ser regularizadas dentro de um prazo a definir.",
+  "Os registos que já existem seriam revistos e corrigidos, mantendo a informação clínica completa e a continuidade dos cuidados."
+ ],
+ "quemSeriaAfetado": "As pessoas que se inscrevem no SNS e os utentes com registos duplicados ou incompletos. Também os serviços públicos que gerem esses registos.",
+ "porque": "Quem propõe diz que os registos duplicados ou incompletos aumentam o risco para os doentes. Diz também que impedem o SNS de cobrar corretamente os cuidados prestados.",
+ "quando": "A proposta não fixa datas. Pede a primeira medida com urgência e deixa por definir o prazo para regularizar identificações provisórias.",
+ "naPratica": "Uma pessoa vai inscrever-se no SNS pela primeira vez.\nHoje: recebe número de utente com os dados mínimos, sem precisar de indicar morada nem número de contribuinte.\nSe o Governo seguir a recomendação: esses dados passariam a constar dos necessários para a inscrição.\nDiferença: teria de apresentar mais dados. A recomendação não obriga o Governo.",
+ "sha256": "b9833aded2beb75fb4253f2cd13d42a046857469237bc500bd00d55a0c07ff22",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "Text is clear; the undefined phrase «autorização de morada» is kept as written and flagged, and the example uses a neutral applicant.",
+  "lane": "source",
+  "strict": false
+ }
+}

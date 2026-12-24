@@ -1,0 +1,30 @@
+{
+ "id": "356601",
+ "tituloSimples": "Tornar obrigatória e mais longa a proibição de trabalhar com menores após crimes sexuais",
+ "cardText": "Quem fosse condenado por crimes sexuais ficaria sempre proibido de trabalhar com menores e de os ter à sua guarda, por 7 a 20 anos, ou 10 a 20 se a vítima fosse menor.",
+ "hoje": "Desde uma alteração de 2024, o tribunal pode aplicar estas proibições, mas não é obrigado. Em regra, duram entre 2 e 20 anos se a vítima não for menor, e entre 5 e 20 se for.",
+ "oQueMudaria": [
+  "O tribunal passaria a ter de proibir o condenado de exercer trabalho ou atividades com contacto regular com menores. Seriam 7 a 20 anos, ou 10 a 20 se a vítima fosse menor.",
+  "Os mesmos prazos valeriam para a proibição, também obrigatória, de ter menores à sua confiança, por exemplo por adoção, tutela ou acolhimento familiar.",
+  "Em crimes contra filhos ou outros descendentes, do próprio ou do cônjuge ou companheiro, a perda temporária das responsabilidades parentais seria obrigatória. Duraria 10 a 20 anos, em vez de 5 a 20.",
+  "Em crimes sexuais ligados a certos estabelecimentos indicados no Código Penal, a proibição de lá trabalhar seria obrigatória. O mínimo subiria de 5 para 7 anos, ou para 10 se a vítima fosse menor.",
+  "Não contaria para estes prazos o tempo em prisão efetiva, sob medida de coação (imposta durante o processo) ou sob medida de segurança."
+ ],
+ "quemSeriaAfetado": "As pessoas condenadas pelos crimes sexuais abrangidos. Também os tribunais, que deixariam de poder escolher se aplicam estas proibições.",
+ "porque": "Quem propõe diz que os crimes sexuais contra menores aumentaram e exigem regras mais firmes. Diz também que os prazos diferentes respondem ao Tribunal Constitucional e que a proposta cumpre uma diretiva europeia.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação da lei.",
+ "naPratica": "Uma pessoa é condenada por um crime sexual contra um menor e vai para a prisão.\nHoje: o tribunal pode proibi-la de trabalhar com menores, por 5 a 20 anos, e o tempo de prisão conta.\nCom esta lei: teria de a proibir, por 10 a 20 anos, sem contar o tempo de prisão.\nDiferença: a proibição passa a ser certa e o mínimo sobe 5 anos (10 − 5 = 5).",
+ "sha256": "cd975e8b4c55616bc42c7dccc73924b869fc6a14c7a780a7c2016c55fc3be2e4",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "The glued numbers are old and new values side by side; the stated new minimums of 7 and 10 years confirm which is which, and the articles make all the bans mandatory.",
+  "lane": "source",
+  "strict": false
+ }
+}

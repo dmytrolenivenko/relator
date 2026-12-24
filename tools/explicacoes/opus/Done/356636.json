@@ -1,0 +1,31 @@
+{
+ "id": "356636",
+ "tituloSimples": "Alargar os direitos dos profissionais da Polícia Marítima e das suas associações",
+ "cardText": "As associações de profissionais da Polícia Marítima passariam a poder negociar salários, carreira e condições de trabalho. Deixaria de ser proibido convocar manifestações políticas, mas continuariam os limites às partidárias.",
+ "hoje": "Os profissionais da Polícia Marítima já podem ter associações profissionais. Segundo quem propõe, a lei proíbe-os de convocar manifestações políticas e limita a autonomia das associações face ao comando.",
+ "oQueMudaria": [
+  "As associações teriam direito a negociar a carreira, os salários, os direitos sociais e as condições de trabalho dos seus associados.",
+  "Acabaria a proibição de convocar manifestações políticas. Seriam eliminadas mais duas ou três restrições, que a proposta não descreve.",
+  "Continuaria proibido convocar reuniões ou manifestações partidárias. Só se poderia participar nelas à civil e, em atos públicos, sem integrar a mesa, discursar ou mostrar mensagens.",
+  "Os dirigentes nacionais e regionais das associações teriam quatro dias pagos por mês para essas funções. Contariam como serviço e poderiam ser acumulados ou cedidos a outro dirigente.",
+  "Haveria delegados eleitos nas unidades, com oito horas por mês para essa função. Teriam esse crédito, no máximo, um delegado por comando regional e um por comando local.",
+  "As quotas poderiam ser descontadas no salário. As associações poderiam reunir nos locais de trabalho, com autorização do comando. Haveria dispensa de serviço para votar para o Conselho da Polícia Marítima."
+ ],
+ "quemSeriaAfetado": "Os profissionais da Polícia Marítima, as suas associações, com os seus dirigentes e delegados, e os comandos.",
+ "porque": "Quem propõe diz que estes profissionais precisam de um regime próprio, que os reconheça plenamente como força de segurança. Diz também que todas as manifestações têm caráter político.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um profissional da Polícia Marítima quer convocar uma manifestação política, sem ligação a partidos.\nHoje: a lei proíbe-o, segundo quem propõe.\nCom esta lei: essa proibição acabaria.\nSe a manifestação fosse partidária, não a poderia convocar. Poderia participar à civil, sem discursar nem mostrar mensagens.\nDiferença: o limite passaria a ser o caráter partidário, e não o político.",
+ "sha256": "6d5a345b798c712ddd2e616997b44ca23c10b92828f4012d4dd0e1cc303f9fc4",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "The remaining limits on party events and who gets the four paid days are clear; three revoked points are not described, and this is said.",
+  "lane": "source",
+  "strict": false
+ }
+}

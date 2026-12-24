@@ -1,0 +1,30 @@
+{
+ "id": "356772",
+ "tituloSimples": "Recomendar ao Governo medidas para conciliar o lobo-ibérico com a criação de gado",
+ "cardText": "Os criadores de gado com animais mortos em ataques de lobo-ibérico teriam indemnizações mais rápidas e com menos burocracia, e mais apoio para cães de proteção e cercas, recomenda a Assembleia ao Governo.",
+ "hoje": "O lobo-ibérico é uma espécie protegida, classificada como «Em Perigo» em Portugal. Segundo o texto, haverá cerca de 2000 no total, dos quais cerca de 300 no Norte de Portugal. Os criadores queixam-se de mais ataques e de burocracia nas indemnizações do Estado.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reforçasse as indemnizações por animais mortos em ataques de lobo-ibérico. O apoio deveria ser rápido, justo e proporcional às perdas, com menos burocracia.",
+  "Recomendaria melhor proteção dos rebanhos nas zonas onde há lobos, por exemplo com apoio a cães de proteção e melhores cercas e vedações.",
+  "Recomendaria acompanhar mais de perto as populações de lobo e gerir melhor os conflitos com a criação de gado.",
+  "Recomendaria formas de o lobo e a pecuária tradicional coexistirem, incluindo a recuperação dos animais selvagens de que o lobo se alimenta.",
+  "Recomendaria rever e reforçar as políticas de conservação, sem que o esforço pesasse de forma desproporcionada sobre os criadores."
+ ],
+ "quemSeriaAfetado": "Os criadores de gado, sobretudo os das zonas onde há lobo-ibérico. Caberia ao Governo decidir se aplica as medidas.",
+ "porque": "Quem propõe diz que os ataques causam perdas aos criadores e afetam raças locais. Defende que o peso da conservação do lobo não deve recair sempre sobre os mesmos.",
+ "quando": "O texto não fixa datas nem prazos para o Governo aplicar as medidas.",
+ "naPratica": "Um criador perde várias ovelhas num ataque de lobo-ibérico.\nHoje: pode haver indemnização do Estado, mas os criadores queixam-se da burocracia e de perdas nem sempre compensadas.\nSe o Governo seguir a recomendação: o apoio seria mais rápido e proporcional às perdas, e haveria ajuda para cães e cercas.\nDiferença: menos burocracia e mais apoio à proteção. A recomendação não obriga o Governo.",
+ "sha256": "ded84e73c7d32710849adc70b2863252acc6c0402b069fc80d1befd0a2f57f7c",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "The text settles the figures: about 2000 is the total population of the Iberian subspecies, about 300 of them live in the North of Portugal, and the 45 to 65 packs are for Portugal.",
+  "lane": "source",
+  "strict": false
+ }
+}

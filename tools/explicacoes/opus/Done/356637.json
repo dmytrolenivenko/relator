@@ -1,0 +1,31 @@
+{
+ "id": "356637",
+ "tituloSimples": "Criar regras e direitos comuns para todos os polícias",
+ "cardText": "Os polícias passariam a ter direitos comuns às várias forças, como o horário máximo de 35 horas por semana, dois dias de descanso semanal e horas extra pagas e compensadas com descanso.",
+ "hoje": "Cada força policial tem as suas próprias leis. Quem propõe diz que falta uma lei com bases comuns a todas. A proposta não explica que direitos já existem em cada força.",
+ "oQueMudaria": [
+  "O horário seria, no máximo, de 35 horas por semana, com dois dias de descanso semanal. As horas extra seriam pagas e dariam descanso igual.",
+  "Teriam advogado e custas pagos em processos ligados ao serviço, com decisão fundamentada do superior. Se fossem presos, ficariam em prisões próprias ou separados dos outros reclusos.",
+  "Teriam transportes públicos gratuitos em serviço, na sua área, e entre casa e trabalho, até 50 km. Quem residisse a mais de 50 km teria alojamento pago pelo Estado, também para a família.",
+  "Poderiam ter e usar armas de tipos aprovados pelo Governo sem licença, mas teriam de registar as suas. Perderiam esse direito se fossem expulsos ou enquanto estivessem proibidos de usar armas.",
+  "As reformas antecipadas deixariam de contar com o fator de sustentabilidade, usado no cálculo das pensões.",
+  "Teriam subsídio de risco, apoio para a farda, compensação por morte ou invalidez em serviço e serviços de saúde próprios. Os valores e regras ficariam para outras leis."
+ ],
+ "quemSeriaAfetado": "Pessoal com funções policiais da PJ, PSP, Polícia Marítima e ASAE (segurança alimentar e económica), militares e guardas-florestais da GNR e guardas prisionais. Alguns direitos abrangeriam as famílias.",
+ "porque": "Quem propõe diz que a condição policial é comum a todos estes organismos, mas que a lei ainda não a definiu nem fixou as suas bases gerais.",
+ "quando": "Começaria a valer 30 dias após a publicação. O Governo teria depois um ano para fazer ou mudar as regras necessárias.",
+ "naPratica": "Um polícia trabalha 37 horas numa semana.\nHoje: aplicam-se as regras da sua força.\nCom esta lei: 37 − 35 = 2 horas extra, pagas e compensadas com 2 horas de descanso.\nDiferença: o limite de 35 horas seria igual em todas as forças. Se trabalhasse 35 horas, não teria horas extra.",
+ "sha256": "12d393f3a7ad8877e4dc46c22386cc3cc3b16ea89a4ecde25d310dc32689ee3e",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-24",
+  "reason": "The text is clear: free transport covers service travel in the work area and the home-to-work trip up to 50 km.",
+  "lane": "source",
+  "strict": false
+ }
+}
