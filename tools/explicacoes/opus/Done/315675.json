@@ -1,0 +1,26 @@
+{
+ "id": "315675",
+ "tituloSimples": "Recomendar ao Governo a abertura de uma representação em Taiwan",
+ "cardText": "Portugal passaria a ter em Taipé uma representação da AICEP (agência do investimento e comércio externo) ou do Instituto Camões, para promover os seus interesses económicos, científicos e culturais em Taiwan. É uma recomendação ao Governo.",
+ "hoje": "Os assuntos relativos a Taiwan são tratados através do Consulado de Portugal em Macau, território sob jurisdição da República Popular da China.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que iniciasse os procedimentos para abrir uma representação em Taiwan, com sede em Taipé. Seria da AICEP (Agência para o Investimento e Comércio Externo de Portugal) ou do Instituto Camões.",
+  "A representação serviria para promover os interesses económicos, científicos e culturais de Portugal e reforçar a presença nacional na região do Indo-Pacífico."
+ ],
+ "quemSeriaAfetado": "Empresas portuguesas, cidadãos portugueses e taiwaneses, a AICEP e o Instituto Camões.",
+ "porque": "Quem propõe diz que Taiwan é uma economia dinâmica e um polo de inovação tecnológica, que se complementa com Portugal. Diz também que há cada vez mais portugueses em Taiwan e que isso justifica um canal direto de cooperação.",
+ "quando": "A proposta não indica uma data para iniciar os procedimentos.",
+ "naPratica": "Uma empresa portuguesa quer investir e exportar para Taiwan.\nHoje: os assuntos relativos a Taiwan passam pelo Consulado de Portugal em Macau.\nSe o Governo seguir a recomendação: seria aberta em Taipé uma representação da AICEP ou do Instituto Camões.\nDiferença: a empresa passaria a ter um contacto direto em Taiwan. A recomendação não obriga o Governo.",
+ "sha256": "21563b433022029c6a42be86e9ee72ba2331b20c76389a566623e6f540079790",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card now opens with the effect and explains AICEP; long sentences split, the «quando» section simplified and the unsupported word «permanente» removed from the example.",
+  "strict": false
+ }
+}

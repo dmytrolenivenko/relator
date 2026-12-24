@@ -1,0 +1,27 @@
+{
+ "id": "325923",
+ "tituloSimples": "Recomendar ao Governo soluções para as relações económicas e culturais com Taiwan, respeitando a diplomacia com a China",
+ "cardText": "As relações económicas e culturais com Taiwan teriam as soluções mais adequadas e os direitos dos seus cidadãos em Portugal seriam protegidos, mantendo as relações diplomáticas com a China. É uma recomendação ao Governo.",
+ "hoje": "Desde 1979, Portugal reconhece a República Popular da China como único representante da China, após a Resolução 2758 da ONU, de 1971. Segundo o texto, 11 membros da ONU reconhecem a República da China, sediada em Taiwan. Vários Estados têm relações comerciais com Taiwan sem retirar esse reconhecimento a Pequim.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que encontre as soluções mais adequadas para as relações económicas e culturais com Taiwan.",
+  "Recomendaria que assegure o reconhecimento e a proteção dos direitos dos cidadãos de Taiwan que estejam em Portugal ou que constituam família com portugueses.",
+  "Recomendaria que defenda, nas organizações internacionais, o cumprimento da Carta das Nações Unidas e a resolução pacífica dos conflitos, com diálogo e sem escalada de tensão."
+ ],
+ "quemSeriaAfetado": "Os cidadãos de Taiwan que estejam em Portugal ou tenham família portuguesa. Também o Governo, na sua ação diplomática e nas organizações internacionais.",
+ "porque": "Quem propõe diz que as tensões políticas e militares recentes entre a China e Taiwan são preocupantes. Defende que Portugal deve contribuir para a paz, evitar posições que agravem conflitos e respeitar as relações diplomáticas com a República Popular da China.",
+ "quando": "Não há data de início nem prazo fixado para o Governo seguir a recomendação.",
+ "naPratica": "Uma empresa portuguesa quer criar laços comerciais com um fornecedor em Taiwan.\nHoje: Portugal reconhece oficialmente a República Popular da China, e não Taiwan.\nSe o Governo seguir a recomendação: procuraria as soluções mais adequadas para estas trocas económicas, mantendo esse reconhecimento.\nDiferença: haveria um pedido formal da Assembleia para tratar destas relações. A recomendação não obriga o Governo.",
+ "sha256": "b5d949b590a4861833ef5ad3e83e92e8aed2f788334246d84656cad5df1ae5d2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Corrected the wrong word «lares comerciais», aligned the card with the recommendation's actual wording, and simplified the language.",
+  "strict": false
+ }
+}

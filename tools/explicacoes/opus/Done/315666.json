@@ -1,0 +1,29 @@
+{
+ "id": "315666",
+ "tituloSimples": "Recomendar a atualização, pela inflação, dos apoios do Estado a escolas privadas",
+ "cardText": "As escolas com contratos de associação, patrocínio ou cooperação, as profissionais privadas e as particulares de educação especial teriam os apoios do Estado atualizados pela inflação, ainda em 2025, recomenda-se ao Governo.",
+ "hoje": "Segundo quem propõe, o apoio público a estas escolas não sobe há mais de uma década, apesar da inflação e do aumento dos custos. Nos contratos de associação, está fixado em 88 244,48 euros por turma e por ano escolar.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que atualizasse, ainda em 2025 e com base na taxa de inflação, o apoio de 88 244,48 euros por turma e por ano escolar nos contratos de associação.",
+  "Os apoios nos contratos de patrocínio seriam também atualizados de acordo com a taxa de inflação.",
+  "O apoio aos alunos de escolas particulares de educação especial, fixado em 651,26 euros por mês e por aluno, seria atualizado pela taxa de inflação.",
+  "No ensino profissional, o subsídio anual por turma e por curso acompanharia a taxa de inflação.",
+  "Recomendaria ao Governo que assegurasse o cumprimento destas atualizações durante o ano letivo em curso."
+ ],
+ "quemSeriaAfetado": "As escolas com contratos de associação, patrocínio ou cooperação, as escolas profissionais privadas e as escolas particulares de educação especial, bem como os seus alunos.",
+ "porque": "Quem propõe diz que mais de uma década sem aumentos causa prejuízos e piora as condições de funcionamento. Diz também que põe em risco a sustentabilidade das escolas e a liberdade de escolha das famílias.",
+ "quando": "A recomendação aponta para 2025 e para o ano letivo em curso.",
+ "naPratica": "Uma escola privada tem um contrato de associação.\nHoje: recebe 88 244,48 euros por turma e por ano escolar.\nSe o Governo seguir a recomendação: esse valor seria atualizado com base na taxa de inflação.\nDiferença: o apoio passaria a ter em conta a subida dos preços. A recomendação não obriga o Governo.",
+ "sha256": "ef4c253ad575feeb689f32cc54122f42d53861e789c4ff953504a0820fe6c03c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Title wrongly suggested 'cooperative schools' instead of cooperation contracts; card now opens with the effect, repetition is cut and the conditional is used throughout.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315752",
+ "tituloSimples": "Permitir a reforma sem cortes a quem tem 40 anos de descontos",
+ "cardText": "Quem tem 40 anos ou mais de descontos para a Segurança Social poderia reformar-se em qualquer idade, sem cortes na pensão. O custo seria pago pelo Orçamento da Segurança Social.",
+ "hoje": "Quem tem 40 anos de descontos e se reforma antes da idade legal fica com uma pensão mais baixa. Os cortes resultam das regras da reforma antecipada e do fator de sustentabilidade (uma redução aplicada ao valor da pensão).",
+ "oQueMudaria": [
+  "Quem completasse 40 anos civis com descontos que contam para a pensão poderia antecipar a reforma por velhice, com qualquer idade e sem cortes.",
+  "O custo desta antecipação seria pago pelo Orçamento da Segurança Social.",
+  "A lei também se aplicaria aos pedidos de pensão já feitos quando começasse a valer, se ainda não tivessem decisão definitiva e a nova regra fosse mais favorável."
+ ],
+ "quemSeriaAfetado": "Os beneficiários da Segurança Social que tenham completado 40 anos civis de descontos.",
+ "porque": "Quem propõe diz que é socialmente injusto obrigar pessoas com longas carreiras e desgaste físico a trabalhar até à idade legal ou a sofrer cortes na pensão.",
+ "quando": "Começaria a valer na mesma data que o Orçamento do Estado posterior à aprovação da lei.",
+ "naPratica": "Uma pessoa com 40 anos civis de descontos para a Segurança Social quer reformar-se antes da idade legal.\nHoje: pode ter cortes no valor da pensão.\nCom esta lei: poderia reformar-se sem cortes, com o custo pago pelo Orçamento da Segurança Social.\nDiferença: a pensão deixaria de ser reduzida por se reformar mais cedo.",
+ "sha256": "20f4a8659c0df382b28ea3f780e174256e913e77b63e13a755a26f5b8533a0ba",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Neutral title verb, conditional instead of present tense, plain words for the pension terms, and removed the start date repeated as a change.",
+  "strict": false
+ }
+}

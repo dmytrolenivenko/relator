@@ -1,0 +1,26 @@
+{
+ "id": "315801",
+ "tituloSimples": "Recomendar o aumento do salário mínimo para 965 euros em 2026",
+ "cardText": "O salário mínimo nacional subiria para 965 euros em 2026, com o objetivo de chegar a 1250 euros em 2029. É uma recomendação ao Governo.",
+ "hoje": "O Código do Trabalho garante um salário mínimo mensal, definido todos os anos. Em 2025 é de 870 euros, valor ligado a um acordo tripartido. Cerca de um quinto dos trabalhadores recebe este valor.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que aumentasse o salário mínimo nacional para 965 euros em 2026.",
+  "Recomendaria também o compromisso de chegar aos 1250 euros em 2029."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores que recebem o salário mínimo nacional e os seus empregadores.",
+ "porque": "Quem propõe diz que a inflação e a crise da habitação reduzem o poder de compra. Defende que é urgente valorizar os salários e aproximar Portugal dos padrões europeus.",
+ "quando": "O aumento para 965 euros seria em 2026. O objetivo de 1250 euros seria para 2029.",
+ "naPratica": "Um trabalhador recebe o salário mínimo nacional.\nHoje: ganha 870 euros por mês, o valor fixado para 2025.\nSe o Governo seguir a recomendação: passaria a ganhar 965 euros por mês em 2026.\nDiferença: o salário mensal seria mais alto. A recomendação não obriga o Governo.",
+ "sha256": "ab79fde4a182e615d7e66d5467620cbcd67beaf32f2567e7a089224cfc259583",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with the recommendation, «aplica-se» stated a proposal as certain and some terms were legalistic; reworded with the same figures.",
+  "strict": false
+ }
+}

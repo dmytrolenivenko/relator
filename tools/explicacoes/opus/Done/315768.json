@@ -1,0 +1,27 @@
+{
+ "id": "315768",
+ "tituloSimples": "Votar com urgência a proposta de lei sobre investigação clínica de dispositivos médicos",
+ "cardText": "A proposta de lei sobre investigação clínica de dispositivos médicos passaria a ser votada com urgência, com todas as votações ao mesmo tempo. Seriam dispensados o envio à comissão para redação final e o prazo para reclamações.",
+ "hoje": "Normalmente, uma proposta de lei passa por uma comissão parlamentar, tem prazos para reclamações e é votada em momentos separados.",
+ "oQueMudaria": [
+  "A proposta de lei sobre investigação clínica de dispositivos médicos teria as suas votações ao mesmo tempo: na generalidade (a ideia geral), na especialidade (cada artigo) e a votação final global (o texto completo).",
+  "O texto não teria de ser enviado à comissão parlamentar para a redação final.",
+  "Deixaria de haver, neste caso, o prazo para reclamar de inexatidões (erros no texto)."
+ ],
+ "quemSeriaAfetado": "Os deputados e os órgãos da Assembleia da República que participam na aprovação desta proposta de lei.",
+ "porque": "Quem propõe diz que o Governo fez um pedido de urgência.",
+ "quando": "Aplicar-se-ia ao processo desta proposta de lei.",
+ "naPratica": "Um deputado vai votar a proposta de lei sobre investigação clínica de dispositivos médicos.\nHoje: vota em momentos separados, e há uma fase de redação final e um prazo para reclamações.\nCom esta deliberação: faria todas as votações ao mesmo tempo, sem essas duas etapas.\nDiferença: muda a forma de votar esta proposta, não o que ela diz.",
+ "sha256": "dfa86c9255ecb4f068992fe92054af379a4893ce1c98c090985c65edab2458e3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Parliamentary jargon explained; unsupported claim that the law is approved much faster removed; example made concrete.",
+  "strict": false
+ }
+}

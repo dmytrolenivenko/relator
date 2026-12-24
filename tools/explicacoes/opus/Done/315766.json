@@ -1,0 +1,28 @@
+{
+ "id": "315766",
+ "tituloSimples": "Votar com urgência a proposta de lei sobre a resiliência digital do setor financeiro",
+ "cardText": "A proposta de lei sobre a resiliência operacional digital do setor financeiro passaria a ser votada com urgência, com todas as votações ao mesmo tempo no plenário, a reunião de todos os deputados.",
+ "hoje": "As propostas de lei do Governo são normalmente discutidas e votadas por fases no Parlamento.",
+ "oQueMudaria": [
+  "A proposta de lei sobre a resiliência operacional digital do setor financeiro (a capacidade de resistir a falhas informáticas) teria as suas votações ao mesmo tempo.",
+  "Essas votações são na generalidade (a ideia geral), na especialidade (cada artigo) e a votação final global (o texto completo).",
+  "O texto não teria de ser enviado à comissão parlamentar para a redação final.",
+  "Deixaria de haver, neste caso, o prazo para reclamar de inexatidões (erros no texto)."
+ ],
+ "quemSeriaAfetado": "Os deputados da Assembleia da República e as entidades do setor financeiro abrangidas pela futura lei.",
+ "porque": "Quem propõe diz que o Ministério dos Assuntos Parlamentares fez o pedido para garantir a aplicação de regras europeias.",
+ "quando": "Aplicar-se-ia na primeira reunião plenária após o pedido de urgência.",
+ "naPratica": "Um deputado vai votar a proposta de lei sobre a resiliência digital do setor financeiro.\nHoje: a proposta seria discutida e votada por fases.\nCom esta deliberação: faria todas as votações ao mesmo tempo, no plenário.\nDiferença: deixa de haver votações separadas, envio à comissão para redação final e prazo para reclamações.",
+ "sha256": "e618a36b93d9289515f08521c6a20afe997c54c5c5c9bf55eb56641a7d7aff11",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Jargon explained; unsupported claims («várias comissões e prazos longos», «prioridade máxima») removed from the example.",
+  "strict": false
+ }
+}

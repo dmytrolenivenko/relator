@@ -1,0 +1,29 @@
+{
+ "id": "315737",
+ "tituloSimples": "Suspender as reuniões das comissões parlamentares durante a discussão do Orçamento do Estado",
+ "cardText": "As reuniões das comissões parlamentares ficariam suspensas durante a discussão em detalhe e a votação final do Orçamento do Estado para 2026, com exceções, como assuntos urgentes ou o próprio Orçamento.",
+ "hoje": "As comissões parlamentares reúnem-se regularmente para tratar de vários assuntos e iniciativas.",
+ "oQueMudaria": [
+  "As reuniões das comissões parlamentares ficariam suspensas durante a discussão na especialidade (o debate em detalhe) e a votação final do Orçamento do Estado para 2026.",
+  "Continuariam a poder realizar-se as reuniões necessárias para apreciar o próprio Orçamento.",
+  "Também seriam possíveis reuniões sobre assuntos inadiáveis ou urgentes, o Estatuto dos Deputados, iniciativas europeias ou matérias com consenso.",
+  "O grupo de trabalho do Parlamento dos Jovens poderia continuar os seus trabalhos.",
+  "O Presidente da Assembleia da República poderia autorizar outras reuniões que considerasse necessárias."
+ ],
+ "quemSeriaAfetado": "Os deputados e as comissões parlamentares da Assembleia da República.",
+ "porque": "Quem propõe diz que a suspensão é necessária devido aos trabalhos de acompanhamento da proposta de Orçamento do Estado para 2026 e ao calendário fixado.",
+ "quando": "Durante a discussão na especialidade do Orçamento do Estado para 2026 e até à sua votação final global.",
+ "naPratica": "Uma comissão parlamentar quer debater uma proposta de outra área, sem urgência, durante o período do Orçamento.\nHoje: a comissão pode reunir-se normalmente.\nCom esta deliberação: a reunião ficaria suspensa, a não ser que coubesse numa das exceções ou que o Presidente da Assembleia a autorizasse.\nDiferença: esse debate teria, em regra, de esperar pela votação final do Orçamento.",
+ "sha256": "223d11cdf8bf8817c86720ce20c07f08e39c451fb13f5f5ffa096c7da20f7611",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The card listed the exceptions as if complete; now it signals they are examples. Also explained «na especialidade» and moved the example to the conditional.",
+  "strict": false
+ }
+}

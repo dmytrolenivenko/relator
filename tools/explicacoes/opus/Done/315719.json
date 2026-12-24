@@ -1,0 +1,29 @@
+{
+ "id": "315719",
+ "tituloSimples": "Recomendar ao Governo que acelere a revisão das carreiras especiais da Administração Pública",
+ "cardText": "Trabalhadores de carreiras especiais do Estado, como administradores hospitalares e fiscais, poderiam ver a revisão das suas carreiras negociada mais cedo, nalguns casos com conclusão em 2025 ou no primeiro semestre de 2026. É uma recomendação ao Governo.",
+ "hoje": "Um acordo assinado a 6 de novembro de 2024 marca, entre 2025 e 2028, aumentos salariais e a revisão de carreiras dos trabalhadores públicos. Segundo quem propõe, há atrasos e falta de resultados nas negociações de várias carreiras especiais.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a retomar com urgência e acelerar as negociações para concluir em 2025 a revisão de quatro carreiras: administrador hospitalar, técnico superior de saúde, reinserção social e técnico superior de reeducação.",
+  "Recomenda-se que comecem de imediato as negociações para vigilantes da natureza, fiscalização e polícia municipal. A revisão ficaria concluída no primeiro semestre de 2026.",
+  "Recomenda-se antecipar o calendário do acordo para as carreiras de inspeção, administração prisional, tripulantes de embarcações salva-vidas e medicina legal.",
+  "Pede-se ao Governo que garanta a participação de todas as federações sindicais e publique os acordos no seu sítio oficial.",
+  "Recomenda-se que o Governo entregue ao Parlamento, até ao final de 2025, um relatório sobre o progresso e os resultados destas negociações."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores das carreiras especiais referidas, da saúde e da reinserção social à fiscalização, à inspeção, às prisões e à medicina legal. As federações sindicais participariam nas negociações.",
+ "porque": "Quem propõe diz que a revisão de muitas carreiras continua incompleta. Diz também que isso gera desigualdade, desmotivação e dificuldade em manter trabalhadores qualificados.",
+ "quando": "As datas pedidas são 2025 para algumas carreiras e para o relatório, e o primeiro semestre de 2026 para outras. Por ser uma recomendação, não obrigam o Governo.",
+ "naPratica": "Um administrador hospitalar espera pela revisão da sua carreira.\nHoje: a negociação está atrasada, segundo quem propõe.\nSe o Governo seguir a recomendação: a negociação seria acelerada, para a revisão ficar concluída em 2025.\nDiferença: passaria a haver uma data apontada para o fim da revisão, mas a recomendação não obriga o Governo.",
+ "sha256": "78fe07fdc90a544bfa8713040804e245855276291f509917670d61a5310f2b05",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card blurred the deadlines («até 2025 e 2026»), sentences were long and formal, and the example was generic; reworded without changing facts.",
+  "strict": false
+ }
+}

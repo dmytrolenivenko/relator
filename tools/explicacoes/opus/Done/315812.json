@@ -1,0 +1,28 @@
+{
+ "id": "315812",
+ "tituloSimples": "Recomendar ao Governo que aproxime as regras da função pública do Código do Trabalho",
+ "cardText": "Os funcionários públicos passariam, aos poucos, a ter regras de horários, férias, faltas, greve e avaliação mais próximas das do setor privado. Os concursos públicos e as carreiras seriam salvaguardados. É uma recomendação ao Governo.",
+ "hoje": "Os funcionários públicos têm uma lei do trabalho própria, a Lei Geral do Trabalho em Funções Públicas. O setor privado segue outra lei, o Código do Trabalho.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a aproximar, de forma progressiva, a lei do trabalho da função pública do Código do Trabalho. Isto seria feito na reforma laboral chamada Trabalho XXI.",
+  "A aproximação abrangeria a organização e o tempo de trabalho, férias, faltas, licenças, relações coletivas (entre sindicatos e empregadores) e greve.",
+  "Incluiria também as regras do fim do vínculo de trabalho, a avaliação de desempenho e os seus efeitos no salário, e as regras disciplinares.",
+  "Seriam salvaguardadas as especificidades constitucionais e públicas, como os concursos públicos, as carreiras, a nomeação e os poderes de autoridade do Estado."
+ ],
+ "quemSeriaAfetado": "Os funcionários públicos e os serviços da Administração Pública. O Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que ter dois sistemas gera complexidade, ineficiência e desigualdade. Diz também que a aproximação tornaria o Estado um empregador mais moderno, flexível e atrativo.",
+ "quando": "A proposta não define prazos. Liga a mudança ao anteprojeto de lei (versão preliminar) da reforma das leis do trabalho.",
+ "naPratica": "Uma pessoa trabalha num serviço público.\nHoje: os seus horários, férias e avaliação seguem a lei própria da função pública.\nSe o Governo seguir a recomendação: essas regras ficariam mais próximas das do setor privado.\nDiferença: mudariam as regras do dia a dia, mas os concursos públicos e as carreiras seriam salvaguardados. A recomendação não obriga o Governo.",
+ "sha256": "a660457d13139ee8047b5b0edf21ec2b5249d7d92220ab0bc2108cdb3cc63246",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The card said careers would be made flexible while the body lists careers among what is safeguarded; card aligned with the body, jargon explained and the example given a today/after structure.",
+  "strict": false
+ }
+}

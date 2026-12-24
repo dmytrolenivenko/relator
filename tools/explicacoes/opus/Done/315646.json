@@ -1,0 +1,27 @@
+{
+ "id": "315646",
+ "tituloSimples": "Recomendar aparelhos que impedem o arranque de veículos de transporte se o condutor tiver bebido",
+ "cardText": "Os veículos de transporte passariam a ter, por obrigação, aparelhos que impedem o arranque se o condutor tiver bebido, começando pelos que transportam crianças e jovens. É uma recomendação ao Governo.",
+ "hoje": "Em Portugal, os veículos de transporte de passageiros não são obrigados a ter aparelhos que bloqueiam a ignição por excesso de álcool. As regras europeias exigem a pré-instalação em novos veículos vendidos a partir de julho de 2024.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que avaliasse a adaptação da lei nacional às regras europeias sobre estes aparelhos.",
+  "Recomendaria também regras para tornar os aparelhos obrigatórios em veículos de passageiros e de mercadorias não abrangidos pelas regras europeias. Começaria pelos veículos de transporte de crianças e jovens.",
+  "A avaliação seria feita com vários ministérios, autoridades de segurança rodoviária, forças de segurança, reguladores e representantes do setor dos transportes."
+ ],
+ "quemSeriaAfetado": "As empresas e os trabalhadores dos transportes de passageiros e de mercadorias, com prioridade para o transporte de crianças e jovens.",
+ "porque": "Quem propõe diz que os dados sobre consumo de álcool e acidentes na estrada justificam seguir as melhores práticas internacionais, para prevenir acidentes.",
+ "quando": "A proposta não indica prazo para a avaliação nem para a criação das regras.",
+ "naPratica": "Uma empresa de transporte escolar quer saber se precisa de instalar estes aparelhos nos seus autocarros.\nHoje: não existe essa obrigação geral em Portugal.\nSe o Governo seguir a recomendação: criaria regras para tornar os aparelhos obrigatórios, começando pelos veículos de transporte de crianças e jovens.\nDiferença: a empresa passaria a ter de os instalar quando houvesse essas regras. A recomendação, por si só, não obriga o Governo.",
+ "sha256": "54c36e6efc907cc88f647e4356e8252b198595c5b06a71dfdc8d4fb2f2446c3b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Title was clumsy and called the device a breathalyser, the technical term was not explained, and the card opened with the recommendation; reworded in plain terms.",
+  "strict": false
+ }
+}

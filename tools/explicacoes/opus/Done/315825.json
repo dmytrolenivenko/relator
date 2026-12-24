@@ -1,0 +1,28 @@
+{
+ "id": "315825",
+ "tituloSimples": "Recomendar ao Governo mais acessibilidade e mais fiscalização das regras",
+ "cardText": "As obras novas e as intervenções públicas ou privadas passariam a prever a acessibilidade desde o projeto, com fiscalização mais clara e consulta às pessoas com deficiência, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, há percursos pedonais interrompidos, passeios ocupados, rampas impraticáveis e elevadores fora de serviço. Há também falhas na articulação entre as entidades que fiscalizam.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo medidas concretas de acessibilidade para todos: passadeiras rebaixadas, rampas conformes às regras, elevadores a funcionar e soluções de orientação.",
+  "Todas as obras novas e as intervenções financiadas ou promovidas pelo setor público ou privado incluiriam requisitos de acessibilidade desde o projeto. Haveria validação prévia e verificação final.",
+  "O modelo de fiscalização seria revisto, para clarificar o que cabe ao Instituto Nacional para a Reabilitação, à Inspeção Geral de Finanças e às autarquias.",
+  "Seria criada uma forma estável de consulta a pessoas com deficiência e às organizações que as representam. Serviria para avaliar a fiscalização e a execução das correções."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência, com mobilidade condicionada ou com necessidades de orientação e comunicação. Também os organismos públicos, as autarquias e quem promove obras.",
+ "porque": "Quem propõe diz que a acessibilidade é um direito fundamental. Diz também que a falta de execução e de fiscalização confina pessoas e limita o acesso a serviços públicos e cuidados de saúde.",
+ "quando": "A proposta não indica prazos para o Governo aplicar estas medidas.",
+ "naPratica": "Uma pessoa com mobilidade reduzida precisa de ir a um edifício público que teve obras.\nHoje: pode encontrar uma rampa impraticável ou um elevador fora de serviço.\nSe o Governo seguir a recomendação: a acessibilidade de obras como essa seria validada no projeto e verificada no final.\nA recomendação não obriga o Governo.",
+ "sha256": "aceb68580582229430abffcb57746fd14eecdf78256da495f598a4d6f8576d93",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Typo in the example ('obras exig'), 'Determinar' too strong for a recommendation, and heavy wording in the title, card and list.",
+  "strict": false
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "315653",
+ "tituloSimples": "Elevar a povoação de Botão, no concelho de Coimbra, à categoria de vila",
+ "cardText": "A povoação de Botão, no concelho de Coimbra, passaria a ter a categoria de vila, em reconhecimento da sua história e do seu passado como sede de concelho.",
+ "hoje": "Botão é uma aldeia do concelho de Coimbra e pertence à União das Freguesias de Souselas e Botão. No passado, foi sede de concelho e de freguesia.",
+ "oQueMudaria": [
+  "A povoação de Botão passaria a ter a categoria de vila, em reconhecimento da sua história e por ter sido sede de concelho."
+ ],
+ "quemSeriaAfetado": "Os habitantes, as associações, as empresas e os grupos culturais da povoação de Botão.",
+ "porque": "Quem propõe diz que Botão cumpre todos os requisitos da lei para ser vila, pela sua história administrativa e pelo valor do seu património. Diz também que a mudança promoveria o progresso local.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma associação cultural de Botão.\nHoje: funciona numa localidade com estatuto de aldeia.\nCom esta lei: a localidade passaria a ser oficialmente uma vila.\nDiferença: a história de Botão ficaria reconhecida com esse título.",
+ "sha256": "27c671b398cfd656f1d7b0c87981b57a137a104f78ea247b5ee9ee2781419411",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Removed the example's claim about taxes and operating rules, which nothing else in the package supports, and simplified wording and repetition.",
+  "strict": false
+ }
+}

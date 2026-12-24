@@ -1,0 +1,29 @@
+{
+ "id": "315926",
+ "tituloSimples": "Recomendar ao Governo a criação de um Código da Edificação com as regras da construção",
+ "cardText": "As regras da construção ficariam reunidas num único Código da Edificação, com menos exigências municipais e sem compensações urbanísticas em zonas consolidadas (já urbanizadas). É uma recomendação ao Governo.",
+ "hoje": "As regras da construção estão dispersas por várias leis e regulamentos municipais. Segundo o texto, no início do século XXI Portugal construía mais de 120 mil casas por ano. Hoje constrói pouco mais de 20 mil, com os preços a subir fortemente.",
+ "oQueMudaria": [
+  "O Governo reuniria toda a legislação dispersa da construção num novo Código da Edificação.",
+  "O código juntaria os requisitos técnicos de projeto e segurança e retiraria exigências subjetivas sobre materiais de construção.",
+  "Os regulamentos municipais deixariam de ter requisitos estéticos locais, mas o património histórico e os edifícios de interesse público continuariam salvaguardados.",
+  "A fiscalização municipal teria critérios objetivos e prazos claros, com penalizações para quem não cumprisse.",
+  "Haveria um pré-licenciamento automático em zonas de alta procura. Nas zonas consolidadas, deixariam de ser exigidas compensações urbanísticas (o que se entrega à câmara por causa de uma construção)."
+ ],
+ "quemSeriaAfetado": "As empresas de construção, os arquitetos, os promotores imobiliários e os municípios. Também os cidadãos à procura de habitação.",
+ "porque": "Quem propõe diz que a crise na habitação resulta da falta de oferta e de regras demasiado burocráticas, diferentes entre municípios. Diz que isso encarece e atrasa os projetos.",
+ "quando": "Não há prazo definido para a criação do código.",
+ "naPratica": "Um promotor imobiliário quer construir num terreno em zona consolidada.\nHoje: lida com regras municipais dispersas e pode ter de pagar compensações urbanísticas à câmara.\nSe o Governo seguir a recomendação: as regras estariam num código nacional e essas compensações deixariam de ser exigidas.\nDiferença: consultaria um só código e não pagaria essas compensações. A recomendação não obriga o Governo nem muda a lei por si.",
+ "sha256": "7596f993a64a37802e3f102a43f671852f94939595d8493299afa348fdc6554a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Explained the urban-planning terms, made the card open with the effect and made the example clearer.",
+  "strict": false
+ }
+}

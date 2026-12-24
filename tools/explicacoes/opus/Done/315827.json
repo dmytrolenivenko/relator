@@ -1,0 +1,27 @@
+{
+ "id": "315827",
+ "tituloSimples": "Recomendar a criação do Dia Nacional do Calceteiro e da Calçada Portuguesa",
+ "cardText": "O dia 22 de julho passaria a ser o Dia Nacional do Calceteiro e da Calçada Portuguesa, com iniciativas de homenagem à profissão e de promoção da calçada. É uma recomendação ao Governo.",
+ "hoje": "A arte da calçada portuguesa foi inscrita no Inventário Nacional do Património Cultural Imaterial a 22 de julho de 2021. Segundo quem propõe, os calceteiros enfrentam desgaste físico, baixa remuneração e pouco reconhecimento social.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse, a 22 de julho, o «Dia Nacional do Calceteiro e da Calçada Portuguesa».",
+  "Recomendaria que estimulasse a celebração anual da data, com iniciativas de homenagem aos calceteiros e de promoção da calçada.",
+  "Recomendaria ações de divulgação, formação e reconhecimento público, em colaboração com municípios, associações e escolas."
+ ],
+ "quemSeriaAfetado": "Os calceteiros. Também o Governo, os municípios, as associações representativas, os organismos culturais e os estabelecimentos de ensino.",
+ "porque": "Quem propõe diz que a calçada portuguesa é um elemento cultural, sustentável e de identidade. Diz também que a homenagem visa valorizar os calceteiros, face às dificuldades da profissão e ao risco de extinção do ofício.",
+ "quando": "O dia seria celebrado a 22 de julho de cada ano.",
+ "naPratica": "Uma escola quer assinalar o trabalho dos calceteiros.\nHoje: não há um dia nacional oficial dedicado à profissão.\nSe o Governo seguir a recomendação: haveria um dia nacional a 22 de julho, e a escola poderia colaborar em ações de divulgação e formação.\nDiferença: a profissão passaria a ter uma data oficial de homenagem. A recomendação não obriga o Governo.",
+ "sha256": "99592e0ea818b3a3b3a6850d0b8583b3f1f22b815f732dcf6691af096f1926c4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Points read as decided measures instead of recommendations; the example had no concrete case and mixed up its order; card and title tightened.",
+  "strict": false
+ }
+}

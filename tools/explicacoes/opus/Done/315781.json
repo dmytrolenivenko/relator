@@ -1,0 +1,26 @@
+{
+ "id": "315781",
+ "tituloSimples": "Recomendar ao Governo um novo inquérito nacional sobre violência contra as mulheres e violência doméstica",
+ "cardText": "Portugal teria um novo inquérito nacional às vítimas de violência contra as mulheres e de violência doméstica. Serviria para conhecer a dimensão real do problema e melhorar as políticas públicas, recomenda a Assembleia ao Governo.",
+ "hoje": "Houve inquéritos nacionais em 1997 e 2007, coordenados pela CIG, organismo público ligado às políticas de igualdade. A violência doméstica é crime público desde 2000. Está em vigor um plano de ação para 2023-2026 contra a violência contra as mulheres e a violência doméstica.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um novo inquérito nacional de vitimação (sobre quem foi vítima) relativo à violência contra as mulheres e à violência doméstica.",
+  "Os resultados teriam de poder ser comparados com os dos estudos de 1997 e 2007, segundo a recomendação."
+ ],
+ "quemSeriaAfetado": "A população abrangida pelo inquérito e as entidades públicas que tratam da igualdade e do combate à violência, como a CIG.",
+ "porque": "Quem propõe diz que os números oficiais não mostram a dimensão real da violência. Diz também que a Diretiva (UE) 2024/1385 reforça a necessidade de recolher melhores dados, para detetar todos os casos e orientar as políticas públicas.",
+ "quando": "O texto não define um prazo para a realização do inquérito.",
+ "naPratica": "Uma entidade pública quer conhecer a dimensão da violência doméstica para preparar medidas de prevenção.\nHoje: tem as estatísticas oficiais e os inquéritos de 1997 e 2007.\nSe o Governo seguir a recomendação: teria também um novo inquérito nacional, comparável com os anteriores.\nDiferença: passaria a ter dados atualizados sobre as vítimas. A recomendação não obriga o Governo.",
+ "sha256": "8ef5ac82bab04cc041756b9e9a1e0a4006ff4522ba80e4daa7808b598b39e89f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Long sentences, heavy wording and unexplained acronyms; the card is now led by the effect, and the reasons and today's situation are split into short sentences.",
+  "strict": false
+ }
+}

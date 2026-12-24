@@ -1,0 +1,27 @@
+{
+ "id": "315777",
+ "tituloSimples": "Criar o Dia Nacional do Calceteiro e da Calçada Portuguesa a 22 de julho",
+ "cardText": "O dia 22 de julho passaria a ser o Dia Nacional do Calceteiro e da Calçada Portuguesa. O Governo seria recomendado a divulgar e valorizar a profissão e este património.",
+ "hoje": "A arte da calçada portuguesa está inscrita no Inventário Nacional do Património Cultural Imaterial desde 22 de julho de 2021. Está também em análise uma candidatura a património da humanidade na UNESCO.",
+ "oQueMudaria": [
+  "O dia 22 de julho passaria a ser o Dia Nacional do Calceteiro e da Calçada Portuguesa.",
+  "Seria incentivada a celebração anual da data, com homenagens aos calceteiros e iniciativas para promover e valorizar a calçada portuguesa.",
+  "Recomendaria ao Governo ações de divulgação, formação e reconhecimento público da profissão e do património, em conjunto com autarquias e associações."
+ ],
+ "quemSeriaAfetado": "Os calceteiros, as autarquias, as instituições culturais e de ensino, as associações profissionais e a sociedade em geral.",
+ "porque": "Quem propõe diz que quer homenagear os calceteiros e o seu saber-fazer. Pretende também valorizar este património cultural e reforçar o compromisso nacional de o preservar e transmitir.",
+ "quando": "A data seria assinalada todos os anos a 22 de julho.",
+ "naPratica": "Um município quer homenagear os seus calceteiros.\nHoje: pode fazê-lo, mas não há um dia nacional dedicado à profissão.\nCom este texto: poderia organizar a homenagem no dia nacional, a 22 de julho.\nDiferença: passa a haver uma data oficial comum a todo o país.",
+ "sha256": "d3cf0e6358f6829140e307ffe5423b2292dbc3a1973e1a85da0cc0aea379b990",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Noun-heavy, formal wording ('efeméride', 'salvaguarda') and a card without a clear subject; reworded plainly and conditionally with the same facts.",
+  "strict": false
+ }
+}

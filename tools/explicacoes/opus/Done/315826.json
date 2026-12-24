@@ -1,0 +1,29 @@
+{
+ "id": "315826",
+ "tituloSimples": "Recomendar ao Governo medidas para preservar o património cultural",
+ "cardText": "O património cultural teria mais fiscalização, as associações culturais teriam apoios e os espaços históricos degradados poderiam ser recuperados e devolvidos ao público, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, vários espaços culturais históricos, como o Cinema Império em Lisboa, enfrentam degradação, pressões imobiliárias e alterações. Isto põe em causa a sua integridade e função cultural, apesar de estarem classificados (terem proteção oficial).",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reforçasse a fiscalização das regras do património cultural, podendo envolver as autarquias locais.",
+  "O Governo avaliaria a lei de bases do património cultural e a proteção dos bens classificados.",
+  "O Estado faria parcerias com autarquias para adquirir, recuperar e devolver ao público património classificado que esteja vazio ou descaracterizado.",
+  "Seriam criados apoios para as associações culturais gerirem edifícios culturais. O Governo adotaria também medidas para o público poder usufruir de espaços centrais para a identidade das comunidades.",
+  "Seria criado um observatório para mapear espaços culturais, mediar relações entre a sociedade civil e o Estado e publicar relatórios regulares."
+ ],
+ "quemSeriaAfetado": "As associações culturais e os cidadãos que usam estes espaços. Também o Governo e as autarquias locais, que poderiam ter de agir.",
+ "porque": "Quem propõe diz que é preciso uma estratégia efetiva para preservar o património e proteger os espaços culturais contra a degradação e a descaracterização.",
+ "quando": "A proposta não indica uma data para aplicar estas recomendações.",
+ "naPratica": "Uma associação cultural quer ajudar a gerir um antigo cinema classificado que está vazio.\nHoje: o edifício pode degradar-se, apesar de estar classificado.\nSe o Governo seguir a recomendação: o Estado e a autarquia poderiam comprar e recuperar o cinema em parceria, e haveria apoios para a associação o gerir.\nA recomendação não obriga o Governo.",
+ "sha256": "fbced7eb8e1f6def4ae25401f2a050973ace5899d59ce3022535376739a49a4d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with the Assembly instead of the effect; the example stated an unsupported 'today' (limited local support); some wording was heavy.",
+  "strict": false
+ }
+}

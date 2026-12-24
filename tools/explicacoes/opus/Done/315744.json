@@ -1,0 +1,27 @@
+{
+ "id": "315744",
+ "tituloSimples": "Recomendar ao Governo regras de segurança e supervisão para funiculares e elétricos",
+ "cardText": "Os funiculares, os transportes similares e os carros elétricos que circulam na via pública passariam a ter regras de segurança e supervisão independente, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo um relatório oficial citado na proposta, só as empresas operadoras respondem pela operação dos funiculares e dos elétricos na via pública. É o caso dos ascensores da Glória e do Lavra, em Lisboa. Faltam supervisão independente e regras legais adequadas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse com urgência novas regras legais para todos os funiculares e transportes similares, tanto na parte técnica como na supervisão.",
+  "Recomendaria também regras de segurança e supervisão independente para os carros elétricos sobre carris na via pública. Aplicar-se-iam à entrada ao serviço e durante a exploração.",
+  "Recomendaria ainda que o Governo consultasse todos os operadores de funiculares e transportes similares, para melhorar a segurança e avaliar medidas de supervisão independente."
+ ],
+ "quemSeriaAfetado": "Os operadores de funiculares, de transportes similares e de carros elétricos na via pública. Também o Governo e o Instituto da Mobilidade e dos Transportes, o organismo público que regula os transportes.",
+ "porque": "Quem propõe diz que é preciso evitar novos acidentes como o do ascensor da Glória e recuperar a confiança nestes transportes. Diz também que é preciso corrigir falhas na lei apontadas por um relatório oficial.",
+ "quando": "A recomendação pede urgência ao Governo, mas a proposta não indica uma data concreta.",
+ "naPratica": "Uma empresa opera um elétrico que circula na rua.\nHoje: a segurança da operação é da responsabilidade da própria empresa, sem supervisão independente.\nSe o Governo seguir a recomendação: a empresa teria de cumprir regras legais de segurança e teria supervisão independente.\nDiferença: passaria a haver controlo externo, mas a recomendação não obriga o Governo.",
+ "sha256": "be763e47006e9f7fe49788ddbf72976d60d2304d73efa2c2adb6d4faeb6adf7d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card now opens with the effect, the grammar of the recommendations is corrected and long legal phrasing is simplified.",
+  "strict": false
+ }
+}

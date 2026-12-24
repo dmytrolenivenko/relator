@@ -1,0 +1,26 @@
+{
+ "id": "315711",
+ "tituloSimples": "Recomendar a criação do Dia nacional de respeito pelos idosos a 22 de dezembro",
+ "cardText": "O dia 22 de dezembro passaria a ser o «Dia nacional de respeito pelos idosos», para incentivar visitas aos mais velhos e combater a solidão. É uma recomendação ao Governo.",
+ "hoje": "Já existe o Dia internacional das pessoas idosas, a 1 de outubro, criado pelas Nações Unidas. O texto refere que Portugal é um dos países mais envelhecidos do mundo.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que reconheça e assinale o dia 22 de dezembro como o «Dia nacional de respeito pelos idosos».",
+  "A data serviria para lembrar os idosos, promover a reflexão e incentivar as visitas, como forma de combater a solidão e a segregação social."
+ ],
+ "quemSeriaAfetado": "As pessoas idosas, e também familiares, voluntários e instituições que acolhem idosos.",
+ "porque": "Quem propõe diz que os idosos vivem em condições difíceis, com muita solidão, depressão e situações de violência. Defende que o Estado deve promover a sua dignidade e combater o isolamento.",
+ "quando": "O dia seria assinalado a 22 de dezembro. A proposta não diz a partir de que ano.",
+ "naPratica": "Um lar quer assinalar uma data dedicada aos idosos.\nHoje: pode assinalar o dia internacional, a 1 de outubro.\nSe o Governo seguir a recomendação: haveria também um dia nacional, a 22 de dezembro, para incentivar as visitas.\nDiferença: passaria a existir uma segunda data, própria de Portugal, mas a recomendação não obriga o Governo.",
+ "sha256": "830f63ec36b695aaa7ee7a1db9675f2d887565b768117d7ed34920b2fbd79dbc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card did not open with the effect, IPSS was unexplained, and reasons and timing were wordy; tightened with the same facts.",
+  "strict": false
+ }
+}

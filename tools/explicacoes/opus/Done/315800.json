@@ -1,0 +1,27 @@
+{
+ "id": "315800",
+ "tituloSimples": "Recomendar ao Governo que financie transporte escolar elétrico nos municípios",
+ "cardText": "Os municípios teriam apoio financeiro para transporte escolar elétrico e transporte a pedido. O transporte escolar elétrico de proximidade passaria a ser parte obrigatória dos planos de mobilidade urbana, recomenda a Assembleia ao Governo.",
+ "hoje": "A Lei de Bases do Clima obriga as autarquias a criar Planos de Mobilidade Urbana Sustentável (planos para as deslocações no território). A oferta de transporte escolar e flexível é diferente entre zonas com muita e com pouca população.",
+ "oQueMudaria": [
+  "Nas zonas com pouca população, o Governo é aconselhado a promover e financiar transporte escolar elétrico e transporte a pedido. Isto seria feito com os municípios e as comunidades, em ligação com os transportes existentes.",
+  "Nas zonas com muita população, o Governo é aconselhado a promover e financiar, com os municípios e as comunidades, a eletrificação e a compra de veículos de transporte escolar público. O dinheiro viria do Fundo Ambiental.",
+  "O transporte escolar elétrico de proximidade passaria a ser parte obrigatória dos Planos de Mobilidade Urbana Sustentável de municípios, comunidades intermunicipais e áreas metropolitanas."
+ ],
+ "quemSeriaAfetado": "Os alunos e as suas famílias. Também os municípios, as comunidades intermunicipais (grupos de municípios) e as áreas metropolitanas.",
+ "porque": "Quem propõe diz que a medida reduz custos para as famílias e torna os transportes mais sustentáveis e menos poluentes. Diz também que melhora a segurança e o acesso às escolas.",
+ "quando": "A proposta não indica uma data de início. É uma recomendação ao Governo.",
+ "naPratica": "Uma família vive numa zona com pouca população e precisa de transporte escolar para os filhos.\nHoje: a oferta de transporte escolar e flexível varia de zona para zona.\nSe o Governo seguir a recomendação: haveria financiamento para transporte escolar elétrico e transporte a pedido nessa zona.\nDiferença: a família poderia passar a ter estas opções. A recomendação não obriga o Governo.",
+ "sha256": "b7c318411ba48be1c1268e4da08a0c13075045408afdb327af2b397833f311ae",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card left out that the plan component would be mandatory; long items, unexplained terms and an example with claims not backed by «hoje».",
+  "strict": false
+ }
+}

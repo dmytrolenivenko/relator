@@ -1,0 +1,27 @@
+{
+ "id": "315672",
+ "tituloSimples": "Recomendar ao Governo a revisão do estatuto e dos salários dos bombeiros sapadores",
+ "cardText": "Os bombeiros sapadores teriam tabelas salariais atualizadas, aposentação mais cedo, subsídios específicos regulados e a profissão reconhecida como de risco, penosidade e desgaste rápido, recomenda a Assembleia ao Governo.",
+ "hoje": "Os bombeiros profissionais da administração local têm um estatuto próprio, o Decreto-Lei n.º 106/2002, já alterado depois disso. Houve um acordo recente com o Governo, que deixou por concretizar vários aspetos pedidos pelos trabalhadores.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que revisse o estatuto dos bombeiros profissionais da administração local. A revisão atualizaria as tabelas salariais, anteciparia a idade de aposentação e criaria um sistema de avaliação específico.",
+  "Recomendaria que a profissão fosse formalmente reconhecida como de risco, penosidade (trabalho especialmente duro) e desgaste rápido.",
+  "Recomendaria regras para atribuir e atualizar subsídios e suplementos específicos dos bombeiros sapadores, separados do vencimento base."
+ ],
+ "quemSeriaAfetado": "Os bombeiros sapadores dos corpos profissionais da administração local. Também os seus sindicatos e a Associação Nacional dos Municípios Portugueses.",
+ "porque": "Quem propõe diz que a profissão é difícil, penosa, de risco e de desgaste rápido. Por isso, considera justo atualizar salários, permitir a reforma sem penalizações e concretizar o que ficou pendente nas negociações.",
+ "quando": "A proposta não indica uma data para aplicar as medidas.",
+ "naPratica": "Um bombeiro sapador trabalha num corpo profissional da administração local.\nHoje: segue o estatuto atual, com vários aspetos pedidos pelos trabalhadores ainda por concretizar.\nSe o Governo seguir a recomendação: o estatuto seria revisto, com salários atualizados, aposentação antecipada e subsídios específicos regulados.\nDiferença: poderia aposentar-se mais cedo e teria subsídios separados do vencimento base. A recomendação não obriga o Governo.",
+ "sha256": "e1691db811d9f15de1b26c184a5b6ebe0bf31c26795c9565e79e270f622c31a1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card now opens with the firefighters and names risk and hardship as well as rapid wear; loaded wording is neutral or attributed, and the example is in the conditional. The decree-law number was kept because numbers may not be dropped.",
+  "strict": false
+ }
+}

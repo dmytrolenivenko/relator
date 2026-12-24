@@ -1,0 +1,28 @@
+{
+ "id": "315601",
+ "tituloSimples": "Recomendar ao Governo que reconheça e apoie o Cobertor de Papa, da Guarda",
+ "cardText": "O Cobertor de Papa, arte artesanal da Guarda, seria reconhecido oficialmente como património cultural prioritário. Os artesãos teriam apoio e a peça entraria em estratégias de turismo cultural, recomenda-se ao Governo.",
+ "hoje": "O Cobertor de Papa é uma arte artesanal exclusiva do concelho da Guarda. Segundo quem propõe, o património artesanal do concelho corre o risco de desaparecer, devido a mudanças sociais e demográficas.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a reconhecer oficialmente o Cobertor de Papa como património cultural imaterial prioritário.",
+  "Recomenda-se apoio aos artesãos locais e incentivo à formação, à inovação e à passagem do saber entre gerações. A recomendação inclui também a promoção do território.",
+  "O Cobertor de Papa seria integrado em estratégias de turismo cultural sustentável na Guarda e na região das Beiras e Serra da Estrela.",
+  "O Governo colaboraria com instituições, associações e agentes culturais para promover e divulgar esta arte de forma contínua."
+ ],
+ "quemSeriaAfetado": "Os artesãos e os agentes culturais do concelho da Guarda. O Governo é quem recebe a recomendação.",
+ "porque": "Quem propõe diz que preservar o Cobertor de Papa mantém viva a ligação das gerações ao território e reforça a identidade cultural da Guarda. Vê também potencial para uma futura candidatura a Património Mundial da UNESCO.",
+ "quando": "A proposta não indica uma data para o início destas medidas.",
+ "naPratica": "Um artesão que produz o Cobertor de Papa na Guarda.\nHoje: a sua arte não tem o reconhecimento oficial prioritário que se propõe.\nSe o Governo seguir a recomendação: a arte teria esse reconhecimento e o artesão poderia contar com apoio à formação e à divulgação.\nDiferença: a arte passaria a ter reconhecimento e apoio. A recomendação não obriga o Governo.",
+ "sha256": "76bbf4551e633cbd89ff1d6905cbb519a6a17bd8e098f2a8433aa03b8620b728",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card now opens with the effect, the title names the actual subject, claims about risk are attributed, unsupported «isolada, sem apoio estatal» removed, jargon and value words cut.",
+  "strict": false
+ }
+}

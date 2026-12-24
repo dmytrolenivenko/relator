@@ -1,0 +1,26 @@
+{
+ "id": "315593",
+ "tituloSimples": "Recomendar ao Governo que conte todo o tempo de serviço dos professores na carreira",
+ "cardText": "Os professores veriam contado todo o tempo de serviço na carreira e seriam corrigidas as ultrapassagens por colegas mais novos, se o Governo seguir esta recomendação.",
+ "hoje": "Uma lei anterior permitiu o reposicionamento (rever o lugar do professor na carreira) apenas a quem entrou entre 2011 e 2017. Os professores com mais antiguidade ficaram de fora.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que revisse os critérios de reposicionamento na carreira, para contar todo o tempo de serviço anterior.",
+  "Recomendaria também que corrigisse as ultrapassagens na progressão, com tratamento equitativo para todos, seja qual for a data de entrada na carreira."
+ ],
+ "quemSeriaAfetado": "Os professores dos ensinos básico e secundário e os educadores de infância.",
+ "porque": "Quem propõe diz que professores com mais de 20 ou 30 anos de serviço estão a ser ultrapassados por colegas mais novos, devido a regras anteriores.",
+ "quando": "A proposta não indica datas nem prazos para rever os critérios.",
+ "naPratica": "Um professor com 25 anos de serviço vê um colega mais recente ganhar mais e estar num escalão superior.\nHoje: as regras só corrigiram o tempo de quem entrou entre 2011 e 2017.\nSe o Governo seguir a recomendação: todo o seu tempo de serviço seria contado e a ultrapassagem seria corrigida.\nA recomendação não obriga o Governo a mudar a lei.",
+ "sha256": "22e5fee9c4f18148acb961222eb60a58ea6138b675fda39c340b7e7927f2f0b4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with the recommendation instead of the people, 'reposicionamento' and 'ultrapassagens' were unexplained, and 'garantir' was too strong for a recommendation.",
+  "strict": false
+ }
+}

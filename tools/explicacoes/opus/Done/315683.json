@@ -1,0 +1,29 @@
+{
+ "id": "315683",
+ "tituloSimples": "Recomendar ao Governo mudanças nas carreiras e condições de trabalho na educação pública",
+ "cardText": "Os trabalhadores da educação teriam novas carreiras especiais, os professores veriam contado todo o tempo de serviço e os precários com funções permanentes entrariam nas carreiras, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, faltam professores e pessoal não docente nas escolas públicas. Aponta também carreiras desvalorizadas, trabalho precário e regras de aposentação que penalizam os profissionais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo iniciar negociações com os sindicatos para valorizar carreiras, salários e condições de trabalho dos profissionais da educação.",
+  "Recomendaria criar carreiras especiais para assistentes de ação educativa e para assistentes administrativos de administração escolar.",
+  "Recomendaria integrar nas carreiras os trabalhadores precários com funções permanentes e contar todo o tempo de serviço dos docentes.",
+  "Recomendaria rever as regras de aposentação. Recomendaria também rever os rácios de pessoal não docente (quantos trabalhadores cada escola deve ter), para haver assistentes suficientes em todas as escolas.",
+  "Recomendaria criar grupos de recrutamento (categorias usadas na contratação) para técnicos especializados. Recomendaria ainda atualizar ajudas de custo e subsídios dos inspetores de educação."
+ ],
+ "quemSeriaAfetado": "Os professores, educadores, técnicos especializados, assistentes técnicos, assistentes operacionais e inspetores da educação.",
+ "porque": "Quem propõe diz que a desvalorização e a falta de trabalhadores afetam a qualidade do ensino, o apoio aos alunos e o funcionamento das escolas.",
+ "quando": "A proposta não indica uma data para aplicar as medidas. Trata-se de uma recomendação ao Governo.",
+ "naPratica": "Um trabalhador precário ocupa um posto permanente numa escola pública.\nHoje: faz um trabalho permanente, mas com vínculo precário.\nSe o Governo seguir a recomendação: seria integrado na carreira correspondente às suas funções.\nDiferença: passaria de um vínculo precário para um lugar na carreira. A recomendação não obriga o Governo.",
+ "sha256": "00d366fc31c98d064d2ab5a75b037ab5f87f4cad3f531a909e9c59525421bcf0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "\"Hoje\" stated the proposers' criticism as fact, the card opened with the Assembly, and terms such as \"rácios\" and \"grupos de recrutamento\" were unexplained.",
+  "strict": false
+ }
+}

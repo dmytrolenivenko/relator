@@ -1,0 +1,29 @@
+{
+ "id": "315733",
+ "tituloSimples": "Recomendar ao Governo que exija mais dados aos privados da saúde",
+ "cardText": "Os operadores privados da saúde teriam de comunicar dados equivalentes aos do Serviço Nacional de Saúde, como condição para parcerias e acordos com o Estado, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo o texto, o setor público recorre com frequência a prestadores privados quando não consegue dar resposta completa. O texto diz que o Estado negoceia em desvantagem, por ter menos informação do que os privados.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a exigir aos operadores privados da saúde a comunicação de dados equivalentes aos do Serviço Nacional de Saúde (SNS).",
+  "Entregar esses dados passaria a ser condição necessária para parcerias e acordos com o Estado.",
+  "Os dados incluiriam os utentes tratados, as doenças, os atos médicos realizados e os seus custos.",
+  "Incluiriam também os médicos especialistas contratados por área, os enfermeiros, o outro pessoal, as remunerações e os horários.",
+  "Abrangeriam ainda o tipo e o número de equipamentos, os meios de diagnóstico, as salas de operações e a capacidade de internamento e de cuidados intensivos."
+ ],
+ "quemSeriaAfetado": "Os operadores privados da saúde em Portugal e o Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que a falta de informação sobre o setor privado cria um desequilíbrio na negociação e na gestão. Considera essencial regular o setor e conhecer as suas capacidades reais, para colmatar as lacunas do SNS.",
+ "quando": "A proposta não indica uma data para o início destas medidas.",
+ "naPratica": "Uma clínica privada quer fazer um acordo com o SNS para prestar cuidados.\nHoje: o Estado negoceia sem informação detalhada sobre os meios e os custos da clínica.\nSe o Governo seguir a recomendação: a clínica teria de comunicar dados sobre profissionais, equipamentos, custos e atividade.\nDiferença: sem esses dados, não poderia haver acordo.\nA recomendação não obriga o Governo.",
+ "sha256": "76d402c831d99d14d9c6daa82dae32292006f75ed532d8d8be6b13bdb0769b1a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Replaced jargon such as «assimetria de informação» and «reporte», attributed the opinion in «hoje» and kept every data category.",
+  "strict": false
+ }
+}

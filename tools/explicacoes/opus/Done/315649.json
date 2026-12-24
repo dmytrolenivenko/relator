@@ -1,0 +1,27 @@
+{
+ "id": "315649",
+ "tituloSimples": "Recomendar ao Governo que defenda um mecanismo europeu de defesa e segurança",
+ "cardText": "A União Europeia poderia vir a ter um mecanismo eficaz de defesa e segurança, com mais autonomia face a ameaças externas. Recomendação: que o Governo defenda esta ideia junto das instituições europeias.",
+ "hoje": "O espaço aéreo europeu tem sofrido violações recentes por drones e caças, em países como Polónia, Roménia, Estónia e Dinamarca. Alguns Estados invocaram o Artigo 4.º da NATO, a aliança militar.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que defendesse a criação de um mecanismo eficaz de defesa e segurança europeia. Fá-lo-ia junto das instituições europeias e dos organismos internacionais competentes.",
+  "O mecanismo serviria para proteger o espaço europeu e aumentar a autonomia estratégica da União Europeia (a capacidade de se defender com meios próprios) face a ameaças externas.",
+  "Serviria também para responder a ataques híbridos, crises internacionais e violações do espaço aéreo."
+ ],
+ "quemSeriaAfetado": "O Governo português, na sua atuação diplomática, as instituições europeias e os organismos internacionais competentes.",
+ "porque": "Quem propõe diz que a instabilidade global, as agressões na Ucrânia e no Médio Oriente e as violações recentes do espaço aéreo tornam a União Europeia frágil. Defende, por isso, meios próprios de proteção e autonomia estratégica.",
+ "quando": "A proposta não indica datas nem prazos.",
+ "naPratica": "O Governo português participa numa reunião das instituições europeias sobre defesa.\nHoje: Portugal atua dentro das alianças existentes, como a Política Comum de Segurança e Defesa da União Europeia e a NATO.\nSe o Governo seguir a recomendação: defenderia nessa reunião a criação de um mecanismo europeu de defesa e segurança.\nDiferença: mudaria a posição que Portugal defende. A recomendação não obriga o Governo nem cria obrigações para os cidadãos.",
+ "sha256": "be91bf34917e34389a2b6a3e553270a146a8cf74366203d46aade49046442f16",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Repetitive title, card opened with the recommendation instead of the effect, and stiff wording in several sections; reworded without changing the content.",
+  "strict": false
+ }
+}

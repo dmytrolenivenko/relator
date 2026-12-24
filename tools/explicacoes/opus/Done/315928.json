@@ -1,0 +1,28 @@
+{
+ "id": "315928",
+ "tituloSimples": "Recomendar ao Governo medidas sobre a vida familiar das crianças e a violência e droga nas escolas",
+ "cardText": "As crianças teriam mais medidas de apoio ao crescimento em ambiente familiar, e as escolas mais prevenção da violência e do consumo e tráfico de droga. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, mais de 42 000 crianças foram sinalizadas em 2023 por situações de perigo, sobretudo negligência e contextos familiares disfuncionais. As escolas registam mais de 12 000 ocorrências disciplinares graves por ano. Cerca de 18% dos jovens entre os 13 e os 18 anos já experimentaram drogas ilícitas.",
+ "oQueMudaria": [
+  "O Governo reforçaria as medidas para as crianças crescerem em ambiente familiar. A educação seria, nas palavras do texto, sem influências ideológicas e com participação ativa das famílias.",
+  "Contra a violência escolar, haveria mais programas de prevenção, reforço da autoridade educativa e formação de professores.",
+  "Escolas, famílias, forças de segurança e serviços sociais trabalhariam de forma mais articulada contra essa violência.",
+  "Seriam reforçadas a prevenção e o combate ao tráfico de droga nas escolas. As medidas teriam base científica, com atenção à saúde, apoio psicológico e cooperação com famílias e forças de segurança."
+ ],
+ "quemSeriaAfetado": "As crianças e jovens em idade escolar e as suas famílias. Também os professores, as escolas, os serviços sociais e as forças de segurança.",
+ "porque": "Quem propõe diz que o Estado deve proteger a família como elemento fundamental da sociedade. Defende uma educação rigorosa e livre de influências ideológicas, e o combate à violência e à droga nas escolas, para o desenvolvimento integral dos jovens.",
+ "quando": "As medidas seriam tomadas na execução do plano de ação da estratégia para os direitos das crianças e jovens 2025-2030. Não há uma data concreta de início.",
+ "naPratica": "Uma escola tem episódios de violência e consumo de droga entre alunos.\nHoje: atua com os programas de prevenção que já existem.\nSe o Governo seguir a recomendação: teria mais programas de prevenção, apoio psicológico e maior articulação com as forças de segurança.\nDiferença: passaria a contar com mais apoio dentro e fora da escola. A recomendação não obriga o Governo.",
+ "sha256": "9c70145eef6f74f397648a85627437f98db55ff058a4bc86c12eba1b9bc919ee",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Split overlong sentences, made the card open with the people affected, attributed the figures and neutralised the title.",
+  "strict": false
+ }
+}

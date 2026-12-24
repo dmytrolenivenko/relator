@@ -1,0 +1,28 @@
+{
+ "id": "315701",
+ "tituloSimples": "Recomendar ao Governo que avance com a regularização das carreiras da função pública",
+ "cardText": "Os funcionários públicos com carreiras por regularizar teriam a sua situação levantada e as avaliações pendentes concluídas. A Assembleia recomenda também ao Governo que calcule o custo e apresente conclusões sobre uma auditoria.",
+ "hoje": "Está em curso um plano para recuperar o tempo de serviço dos professores, por fases, até 2027. Segundo quem propõe, as restantes carreiras da função pública continuam em situação irregular e sem o devido reconhecimento da antiguidade.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que fizesse um levantamento dos funcionários públicos com carreiras por regularizar, indicando os motivos.",
+  "Recomendaria que concluísse a avaliação de todos os funcionários públicos cuja progressão na carreira está dependente dela.",
+  "Recomendaria que apresentasse cálculos sobre o custo efetivo e o impacto orçamental da regularização em falta.",
+  "Recomendaria que apresentasse conclusões e medidas sobre a auditoria da Inspeção-Geral de Finanças ao «acelerador de carreiras» da função pública."
+ ],
+ "quemSeriaAfetado": "Os funcionários públicos com carreiras por regularizar e o Governo.",
+ "porque": "Quem propõe diz que é preciso atuar com urgência para garantir justiça, valorizar o emprego público, fixar talento e reduzir a saída de profissionais para o setor privado.",
+ "quando": "A proposta não indica uma data, por ser uma recomendação.",
+ "naPratica": "Um funcionário público espera por uma avaliação para progredir na carreira.\nHoje: aguarda que a sua situação e a sua posição salarial sejam regularizadas.\nSe o Governo seguir a recomendação: a sua situação entraria no levantamento, a avaliação seria concluída e o custo da regularização seria calculado.\nDiferença: a avaliação deixaria de estar pendente. A recomendação não obriga o Governo.",
+ "sha256": "3cdad4f2357a1a7ecdac7fa392e962787426d376b1e2e3d78d8c8e03021f11d2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card now opens with the people affected; long, formal sentences shortened and the example made plainer.",
+  "strict": false
+ }
+}

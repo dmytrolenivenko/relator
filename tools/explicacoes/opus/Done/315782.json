@@ -1,0 +1,28 @@
+{
+ "id": "315782",
+ "tituloSimples": "Criar o Dia Nacional do Calceteiro e da Calçada Portuguesa",
+ "cardText": "O dia 22 de julho passaria a ser o Dia Nacional do Calceteiro e da Calçada Portuguesa. O Governo receberia recomendações sobre campanhas de valorização, formação para o ofício e apoio à candidatura à Unesco.",
+ "hoje": "A calçada portuguesa está inscrita no inventário nacional do património cultural imaterial desde 22 de julho de 2021. Aguarda reconhecimento internacional.",
+ "oQueMudaria": [
+  "Seria criado o Dia Nacional do Calceteiro e da Calçada Portuguesa, celebrado a 22 de julho.",
+  "A Assembleia recomendaria ao Governo que lançasse campanhas de valorização da calçada e do trabalho dos calceteiros.",
+  "Recomendaria também que incentivasse e financiasse programas de formação, para dar continuidade a este ofício tradicional.",
+  "Recomendaria ainda o apoio à candidatura da calçada portuguesa a património cultural imaterial da humanidade, na Unesco."
+ ],
+ "quemSeriaAfetado": "Os calceteiros, os municípios, as entidades culturais e o público em geral.",
+ "porque": "Quem propõe diz que é necessário proteger este património vivo, homenagear os mestres calceteiros e preservar um saber tradicional único.",
+ "quando": "O dia seria celebrado todos os anos a 22 de julho. Não há prazo indicado para as campanhas e a formação.",
+ "naPratica": "Um calceteiro trabalha na via pública.\nHoje: a sua profissão não tem um dia nacional.\nCom este texto: passaria a ter um dia nacional, a 22 de julho.\nSe o Governo seguir as recomendações: haveria também campanhas públicas e programas de formação para o ofício.\nDiferença: a profissão ganharia um dia próprio. O Governo não ficaria obrigado a financiar ou executar as outras ações.",
+ "sha256": "9b22cf93c628815bf04a4ce64f9310e3a0b781b65935bca67aaf9e6a963905a8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The example made the national day depend on the Government, while the card and official title say the Assembly itself creates it; the recommendations are now clearly separated from the creation of the day.",
+  "strict": false
+ }
+}

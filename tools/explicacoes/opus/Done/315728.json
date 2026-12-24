@@ -1,0 +1,25 @@
+{
+ "id": "315728",
+ "tituloSimples": "Elevar a povoação de Semide à categoria de Vila Histórica",
+ "cardText": "A povoação de Semide, no concelho de Miranda do Corvo, passaria a ter a categoria de Vila Histórica. A mudança valeria a partir do dia seguinte ao da publicação da lei.",
+ "hoje": "Semide, no concelho de Miranda do Corvo, tem a categoria de povoação.",
+ "oQueMudaria": [
+  "A povoação de Semide, na União de Freguesias de Semide e Rio Vide, passaria a ter a categoria de Vila Histórica."
+ ],
+ "quemSeriaAfetado": "A população e o território da povoação de Semide.",
+ "porque": "Quem propõe diz que Semide cumpre os requisitos da lei para ser vila histórica. Aponta a sua história, o património, a atividade económica dos viveiros de árvores e as infraestruturas existentes.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa vive em Semide.\nHoje: a sua terra tem a categoria de povoação.\nCom esta lei: a sua terra passaria a ter a categoria de Vila Histórica.\nDiferença: mudaria a categoria oficial da localidade.",
+ "sha256": "d04f6bcf30ce793b8ca1c16e6159d09dedec28f0f9bac91a0f30050c2cbb7fa2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Replaced legal wording with plain words, removed the start date repeated as a change, and split long sentences.",
+  "strict": false
+ }
+}

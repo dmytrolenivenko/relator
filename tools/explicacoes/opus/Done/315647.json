@@ -1,0 +1,29 @@
+{
+ "id": "315647",
+ "tituloSimples": "Constituir uma comissão parlamentar de inquérito aos incêndios rurais de 2025",
+ "cardText": "Os incêndios rurais de 2025 passariam a ser investigados por uma comissão parlamentar de inquérito, durante 120 dias no máximo. A comissão avaliaria responsabilidades políticas e falhas na prevenção e no combate.",
+ "hoje": "Segundo quem propõe, os incêndios rurais de 2025 já superaram 254 mil hectares de área ardida. O valor ultrapassa a média do período entre 2006 e 2024 e fica abaixo apenas do de 2017.",
+ "oQueMudaria": [
+  "Seria constituída de imediato uma comissão parlamentar de inquérito obrigatória sobre os incêndios rurais de 2025.",
+  "A comissão funcionaria pelo prazo mais curto necessário para cumprir os objetivos, com um máximo de 120 dias.",
+  "Avaliaria as responsabilidades políticas e administrativas pelas falhas na prevenção, gestão e combate aos incêndios. Veria também a coordenação entre entidades e o funcionamento do sistema de segurança.",
+  "Avaliaria a insuficiência de meios de combate em 2025 e os atrasos na ativação da Proteção Civil Europeia e em negociações bilaterais (entre dois países).",
+  "Avaliaria ainda o cumprimento dos planos e estratégias para as florestas."
+ ],
+ "quemSeriaAfetado": "Os deputados da comissão, os membros do Governo, as autarquias, as entidades intermunicipais (que juntam vários municípios) e os organismos de proteção civil.",
+ "porque": "Quem propõe diz que os fogos de 2025 destruíram habitações, comércios e terrenos e causaram perdas de vidas humanas e animais. Defende que é preciso apurar responsabilidades políticas e falhas na prevenção e no combate.",
+ "quando": "A comissão seria constituída de imediato e funcionaria 120 dias, no máximo.",
+ "naPratica": "Um município foi afetado pelos incêndios de 2025.\nHoje: não há uma investigação parlamentar dedicada às responsabilidades políticas e às falhas de meios nesse ano.\nCom esta decisão: uma comissão da Assembleia da República avaliaria a coordenação, os meios de combate e o cumprimento dos planos florestais, em 120 dias no máximo.\nDiferença: passaria a haver um inquérito parlamentar formal, com prazo limite.",
+ "sha256": "11b48b87fbc88d606e3c95ed8a4c0fab51562658f91709efc718a9622588599a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card stated the committee as already created, and list items lacked a subject and were dense; moved to the conditional and split into shorter sentences.",
+  "strict": false
+ }
+}

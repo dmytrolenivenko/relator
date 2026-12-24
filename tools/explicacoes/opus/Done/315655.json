@@ -1,0 +1,25 @@
+{
+ "id": "315655",
+ "tituloSimples": "Elevar a povoação de Côja, no concelho de Arganil, à categoria de vila",
+ "cardText": "A povoação de Côja, no concelho de Arganil, passaria a ter a categoria de vila, em reconhecimento da sua história e do seu passado como sede de concelho.",
+ "hoje": "Côja é uma povoação do concelho de Arganil e pertence à União das Freguesias de Côja e Barril de Alva. Foi sede de concelho até ao século XIX.",
+ "oQueMudaria": [
+  "A povoação de Côja passaria a ter a categoria de vila, em reconhecimento da sua história."
+ ],
+ "quemSeriaAfetado": "Os habitantes, os serviços locais, as associações e as empresas de Côja.",
+ "porque": "Quem propõe diz que Côja cumpre todos os critérios da lei para ser reconhecida como vila, pela sua história administrativa e pelo valor do seu património.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa que vive em Côja.\nHoje: vive numa povoação do concelho de Arganil que não tem a categoria de vila.\nCom esta lei: a povoação passaria a ser oficialmente uma vila.\nDiferença: a história de Côja como antiga sede de concelho ficaria reconhecida com esse título.",
+ "sha256": "6e7732855b0215f96af852fa2b8c833873cd49f5c1a68a82f01b329f6dba6a6f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Replaced the jargon «titularidade histórica», removed the example's claim that Côja is itself a parish (it is in a union of parishes), and made the example concrete.",
+  "strict": false
+ }
+}

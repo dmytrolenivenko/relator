@@ -1,0 +1,25 @@
+{
+ "id": "315759",
+ "tituloSimples": "Autorizar a visita de Estado do Presidente da República a Espanha",
+ "cardText": "O Presidente da República ficaria autorizado a deslocar-se a Espanha, em visita de Estado, entre os dias 10 e 13 de dezembro.",
+ "hoje": "O Presidente da República precisa do assentimento (autorização) da Assembleia da República para se deslocar ao estrangeiro em visita de Estado.",
+ "oQueMudaria": [
+  "A Assembleia da República autorizaria o Presidente da República a deslocar-se a Espanha em visita de Estado."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "O Presidente da República pediu esta autorização, exigida pela Constituição, para fazer uma visita de Estado a convite do chefe de Estado espanhol.",
+ "quando": "A visita seria entre os dias 10 e 13 de dezembro.",
+ "naPratica": "O Presidente da República quer fazer uma visita de Estado a Espanha.\nHoje: precisa da autorização da Assembleia da República para viajar.\nCom esta resolução: a Assembleia daria a autorização pedida.\nDiferença: o Presidente poderia fazer a visita nas datas indicadas.",
+ "sha256": "7c7a2444b1604de688bc62c426f966eb3417309b49967e92e56f175b5ea317fd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Replaced «assentimento» and «homólogo» with plain words, used the conditional and cut repetition.",
+  "strict": false
+ }
+}

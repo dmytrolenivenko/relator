@@ -1,0 +1,27 @@
+{
+ "id": "315731",
+ "tituloSimples": "Dar parecer favorável ao relatório do Governo sobre Portugal na União Europeia em 2024",
+ "cardText": "O relatório do Governo sobre a participação de Portugal na União Europeia em 2024 receberia um parecer favorável da Assembleia da República.",
+ "hoje": "A Assembleia da República analisa todos os anos o relatório do Governo sobre a participação de Portugal na União Europeia.",
+ "oQueMudaria": [
+  "A Assembleia daria um parecer favorável ao conteúdo geral do relatório do Governo relativo a 2024.",
+  "A Assembleia sublinharia o consenso que diz existir entre as forças políticas sobre a participação de Portugal na União Europeia.",
+  "A Assembleia consideraria indispensável o debate em plenário (a reunião de todos os deputados), com a discussão e aprovação do relatório."
+ ],
+ "quemSeriaAfetado": "O Governo, que apresentou o relatório, e a Assembleia da República, que o analisa.",
+ "porque": "Quem propõe diz que esta análise reflete o empenho e o consenso das principais forças políticas quanto à integração europeia.",
+ "quando": "A resolução seria adotada após a apresentação do relatório, datado de 14 de outubro de 2025.",
+ "naPratica": null,
+ "sha256": "368ee4026b4584c4b2fdb25abcfbee533e3ed25d7e380e29f6e8e7c72340a25a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Put into the conditional, opened the card with the report instead of the Assembly, attributed the claim of consensus, and simplified the wording.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315762",
+ "tituloSimples": "Recomendar ao Governo que suspenda já o manual sobre pessoas transgénero nas prisões",
+ "cardText": "O manual de acompanhamento de pessoas transgénero nas prisões seria suspenso de imediato e substituído por um novo, ouvindo as associações profissionais do setor. É uma recomendação ao Governo, que inclui um levantamento de reclusos transgénero.",
+ "hoje": "As prisões têm um manual de recomendações técnicas sobre o acompanhamento de pessoas transgénero presas. Foi aprovado em 2022 pela Direção-Geral de Reinserção e Serviços Prisionais. Orienta a gestão dos casos com base na autodeterminação do género, na expressão de género e na segurança.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que suspendesse de imediato o manual aprovado em 2022.",
+  "Recomendaria também que apurasse quantos reclusos transgénero, sem transição física, estão em prisões que não são as do seu género biológico.",
+  "Recomendaria ainda que promovesse a aprovação de um novo manual, ouvindo as associações profissionais do setor.",
+  "O novo manual deveria garantir a segurança dos guardas prisionais, dos restantes reclusos e da própria pessoa."
+ ],
+ "quemSeriaAfetado": "As pessoas transgénero presas, os restantes reclusos e os guardas prisionais. O Governo e os serviços prisionais seriam chamados a agir.",
+ "porque": "Quem propõe diz que o manual é desadequado às prisões portuguesas, cria insegurança para guardas e reclusos e sobrecarrega os meios existentes. Diz também que permite a reclusos usar a mudança de género para evitar as prisões masculinas.",
+ "quando": "A recomendação é que o manual seja suspenso de imediato, sem indicar uma data concreta.",
+ "naPratica": "Uma pessoa transgénero está presa.\nHoje: o seu acompanhamento é orientado pelo manual de 2022, que atende à identidade e à expressão de género.\nSe o Governo seguir a recomendação: esse manual seria suspenso e seria promovida a aprovação de um novo, ouvindo as associações profissionais.\nDiferença: mudariam as orientações usadas na prisão. A recomendação não obriga o Governo.",
+ "sha256": "56b646b159223a9a56d56f20b4d00a3625e675a500e7f2ccbb591e4d0f52e1e5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card now opens with the effect; repeated «O Governo seria recomendado a» cut, long sentences split and the example made clearer.",
+  "strict": false
+ }
+}

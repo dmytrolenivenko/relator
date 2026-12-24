@@ -1,0 +1,30 @@
+{
+ "id": "315663",
+ "tituloSimples": "Recomendar ao Governo novas regras para os apoios ao bem-estar animal",
+ "cardText": "As associações de proteção animal e as autarquias teriam prazos mais longos para pedir apoios e poderiam receber dinheiro para despesas futuras. A gestão da plataforma de candidaturas seria exclusivamente pública, recomenda-se ao Governo.",
+ "hoje": "Nos apoios aos animais de companhia, há 13 dias para apresentar a candidatura e 48 horas para corrigir erros. Os apoios pagam apenas despesas já feitas.",
+ "oQueMudaria": [
+  "Recomendaria um prazo mínimo de 30 dias úteis para apresentar candidaturas e de pelo menos 5 dias úteis para corrigir erros.",
+  "O calendário anual dos avisos de abertura seria definido até ao final do primeiro trimestre de cada ano.",
+  "As verbas seriam distribuídas entre associações e autarquias com critérios equitativos.",
+  "Os apoios passariam a financiar atividades futuras, em vez de pagarem apenas despesas passadas.",
+  "Os valores de referência, como o custo da esterilização, seriam atualizados de acordo com os preços reais do mercado.",
+  "A plataforma digital de candidaturas e os seus dados teriam gestão exclusivamente pública e sem conflitos de interesses."
+ ],
+ "quemSeriaAfetado": "As associações de proteção animal e as autarquias que pedem estes apoios, e os animais de companhia.",
+ "porque": "Quem propõe diz que os prazos atuais são demasiado curtos e que os valores estão desatualizados. Aponta também dificuldades técnicas que impedem as associações de aceder aos apoios.",
+ "quando": "Não há data de início. A aplicação das medidas dependeria do Governo.",
+ "naPratica": "Uma associação de proteção animal quer pedir um apoio para esterilizar animais.\nHoje: tem 13 dias para apresentar a candidatura e 48 horas para corrigir erros.\nSe o Governo seguir a recomendação: teria pelo menos 30 dias úteis para concorrer e 5 dias úteis para correções.\nDiferença: mais tempo para preparar os documentos. A recomendação não obriga o Governo.",
+ "sha256": "408af392d183709e6a6be8d81bd17ce70b0f52657526fb987c1ad87e55064274",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Removed judgment words from the title and items, moved the current deadlines into 'hoje', explained 'financiamento prospetivo' and used recommendation wording throughout.",
+  "strict": false
+ }
+}

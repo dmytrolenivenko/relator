@@ -1,0 +1,29 @@
+{
+ "id": "346002",
+ "tituloSimples": "Mudar as regras da mediação e do apoio terapêutico na justiça juvenil",
+ "cardText": "Os jovens autores de crimes teriam apoio terapêutico especializado nos centros educativos. A justiça teria de ponderar a mediação em cada caso, salvo se a gravidade do facto ou a segurança da vítima o desaconselharem.",
+ "hoje": "A Lei Tutelar Educativa define como a justiça intervém junto de jovens autores de crimes, com um modelo pedagógico. Quem propõe diz que há pouca articulação com a proteção de menores, pouco uso da mediação e apoio terapêutico desigual nos centros educativos.",
+ "oQueMudaria": [
+  "A autoridade judiciária teria de ponderar a mediação (procurar um acordo com ajuda de um mediador) e fundamentar a decisão. A exceção seria quando a gravidade do facto ou a segurança da vítima o desaconselhassem.",
+  "Se o jovem estivesse também em perigo, o processo educativo e o de proteção seriam articulados. Haveria partilha de informação e coordenação, para evitar decisões contraditórias.",
+  "O relatório social que acompanha a decisão incluiria o historial nas comissões de proteção, as necessidades de saúde mental e uma apreciação fundamentada da mediação.",
+  "Os centros educativos teriam de assegurar respostas terapêuticas especializadas e a continuidade dos tratamentos já iniciados.",
+  "O Estado passaria a assegurar mediadores especializados e independentes para estes processos."
+ ],
+ "quemSeriaAfetado": "Os jovens com processos tutelares educativos (os processos da justiça juvenil). Também os tribunais, as equipas técnicas, os centros educativos e os mediadores.",
+ "porque": "Quem propõe diz que é preciso corrigir falhas estruturais e ligar melhor a proteção social à responsabilização dos jovens. Diz também que é preciso combater percursos de desproteção e garantir respostas terapêuticas adequadas.",
+ "quando": "A lei começaria a valer no dia seguinte à sua publicação. A parte dos mediadores só começaria com o Orçamento do Estado seguinte.",
+ "naPratica": "Um jovem autor de um crime vive também uma situação de perigo na família.\nHoje: os dois processos podem decorrer com pouca articulação.\nCom esta lei: seriam coordenados, o relatório avaliaria a saúde mental e a mediação teria de ser ponderada, salvo as exceções. Num centro educativo, teria apoio terapêutico especializado.\nDiferença: a articulação e esse apoio passariam a ser obrigatórios.",
+ "sha256": "95fe83866d5066edc055f959c06bd7d6ec1b5ce94923d7b43473ab2004b9861d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Legal jargon explained in plain words, the exception to the mediation rule added to the card, and the example corrected to match the body (judicial authority, not only the judge).",
+  "strict": false
+ }
+}

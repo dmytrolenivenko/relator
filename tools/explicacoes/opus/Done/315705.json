@@ -1,0 +1,27 @@
+{
+ "id": "315705",
+ "tituloSimples": "Cobrar IRS sobre ganhos com criptomoedas e alargar a supervisão do mercado de criptoativos",
+ "cardText": "Os ganhos com a venda de criptomoedas passariam a pagar IRS, qualquer que fosse o tempo de detenção. A CMVM, que supervisiona os mercados financeiros, passaria a supervisionar também os criptoativos.",
+ "hoje": "Os ganhos com a venda de criptomoedas estão isentos de imposto se estas forem detidas por 365 dias ou mais. A CMVM supervisiona os mercados financeiros, mas a lei nacional não abrange expressamente os criptoativos.",
+ "oQueMudaria": [
+  "Os ganhos com a venda de criptomoedas passariam a pagar IRS, qualquer que fosse o tempo em que foram detidas.",
+  "Os contribuintes passariam a ter de declarar no IRS a venda de ativos virtuais e a data em que os compraram ou obtiveram.",
+  "A CMVM passaria a supervisionar quem emite ou oferece criptoativos, quem presta serviços nesta área e outras entidades ligadas a eles."
+ ],
+ "quemSeriaAfetado": "Quem detém criptomoedas, quem negoceia ou emite criptoativos em Portugal e a CMVM.",
+ "porque": "Quem propõe diz que a falta de regras e de impostos serve a especulação e o crime económico, como o branqueamento de capitais (esconder a origem ilegal de dinheiro).",
+ "quando": "A lei começaria a valer com o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Uma pessoa vende, com ganho, criptomoedas que comprou há dois anos.\nHoje: não paga imposto sobre o ganho, porque as deteve durante 365 dias ou mais.\nCom esta lei: o ganho pagaria IRS, como outros ganhos financeiros, e a venda teria de ser declarada.\nDiferença: ter as criptomoedas durante mais tempo deixaria de dar isenção.",
+ "sha256": "ed08fab19c156d41a29d3925ea9d8fe392ea5516c9afdfd596e47c29827568c0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Proposal was written as law in force; moved to the conditional, CMVM explained, and the missing difference line added.",
+  "strict": false
+ }
+}

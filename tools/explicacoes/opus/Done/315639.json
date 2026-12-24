@@ -1,0 +1,30 @@
+{
+ "id": "315639",
+ "tituloSimples": "Definir como se dividem bens, funcionários e contas quando uma freguesia é separada",
+ "cardText": "As freguesias criadas por separação teriam regras detalhadas para receber bens, contratos, saldos bancários e funcionários das freguesias extintas. A publicação dos mapas de divisão seria gratuita e o Estado adiantaria verbas para salários.",
+ "hoje": "Já há regras gerais para criar novas freguesias a partir da separação de freguesias antigas. Quem as aplica teve dúvidas práticas sobre como dividir bens, pessoal e contas.",
+ "oQueMudaria": [
+  "A comissão que prepara a extinção da freguesia teria de listar os bens, contratos, saldos bancários e pessoal a passar para cada nova freguesia. Os funcionários seriam distribuídos por local de trabalho ou proximidade de residência.",
+  "As novas freguesias ficariam com os direitos, obrigações e bens das extintas, segundo os mapas aprovados. Se faltassem dados, valeriam os critérios fixados na lei.",
+  "Continuariam a valer os regulamentos anteriores e as delegações de competências (tarefas passadas entre municípios e freguesias).",
+  "Seriam gratuitos a publicação dos mapas de divisão no Diário da República e o registo das novas freguesias.",
+  "O Estado adiantaria em outubro de 2025 as verbas para os salários de novembro e dezembro de 2025 dos funcionários das freguesias a extinguir.",
+  "Os órgãos das novas freguesias aprovariam novos orçamentos e prestariam contas ao Tribunal de Contas relativas ao ano de 2025."
+ ],
+ "quemSeriaAfetado": "As freguesias que vão ser criadas ou repostas, os seus funcionários, os órgãos das freguesias extintas e a administração local.",
+ "porque": "Quem propõe diz que é preciso esclarecer dúvidas práticas e dar segurança jurídica à reposição e ao funcionamento das novas freguesias.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação, com efeitos desde a data da lei anterior que regulava este processo.",
+ "naPratica": "Uma freguesia vai ser dividida em duas.\nHoje: há dúvidas sobre quem fica com os saldos bancários, os contratos e os funcionários.\nCom esta lei: a comissão faria mapas com a divisão de bens, saldos e pessoal. Cada funcionário seria colocado segundo o local de trabalho ou a proximidade de residência.\nDiferença: passaria a haver regras detalhadas sobre o que vai para cada nova freguesia.",
+ "sha256": "74bd081e78bc08845ac855b4bab5808f203ba6761d187f66d7c723a7a0a0c689",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The title was misleading ('Registar a divisão'), proposals were stated as facts, and the staff allocation rule appeared only in the example; reworded and moved without new facts.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "315723",
+ "tituloSimples": "Recomendar condições especiais na compra de ações da TAP pelos trabalhadores",
+ "cardText": "Os trabalhadores da TAP teriam condições especiais e um preço mais favorável na compra de ações da empresa, no processo de reprivatização em curso. É uma recomendação ao Governo.",
+ "hoje": "A lei prevê que os trabalhadores de empresas a reprivatizar (voltar a vender a privados) podem ter condições especiais na compra de ações. O processo da TAP reserva-lhes até 5% do capital. Não prevê desconto nem condição especial face à venda direta de referência (a venda principal).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que assegurasse condições especiais aos trabalhadores da TAP na compra de ações da empresa.",
+  "Essas condições incluiriam um preço mais favorável do que o da venda direta de referência, em linha com processos anteriores."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da TAP. A recomendação é dirigida ao Governo.",
+ "porque": "Quem propõe diz que os trabalhadores fizeram sacrifícios excecionais durante a reestruturação da empresa. Diz também que o Estado deu condições especiais em privatizações anteriores.",
+ "quando": "A proposta não indica uma data. Trata-se de uma recomendação para o processo de reprivatização em curso.",
+ "naPratica": "Um trabalhador da TAP quer comprar ações no processo em curso.\nHoje: compra pelo preço da venda direta de referência, sem desconto.\nSe o Governo seguir a recomendação: teria um preço mais favorável do que esse.\nDiferença: passaria a comprar com condições especiais. A recomendação não obriga o Governo.",
+ "sha256": "74ce619b12526f03a5f01e48094e09e538df61bda02fa56d0aba6de73b7e901d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card now opens with the workers; the overlong 'hoje' sentence is split and 'reprivatização' and 'venda direta de referência' are put in plain words.",
+  "strict": false
+ }
+}

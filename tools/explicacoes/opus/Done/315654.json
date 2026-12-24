@@ -1,0 +1,26 @@
+{
+ "id": "315654",
+ "tituloSimples": "Elevar a povoação de Cernache, em Coimbra, à categoria de vila",
+ "cardText": "A povoação de Cernache, no concelho de Coimbra, passaria a ter a categoria de vila, em reconhecimento da sua história.",
+ "hoje": "Cernache é uma povoação e sede de freguesia no concelho de Coimbra. Tem origens medievais e já foi concelho.",
+ "oQueMudaria": [
+  "A povoação de Cernache passaria a ter oficialmente a categoria de vila.",
+  "A mudança teria por base a sua história e a existência de um antigo foral (documento que dava direitos próprios a uma terra)."
+ ],
+ "quemSeriaAfetado": "Os habitantes, as associações e as empresas da freguesia de Cernache, no concelho de Coimbra.",
+ "porque": "Quem propõe diz que Cernache cumpre todos os requisitos legais e históricos para ser reconhecida como vila.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa que vive em Cernache.\nHoje: vive numa povoação sem a categoria oficial de vila.\nCom esta lei: a povoação passaria a ser oficialmente uma vila.\nDiferença: Cernache ganharia esse título, com base no seu passado histórico.",
+ "sha256": "b9a73fec5dadcc404c49a6420f6a73436400c7e67d49462731b89ddd90279c17",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Explained «foral», replaced legal wording, cut the repeated start date and softened the vague claim about a changed administrative status.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315632",
+ "tituloSimples": "Recomendar ao Governo mais apoio às vítimas menores de abuso sexual e novos canais de denúncia",
+ "cardText": "As crianças e jovens vítimas de abuso sexual teriam apoio psicológico e jurídico gratuito e rápido, canais de denúncia seguros e profissionais com mais formação. É uma recomendação ao Governo.",
+ "hoje": "O texto cita notícias recentes: em 92% dos casos de abuso sexual de crianças, o agressor é alguém próximo da vítima. Refere também que Portugal atingiu o valor mais alto dos últimos dez anos em internamentos de jovens por este crime.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reforce a formação obrigatória de professores, profissionais de saúde, assistentes sociais e forças de segurança. O objetivo é identificar sinais de abuso e agir segundo protocolos de proteção.",
+  "Recomendaria a criação de canais de denúncia acessíveis e seguros para crianças e jovens, incluindo linhas de apoio e plataformas digitais.",
+  "Recomendaria apoio psicológico e jurídico especializado às vítimas, gratuito, contínuo e rápido.",
+  "Recomendaria medidas para uma justiça rápida e protetora, com formação específica para magistrados e equipas técnicas e espaços adaptados.",
+  "Essas medidas incluiriam o uso de depoimentos para memória futura (recolhidos antes do julgamento)."
+ ],
+ "quemSeriaAfetado": "As crianças e jovens vítimas de abuso sexual. Também professores, profissionais de saúde, assistentes sociais, forças de segurança, magistrados e equipas técnicas.",
+ "porque": "Quem propõe diz que é urgente combater a invisibilidade do problema e evitar que as vítimas voltem a ser expostas ao trauma. Defende também uma resposta especializada e rápida.",
+ "quando": "A recomendação não fixa data de início nem prazo.",
+ "naPratica": "Uma criança é vítima de abuso sexual.\nHoje: pode enfrentar processos lentos e falta de apoio psicológico imediato e gratuito.\nSe o Governo seguir a recomendação: teria apoio psicológico e jurídico gratuito e rápido, canais de denúncia seguros e espaços adaptados na justiça.\nDiferença: passaria a contar com apoio especializado e gratuito, mas a recomendação não obriga o Governo.",
+ "sha256": "6913db239ece9feff5f20b84abfea07d7507c2ab16e33f055ce249998796739e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Neutral title, shorter sentences, legal term explained, and the example no longer promises results as certain; facts unchanged.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315644",
+ "tituloSimples": "Recomendar ao Governo mais pessoal e recursos para investigar acidentes de avião e comboio",
+ "cardText": "O gabinete que investiga acidentes de avião e de comboio teria mais pessoal, recursos logísticos e melhores instalações, e os investigadores teriam vínculo estável e remuneração adequada, recomenda a Assembleia ao Governo.",
+ "hoje": "O Gabinete de Prevenção e Investigação de Acidentes com Aeronaves e de Acidentes Ferroviários investiga acidentes de aviação e de comboios. Tem 31% das vagas por preencher e apenas um investigador no setor ferroviário. Faltam-lhe também instalações adequadas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que desse ao gabinete o pessoal e os recursos logísticos necessários à sua missão.",
+  "Recomendaria que o quadro de pessoal fosse completado com técnicos com as competências e a experiência exigidas.",
+  "Recomendaria que se procurassem alternativas para as instalações, para melhorar a sede e a área onde se fazem as peritagens (a análise técnica dos acidentes).",
+  "Recomendaria a criação de um vínculo de trabalho estável para os investigadores.",
+  "Recomendaria um regime de remuneração adequado, para atrair e manter pessoal qualificado."
+ ],
+ "quemSeriaAfetado": "O gabinete que investiga estes acidentes e os seus investigadores e trabalhadores, atuais e futuros.",
+ "porque": "Quem propõe diz que o gabinete não tem pessoal, recursos nem instalações adequadas para cumprir a sua missão, e que há investigações em atraso.",
+ "quando": "É uma recomendação sem prazo nem data de início.",
+ "naPratica": "Uma equipa investiga um acidente de comboio e precisa de peritos e de espaço para analisar destroços.\nHoje: o gabinete tem apenas um investigador para o setor ferroviário e pouco espaço.\nSe o Governo seguir a recomendação: o gabinete teria o quadro de pessoal completo e melhores instalações para as peritagens.\nDiferença: haveria mais pessoas e meios para investigar. A recomendação não obriga o Governo.",
+ "sha256": "c04bc35e0179ff7f892447f8a739855112effdcb43baf8b02f5520aeaebd2b2f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Recommendations were worded as certain results in the example, the acronym was heavy and the sections repeated each other; reworded in plain, conditional language.",
+  "strict": false
+ }
+}

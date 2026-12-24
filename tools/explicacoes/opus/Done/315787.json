@@ -1,0 +1,25 @@
+{
+ "id": "315787",
+ "tituloSimples": "Reconhecer oficialmente a povoação de Vila Viçosa como Vila Histórica",
+ "cardText": "A povoação de Vila Viçosa passaria a ser oficialmente reconhecida como Vila Histórica. A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "hoje": "A lei geral define os critérios para classificar as povoações. Prevê que uma localidade possa ser reconhecida como vila histórica.",
+ "oQueMudaria": [
+  "A povoação de Vila Viçosa, na freguesia de Nossa Senhora da Conceição e São Bartolomeu, passaria a ser oficialmente reconhecida como Vila Histórica."
+ ],
+ "quemSeriaAfetado": "A população e o território de Vila Viçosa.",
+ "porque": "Quem propõe diz que Vila Viçosa tem um património histórico, político, arquitetónico, cultural e religioso de relevo nacional e internacional. Diz também que está intimamente ligada à Casa de Bragança e à história de Portugal.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa visita Vila Viçosa.\nHoje: encontra uma povoação com património histórico, mas sem o título oficial de Vila Histórica.\nCom esta lei: a povoação teria oficialmente esse título.\nDiferença: o seu património histórico passaria a ter reconhecimento na lei.",
+ "sha256": "351689bb2f2818d87a4212d82c0e9380c3f4df8cdc809fb6b36ab0116fc5473d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Put the effects in the conditional, removed the start date repeated as a change, and simplified the example, which confused the town with the municipality.",
+  "strict": false
+ }
+}

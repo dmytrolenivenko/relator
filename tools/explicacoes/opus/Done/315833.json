@@ -1,0 +1,27 @@
+{
+ "id": "315833",
+ "tituloSimples": "Recomendar a inclusão da travessia Setúbal-Tróia no Passe Navegante",
+ "cardText": "A travessia de barco entre Setúbal e Tróia passaria a estar incluída no Passe Navegante da Área Metropolitana de Lisboa, após renegociação do contrato com a Atlantic Ferries. É uma recomendação ao Governo.",
+ "hoje": "A travessia de barco entre Setúbal e Tróia é feita pela Atlantic Ferries. Um bilhete individual custa 4,90 € por viagem e o passe mensal custa 99,30 €. A travessia está fora do sistema de tarifas Navegante da Área Metropolitana de Lisboa.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que promovesse a renegociação do contrato de concessão com a Atlantic Ferries, para incluir a travessia no Passe Navegante da Área Metropolitana de Lisboa.",
+  "Recomendaria que a renegociação fosse transparente e tivesse regras claras de serviço público. Estas abrangeriam, por exemplo, frequência, horários, tarifas acessíveis, integração no sistema de tarifas e acessibilidade para todos.",
+  "Recomendaria que se acompanhassem regularmente a utilização e o impacto social e ambiental da travessia. Seriam também avaliados os ganhos na redução do trânsito rodoviário e das emissões."
+ ],
+ "quemSeriaAfetado": "Os moradores de Setúbal e da Península de Tróia e todas as pessoas que usam a travessia em deslocações regulares.",
+ "porque": "Quem propõe diz que a exclusão da travessia cria uma barreira significativa à mobilidade e uma desigualdade face a outros transportes metropolitanos. Diz também que prejudica a coesão territorial e o direito à mobilidade.",
+ "quando": "A proposta não indica uma data de início. Trata-se de uma recomendação ao Governo.",
+ "naPratica": "Uma pessoa vive em Setúbal, trabalha em Tróia e usa o passe mensal da travessia.\nHoje: paga 99,30 € por mês à Atlantic Ferries.\nSe o Governo seguir a recomendação: a travessia passaria a estar incluída no Passe Navegante, desde que o contrato fosse renegociado.\nDiferença: deixaria de estar fora do sistema de tarifas metropolitano. A recomendação não obriga o Governo.",
+ "sha256": "18eae9c194147bb331a68641c247a6dc40eab1b9bb2a73e125310b23d6251d19",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with the Assembly instead of the effect; the points read as certain measures rather than recommendations; wording simplified.",
+  "strict": false
+ }
+}

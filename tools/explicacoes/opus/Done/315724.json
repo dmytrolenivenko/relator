@@ -1,0 +1,28 @@
+{
+ "id": "315724",
+ "tituloSimples": "Recomendar a expansão da semana de quatro dias nos setores privado, social e público",
+ "cardText": "Mais trabalhadores dos setores privado, social e público poderiam ter semana de quatro dias, com incentivos e programas do Estado. No privado e no social, seria sem corte de salário. É uma recomendação ao Governo.",
+ "hoje": "O projeto-piloto da semana de quatro dias decorreu apenas no setor privado e foi voluntário. Foi gerido pelo Instituto do Emprego e Formação Profissional (IEFP). Na Administração Pública fez-se um estudo sobre o tempo de trabalho, sem aplicação prática generalizada.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo medidas para estimular a semana de quatro dias nos setores privado e social, sem diminuição do salário.",
+  "Essas medidas incluiriam incentivos à negociação coletiva (acordos entre sindicatos e empregadores), incentivos fiscais e apoios específicos.",
+  "Recomendaria um programa próprio para o setor público e para as empresas do Estado, tendo em conta as necessidades e condições de cada setor e entidade.",
+  "Recomendaria que o Governo apresentasse ao Parlamento um relatório periódico sobre a expansão, a abrangência e os impactos para trabalhadores e empresas."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores e os empregadores dos setores privado, social e público, incluindo as empresas do Estado.",
+ "porque": "Quem propõe diz que a semana de quatro dias ajuda a conciliar o trabalho com a vida pessoal. Diz também que traz benefícios para a motivação, o ambiente e a produtividade.",
+ "quando": "A proposta não indica prazos para criar os programas nem para apresentar o relatório.",
+ "naPratica": "Uma empresa privada quer adotar a semana de quatro dias.\nHoje: pode fazê-lo por sua vontade, sem um programa alargado de incentivos do Estado.\nSe o Governo seguir a recomendação: poderia contar com incentivos fiscais e apoios específicos, sem baixar os salários.\nDiferença: o Estado passaria a estimular a medida. A recomendação não obriga o Governo.",
+ "sha256": "5884310c09455ec05ed83c5f7550db34bccf84223adde5589d5ff541c89d5c6b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Two items read as obligations instead of recommendations; the reasons repeated productivity and sentences were too long.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315780",
+ "tituloSimples": "Recomendar medidas contra a violência no namoro entre os jovens",
+ "cardText": "Os jovens passariam a ter campanhas regulares sobre violência no namoro e mais acompanhamento dos casos nas escolas, que recolheriam dados sobre o tema. É uma recomendação ao Governo.",
+ "hoje": "Estudos indicam taxas elevadas de violência psicológica, física, sexual e digital no namoro entre jovens. Indicam também que alguns destes comportamentos são desvalorizados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que recolhesse dados nas escolas sobre quantos alunos têm conteúdos de prevenção da violência no namoro.",
+  "Recomendaria que se registasse o número de casos acompanhados pelos serviços escolares ou encaminhados para entidades externas, respeitando a privacidade dos dados.",
+  "Nas escolas sem serviços de psicologia, recomendaria que os casos fossem acompanhados em conjunto com a rede de apoio a vítimas de violência doméstica.",
+  "Recomendaria campanhas regulares sobre relações saudáveis e o impacto da violência no namoro."
+ ],
+ "quemSeriaAfetado": "Os jovens em idade escolar, as escolas e os serviços de apoio e proteção a vítimas.",
+ "porque": "Quem propõe diz que a violência no namoro persiste em percentagens elevadas. Defende uma resposta de prevenção e de educação para a cidadania.",
+ "quando": "A proposta não indica uma data para aplicar as medidas recomendadas.",
+ "naPratica": "Uma escola sem serviço de psicologia deteta um caso de violência no namoro entre alunos.\nHoje: a escola não tem um serviço de psicologia próprio para acompanhar o caso.\nSe o Governo seguir a recomendação: o caso seria acompanhado em conjunto com a rede de apoio a vítimas de violência doméstica.\nÉ uma recomendação: o Governo não fica obrigado a aplicá-la.",
+ "sha256": "bf42de8c2d64dd4db36965a493db1658f1dcf448fde2e4013fcdeca8c20fb646",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with the Assembly instead of the effect; recommendation wording made consistent, example's unsupported 'informal contacts' detail removed, sentences simplified.",
+  "strict": false
+ }
+}

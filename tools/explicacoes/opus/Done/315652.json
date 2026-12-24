@@ -1,0 +1,25 @@
+{
+ "id": "315652",
+ "tituloSimples": "Elevar a povoação de Semide, em Miranda do Corvo, à categoria de vila",
+ "cardText": "A povoação de Semide, no concelho de Miranda do Corvo, passaria a ter a categoria de vila, com base na sua história administrativa.",
+ "hoje": "Semide tem estatuto de aldeia. No passado foi concelho e tem uma Carta de Foral de 1514 (documento que dava direitos próprios a uma terra).",
+ "oQueMudaria": [
+  "A povoação de Semide passaria a ter a categoria de vila, com base na sua história."
+ ],
+ "quemSeriaAfetado": "Os habitantes e a comunidade da povoação de Semide, no concelho de Miranda do Corvo.",
+ "porque": "Quem propõe diz que a povoação cumpre os critérios históricos previstos na lei para ser vila.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa que vive em Semide.\nHoje: vive numa povoação com estatuto de aldeia.\nCom esta lei: a povoação passaria a ser vila, devido à sua história.\nDiferença: Semide ganharia oficialmente o título de vila.",
+ "sha256": "e09d2257268ecb64f0fac6376d1dee6f9f3d2d26e9bca7d3430f18ec9c789035",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Explained «Carta de Foral», replaced legal wording, removed the slightly loaded «apesar de» and cut the repeated start date.",
+  "strict": false
+ }
+}

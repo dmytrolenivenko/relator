@@ -1,0 +1,29 @@
+{
+ "id": "315729",
+ "tituloSimples": "Dar acesso gratuito a certidões e certificados na aplicação ID.GOV.PT",
+ "cardText": "Os cidadãos com Chave Móvel Digital passariam a ter acesso gratuito a certidões e certificados na aplicação ID.GOV.PT. Um novo portal online permitiria a terceiros confirmar se esses documentos são autênticos.",
+ "hoje": "As entidades públicas cobram a partir de 5 euros por documentos como o certificado de registo criminal. Nem todos os certificados e certidões estão disponíveis de forma gratuita e permanente na aplicação ID.GOV.PT.",
+ "oQueMudaria": [
+  "As entidades públicas nacionais teriam de disponibilizar documentos gratuitamente na aplicação móvel da Agência para a Modernização Administrativa. O acesso seria para cidadãos autenticados com Chave Móvel Digital.",
+  "Ficariam abrangidos os documentos de identificação, os títulos e as licenças.",
+  "Ficariam também abrangidos as certidões e os certificados de registos civil, predial, comercial, de veículos, criminal, fiscal, contributivo, académico e de propriedade industrial.",
+  "Os documentos mostrados a terceiros em tempo real na aplicação, em território nacional, presumir-se-iam conformes aos originais. Teriam o mesmo valor legal e o mesmo valor como prova.",
+  "Seria criado um sítio no portal único dos serviços públicos, onde terceiros poderiam confirmar de forma automatizada se os documentos digitais são autênticos."
+ ],
+ "quemSeriaAfetado": "Os cidadãos com Chave Móvel Digital, as entidades públicas nacionais e quem recebe estes documentos em território nacional.",
+ "porque": "Quem propõe diz que a burocracia deve ser reduzida, com um acesso mais ágil, gratuito e digital aos documentos que pertencem aos cidadãos e às empresas. Diz também que se evitariam custos injustificados.",
+ "quando": "A lei começaria a valer 30 dias após a sua publicação.",
+ "naPratica": "Um cidadão com Chave Móvel Digital precisa de mostrar o certificado de registo criminal para uma profissão.\nHoje: pede o certificado e paga um valor a partir de 5 euros.\nCom esta lei: abriria o certificado na aplicação ID.GOV.PT, sem pagar, e mostrá-lo-ia em tempo real.\nDiferença: o acesso passaria a ser gratuito e quem recebe o documento poderia confirmá-lo online.",
+ "sha256": "99b53917b36e39d53334d5158a9ea5eb578c98ae545633a4a8a99a7de40c9d40",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Split the overlong first item, replaced legal jargon with plain words, and put the start date in the conditional.",
+  "strict": false
+ }
+}

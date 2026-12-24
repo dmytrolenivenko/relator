@@ -1,0 +1,29 @@
+{
+ "id": "315925",
+ "tituloSimples": "Recomendar ao Governo medidas contra o esgotamento profissional dos médicos internos no SNS",
+ "cardText": "Os médicos internos do SNS teriam acesso facilitado a apoio psicológico e a formação integrada no horário de trabalho. Recomenda-se também ao Governo que trate o seu esgotamento profissional (burnout) como prioridade.",
+ "hoje": "Num estudo de 2023 do Conselho Nacional do Médico Interno, 55,3% dos inquiridos estavam em risco de burnout (esgotamento profissional). Cerca de um em cada quatro tinha sintomas graves. O texto refere salários brutos entre 2078,11 euros e 2349,15 euros e tarefas de formação fora das 40 horas semanais.",
+ "oQueMudaria": [
+  "O Governo reconheceria o burnout dos médicos internos como problema prioritário de saúde no trabalho no SNS. A sua saúde mental seria acompanhada regularmente.",
+  "Os médicos internos teriam acesso facilitado a apoio psicológico, através dos serviços de saúde ocupacional do SNS.",
+  "Seriam tomadas medidas para reduzir a sobrecarga de trabalho com doentes.",
+  "As atividades de formação e investigação seriam integradas no horário de trabalho, respeitando o descanso e a segurança.",
+  "O Conselho Nacional do Médico Interno da Ordem dos Médicos e as organizações representativas participariam na criação e no acompanhamento das medidas."
+ ],
+ "quemSeriaAfetado": "Os médicos internos do SNS. Também a Ordem dos Médicos, as organizações representativas e os serviços de saúde ocupacional.",
+ "porque": "Quem propõe diz que a sobrecarga de trabalho, a formação fora do horário e a pressão económica favorecem o esgotamento profissional. Diz que isso ameaça a renovação dos profissionais no sistema de saúde.",
+ "quando": "Não há prazo fixado para aplicar as medidas.",
+ "naPratica": "Um médico interno trabalha 40 horas por semana e faz investigação fora desse horário.\nHoje: essa investigação soma-se às 40 horas.\nSe o Governo seguir a recomendação: a formação e a investigação passariam a caber no horário, e teria acesso facilitado a apoio psicológico.\nDiferença: menos tarefas fora do horário e acompanhamento regular da saúde mental. A recomendação não obriga o Governo.",
+ "sha256": "e5ebf89c93eb4839756814a39df94851f244105abe71b4ea597f71551225932c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Explained burnout in plain words, split the overlong «hoje» and made the card open with the doctors affected.",
+  "strict": false
+ }
+}

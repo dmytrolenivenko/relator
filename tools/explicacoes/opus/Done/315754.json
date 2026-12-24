@@ -1,0 +1,27 @@
+{
+ "id": "315754",
+ "tituloSimples": "Recomendar ao Governo que ajude estudantes palestinianos a chegar a universidades portuguesas",
+ "cardText": "Os estudantes palestinianos já inscritos em universidades portuguesas teriam apoio para sair da Faixa de Gaza e chegar a Portugal, com diligências urgentes e missões internacionais. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, estudantes palestinianos admitidos em universidades portuguesas têm dificuldades extremas para sair da Faixa de Gaza. As causas apontadas são o conflito e a falta de corredores humanitários seguros.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo diligências diplomáticas e administrativas urgentes para garantir a saída de Gaza e a entrada em Portugal de estudantes palestinianos inscritos em universidades portuguesas.",
+  "Recomendaria também que Portugal se associasse a operações de evacuação humanitária de outros países europeus e cooperasse com organizações internacionais.",
+  "Recomendaria ainda que se criassem, com as universidades, condições de acolhimento e integração, para os estudantes prosseguirem os estudos em segurança."
+ ],
+ "quemSeriaAfetado": "Os estudantes palestinianos admitidos em universidades portuguesas. O pedido dirige-se ao Governo, através do Ministério dos Negócios Estrangeiros.",
+ "porque": "Quem propõe diz que estes jovens sofrem uma dupla penalização: a destruição do sistema educativo em Gaza e a impossibilidade de circular. Defende que Portugal tem o dever de assegurar o direito à educação e a solidariedade internacional.",
+ "quando": "Não há uma data marcada. A proposta pede urgência, porque o ano letivo já começou.",
+ "naPratica": "Um estudante palestiniano foi admitido numa universidade em Portugal, mas está retido em Gaza.\nHoje: tem dificuldades extremas para sair, por falta de corredores humanitários seguros.\nSe o Governo seguir a recomendação: teria apoio diplomático e de evacuação humanitária para chegar a Portugal.\nA recomendação não obriga o Governo.",
+ "sha256": "566b3d674872f7fd6d5fda5c06c89f637379cd1b1caaa443d324c5ce74111162",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Corrected the ungrammatical «O Governo seria recomendado», kept every point as a recommendation, attributed the claims and completed the example.",
+  "strict": false
+ }
+}

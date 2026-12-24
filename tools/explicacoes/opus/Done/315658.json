@@ -1,0 +1,26 @@
+{
+ "id": "315658",
+ "tituloSimples": "Elevar a povoação de Barcouço, no concelho da Mealhada, à categoria de vila",
+ "cardText": "A povoação de Barcouço, na Mealhada, passaria a ter a categoria de vila, com base em critérios excecionais de equipamentos e história, apesar de ter menos eleitores do que o mínimo exigido.",
+ "hoje": "A freguesia de Barcouço tem 1 861 eleitores inscritos. Fica abaixo do mínimo de 3 000 eleitores que a lei exige para uma povoação passar a vila.",
+ "oQueMudaria": [
+  "A povoação de Barcouço passaria a ter a categoria de vila, através de uma avaliação excecional.",
+  "Essa avaliação teria em conta as instituições, os equipamentos coletivos e a importância histórica da localidade, mesmo sem o número mínimo de eleitores."
+ ],
+ "quemSeriaAfetado": "Os habitantes e as atividades económicas da freguesia de Barcouço, no concelho da Mealhada.",
+ "porque": "Quem propõe diz que a localidade tem uma história centenária, forte dinamismo económico e todos os serviços e equipamentos necessários.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa que vive em Barcouço.\nHoje: a localidade é uma povoação e sede de freguesia, sem a categoria de vila.\nCom esta lei: passaria a ter oficialmente a categoria de vila, por avaliação excecional.\nDiferença: a categoria mudaria, apesar de a freguesia ter menos de 3 000 eleitores.",
+ "sha256": "e1ac85e8ef5d1cd3b2a7640467fc091c48b57094ccc9829d2cc9484b01c69218",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Removed the start date repeated in 'oQueMudaria', replaced jargon ('tecido económico', 'ao abrigo de') and made the example's last line neutral.",
+  "strict": false
+ }
+}

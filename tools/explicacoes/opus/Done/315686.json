@@ -1,0 +1,27 @@
+{
+ "id": "315686",
+ "tituloSimples": "Recomendar ao Governo que pare a privatização da TAP e entregue as avaliações da empresa",
+ "cardText": "A privatização da TAP pararia e o Parlamento receberia de imediato os relatórios de avaliação de 2023 e 2024, além de um novo estudo sobre o impacto económico da companhia, recomenda a Assembleia ao Governo.",
+ "hoje": "O Governo iniciou um processo para privatizar a TAP. Segundo o texto, a Assembleia da República já pediu os relatórios de avaliação da TAP de 2023 e 2024, mas foram-lhe negados.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo entregar imediatamente à Assembleia da República os relatórios de avaliação da TAP de 2023 e 2024.",
+  "Recomendaria ao Governo fazer e entregar à Assembleia um relatório sobre os impactos da TAP na economia e no Orçamento do Estado. O relatório apuraria o contributo real da empresa.",
+  "Recomendaria ao Governo parar o processo de privatização da TAP."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem se dirige a recomendação, a Assembleia da República, que receberia os relatórios, e a TAP.",
+ "porque": "Quem propõe diz que a TAP gera grande riqueza e contribui fortemente para a economia, os salários e a Segurança Social. Por isso, defende que a privatização seja evitada e a empresa se mantenha pública.",
+ "quando": "A entrega dos relatórios de 2023 e 2024 é pedida de imediato, após a aprovação. A proposta não fixa uma data limite.",
+ "naPratica": "Um deputado quer consultar as avaliações da TAP de 2023 e 2024.\nHoje: a Assembleia pediu os relatórios, mas foram-lhe negados, e o processo de privatização avança.\nSe o Governo seguir a recomendação: entregaria os relatórios, faria um novo estudo sobre o impacto económico e pararia a privatização.\nDiferença: a Assembleia passaria a ter essa informação. A recomendação não obriga o Governo.",
+ "sha256": "73684f00927c0736eabaa0ea7787888bce9fc98e86cac72b0e8c2d96a0397c0f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with the recommendation, \"quando\" contradicted itself, the example used \"teria de\" for a recommendation, and those affected were incomplete.",
+  "strict": false
+ }
+}

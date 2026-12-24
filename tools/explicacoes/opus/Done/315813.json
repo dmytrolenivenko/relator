@@ -1,0 +1,29 @@
+{
+ "id": "315813",
+ "tituloSimples": "Recomendar ao Governo a privatização da CP e a abertura dos comboios de passageiros a privados",
+ "cardText": "A CP seria privatizada e o transporte de passageiros por comboio abriria a operadores privados a partir de 2030. Até lá, a CP poderia entregar serviços a outras empresas, recomenda-se ao Governo.",
+ "hoje": "A Infraestruturas de Portugal gere a rede ferroviária. Segundo o texto, a CP tem uma posição praticamente monopolista no transporte de passageiros. O seu Contrato de Serviço Público com o Estado tem fim previsto para 2030.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a usar a cláusula 25.ª do contrato para autorizar a CP a subconcessionar serviços (entregá-los a outros operadores), nomeadamente em linhas com excesso de procura.",
+  "Recomenda ao Governo que acompanhe e promova essas subconcessões e que produza informação atualizada sobre a sua evolução.",
+  "Recomenda que se prepare, durante a atual legislatura, o modelo de serviços a partir de 2030, com abertura a operadores privados nacionais ou internacionais.",
+  "O Governo seria aconselhado a apresentar em público, até ao fim do mandato, os princípios e o calendário da abertura após o fim do contrato.",
+  "Recomenda os passos necessários para privatizar a CP, transformando-a em sociedade anónima (empresa com capital dividido em ações) para operar em concorrência."
+ ],
+ "quemSeriaAfetado": "Os passageiros de comboio, a CP e os operadores ferroviários públicos ou privados. Também o Governo e a Autoridade da Mobilidade e dos Transportes.",
+ "porque": "Quem propõe diz que a exclusividade da CP e a falta de concorrência causam pouca oferta, sobrelotação, greves, degradação do material e insatisfação. Diz que a abertura melhora a qualidade, os horários e os preços.",
+ "quando": "Os trabalhos preparatórios seriam feitos na atual legislatura. O calendário da abertura seria apresentado até ao fim do mandato do Governo. O contrato da CP tem fim previsto para 2030.",
+ "naPratica": "Uma pessoa viaja numa linha de comboio com excesso de procura.\nHoje: na larga maioria das rotas, só a CP faz o transporte.\nSe o Governo seguir a recomendação: a CP poderia entregar serviços dessa linha a outro operador. A partir de 2030, o setor abriria a privados.\nDiferença: o comboio poderia ser de outra empresa. A recomendação não obriga o Governo.",
+ "sha256": "6c0d2adf2379f72f0be12201d9c10c8ab89d5629e282b79dc9d6e850d23876d7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Clear in substance but full of technical wording, with an abstract example that overstated the CP's position as a full monopoly; reworded in plain language.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315691",
+ "tituloSimples": "Recomendar ao Governo medidas de proteção e apoio a idosos vítimas de violência",
+ "cardText": "Os idosos vítimas de violência doméstica teriam prioridade no acolhimento, e haveria uma comissão nacional, comissões locais de proteção e um canal telefónico de denúncia, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo a Associação Portuguesa de Apoio à Vítima (APAV), 6 523 pessoas idosas vítimas de violência ou outros crimes recorreram à associação entre 2021 e 2024. São cerca de 5 por dia, em média. Destas, 76,5% eram mulheres e 31,4% eram pais ou mães do agressor.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo criar uma Comissão Nacional de Apoio ao Idoso, com profissionais de várias áreas. Serviria para agir cedo e de forma coordenada contra abusos ou negligência.",
+  "Recomendaria um projeto-piloto (uma experiência inicial) de comissões locais de proteção de pessoas idosas, ligadas à comunidade. Estas comissões interviriam o mínimo possível na vida da pessoa.",
+  "Recomendaria criar condições para que os idosos vítimas de violência doméstica tivessem prioridade no encaminhamento e na entrada em serviços e equipamentos de apoio.",
+  "Recomendaria ações de sensibilização e um canal telefónico de denúncia e apoio contra ameaças e violações dos direitos dos idosos."
+ ],
+ "quemSeriaAfetado": "As pessoas idosas, em particular as vítimas de violência ou vulneráveis a abusos. Também os serviços públicos de apoio social e segurança.",
+ "porque": "Quem propõe diz que é preciso pôr em prática o direito dos idosos à proteção contra a violência e a negligência. Aponta os dados da APAV e medidas anteriores que não foram aplicadas.",
+ "quando": "A proposta não define prazos para criar as comissões ou o canal telefónico.",
+ "naPratica": "Uma pessoa idosa vítima de violência doméstica procura apoio urgente.\nHoje: pode encontrar demoras e falta de soluções específicas de acolhimento.\nSe o Governo seguir a recomendação: teria prioridade no encaminhamento para serviços de apoio e um canal telefónico para denunciar.\nDiferença: passaria a ter prioridade no acesso ao apoio. A recomendação não obriga o Governo.",
+ "sha256": "b62742b981149d10defb74fa5b4e2077b2f5211f966cd1b2ce1a3412024df920",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with the recommendation instead of the people; items were heavy and used unexplained terms; the example overstated the result.",
+  "strict": false
+ }
+}

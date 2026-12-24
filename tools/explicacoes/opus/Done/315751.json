@@ -1,0 +1,27 @@
+{
+ "id": "315751",
+ "tituloSimples": "Recomendar ao Governo que ajude estudantes palestinianos de Gaza a entrar em Portugal",
+ "cardText": "Os estudantes palestinianos de Gaza inscritos em universidades portuguesas poderiam ter apoio urgente do Estado para sair de Gaza e entrar em Portugal, com cooperação internacional. É uma recomendação ao Governo.",
+ "hoje": "Há estudantes palestinianos inscritos em universidades portuguesas com dificuldades em sair da Faixa de Gaza, devido ao conflito armado e às restrições.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo diligências diplomáticas e administrativas urgentes. O objetivo seria permitir a saída de Gaza e a entrada em Portugal destes estudantes.",
+  "Recomendaria também que o Governo usasse a cooperação internacional e se associasse a missões de evacuação humanitária de outros países europeus.",
+  "Recomendaria ainda que o Governo combinasse com as universidades portuguesas o acolhimento e a integração, para os estudantes continuarem os estudos em segurança."
+ ],
+ "quemSeriaAfetado": "Os estudantes palestinianos admitidos e inscritos em universidades portuguesas que estejam na Faixa de Gaza. Também o Governo e as universidades que os recebessem.",
+ "porque": "Quem propõe diz que o sistema educativo em Gaza foi destruído e que os estudantes não conseguem sair. Defende, por isso, uma ação urgente do Estado português, em solidariedade com os jovens afetados pela guerra.",
+ "quando": "Com a urgência possível, porque o ano letivo já começou. A proposta não indica uma data concreta.",
+ "naPratica": "Um estudante palestiniano foi admitido num mestrado em Portugal, mas está retido em Gaza.\nHoje: tenta contactar o Ministério dos Negócios Estrangeiros, sem resposta garantida.\nSe o Governo seguir a recomendação: poderia sair numa missão europeia de evacuação humanitária e vir estudar para Portugal.\nDiferença: passaria a haver uma ação do Governo para o retirar de Gaza, mas a recomendação não obriga o Governo.",
+ "sha256": "e8967171ab80aa513ef5068d4bdb7838bdbbeb549219e8cda51cdf1cd66be6fd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with the Assembly instead of the students; long sentences and formal wording simplified, same facts kept.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315793",
+ "tituloSimples": "Recomendar ao Governo aumentos anuais do salário mínimo e do salário médio até 2029",
+ "cardText": "O salário mínimo subiria todos os anos até chegar a 1.130 euros em 2029, e o salário médio teria como objetivo 2.000 euros no mesmo ano, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, cerca de 20% dos trabalhadores ganhavam o salário mínimo em 2023. A inflação (subida dos preços) acumulada entre 2021 e 2025 foi de cerca de 19,5%. O salário médio é de cerca de 1.400 euros por mês.",
+ "oQueMudaria": [
+  "O salário mínimo teria um aumento anual que incluiria a inflação, a produtividade do ano anterior e mais 25 euros. O objetivo é chegar a 1.130 euros em 2029.",
+  "O Governo é aconselhado a garantir esse aumento na Concertação Social, o órgão de diálogo entre o Governo e os parceiros sociais sobre política laboral.",
+  "O Governo é aconselhado a rever os valores de referência para a subida do salário médio. O aumento seria de pelo menos 5% ao ano, com o objetivo de alcançar 2.000 euros em 2029."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores que ganham o salário mínimo ou o salário médio, e os empregadores.",
+ "porque": "Quem propõe diz que o salário mínimo atual não chega para o custo de vida. Diz também que Portugal tem grandes desigualdades salariais e que os salários pesam cada vez menos na riqueza nacional.",
+ "quando": "As metas são para 2029, com aumentos todos os anos até lá. A proposta é uma recomendação ao Governo.",
+ "naPratica": "Uma pessoa trabalha a tempo inteiro e ganha o salário mínimo.\nHoje: o seu salário não tem como meta os 1.130 euros em 2029 que esta proposta defende.\nSe o Governo seguir a recomendação: o aumento de cada ano incluiria a inflação, a produtividade do ano anterior e mais 25 euros.\nDiferença: o aumento anual seguiria esta fórmula. A recomendação não obriga o Governo nem as empresas.",
+ "sha256": "2fc1503c24555c85fc008cd21a40ada9daf64fa1e83da31fade0aa7641e34d02",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with the Assembly and could read as fixed guarantees; long sentences, formal words and a vague example.",
+  "strict": false
+ }
+}

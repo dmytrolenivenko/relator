@@ -1,0 +1,26 @@
+{
+ "id": "315660",
+ "tituloSimples": "Autorizar a deslocação do Presidente da República à Estónia",
+ "cardText": "O Presidente da República poderia deslocar-se à Estónia entre 9 e 11 de outubro, para uma reunião internacional, com a autorização da Assembleia da República.",
+ "hoje": "As viagens oficiais do Presidente da República ao estrangeiro exigem o assentimento (a autorização) prévio da Assembleia da República.",
+ "oQueMudaria": [
+  "A Assembleia da República autorizaria a deslocação oficial do Presidente da República à Estónia.",
+  "A visita decorreria entre os dias 9 e 11 de outubro, para participar na Reunião do Grupo de Arraiolos."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "O Presidente da República pediu a autorização da Assembleia para participar na reunião internacional.",
+ "quando": "A viagem decorreria entre 9 e 11 de outubro.",
+ "naPratica": "O Presidente da República quer viajar para uma reunião internacional na Estónia.\nHoje: a viagem não pode ocorrer sem autorização da Assembleia da República.\nCom esta resolução: a Assembleia daria a autorização pedida.\nDiferença: o Presidente ficaria autorizado a fazer a deslocação.",
+ "sha256": "be5860dc42eddd4b6e95ff44cad2101918bb6cc74b157daa587a835e7f261212",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Garbled wording in 'quando' ('viagem realizatória') and unexplained 'assentimento'; reworded in plain language with the same facts.",
+  "strict": false
+ }
+}

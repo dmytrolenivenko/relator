@@ -1,0 +1,28 @@
+{
+ "id": "315765",
+ "tituloSimples": "Votar com urgência a proposta de lei sobre a violação de medidas restritivas da União Europeia",
+ "cardText": "A proposta de lei que passa para a lei portuguesa regras europeias sobre a violação de medidas restritivas (sanções) seria votada com urgência, com todas as votações ao mesmo tempo no plenário.",
+ "hoje": "As propostas de lei seguem os prazos normais de discussão e são votadas por fases na Assembleia da República.",
+ "oQueMudaria": [
+  "A proposta de lei sobre a violação de medidas restritivas da União Europeia (sanções) teria as suas votações ao mesmo tempo.",
+  "Essas votações são na generalidade (a ideia geral), na especialidade (cada artigo) e a votação final global (o texto completo).",
+  "O texto não teria de ser enviado à comissão parlamentar para a redação final.",
+  "Deixaria de haver, neste caso, o prazo para reclamar de inexatidões (erros no texto)."
+ ],
+ "quemSeriaAfetado": "Os deputados da Assembleia da República e o Governo.",
+ "porque": "Quem propõe diz que o Governo pediu urgência porque é preciso passar uma diretiva europeia para a lei portuguesa.",
+ "quando": "Aplicar-se-ia na primeira reunião plenária (de todos os deputados) após o pedido.",
+ "naPratica": "Um deputado vai votar a proposta de lei sobre a violação de medidas restritivas.\nHoje: a proposta segue os prazos normais e é votada por fases.\nCom esta deliberação: faria todas as votações ao mesmo tempo, no plenário.\nDiferença: deixa de haver votações separadas, envio à comissão para redação final e prazo para reclamações.",
+ "sha256": "d2588568519d87ed5f5df6304c9ad0c315eb3670327855ea3f65040bde83ceeb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Jargon explained; invented duration («demora semanas») and the inaccurate «nova lei europeia» removed.",
+  "strict": false
+ }
+}

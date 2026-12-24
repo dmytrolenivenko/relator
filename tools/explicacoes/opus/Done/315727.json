@@ -1,0 +1,25 @@
+{
+ "id": "315727",
+ "tituloSimples": "Elevar a povoação de Vila Cova de Alva à categoria de vila histórica",
+ "cardText": "A povoação de Vila Cova de Alva, no concelho de Arganil, passaria a ter a categoria de vila histórica. Quem propõe destaca o seu património e enquadramento tradicional.",
+ "hoje": "Vila Cova de Alva é uma povoação da união de freguesias de Vila Cova de Alva e Anseriz, no concelho de Arganil. Tem 534 habitantes, segundo os Censos de 2021. Faz parte da Rede de Aldeias do Xisto e recebeu foral em 1514.",
+ "oQueMudaria": [
+  "A povoação de Vila Cova de Alva, no concelho de Arganil, passaria a ter a categoria de vila histórica."
+ ],
+ "quemSeriaAfetado": "Os residentes, os visitantes e os agentes económicos de Vila Cova de Alva.",
+ "porque": "Quem propõe diz que a localidade cumpre os requisitos da lei para ser vila histórica. Destaca o património arquitetónico e a integração na Rede de Aldeias do Xisto.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa vive em Vila Cova de Alva ou visita a localidade.\nHoje: a localidade é uma povoação que faz parte da Rede de Aldeias do Xisto.\nCom esta lei: passaria a ter a categoria de vila histórica.\nDiferença: mudaria a categoria oficial da localidade.",
+ "sha256": "59f21e87eaa1bc06e4b8d15ae72a452d051ed9b3cfed95277aec7357b694fb49",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The example called the place an «aldeia histórica», which the rest of the package does not support; aligned it with «hoje», attributed the reason in the card and removed the repeated start date.",
+  "strict": false
+ }
+}

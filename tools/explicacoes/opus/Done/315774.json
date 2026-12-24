@@ -1,0 +1,29 @@
+{
+ "id": "315774",
+ "tituloSimples": "Criar um rendimento mensal para vítimas de violência doméstica que saiam de casa",
+ "cardText": "As vítimas de violência doméstica com baixos rendimentos que tenham de sair de casa passariam a ter direito a um apoio mensal, até 12 meses. O apoio não pagaria IRS nem contribuições para a segurança social.",
+ "hoje": "As vítimas de violência doméstica têm apoios de emergência, como a licença de reestruturação familiar. Não têm um rendimento próprio e prolongado que as ajude a sustentar-se depois de saírem de casa.",
+ "oQueMudaria": [
+  "Teria direito ao apoio quem tem estatuto de vítima, precisa de sair de casa e ganha por mês menos de 2,5 vezes o IAS (o valor de referência dos apoios sociais).",
+  "O apoio seria mensal, durante 12 meses no máximo. O valor máximo seria de 1,21 vezes o IAS, ou de 1,7 ou 1,9 vezes o IAS com um ou mais dependentes a cargo.",
+  "Contariam os rendimentos da vítima nos últimos seis meses, sem os das outras pessoas da casa.",
+  "O pedido seria urgente. O apoio não pagaria IRS nem contribuições para a segurança social, não poderia ser penhorado e não contaria para os limites de rendimento de outros apoios.",
+  "O apoio seria dado uma única vez. Só poderia ser pedido de novo cinco anos após o fim do anterior."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência doméstica com estatuto atribuído que tenham de sair de casa e tenham baixos rendimentos.",
+ "porque": "Quem propõe diz que a violência financeira e a falta de dinheiro impedem muitas vítimas de sair de relações abusivas e de avançar com os processos judiciais.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à publicação da lei.",
+ "naPratica": "Uma vítima com estatuto atribuído e baixos rendimentos tem de sair de casa com os filhos.\nHoje: depende de apoios de emergência.\nCom esta lei: poderia receber um apoio mensal até 12 meses, com um valor máximo mais alto por ter filhos a cargo.\nDiferença: passa de apoios de emergência a um rendimento mensal durante um período limitado.",
+ "sha256": "1afc5a9246a29edb577ae66af6b7c45ceaeb33e683b47052c2ca0f5cf3fa53be",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "IAS was unexplained, the tax exemption was attached to the request instead of the support, and the wording was legalistic and not conditional.",
+  "strict": false
+ }
+}

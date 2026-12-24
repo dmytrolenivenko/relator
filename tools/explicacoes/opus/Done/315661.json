@@ -1,0 +1,25 @@
+{
+ "id": "315661",
+ "tituloSimples": "Autorizar a visita oficial do Presidente da República ao Egito",
+ "cardText": "O Presidente da República ficaria autorizado a fazer uma visita oficial ao Egito entre os dias 31 de outubro e 2 de novembro de 2025.",
+ "hoje": "O Presidente da República precisa da autorização da Assembleia da República para sair do país em visitas oficiais.",
+ "oQueMudaria": [
+  "A Assembleia da República autorizaria a visita oficial do Presidente da República ao Egito, entre 31 de outubro e 2 de novembro de 2025."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem acontece a convite do Presidente do Egito.",
+ "quando": "A autorização valeria para a viagem marcada entre 31 de outubro e 2 de novembro de 2025.",
+ "naPratica": null,
+ "sha256": "1516a045818e61eb3e08417b8c68e02821a107aab6f83448abe921fc1b4ba4fe",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Merged two repetitive items, replaced the banned word 'homólogo' and put the proposal in the conditional.",
+  "strict": false
+ }
+}

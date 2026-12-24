@@ -1,0 +1,25 @@
+{
+ "id": "315681",
+ "tituloSimples": "Recomendar ao Governo incentivos para empresas que ajudem a conciliar trabalho e família",
+ "cardText": "As empresas que adotem práticas ativas de conciliação entre o trabalho e a vida familiar poderiam receber incentivos e benefícios, recomenda a Assembleia ao Governo.",
+ "hoje": "O programa do Governo prevê promover a igualdade de tratamento entre homens e mulheres. Prevê também promover a conciliação entre a vida profissional e a familiar. O contexto é de envelhecimento da população e queda da natalidade.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse incentivos e benefícios para as empresas que adotem práticas ativas de conciliação entre o trabalho e a vida familiar."
+ ],
+ "quemSeriaAfetado": "As empresas que adotem práticas de conciliação familiar e os trabalhadores com responsabilidades familiares.",
+ "porque": "Quem propõe diz que o envelhecimento da população e a queda da natalidade exigem apoiar as empresas que promovem este equilíbrio. Diz também que assim os pais poderiam passar mais tempo com os filhos.",
+ "quando": "A proposta não indica um prazo para criar os incentivos.",
+ "naPratica": "Uma empresa adota horários flexíveis para trabalhadores com filhos pequenos.\nHoje: o programa do Governo prevê promover a conciliação entre trabalho e família.\nSe o Governo seguir a recomendação: criaria incentivos e benefícios para empresas com práticas como esta.\nDiferença: a empresa poderia contar com um apoio por adotar essas práticas. A recomendação não obriga o Governo.",
+ "sha256": "2563168feb5d782d89fd95f95fd34dfdd17f7b8e91812a0f890e83600e48927b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card now opens with the companies affected; the example is in the conditional and no longer claims that no incentives exist today, which the «hoje» section does not support.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315590",
+ "tituloSimples": "Recomendar ao Governo que acompanhe a passagem de competências na educação para os municípios",
+ "cardText": "A passagem de competências na educação para os municípios poderia ter acompanhamento e avaliação permanentes, com relatórios públicos regulares, recomenda-se ao Governo.",
+ "hoje": "Os municípios receberam competências (tarefas e responsabilidades) na educação. A comissão que acompanhava a descentralização foi extinta em dezembro de 2024. Deixou de haver um relatório público atualizado sobre a forma como essa passagem está a ser feita.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse formas permanentes de acompanhar a passagem de competências na educação, em diálogo com a associação de municípios.",
+  "Recomendaria também a produção e divulgação pública de relatórios regulares sobre esse acompanhamento.",
+  "O acompanhamento serviria ainda para reforçar a cooperação entre escolas e municípios e divulgar boas práticas locais."
+ ],
+ "quemSeriaAfetado": "Os municípios, as escolas e a comunidade escolar em todo o país.",
+ "porque": "Quem propõe diz que é preciso garantir transparência, equidade e eficácia no uso dos recursos e evitar novas desigualdades entre territórios.",
+ "quando": "A proposta não indica prazos para o Governo cumprir estas recomendações.",
+ "naPratica": "Um município passou a gerir escolas e refeitórios.\nHoje: não há um relatório público atualizado sobre esta mudança, depois de a comissão ter sido extinta no final de 2024.\nSe o Governo seguir a recomendação: haveria acompanhamento permanente e relatórios públicos regulares, que qualquer pessoa poderia consultar.\nA recomendação não obriga o Governo.",
+ "sha256": "063cc40c371b999c6637ad919da645d63cc617a5a67c95e2fca11aa1b6168bb7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The last line of the example was confusing, the card used jargon and opened with the recommendation, and 'transferência de competências' was unexplained.",
+  "strict": false
+ }
+}

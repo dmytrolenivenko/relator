@@ -1,0 +1,29 @@
+{
+ "id": "315631",
+ "tituloSimples": "Recomendar mais médicos, urgências abertas e obras em hospitais no distrito de Setúbal",
+ "cardText": "Os utentes do distrito de Setúbal teriam médico e enfermeiro de família e urgências de obstetrícia e pediatria abertas vinte e quatro horas por dia, segundo esta recomendação ao Governo.",
+ "hoje": "Segundo o texto, milhares de utentes no distrito de Setúbal não têm médico de família. As urgências e as maternidades têm dificuldades de funcionamento e encerramentos.",
+ "oQueMudaria": [
+  "Hospitais: o Governo lançaria de imediato o concurso para o Hospital no Seixal, requalificaria o Hospital do Montijo e instalaria a maternidade no Hospital do Litoral Alentejano.",
+  "Urgências: as de pediatria e de ginecologia e obstetrícia funcionariam vinte e quatro horas por dia em Almada, Barreiro e Setúbal, com especialidades repostas e reforçadas. Seria rejeitada a intenção de concentrar e encerrar urgências de ginecologia e obstetrícia no distrito.",
+  "Centros de saúde e outros cuidados primários: haveria mais respostas em saúde mental, oral e visual, reabilitação física e nutrição, e consultas descentralizadas.",
+  "Todos os utentes teriam médico e enfermeiro de família. O Governo negociaria com os sindicatos a melhoria de carreiras, salários e condições de trabalho.",
+  "Médicos e enfermeiros teriam um regime de dedicação exclusiva, com mais cinquenta por cento na remuneração base e no tempo de serviço. O internato médico passaria a integrar a carreira."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde no distrito de Setúbal e os profissionais de saúde.",
+ "porque": "Quem propõe diz que a situação no distrito é grave, com urgências fechadas e falta de médicos, o que põe em causa o direito constitucional à saúde.",
+ "quando": "A proposta pede o lançamento imediato do concurso para o Hospital no Seixal. Não indica datas para o início das medidas.",
+ "naPratica": "Uma grávida do distrito de Setúbal precisa de uma urgência de obstetrícia.\nHoje: pode encontrar o serviço encerrado.\nSe o Governo seguir a recomendação: as urgências de Almada, Barreiro e Setúbal estariam abertas vinte e quatro horas por dia.\nDiferença: passaria a ter estas urgências abertas a qualquer hora. A recomendação não obriga o Governo.",
+ "sha256": "b5ad8b482249045f4a87fb2d4dc6ac896aa85f23b49b5aae54af924da58db96f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card and items reworded to open with the effect, long items tightened, and the example now states a real difference instead of only the non-binding note.",
+  "strict": false
+ }
+}

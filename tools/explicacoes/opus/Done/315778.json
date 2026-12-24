@@ -1,0 +1,27 @@
+{
+ "id": "315778",
+ "tituloSimples": "Recomendar mais formação e resposta das forças de segurança na violência doméstica",
+ "cardText": "As vítimas de violência doméstica poderiam ter, em projetos-piloto, uma resposta reforçada nas 72 horas após a denúncia. O Governo é também recomendado a prosseguir a formação das forças de segurança e a melhoria dos espaços de atendimento.",
+ "hoje": "A violência doméstica causou 22 mortes em 2024, e 13 mulheres foram assassinadas no primeiro semestre de 2025. É a segunda principal situação diagnosticada pelas comissões de proteção de crianças e jovens e está ligada a processos tutelares.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo projetos-piloto para avaliar e gerir o risco de forma integrada e reforçar a atuação nas 72 horas após a denúncia. Seriam feitos nos Contratos Locais de Segurança.",
+  "Recomendaria que continuasse o plano de formação das forças de segurança sobre violência contra as mulheres e violência doméstica.",
+  "Recomendaria que continuasse a melhoria dos espaços de atendimento às vítimas nas forças de segurança."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência doméstica, as forças de segurança e as entidades que participam na gestão do risco.",
+ "porque": "Quem propõe diz que a violência doméstica é o crime contra as pessoas mais participado em Portugal. Defende que é urgente prevenir mortes, uniformizar procedimentos e acolher melhor as vítimas.",
+ "quando": "A proposta pede urgência, mas não indica uma data.",
+ "naPratica": "Uma pessoa apresenta queixa por violência doméstica às forças de segurança.\nHoje: a avaliação do risco segue os procedimentos correntes.\nSe o Governo seguir a recomendação: nos locais com projeto-piloto, haveria gestão integrada do risco e atuação reforçada nas 72 horas após a denúncia.\nÉ uma recomendação: o Governo não fica obrigado a aplicá-la.",
+ "sha256": "e9a1c81808023f684f566ec30ee5d21c27513e5abe57481dfea325c862cfe81f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Jargon and an unexplained acronym made it hard to read; reworded in plain language, card now opens with the victims, all figures kept.",
+  "strict": false
+ }
+}

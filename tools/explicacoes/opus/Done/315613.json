@@ -1,0 +1,25 @@
+{
+ "id": "315613",
+ "tituloSimples": "Pôr fim ao decreto da primeira fase da reprivatização da TAP",
+ "cardText": "O decreto que aprova a primeira fase da reprivatização do capital social da TAP deixaria de valer, se a Assembleia da República aprovasse esta iniciativa.",
+ "hoje": "Está em vigor o decreto que aprova o processo da primeira fase da reprivatização do capital social da TAP, ou seja, da venda de capital da empresa.",
+ "oQueMudaria": [
+  "O decreto que aprova a primeira fase da reprivatização da TAP deixaria de valer."
+ ],
+ "quemSeriaAfetado": "A TAP e os intervenientes no processo de privatização.",
+ "porque": "Quem propõe diz que apresenta o projeto no âmbito de uma apreciação parlamentar, em que a Assembleia da República analisa o decreto.",
+ "quando": "O decreto deixaria de valer a partir da aprovação do fim da sua vigência.",
+ "naPratica": "O processo de venda de capital da TAP.\nHoje: segue as regras do decreto de reprivatização.\nCom esta iniciativa: esse decreto deixaria de valer.\nDiferença: a reprivatização prevista nesse decreto seria interrompida.",
+ "sha256": "05c11e0f83e4d8a710dc6663b0fcd03735704be33eec056c532aeffa8598993c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Reworded in plain, conditional Portuguese; the card now opens with the effect, and the example is about the TAP process itself.",
+  "strict": false
+ }
+}

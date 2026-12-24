@@ -1,0 +1,26 @@
+{
+ "id": "315786",
+ "tituloSimples": "Recomendar ao Governo mais diálogo para aumentar o salário mínimo e o salário médio",
+ "cardText": "O salário mínimo e o salário médio poderiam continuar a aumentar de forma progressiva, com mais diálogo entre Governo, sindicatos e patrões, recomenda a Assembleia ao Governo.",
+ "hoje": "O salário mínimo é fixado todos os anos por lei, depois de ouvida a Concertação Social (onde Governo, sindicatos e patrões dialogam). O salário médio depende dos empregadores, da economia e das empresas. Já houve acordos entre as três partes sobre a valorização dos salários.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reforçasse o debate com sindicatos e patrões na Concertação Social. O objetivo seria continuar a aumentar os rendimentos, o salário mínimo e o salário médio.",
+  "Recomendaria ao Governo que usasse todos os instrumentos ao serviço da economia para melhorar os rendimentos dos trabalhadores."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores por conta de outrem e as empresas. Também as confederações de sindicatos e de patrões.",
+ "porque": "Quem propõe diz que é preciso melhorar os rendimentos dos trabalhadores e apoiar as empresas com políticas fiscais. Quer também acompanhar o crescimento do emprego e a descida do desemprego.",
+ "quando": "A proposta foi apresentada a 27 de novembro de 2025. Não define prazos para o Governo a pôr em prática.",
+ "naPratica": "Um trabalhador recebe o salário mínimo.\nHoje: o valor é fixado todos os anos, depois de ouvidos sindicatos e patrões.\nSe o Governo seguir a recomendação: haveria mais diálogo com sindicatos e patrões para continuar a subir os salários.\nDiferença: o debate seria reforçado, mas a proposta não fixa um novo valor. A recomendação não obriga o Governo.",
+ "sha256": "2591646be44581ed02fbdf9f704c2332a03a5d5e7cfcdca10db2f6c71b1ae41b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Shortened an overlong «hoje», replaced the technical wage term and abbreviation, and made title and card reflect that the recommendation is about dialogue and policy tools.",
+  "strict": false
+ }
+}

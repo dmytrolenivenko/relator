@@ -1,0 +1,28 @@
+{
+ "id": "315589",
+ "tituloSimples": "Recomendar ao Governo uma plataforma digital única e mais cibersegurança nas escolas",
+ "cardText": "As escolas poderiam passar a usar uma plataforma digital centralizada, com dados mais protegidos, internet modernizada e gestão centralizada dos computadores, que deixariam de ser atribuídos diretamente aos alunos, recomenda-se ao Governo.",
+ "hoje": "As escolas têm autonomia para escolher as plataformas digitais e a forma de guardar os dados. Segundo quem propõe, isso leva a sistemas dispersos e a riscos de cibersegurança.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que desenvolvesse uma plataforma digital centralizada para todas as escolas, ligada aos municípios e à Segurança Social.",
+  "Recomendaria regras orientadoras nacionais para guardar os dados escolares com segurança, em servidores protegidos.",
+  "Recomendaria que se avaliassem as necessidades de cada escola e se modernizasse a rede de internet, com equipamentos de alta qualidade.",
+  "Recomendaria centralizar a gestão de computadores nas escolas, acabando com a atribuição direta aos alunos."
+ ],
+ "quemSeriaAfetado": "Os alunos, as famílias, os professores, o pessoal não docente e as escolas públicas.",
+ "porque": "Quem propõe diz que a dispersão de plataformas e a fraqueza das redes criam riscos de cibersegurança e dificultam o acesso a apoios sociais.",
+ "quando": "A proposta não indica prazos para aplicar estas medidas.",
+ "naPratica": "Uma escola quer uma aplicação para gerir as notas dos alunos e comunicar com os pais.\nHoje: a escola escolhe a aplicação de forma autónoma.\nSe o Governo seguir a recomendação: a escola passaria a usar uma plataforma centralizada, comum a todas as escolas.\nA recomendação não obriga o Governo.",
+ "sha256": "55830b8711d6812d30ec0504d1cccac20bfad87da77f58b307f196f411b2e29b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The card had a garbled phrase ('modernizadora da internet'), the title was awkward, and the items read as decisions rather than recommendations.",
+  "strict": false
+ }
+}

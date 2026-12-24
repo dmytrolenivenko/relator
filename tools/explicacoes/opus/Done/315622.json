@@ -1,0 +1,29 @@
+{
+ "id": "315622",
+ "tituloSimples": "Recomendar ao Governo que atualize o financiamento dos colégios de ensino especial",
+ "cardText": "Os colégios de ensino especial passariam a ter o financiamento do Estado atualizado de imediato, revisto automaticamente e pago sem atrasos. É uma recomendação ao Governo.",
+ "hoje": "O Estado financia colégios de ensino especial através de contratos de cooperação, com um valor por aluno. Segundo quem propõe, esse valor está congelado desde 2008, com uma atualização ligeira em 2023. Há atrasos recorrentes nos pagamentos. Cada turma custa até quatro vezes mais do que no ensino regular.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que atualizasse de imediato o valor pago por aluno, tendo em conta os custos reais e específicos do ensino especial.",
+  "Os pagamentos dos contratos deveriam ser feitos a tempo, acabando com os atrasos.",
+  "O valor deveria ser revisto de forma automática e periódica, conforme a inflação e as necessidades do ensino especial.",
+  "O Governo deveria promover um plano de estabilidade financeira com a associação que representa o ensino particular e cooperativo e com os colégios que assinaram contratos.",
+  "A fiscalização e o acompanhamento dos contratos deveriam ser reforçados, para haver igualdade de oportunidades no acesso à educação."
+ ],
+ "quemSeriaAfetado": "Os colégios particulares e cooperativos de ensino especial, os seus profissionais e os alunos encaminhados pelo Ministério da Educação.",
+ "porque": "Quem propõe diz que o financiamento não acompanha os custos reais. Diz que isso põe em risco a sustentabilidade dos colégios, o pagamento de ordenados e o bem-estar de crianças em situação de fragilidade.",
+ "quando": "Não há data de início nem prazo fixado. É uma recomendação.",
+ "naPratica": "Um colégio de ensino especial recebe alunos encaminhados pelo Ministério da Educação.\nHoje: segundo quem propõe, recebe por aluno um valor abaixo dos custos reais, por vezes com atraso.\nSe o Governo seguir a recomendação: o valor é atualizado, passa a ser revisto automaticamente e é pago a tempo.\nDiferença: o financiamento acompanha os custos e a inflação. A recomendação não obriga o Governo.",
+ "sha256": "08e334d9047bcbcc331c141b017720fbc5e536b6b22d7fb575b32d7ce16ced1d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Repeated «O Governo seria recomendado», a judgment word in the title, an unneeded acronym and a loaded example; reworded with the same facts.",
+  "strict": false
+ }
+}

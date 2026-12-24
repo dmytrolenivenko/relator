@@ -1,0 +1,27 @@
+{
+ "id": "315605",
+ "tituloSimples": "Recomendar ao Governo mais camas públicas para tratar dependências em comunidades terapêuticas",
+ "cardText": "O setor público teria mais camas em comunidades terapêuticas, incluindo camas para dependências sem substância, como o jogo. Haveria também unidades especializadas para pessoas até aos 25 anos, recomenda a Assembleia ao Governo.",
+ "hoje": "Em 2023 houve 1.699 internamentos em comunidades terapêuticas, que tratam dependências: 57 em unidades públicas e 1.642 em unidades licenciadas. Segundo quem propõe, há longas listas de espera e faltam respostas próprias para jovens e para dependências sem substância.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que aumentasse o número de camas públicas em comunidades terapêuticas, para reduzir as listas de espera.",
+  "Recomendaria camas específicas para tratar, com base científica, dependências sem substância, como o jogo patológico e a dependência de videojogos (gaming disorder).",
+  "Recomendaria unidades especializadas para pessoas até aos 25 anos, com programas adaptados."
+ ],
+ "quemSeriaAfetado": "As pessoas com dependências, incluindo os jovens até aos 25 anos e quem tem dependências sem substância.",
+ "porque": "Quem propõe diz que as vagas atuais não chegam para a procura crescente. Diz também que os jovens e as dependências sem substância exigem respostas especializadas, que o setor público deve garantir.",
+ "quando": "A proposta não fixa uma data ou prazo para estas medidas.",
+ "naPratica": "Um jovem com menos de 25 anos procura tratamento para uma dependência.\nHoje: encontra listas de espera e poucas respostas públicas adaptadas à sua idade.\nSe o Governo seguir a recomendação: haveria mais camas públicas e unidades especializadas para pessoas até aos 25 anos.\nDiferença: passaria a haver uma resposta pública pensada para a sua idade. A recomendação não obriga o Governo.",
+ "sha256": "0efac1a61521a571af7d76d754470031f6c9bf6a09e7388449c53f13af70dd12",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The card merged two separate measures (units for people up to 25, beds for addictions without substance); this is separated, jargon is explained and long sentences are split.",
+  "strict": false
+ }
+}

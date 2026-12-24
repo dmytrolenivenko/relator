@@ -1,0 +1,28 @@
+{
+ "id": "315717",
+ "tituloSimples": "Recomendar reforma antecipada para bombeiros e mudanças na carreira dos sapadores",
+ "cardText": "Os bombeiros poderiam reformar-se mais cedo sem penalizações, com a profissão reconhecida como de desgaste rápido. Os sapadores teriam também nova avaliação, horários revistos e um nível de entrada mais alto, recomenda-se ao Governo.",
+ "hoje": "A profissão de bombeiro não está reconhecida como de desgaste rápido (trabalho que desgasta a saúde mais depressa). Os bombeiros sapadores entram na carreira no nível 12 da tabela salarial da função pública. Quem propõe aponta riscos para a saúde devido ao fumo e ao desgaste físico.",
+ "oQueMudaria": [
+  "Recomenda-se que a profissão de bombeiro seja reconhecida como de desgaste rápido, para permitir a reforma antecipada sem penalizações.",
+  "Os bombeiros sapadores teriam regras de avaliação próprias, adaptadas do sistema de avaliação da função pública.",
+  "A organização do tempo de trabalho e os horários dos sapadores seriam revistos, para melhorar a gestão de turnos e o descanso.",
+  "Os sapadores passariam a entrar na carreira no nível 14 da tabela salarial da função pública, em vez do nível 12."
+ ],
+ "quemSeriaAfetado": "Os bombeiros profissionais. As mudanças na avaliação, nos horários e no nível de entrada são para os bombeiros sapadores.",
+ "porque": "Quem propõe diz que a atividade tem riscos elevados para a saúde física e mental e que as regras da profissão precisam de uma revisão urgente.",
+ "quando": "A proposta não marca datas nem prazos para aplicar estas medidas.",
+ "naPratica": "Uma pessoa entra na carreira de bombeiro sapador.\nHoje: começa no nível 12 da tabela salarial e a profissão não é reconhecida como de desgaste rápido.\nSe o Governo seguir a recomendação: começaria no nível 14 e poderia, mais tarde, reformar-se antecipadamente sem penalizações.\nDiferença: entraria dois níveis acima e teria acesso a essa reforma, mas a recomendação não obriga o Governo.",
+ "sha256": "20646e3e70f9aea9d990b07585dbc9ac1cbefc41cac6289c6725d1b8405381a6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "«Hoje» stated the proposers' view as fact and left out the current entry level; SIADAP was unexplained and the card omitted the entry-level change.",
+  "strict": false
+ }
+}

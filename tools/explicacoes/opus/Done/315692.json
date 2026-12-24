@@ -1,0 +1,28 @@
+{
+ "id": "315692",
+ "tituloSimples": "Recomendar ao Governo medidas contra a publicidade enganosa a criptoativos nas redes sociais",
+ "cardText": "As redes sociais seriam chamadas a entregar relatórios anuais sobre a proteção dos consumidores face à publicidade enganosa a criptoativos. A Assembleia recomenda também ao Governo mais investigação criminal e campanhas de alerta.",
+ "hoje": "As burlas com criptoativos (ativos digitais, como as moedas virtuais) e a publicidade enganosa de influenciadores nas redes sociais têm crescido. Há milhares de inquéritos e dezenas de milhões de euros em prejuízos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo brigadas de investigação criminal reforçadas e com formação em crimes financeiros com criptoativos. Teriam novos protocolos e inteligência artificial.",
+  "O Governo faria uma campanha com o Banco de Portugal e os reguladores, para alertar os consumidores para os riscos dos criptoativos nas redes sociais.",
+  "O Governo procuraria, junto da Comissão Europeia e da rede de cooperação de defesa do consumidor, que as redes sociais ajustassem regras, vigiassem conteúdos promocionais e alertassem para riscos.",
+  "A partir de 2026, o Governo pediria às redes sociais um relatório anual sobre a eficácia das medidas de proteção do consumidor."
+ ],
+ "quemSeriaAfetado": "Os utilizadores de redes sociais, quem investe em criptoativos, as plataformas digitais e as autoridades de investigação criminal.",
+ "porque": "Quem propõe diz que as burlas ligadas a criptoativos e influenciadores estão a aumentar. Defende que isso exige cumprir as regras europeias e reforçar a proteção dos consumidores.",
+ "quando": "Os relatórios anuais seriam pedidos a partir de 2026. Para as outras medidas, a proposta não indica data.",
+ "naPratica": "Uma pessoa vê um influenciador promover um investimento em criptoativos numa rede social.\nHoje: a vigilância e a remoção dependem das regras de cada plataforma.\nSe o Governo seguir a recomendação: seria pedido às plataformas que vigiassem estes conteúdos e alertassem para os riscos.\nDiferença: a pessoa poderia ver mais avisos. A recomendação não obriga o Governo nem as plataformas.",
+ "sha256": "121a72c5d6893ab07daf6e6fbbb4378b5b0bea70b9882cbb4612aff63b1ceb2b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The card said «exija» where the body says «solicitaria»; aligned the strength, explained criptoativos, split long sentences and cut repetition.",
+  "strict": false
+ }
+}

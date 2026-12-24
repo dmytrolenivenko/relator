@@ -1,0 +1,26 @@
+{
+ "id": "315591",
+ "tituloSimples": "Recomendar ao Governo que reveja a carreira dos inspetores da educação",
+ "cardText": "Os inspetores da educação poderiam ter novas regras de entrada, progressão e avaliação na carreira. Recomenda-se ao Governo que faça essa revisão com urgência.",
+ "hoje": "Os inspetores da Inspeção-Geral da Educação e Ciência têm uma carreira especial, com regras de 2007. Segundo quem propõe, a carreira perdeu atratividade e há menos inspetores.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reconhecesse a carreira de inspetor da educação como uma segunda carreira, ligada à carreira de professor.",
+  "Recomendaria também que revisse a carreira com urgência, adaptando as regras de entrada, progressão e avaliação de desempenho."
+ ],
+ "quemSeriaAfetado": "Os inspetores da educação e os candidatos a esta carreira.",
+ "porque": "Quem propõe diz que a carreira perdeu atratividade e penaliza os professores que nela entram. Diz também que o número de inspetores desceu mais de 60% desde 2000.",
+ "quando": "A proposta pede urgência na revisão, mas não define datas.",
+ "naPratica": "Um professor pondera concorrer a inspetor da educação.\nHoje: segundo quem propõe, ao mudar de carreira teria uma progressão lenta e condições menos vantajosas do que como professor.\nSe o Governo seguir a recomendação: as regras de entrada, progressão e avaliação seriam revistas para corrigir essas diferenças.\nA recomendação não obriga o Governo.",
+ "sha256": "0ce92f5463d20f4b65a8dfa4ac855b244c1c0e0d9d816610bbbbe1d7157a6e66",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with the recommendation, one item did not read as a recommendation, and disputed claims in the example were stated as fact.",
+  "strict": false
+ }
+}

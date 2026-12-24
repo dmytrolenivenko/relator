@@ -1,0 +1,28 @@
+{
+ "id": "315742",
+ "tituloSimples": "Prolongar até 2033 os benefícios fiscais das empresas da Zona Franca da Madeira",
+ "cardText": "As empresas licenciadas na Zona Franca da Madeira entre 2015 e 2026 continuariam a pagar IRC à taxa reduzida de 5% até 31 de dezembro de 2033. As isenções para os sócios valeriam até à mesma data.",
+ "hoje": "As empresas licenciadas para operar na Zona Franca da Madeira entre 2015 e 2026 pagam IRC, o imposto sobre os lucros, à taxa de 5%. Este benefício vale até 31 de dezembro de 2028.",
+ "oQueMudaria": [
+  "Os benefícios fiscais destas empresas passariam a acabar em 31 de dezembro de 2033, em vez de 31 de dezembro de 2028.",
+  "A regra abrangeria as empresas licenciadas entre 1 de janeiro de 2015 e 31 de dezembro de 2026.",
+  "A isenção de IRS ou IRC para os sócios ou acionistas dessas empresas passaria também a valer até 31 de dezembro de 2033.",
+  "As regras da lei dos benefícios fiscais ligadas a este regime seriam prolongadas até à mesma data."
+ ],
+ "quemSeriaAfetado": "As empresas licenciadas ou a licenciar para operar na Zona Franca da Madeira entre 2015 e 2026, e os seus sócios ou acionistas. Também a economia regional.",
+ "porque": "Quem propõe diz que o prolongamento é essencial para dar segurança jurídica e tempo aos investimentos. Diz também que alinha a medida com práticas da União Europeia e com a Zona Especial Canária, em Espanha.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação da lei. Os benefícios durariam até 31 de dezembro de 2033.",
+ "naPratica": "Uma empresa foi licenciada na Zona Franca da Madeira em 2020.\nHoje: paga IRC à taxa reduzida de 5% até 31 de dezembro de 2028.\nCom esta lei: continuaria a pagar a taxa de 5% até 31 de dezembro de 2033.\nDiferença: mais cinco anos de benefício fiscal.",
+ "sha256": "a2d19f5431dd4c5de6dd8433c04459b1132244a885fd12d0e496ab8ac12b9ec4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Moved to the conditional, separated the company rate from the partners' exemption in the card, and removed the entry-into-force item repeated in 'quando'.",
+  "strict": false
+ }
+}

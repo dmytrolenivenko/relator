@@ -1,0 +1,25 @@
+{
+ "id": "315726",
+ "tituloSimples": "Elevar a povoação de Côja à categoria de vila histórica",
+ "cardText": "A povoação de Côja, no concelho de Arganil, passaria a ter a categoria de vila histórica, em reconhecimento da sua identidade e do seu passado medieval.",
+ "hoje": "Côja pertence à união de freguesias de Côja e Barril de Alva, no concelho de Arganil. Tinha 1 563 habitantes segundo os Censos de 2021. É conhecida como Princesa do Alva e recebeu foral (carta antiga que dava direitos a uma terra) em 1260.",
+ "oQueMudaria": [
+  "A povoação de Côja, no concelho de Arganil, passaria a ter a categoria de vila histórica."
+ ],
+ "quemSeriaAfetado": "Os habitantes de Côja, no concelho de Arganil, e as associações, o comércio e o turismo da povoação.",
+ "porque": "Quem propõe diz que Côja cumpre os requisitos da lei para ser vila histórica. Aponta o passado medieval, o foral manuelino e o património cultural.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa que vive em Côja.\nHoje: a povoação é uma localidade sede de freguesia.\nCom esta lei: a povoação teria oficialmente a categoria de vila histórica.\nDiferença: muda o estatuto oficial da povoação.",
+ "sha256": "8cdeaeb443f7d47965dbf478685e2a0c463b647aeb02dc822ec65072a473027b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Facts kept; long sentences split, 'foral' explained, legal wording and the repeated start date removed.",
+  "strict": false
+ }
+}

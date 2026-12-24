@@ -1,0 +1,27 @@
+{
+ "id": "315592",
+ "tituloSimples": "Recomendar que o tempo de serviço no ensino superior conte na carreira dos professores",
+ "cardText": "Os professores do básico e secundário que deram aulas no ensino superior poderiam ter esse tempo contado na carreira e ficar dispensados do período probatório (a fase inicial à experiência), recomenda-se ao Governo.",
+ "hoje": "O tempo de serviço prestado no ensino superior não conta para subir na carreira de professor do ensino básico e secundário. Já houve regras excecionais, criadas para a contratação, que tratam este tempo de outra forma.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um levantamento dos professores com tempo de serviço no ensino superior que não foi reconhecido para progredir na carreira.",
+  "Recomendaria também que esse tempo fosse reconhecido e contasse para a progressão, de forma semelhante ao previsto nas regras excecionais anteriores.",
+  "Estes professores ficariam ainda dispensados do período probatório (a fase inicial à experiência)."
+ ],
+ "quemSeriaAfetado": "Os professores do ensino básico e secundário que prestaram serviço no ensino superior.",
+ "porque": "Quem propõe diz que deixar de fora este tempo de serviço cria uma injustiça e uma discriminação face a outras regras de contratação.",
+ "quando": "A proposta não indica prazos para aplicar estas medidas.",
+ "naPratica": "Um professor entra na escola pública depois de anos a dar aulas no ensino superior.\nHoje: esse tempo não conta para subir na carreira e pode ter de cumprir o período probatório.\nSe o Governo seguir a recomendação: esse tempo passaria a contar e o professor ficaria dispensado do período probatório.\nA recomendação não obriga o Governo.",
+ "sha256": "53d3e5c215689cd7b501611dffa686ca35d7cb15ab667b950752c9d860ed58fd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card did not open with the people affected, 'período probatório' was unexplained, and long sentences needed splitting.",
+  "strict": false
+ }
+}

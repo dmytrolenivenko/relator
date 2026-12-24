@@ -1,0 +1,30 @@
+{
+ "id": "315620",
+ "tituloSimples": "Recomendar ao Governo novas regras para o jogo online e apoio ao interior",
+ "cardText": "Os jogadores online poderiam bloquear o seu próprio acesso a todos os sites num único pedido. Haveria também mais combate ao jogo ilegal e receitas dirigidas ao interior, recomenda-se ao Governo.",
+ "hoje": "O registo em sites legais de jogo online atingiu quase 4,9 milhões de jogadores no segundo trimestre de 2025. A autoexclusão (o pedido do próprio jogador para ficar impedido de jogar) está dividida por vários mecanismos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que concluísse a revisão da lei dos jogos e apostas online.",
+  "A autoexclusão deveria ser única, simples e de aplicação imediata. Os jogadores deveriam ter também ferramentas de bloqueio voluntárias.",
+  "As regras de publicidade e patrocínios deveriam ser revistas, para proteger menores e públicos vulneráveis.",
+  "O combate ao jogo ilegal deveria ser reforçado, com bloqueio rápido de sites e limites às empresas que processam pagamentos.",
+  "As autoridades deveriam ter meios de fiscalização, e as receitas do turismo ligadas ao jogo deveriam apoiar o interior.",
+  "Deveria ser criado um Portal da Transparência do Mercado do Jogo, para divulgar as receitas e a distribuição dos fundos."
+ ],
+ "quemSeriaAfetado": "Os jogadores online, os operadores de jogo, as autoridades de fiscalização e as regiões do interior.",
+ "porque": "Quem propõe diz que o crescimento do jogo online traz riscos de adição e de saúde pública. Defende, por isso, mais proteção dos consumidores e mais combate ao mercado ilegal.",
+ "quando": "A proposta não define datas para o Governo aplicar estas medidas.",
+ "naPratica": "Um jogador quer ficar impedido de jogar em sites de apostas.\nHoje: tem de fazer pedidos separados a diferentes sites, sem efeito imediato em todos.\nSe o Governo seguir a recomendação: faz um único pedido, com efeito imediato em todos os sites.\nDiferença: passa de vários pedidos para um só. A recomendação não obriga o Governo.",
+ "sha256": "5fb777441b5a03ac5f0c6695e585e058bae781e959a9fd7c156496a083d9ff85",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The card opened with the recommendation instead of the effect, and items were dense and abstract; reworded in plain words with the same facts.",
+  "strict": false
+ }
+}

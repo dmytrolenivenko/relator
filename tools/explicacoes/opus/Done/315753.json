@@ -1,0 +1,27 @@
+{
+ "id": "315753",
+ "tituloSimples": "Recomendar ao Governo que rejeite ligar fundos europeus a reformas das pensões",
+ "cardText": "As regras das pensões continuariam a ser decididas por cada país, sem fundos europeus dependentes de reformas nos sistemas públicos. É esta a posição que se recomenda ao Governo nas negociações do orçamento europeu.",
+ "hoje": "A União Europeia discute o seu orçamento para 2028-2034, de quase dois biliões de euros. Segundo quem propõe, surgiu a intenção de ligar estas verbas a reformas nos sistemas públicos de pensões.\nEm Portugal, o sistema público assenta na solidariedade e nos descontos. A sua reserva financeira (o Fundo de Estabilização Financeira da Segurança Social) cobre dois anos de pensões.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que defendesse, nas negociações do orçamento europeu para 2028-2034, que só cada país decide sobre as suas pensões.",
+  "Recomendaria que rejeitasse qualquer tentativa de fazer depender os fundos europeus de reformas nas pensões, incluindo a adesão automática a fundos privados complementares.",
+  "Recomendaria que afirmasse o compromisso de Portugal com um sistema público de pensões solidário, sustentável e digno, com rendimentos adequados para os reformados."
+ ],
+ "quemSeriaAfetado": "O Governo, nas negociações europeias, e as pessoas abrangidas pelo sistema público de pensões em Portugal.",
+ "porque": "Quem propõe diz que ligar fundos europeus a reformas nas pensões violaria as regras da União sobre o que cabe a cada país decidir. Diz também que poria em causa a solidariedade entre gerações e o Estado Social, e que o sistema português não precisa de reformas estruturais.",
+ "quando": "Não há data de início. A recomendação é para as negociações do orçamento europeu de 2028-2034.",
+ "naPratica": "Um reformado recebe a sua pensão pública em Portugal.\nHoje: o sistema de pensões funciona sem condições diretas impostas pelos fundos europeus.\nSe o Governo seguir a recomendação: defenderia na União Europeia que Portugal continue a decidir sobre as pensões e rejeitaria fundos dependentes de reformas.\nDiferença: o valor da pensão não mudaria de imediato. A recomendação não obriga o Governo.",
+ "sha256": "4439b75db213b6547c6644ce552267e1626f9e292d6d2db6866712c4667e5e5f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Corrected «O Governo seria recomendado», explained the EU budget and the pension fund, attributed opinions and shortened the text.",
+  "strict": false
+ }
+}

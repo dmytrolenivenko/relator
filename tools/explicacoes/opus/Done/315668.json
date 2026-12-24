@@ -1,0 +1,27 @@
+{
+ "id": "315668",
+ "tituloSimples": "Recomendar medidas para atrair professores, incluindo avaliar mais vagas em mestrados de ensino",
+ "cardText": "Os professores deixariam de pagar impostos sobre as horas extraordinárias e os contratados teriam uma profissionalização mais rápida. A recomendação ao Governo inclui também avaliar o aumento de vagas nos mestrados em ensino.",
+ "hoje": "Segundo quem propõe, quase 60% dos professores têm 50 ou mais anos. Faltam docentes em disciplinas como Português, e há milhares de alunos sem professor a pelo menos uma disciplina.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avaliasse, com a agência de acreditação do ensino superior, o aumento de vagas nos mestrados em ensino. A prioridade seriam as disciplinas com maior carência e as regiões mais afetadas.",
+  "Recomendaria que garantisse a permanência dos professores contratados na carreira docente, tornando mais rápida a sua profissionalização em serviço (a formação feita enquanto dão aulas).",
+  "Recomendaria que as horas extraordinárias dos professores ficassem isentas de qualquer tributação."
+ ],
+ "quemSeriaAfetado": "Os professores do ensino público, os candidatos a professores e os alunos das escolas públicas.",
+ "porque": "Quem propõe diz que a falta de professores e o envelhecimento da classe docente exigem uma resposta urgente, para atrair jovens e valorizar quem já está na profissão.",
+ "quando": "A proposta não define datas para aplicar as medidas.",
+ "naPratica": "Um professor contratado dá horas extraordinárias porque faltam colegas na escola.\nHoje: paga impostos sobre o que recebe por essas horas.\nSe o Governo seguir a recomendação: essas horas ficariam isentas de qualquer tributação.\nDiferença: receberia o valor dessas horas sem desconto de impostos. A recomendação não obriga o Governo.",
+ "sha256": "351ce0c15fe4bc9a721c9b43d14d72eaf4ef9aeb662a8ebbe94cbbb396ebccb3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card and title said places would be increased, while the body only recommends assessing an increase; aligned the strength, made the recommendation explicit and simplified wording.",
+  "strict": false
+ }
+}

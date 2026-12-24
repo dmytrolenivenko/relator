@@ -1,0 +1,28 @@
+{
+ "id": "315623",
+ "tituloSimples": "Recomendar a criação de uma Unidade de Missão para reorganizar os bombeiros",
+ "cardText": "O setor operacional dos bombeiros seria reorganizado por uma Unidade de Missão, com poderes para modernizar funções e assegurar a profissionalização, segundo esta recomendação ao Governo.",
+ "hoje": "Segundo o texto, a proteção civil tem falhas estruturais. Cita dados do Eurostat de 2024: 12.800 bombeiros profissionais (cerca de 0,25% do emprego total) e um investimento do Estado de cerca de 0,3% da despesa governamental.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que crie uma Unidade de Missão, uma estrutura dedicada a reorganizar o setor operacional dos bombeiros.",
+  "A unidade funcionaria como um plano estratégico autónomo. Teria recursos e poderes de decisão para preparar, coordenar e executar reformas.",
+  "As funções e competências dos bombeiros seriam modernizadas, tendo em conta o clima e a evolução da população.",
+  "A profissionalização seria assegurada, com critérios de recrutamento e carreiras."
+ ],
+ "quemSeriaAfetado": "Os bombeiros e o setor operacional da proteção civil. A recomendação dirige-se ao Governo.",
+ "porque": "Quem propõe diz que os incêndios de 2017 mostraram fragilidades na coordenação e nos recursos. Refere também alertas sobre a necessidade de profissionalização, equipamentos e carreiras.",
+ "quando": "A proposta não indica uma data para a criação da unidade.",
+ "naPratica": "Uma corporação de bombeiros tem problemas de coordenação e falta de meios.\nHoje: não há uma Unidade de Missão dedicada a reorganizar o setor.\nSe o Governo seguir a recomendação: essa unidade seria criada, com poderes para planear e executar reformas.\nDiferença: passaria a haver uma estrutura própria para esta reorganização. A recomendação não obriga o Governo.",
+ "sha256": "2ebedb5a5ca10662882d5e66b8c4de9425975bcac1e768d5f90acbc7d88bb169",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with who recommends, and the wording was abstract; the unit is now explained with the package's own words and the example is clearer.",
+  "strict": false
+ }
+}

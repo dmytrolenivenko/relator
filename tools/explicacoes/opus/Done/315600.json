@@ -1,0 +1,29 @@
+{
+ "id": "315600",
+ "tituloSimples": "Recomendar a criação de creches e jardins de infância nas Unidades Locais de Saúde",
+ "cardText": "Os profissionais de saúde teriam creches e jardins de infância nas Unidades Locais de Saúde, com horários adaptados aos turnos e gestão em parceria. É uma recomendação ao Governo para criar um programa nacional.",
+ "hoje": "As Unidades Locais de Saúde do Serviço Nacional de Saúde funcionam sem interrupção. Segundo quem propõe, os profissionais têm dificuldade em conciliar trabalho e família, por falta de apoio à infância adequado aos turnos.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo um programa nacional para instalar creches e jardins de infância em todas as Unidades Locais de Saúde. Teriam prioridade as que têm mais dificuldade em recrutar e as de zonas com pouca população.",
+  "As Unidades Locais de Saúde cederiam os espaços. Entidades públicas, privadas ou sociais fariam a gestão, escolhidas por concurso público.",
+  "As regras dos concursos exigiriam horários alargados e flexíveis, para cobrir turnos noturnos, fins de semana e feriados.",
+  "Os preços seriam acessíveis, com apoio financeiro parcial ou total das Unidades Locais de Saúde.",
+  "Teriam prioridade as famílias monoparentais (com só um dos pais) e os profissionais que trabalham por turnos."
+ ],
+ "quemSeriaAfetado": "Os profissionais do Serviço Nacional de Saúde, em especial médicos e enfermeiros com filhos em idade pré-escolar. Também as entidades que viessem a gerir as creches.",
+ "porque": "Quem propõe diz que a falta de creches nos hospitais causa faltas ao trabalho, muitas saídas e dificuldade em fixar profissionais, sobretudo no interior e em horários por turnos.",
+ "quando": "A proposta não define datas nem prazos.",
+ "naPratica": "Uma enfermeira trabalha por turnos noturnos numa Unidade Local de Saúde e tem um filho em idade pré-escolar.\nHoje: pode não encontrar uma creche com horário ajustado aos seus turnos.\nSe o Governo seguir a recomendação: a unidade teria uma creche com horários flexíveis e preços acessíveis.\nDiferença: passaria a ter apoio à infância no local de trabalho. A recomendação não obriga o Governo.",
+ "sha256": "a16b2b743ce261e55a08ab488e2bb398a8fc1243595f3aa6f05f43c16f0c114d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card now opens with the people affected, the overloaded third point is split, ULS is spelled out, wording is conditional and plainer, and the closing line of the example is clearer.",
+  "strict": false
+ }
+}

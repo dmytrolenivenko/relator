@@ -1,0 +1,25 @@
+{
+ "id": "315795",
+ "tituloSimples": "Recomendar ao Governo que pondere incluir o sinal Kiss e Ride nas regras de trânsito",
+ "cardText": "O sinal Kiss e Ride, usado em zonas de paragem rápida junto às escolas, poderia passar a constar do regulamento de sinalização do trânsito. A Assembleia recomenda ao Governo que pondere essa mudança.",
+ "hoje": "O sinal Kiss e Ride, usado em zonas de paragem rápida junto às escolas, não consta do Regulamento de Sinalização do Trânsito. Mesmo assim, vários municípios já o utilizam.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a ponderar a revisão do Regulamento de Sinalização do Trânsito, para incluir o sinal Kiss e Ride."
+ ],
+ "quemSeriaAfetado": "Os condutores, as escolas, os municípios e as autoridades de trânsito.",
+ "porque": "Quem propõe diz que o sinal aumenta a segurança junto das escolas e evita o estacionamento em segunda fila.",
+ "quando": "A proposta não indica prazos para rever o regulamento.",
+ "naPratica": "Um município quer criar uma zona de paragem rápida junto a uma escola.\nHoje: o sinal Kiss e Ride não consta do regulamento de trânsito.\nSe o Governo seguir a recomendação: ponderaria rever o regulamento para incluir o sinal.\nDiferença: o sinal poderia passar a ser oficial. A recomendação não obriga o Governo.",
+ "sha256": "d89cc4b1c32ae26f1c480745092af09f6041205a606d17578afcfd28a249a01a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The sign was never explained outside the example, and the example said «lei» where the change is to a regulation.",
+  "strict": false
+ }
+}

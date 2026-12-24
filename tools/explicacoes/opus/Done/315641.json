@@ -1,0 +1,29 @@
+{
+ "id": "315641",
+ "tituloSimples": "Eliminar cortes nas pensões de quem já se reformou antecipadamente",
+ "cardText": "Quem se reformou antecipadamente com pelo menos 60 anos e uma carreira longa deixaria de ter penalizações na pensão. Ao atingir a idade normal de reforma, os reformados antecipadamente deixariam de ter o corte do fator de sustentabilidade.",
+ "hoje": "Quem se reformou antes da idade legal tem cortes permanentes na pensão. Um é o fator de sustentabilidade, um corte global ligado ao aumento da esperança de vida. Há ainda reduções por cada ano de antecipação face à idade normal de reforma.",
+ "oQueMudaria": [
+  "Acabariam as penalizações para quem, à data da reforma antecipada, tivesse pelo menos 60 anos de idade e 48 anos de descontos.",
+  "Acabariam também para quem tivesse pelo menos 60 anos de idade e 46 anos de descontos, se tivesse começado a descontar com menos de 17 anos.",
+  "Acabariam ainda para quem tivesse pelo menos 60 anos de idade e, enquanto tivesse essa idade, 40 anos de descontos.",
+  "O corte do fator de sustentabilidade acabaria para todos os reformados antecipadamente que já atingiram ou venham a atingir a idade normal de reforma, qualquer que fosse o regime em que se reformaram.",
+  "Este corte acabaria também para quem passou de uma pensão de invalidez para uma pensão de velhice com o corte já incluído."
+ ],
+ "quemSeriaAfetado": "Os reformados antecipadamente com carreiras longas ou que atinjam a idade normal de reforma, e quem passou da pensão de invalidez para a de velhice com o corte incluído.",
+ "porque": "Quem propõe diz que muitos trabalhadores foram forçados a antecipar a reforma por desemprego. Diz também que os cortes chegam a mais de 50% do valor da pensão e se mantêm até ao fim da vida.",
+ "quando": "A lei começaria a valer com o Orçamento do Estado do ano seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa reformou-se antecipadamente aos 60 anos, com 48 anos de descontos.\nHoje: recebe a pensão com o corte do fator de sustentabilidade e as reduções por antecipação.\nCom esta lei: essas penalizações seriam eliminadas.\nDiferença: a pensão deixaria de ter os cortes aplicados por se ter reformado mais cedo.",
+ "sha256": "fda3cd18cb3a37a325336d6e07ad907d62f4aceec74c7381b5df50aea77a8b35",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The card implied that all penalties end for those reaching normal retirement age, while the body removes only the sustainability factor for them; also fixed grammar, conditional tense and loaded wording.",
+  "strict": false
+ }
+}

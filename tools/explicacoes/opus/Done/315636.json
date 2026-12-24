@@ -1,0 +1,27 @@
+{
+ "id": "315636",
+ "tituloSimples": "Recomendar ao Governo que condene a perseguição ao Falun Gong e a colheita forçada de órgãos na China",
+ "cardText": "A perseguição ao Falun Gong e a colheita forçada de órgãos na China seriam condenadas pelo Governo português, que apoiaria investigações internacionais com parceiros democráticos. É uma recomendação ao Governo.",
+ "hoje": "A liberdade de pensamento, de religião e de consciência está consagrada na Constituição. O texto não indica medidas concretas que o Estado português já tenha tomado sobre este assunto.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que condene a perseguição sistemática do Partido Comunista Chinês contra os praticantes do Falun Gong e outros prisioneiros de consciência (pessoas presas pelas suas convicções).",
+  "Recomendaria também que condene a colheita forçada de órgãos na China e apele ao seu fim imediato.",
+  "Recomendaria ainda que apoie iniciativas europeias e internacionais para investigar e denunciar estes abusos, reforçando a cooperação com parceiros democráticos."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem a recomendação se dirige. Indiretamente, os praticantes do Falun Gong e outros grupos perseguidos na China.",
+ "porque": "Quem propõe diz que há relatórios internacionais, decisões do Parlamento Europeu e de tribunais independentes sobre estes abusos. Segundo quem propõe, documentam detenções arbitrárias, tortura, mortes e remoção de órgãos vitais sem consentimento a prisioneiros de consciência na China.",
+ "quando": "A recomendação não fixa prazos nem datas.",
+ "naPratica": "Uma organização de direitos humanos acompanha a situação dos praticantes do Falun Gong na China.\nHoje: o texto não indica uma posição concreta do Estado português que possa citar.\nSe o Governo seguir a recomendação: Portugal condenaria publicamente estes atos e apoiaria investigações internacionais.\nDiferença: passaria a haver uma posição oficial de condenação, mas a recomendação não obriga o Governo.",
+ "sha256": "0597f64f5f40bae43f3c766569cad2c427c9405cac4124869850bf7103674b53",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Content is clear, but «O Governo seria recomendado a» is ungrammatical and repeated, and the title, «hoje» and example are heavy; reworded without changing facts.",
+  "strict": false
+ }
+}

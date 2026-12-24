@@ -1,0 +1,29 @@
+{
+ "id": "315597",
+ "tituloSimples": "Tornar obrigatórias as associações de estudantes nas escolas com terceiro ciclo ou secundário",
+ "cardText": "As escolas com terceiro ciclo ou ensino secundário passariam a ter obrigatoriamente uma associação de estudantes. Todos os alunos seriam membros automáticos, podendo sair, e os dirigentes teriam direito a faltas justificadas.",
+ "hoje": "Para criar uma associação de estudantes é preciso, por exemplo, reunir assinaturas de 10 por cento dos alunos e elaborar estatutos próprios. Segundo quem propõe, por isso há muito poucas associações reconhecidas.",
+ "oQueMudaria": [
+  "Passaria a ser obrigatório haver uma associação de estudantes em todas as escolas com terceiro ciclo do ensino básico ou ensino secundário.",
+  "Todos os alunos da escola seriam automaticamente membros da associação. Quem quisesse sair teria de preencher um formulário próprio.",
+  "As associações sem estatutos próprios seguiriam regras comuns, com órgãos obrigatórios, como uma direção de três a sete alunos.",
+  "As eleições seriam no último trimestre de cada ano. Se os alunos não as organizassem, a direção da escola poderia fazê-lo.",
+  "Os dirigentes das associações teriam direitos como faltas justificadas por motivos associativos, remarcação de testes e uso gratuito de espaços da escola."
+ ],
+ "quemSeriaAfetado": "Os alunos e as escolas com terceiro ciclo do ensino básico ou ensino secundário. Também o Governo, que passaria a apoiar encontros nacionais de associações.",
+ "porque": "Quem propõe diz que quer combater o afastamento dos jovens da participação política e simplificar a criação de associações nas escolas.",
+ "quando": "A lei começaria a valer no primeiro dia do segundo mês seguinte ao da sua publicação. Haveria um prazo de 180 dias para a regulamentação.",
+ "naPratica": "Uma escola secundária não tem associação de estudantes.\nHoje: para criar uma, os alunos têm de reunir assinaturas de 10 por cento dos colegas e elaborar estatutos.\nCom esta lei: a associação seria obrigatória, seguiria as regras comuns e todos os alunos seriam membros, podendo sair.\nDiferença: a associação poderia funcionar mesmo sem estatutos próprios.",
+ "sha256": "332cdbfc89adb0fd65ec056150b67f4571f8946170aa4ceb4d3b8625200de398",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Title and card hid the main effect (associations become mandatory) and the exact school scope; wording is now conditional, plainer and more concrete in the example.",
+  "strict": false
+ }
+}

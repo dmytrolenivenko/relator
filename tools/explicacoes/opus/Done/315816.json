@@ -1,0 +1,29 @@
+{
+ "id": "315816",
+ "tituloSimples": "Recomendar ao Governo estudos sobre emprego e formação de pessoas com deficiência",
+ "cardText": "O emprego e a formação profissional das pessoas com deficiência seriam avaliados em dois estudos independentes, no prazo de 12 meses, e as estatísticas seriam atualizadas, recomenda a Assembleia ao Governo.",
+ "hoje": "Portugal tem apoios ao emprego e quotas obrigatórias (lugares reservados a pessoas com deficiência) para empresas e setor público. Quem propõe diz que faltam dados e estudos para avaliar a eficácia destas medidas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que atualizasse e divulgasse dados estatísticos sobre as pessoas com deficiência e incapacidade.",
+  "Um estudo independente, no prazo de 12 meses, avaliaria a empregabilidade, o impacto das quotas e o apoio à contratação.",
+  "Outro estudo independente, também no prazo de 12 meses, avaliaria o modelo de formação profissional e o impacto da inteligência artificial.",
+  "A coordenação envolveria o instituto do emprego, o instituto da reabilitação, empresas, escolas e associações do setor.",
+  "O relatório final seria publicado nos sites do instituto do emprego e do instituto da reabilitação e enviado à Assembleia da República."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência e incapacidade. Também o instituto do emprego, o instituto da reabilitação, as empresas, as escolas, as associações do setor e as entidades formadoras.",
+ "porque": "Quem propõe diz que é preciso avaliar a eficácia das políticas atuais e garantir que os recursos públicos produzem efeitos justos.",
+ "quando": "Os dois estudos seriam feitos no prazo de 12 meses.",
+ "naPratica": "Uma pessoa com deficiência procura emprego e quer saber se as quotas funcionam.\nHoje: há quotas e apoios, mas, segundo quem propõe, faltam dados sobre a sua eficácia.\nSe o Governo seguir a recomendação: poderia consultar o relatório final na internet.\nDiferença: haveria mais informação, mas as quotas e os apoios não mudariam por causa desta recomendação, que não obriga o Governo.",
+ "sha256": "88bdc39768e0274adf52d39d75e0b5fd820149beddcda87b8338c009247027e7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with 'Recomendação', list items lacked the conditional, and the example was abstract and did not separate today from the change.",
+  "strict": false
+ }
+}

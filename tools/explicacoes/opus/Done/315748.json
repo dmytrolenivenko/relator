@@ -1,0 +1,27 @@
+{
+ "id": "315748",
+ "tituloSimples": "Criar um suplemento salarial para polícias da Unidade de Estrangeiros e Fronteiras",
+ "cardText": "Os polícias com funções operacionais na Unidade Nacional de Estrangeiros e Fronteiras da PSP passariam a receber um suplemento especial de serviço, um valor a mais no salário, indexado ao valor de 149,33 euros.",
+ "hoje": "A PSP recebeu competências do antigo Serviço de Estrangeiros e Fronteiras (SEF), já extinto. Segundo quem propõe, os polícias nas fronteiras aéreas fazem trabalho equivalente ao dos antigos inspetores do SEF, mas ganham substancialmente menos.",
+ "oQueMudaria": [
+  "Seria criado um suplemento especial de serviço, um valor a mais no salário, para funções operacionais na Unidade Nacional de Estrangeiros e Fronteiras da PSP.",
+  "O valor ficaria indexado ao do suplemento já previsto para funções operacionais de investigação criminal, fixado em 149,33 euros.",
+  "O Governo teria de iniciar a revisão e a regulamentação integral dos suplementos salariais do pessoal com funções policiais da PSP, em negociação com os sindicatos."
+ ],
+ "quemSeriaAfetado": "O pessoal com funções policiais da PSP que tenha os cursos de especialização adequados e desempenhe funções operacionais na Unidade Nacional de Estrangeiros e Fronteiras.",
+ "porque": "Quem propõe diz que a medida valoriza a formação específica exigida para estas funções. Diz também que corrige injustiças criadas pela diferença salarial face aos antigos inspetores do SEF.",
+ "quando": "Começaria a valer com a publicação da Lei do Orçamento do Estado posterior à aprovação desta lei.",
+ "naPratica": "Um agente da PSP trabalha nas fronteiras aéreas, em funções operacionais daquela unidade, e tem a formação especializada exigida.\nHoje: não recebe um suplemento específico por estas funções.\nCom esta lei: passaria a receber o suplemento especial de serviço, indexado ao valor de 149,33 euros.\nDiferença: um valor a mais por mês, enquanto desempenhar funções operacionais naquela unidade.",
+ "sha256": "d652122e162cb68e5c5282fd79b16a62645ab8e8b93f4aed31d6af5f38a516fd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Moved to the conditional, removed the entry-into-force item repeated in 'quando', put plain words for jargon and dropped the unsupported 'apenas o vencimento base'.",
+  "strict": false
+ }
+}

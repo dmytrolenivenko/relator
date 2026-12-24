@@ -1,0 +1,29 @@
+{
+ "id": "315645",
+ "tituloSimples": "Recomendar ao Governo um programa nacional para tornar os edifícios mais resistentes a sismos",
+ "cardText": "Os edifícios residenciais em zonas de risco sísmico teriam prioridade num novo programa nacional, com apoio a famílias vulneráveis. Recomenda-se também ao Governo mais fiscalização das obras e mais formação técnica.",
+ "hoje": "Portugal aplica desde 2019 o Eurocódigo 8, com padrões de resistência das construções. Segundo quem propõe, uma em cada cinco casas tem seguro contra sismos e falta fiscalização efetiva nas obras privadas e de reabilitação. Milhares de edifícios são anteriores às regras modernas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reforçasse a fiscalização de todas as obras de construção e reabilitação urbana.",
+  "Recomendaria a criação de um Programa Nacional de Resiliência Sísmica, para tornar os edifícios mais resistentes a sismos.",
+  "O programa daria prioridade a edifícios residenciais em zonas muito povoadas e de maior perigo sísmico e a estruturas públicas de uso intensivo. Teria também como prioridade o apoio financeiro e técnico a famílias vulneráveis.",
+  "Engenheiros, arquitetos, técnicos de construção civil e outros profissionais teriam formação em práticas sustentáveis e resistentes a sismos.",
+  "Haveria campanhas públicas sobre segurança sísmica e valorização de edifícios certificados."
+ ],
+ "quemSeriaAfetado": "As famílias vulneráveis, quem usa edifícios residenciais e públicos e os profissionais da construção, como engenheiros e arquitetos.",
+ "porque": "Quem propõe diz que o território é vulnerável a sismos. Defende que é preciso reforçar a prevenção, a fiscalização e a reabilitação urbana para proteger vidas e o património.",
+ "quando": "A proposta não indica prazos para criar o programa nem para reforçar a fiscalização.",
+ "naPratica": "Uma família vulnerável vive numa zona muito povoada e de maior perigo sísmico, numa casa sem critérios modernos de resistência.\nHoje: não há um programa nacional dedicado, nem apoio financeiro e técnico específico para este caso.\nSe o Governo seguir a recomendação: haveria um programa nacional com prioridade para estas situações e mais fiscalização das obras.\nDiferença: a família poderia vir a ter apoio. A recomendação não obriga o Governo.",
+ "sha256": "b06f1bf0783e2862aaeacf53e8801fbdadda930106e1b322c7055282a69898f8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Jargon ('resiliência sísmica', 'edificado', 'agregados familiares'), a card opening with the recommendation and one overloaded item; put into plain words and split.",
+  "strict": false
+ }
+}

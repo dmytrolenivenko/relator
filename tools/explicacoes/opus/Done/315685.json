@@ -1,0 +1,29 @@
+{
+ "id": "315685",
+ "tituloSimples": "Recomendar ao Governo que proíba a mineração de criptoativos e limite o seu uso financeiro",
+ "cardText": "A mineração industrial e comercial de criptoativos ficaria proibida e o sistema financeiro não poderia negociar os que não têm respaldo numa moeda oficial ou mercadoria. Recomenda-se também ao Governo o fim dos seus benefícios fiscais.",
+ "hoje": "Segundo o texto, o mercado mundial de criptoativos fungíveis (ativos digitais trocáveis entre si, como a bitcoin) atinge em 2025 cerca de 4,3 biliões de dólares. A bitcoin é a maior fatia e as stablecoins representam entre 3% e 4%. A bitcoin consome por ano cerca de 170 TWh de energia e 2000 GL de água, com 0,5% das emissões de dióxido de carbono.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo impedir o sistema financeiro de negociar, transacionar ou aceitar como garantia criptoativos fungíveis sem respaldo numa moeda oficial ou mercadoria.",
+  "Recomendaria proibir a mineração industrial e comercial de criptoativos, ou seja, a sua criação e certificação em grande escala ou como negócio.",
+  "Recomendaria medidas para assinalar transações com outros países que usem criptoativos, para combater a fuga aos impostos e o branqueamento de capitais (disfarçar dinheiro de origem ilegal).",
+  "Recomendaria acabar com os benefícios fiscais dos criptoativos. Os ganhos com a sua venda pagariam imposto e seriam obrigatoriamente somados aos outros rendimentos no IRS.",
+  "Recomendaria ao Governo defender, na União Europeia e em instâncias internacionais, uma política que desencoraje a integração de criptoativos no sistema financeiro."
+ ],
+ "quemSeriaAfetado": "O sistema financeiro, quem faz mineração industrial ou comercial de criptoativos e os contribuintes com rendimentos de criptoativos.",
+ "porque": "Quem propõe diz que os criptoativos são uma bolha especulativa sem valor real, semelhante a um esquema de Ponzi (fraude em pirâmide). Aponta ainda o consumo de energia, os impactos ambientais e os riscos para o sistema financeiro.",
+ "quando": "A proposta não indica uma data de início. Trata-se de uma recomendação ao Governo.",
+ "naPratica": "Uma empresa quer minerar bitcoin em grande escala e negociá-la através do sistema financeiro.\nHoje: a atividade é enquadrada por regras europeias que estão a ser passadas para a lei portuguesa.\nSe o Governo seguir a recomendação: a mineração industrial ficaria proibida e o sistema financeiro não poderia negociar estes criptoativos.\nDiferença: a empresa deixaria de poder fazer as duas coisas. A recomendação não obriga o Governo.",
+ "sha256": "a696439e263ca7f4c4055e92a2384ec770feb648b4b036966c13e5191dc6f748",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card dropped the limit to unbacked crypto-assets; tax and finance jargon was unexplained, figures were not attributed, and the example ended confusingly.",
+  "strict": false
+ }
+}

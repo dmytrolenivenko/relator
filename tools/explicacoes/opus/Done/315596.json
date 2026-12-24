@@ -1,0 +1,27 @@
+{
+ "id": "315596",
+ "tituloSimples": "Pedir um estudo ao Conselho Nacional de Educação para rever o Estatuto do Aluno",
+ "cardText": "A revisão do Estatuto do Aluno, com as regras sobre direitos, deveres e disciplina nas escolas, seria preparada com um estudo aprofundado. A Assembleia recomendaria esse estudo ao Conselho Nacional de Educação.",
+ "hoje": "O Estatuto do Aluno e Ética Escolar está em vigor desde 2012 e foi sendo regulado por sucessivas leis e regras. Há críticas ao excesso de burocracia na aplicação das medidas disciplinares.",
+ "oQueMudaria": [
+  "A Assembleia da República pediria ao Conselho Nacional de Educação um estudo aprofundado para preparar uma revisão abrangente do Estatuto do Aluno e Ética Escolar.",
+  "O estudo deveria identificar soluções para articular direitos e deveres e tornar a disciplina mais eficaz, com medidas pedagógicas.",
+  "Deveria também procurar formas de reduzir a burocracia excessiva nas escolas."
+ ],
+ "quemSeriaAfetado": "O Conselho Nacional de Educação, a quem se pede o estudo. Uma futura revisão interessaria a toda a comunidade educativa.",
+ "porque": "Quem propõe diz que, com a passagem de quinze anos e os desafios da escola atual, o estatuto se tornou demasiado burocrático e prejudica a autoridade escolar.",
+ "quando": "A proposta não indica um prazo para concluir o estudo.",
+ "naPratica": "Uma escola secundária tem de aplicar uma medida disciplinar a um aluno.\nHoje: segue as regras do Estatuto do Aluno, em vigor desde 2012.\nSe o Conselho Nacional de Educação seguir a recomendação: faria um estudo com soluções para rever essas regras.\nDiferença: para já, nada mudaria na escola. Uma futura revisão teria por base esse estudo. A recomendação não obriga à sua realização.",
+ "sha256": "412a72fcbe0f8d07880728f763b6103b0a99c41e01a1c160c815a972f69b5acf",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with who recommends, the example wrongly said the Government would follow the recommendation (it is addressed to the Conselho Nacional de Educação), and criticism was stated as fact.",
+  "strict": false
+ }
+}

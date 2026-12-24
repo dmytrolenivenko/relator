@@ -1,0 +1,27 @@
+{
+ "id": "315707",
+ "tituloSimples": "Recomendar ao Governo formação gratuita em serviço e a valorização da carreira dos professores",
+ "cardText": "Os professores com habilitação própria, mas sem formação pedagógica, poderiam ter um programa gratuito para a obter enquanto dão aulas. A Assembleia recomenda também ao Governo que valorize a carreira docente.",
+ "hoje": "Segundo quem propõe, há milhares de professores a dar aulas sem formação pedagógica (a preparação para ensinar). Os mestrados em ensino são insuficientes.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um programa especial e gratuito de profissionalização em serviço (formação pedagógica feita enquanto se dá aulas). Seria para professores com habilitação própria.",
+  "Recomendaria a valorização da carreira docente, incluindo o respeito pelo horário de trabalho e a melhoria da avaliação.",
+  "Recomendaria eliminar os obstáculos às progressões, respeitar a graduação profissional (a ordenação dos professores) e corrigir ultrapassagens na carreira."
+ ],
+ "quemSeriaAfetado": "Os professores com habilitação própria e o conjunto dos docentes.",
+ "porque": "Quem propõe diz que a precariedade e a falta de valorização causaram o abandono da profissão e o envelhecimento dos professores.",
+ "quando": "A proposta não indica prazos para criar o programa nem para as medidas de valorização.",
+ "naPratica": "Um professor com habilitação própria dá aulas sem formação pedagógica.\nHoje: depende das vagas limitadas dos mestrados em ensino.\nSe o Governo seguir a recomendação: teria acesso a um programa especial e gratuito, feito em serviço.\nDiferença: teria outra via para obter a formação, o que facilitaria a entrada nos quadros. A recomendação não obriga o Governo.",
+ "sha256": "2146359cae31fbff180a907c599faa42c8626fe25fed76f6128b3cd551ac789a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Example said training «seria garantida», too strong for a recommendation; key terms explained and claims attributed.",
+  "strict": false
+ }
+}

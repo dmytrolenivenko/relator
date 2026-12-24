@@ -1,0 +1,26 @@
+{
+ "id": "315710",
+ "tituloSimples": "Recomendar ao Governo a recuperação do tempo congelado nas carreiras da Administração Pública",
+ "cardText": "Os trabalhadores da Administração Pública poderiam recuperar na carreira os períodos de congelamento entre 2005-2007 e 2011-2017, através de um mecanismo que a Assembleia recomenda ao Governo criar.",
+ "hoje": "A subida de salário na Administração Pública está ligada ao SIADAP, o sistema que avalia o desempenho dos serviços e dos trabalhadores. Este sistema tem quotas de avaliação, que travam essa subida.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse um mecanismo para recuperar nas carreiras os períodos de congelamento entre 2005-2007 e 2011-2017.",
+  "Recomendaria também que a mudança de posição salarial resultasse dos pontos obtidos no SIADAP ou em sistemas de avaliação semelhantes."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da Administração Pública afetados pelo congelamento de carreiras.",
+ "porque": "Quem propõe diz que os congelamentos causaram perdas salariais que os mecanismos atuais nunca repararam totalmente.",
+ "quando": "A proposta não indica prazos para criar o mecanismo.",
+ "naPratica": "Um funcionário público teve a carreira congelada entre 2005-2007 e 2011-2017.\nHoje: as perdas salariais desses períodos não foram totalmente reparadas, segundo quem propõe.\nSe o Governo seguir a recomendação: haveria um mecanismo para recuperar esses períodos na carreira.\nDiferença: esse tempo poderia passar a contar para a progressão. A recomendação não obriga o Governo.",
+ "sha256": "9cd0895dc755c55ffafb8cc3020437502b4f1b3e71026594e01e2847de602773",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Legal wording made plain, SIADAP explained, garbled «hoje» and example reworded; no facts changed.",
+  "strict": false
+ }
+}

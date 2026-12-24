@@ -1,0 +1,29 @@
+{
+ "id": "315790",
+ "tituloSimples": "Recomendar ao Governo medidas para melhorar o cumprimento das sanções da União Europeia",
+ "cardText": "As violações de sanções da União Europeia poderiam ser investigadas por unidades especializadas, com mais controlo nas empresas, formação técnica, coordenação entre autoridades e um relatório anual, recomenda a Assembleia ao Governo.",
+ "hoje": "A proposta não descreve como funcionam hoje a investigação, a formação e a coordenação entre autoridades para aplicar as sanções da União Europeia.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo criar unidades especializadas nas forças e serviços de segurança e no Ministério Público. Investigariam violações das sanções e formas de as contornar.",
+  "Recomendaria reforçar os deveres de controlo interno e comunicação das empresas financeiras e não financeiras, com orientações claras e indicadores de risco.",
+  "Recomendaria garantir formação técnica especializada ao setor privado, forças de segurança, magistrados e agentes de justiça, em articulação com as entidades de supervisão.",
+  "Recomendaria criar formas permanentes de coordenação entre ministérios, reguladores financeiros, autoridades fiscais, polícia e Ministério Público.",
+  "Recomendaria publicar todos os anos um relatório sobre a aplicação destas regras, com dados estatísticos, riscos e recomendações."
+ ],
+ "quemSeriaAfetado": "As empresas financeiras e não financeiras e os seus profissionais. Também as forças e serviços de segurança, o Ministério Público e os profissionais da justiça.",
+ "porque": "Quem propõe diz que a violação de sanções é cada vez mais complexa e atravessa fronteiras. Por isso, defende mais capacidade de investigação, cooperação entre instituições e segurança jurídica.",
+ "quando": "A proposta não define datas nem prazos para o Governo concretizar estas medidas.",
+ "naPratica": "Uma empresa deteta um negócio que pode servir para contornar sanções da União Europeia.\nHoje: a proposta não descreve o apoio que a empresa tem nestes casos.\nSe o Governo seguir a recomendação: a empresa teria orientações claras, indicadores de risco e formação. O caso poderia ser investigado por uma unidade especializada.\nDiferença: haveria mais orientação e investigação dedicada. A recomendação não obriga o Governo.",
+ "sha256": "f93cf8928e003edafb02119c611147dbdeb2b6100830e03d5e91bfabe6ace234",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The example lacked the today/difference lines and stated effects as certain; card and wording made plainer, with the recommendation strength kept.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "315650",
+ "tituloSimples": "Elevar a povoação de Vila Cova de Alva à categoria de vila",
+ "cardText": "A povoação de Vila Cova de Alva, no concelho de Arganil, passaria a ter a categoria de vila, em reconhecimento da sua história.",
+ "hoje": "Vila Cova de Alva é uma povoação do concelho de Arganil e pertence à União das Freguesias de Vila Cova de Alva e Anseriz. Foi sede de concelho e teve foral manuelino (documento antigo que dava direitos próprios a uma terra).",
+ "oQueMudaria": [
+  "A povoação de Vila Cova de Alva passaria a ter a categoria de vila.",
+  "A mudança teria por base a sua história, segundo a lei que define os critérios para uma povoação ser vila."
+ ],
+ "quemSeriaAfetado": "Os habitantes, as associações e as empresas de Vila Cova de Alva.",
+ "porque": "Quem propõe diz que a povoação cumpre os requisitos históricos previstos na lei, por ter sido sede de concelho e ter foral.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa que vive em Vila Cova de Alva.\nHoje: vive numa povoação que não tem a categoria oficial de vila.\nCom esta lei: a povoação passaria a ser oficialmente uma vila.\nDiferença: a história da povoação ficaria reconhecida com esse título.",
+ "sha256": "217cae3bd2964847b7e9d6256dd37622741c76a5da46fbfd6f0ab44ac6a06e1d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Put the changes in the conditional, removed the jargon «titularidade histórica», aligned «hoje» with the union of parishes and added the missing difference line to the example.",
+  "strict": false
+ }
+}

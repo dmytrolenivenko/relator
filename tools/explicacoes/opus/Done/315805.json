@@ -1,0 +1,25 @@
+{
+ "id": "315805",
+ "tituloSimples": "Criar o Dia Nacional da Comunicação a 8 de janeiro",
+ "cardText": "O dia 8 de janeiro passaria a ser, todos os anos, o Dia Nacional da Comunicação, para promover a inclusão e dar a conhecer as dificuldades de comunicação. É uma recomendação ao Governo.",
+ "hoje": "O texto não indica que exista hoje um dia nacional oficial dedicado à comunicação.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse oficialmente o Dia Nacional da Comunicação, comemorado a 8 de janeiro de cada ano."
+ ],
+ "quemSeriaAfetado": "A população em geral. O texto destaca as crianças com perturbações da linguagem, as pessoas com dificuldades de comunicação após um AVC, doenças neurodegenerativas ou tratamentos ao cancro, e os profissionais da área.",
+ "porque": "Quem propõe diz que a comunicação é um direito fundamental. Diz também que a data promove o debate, o conhecimento do tema, o diagnóstico precoce e a inclusão de quem tem dificuldades em comunicar.",
+ "quando": "O dia seria comemorado a 8 de janeiro de cada ano. A proposta não fixa um prazo para o Governo seguir a recomendação.",
+ "naPratica": "Uma associação de terapeutas da fala quer organizar uma ação de sensibilização a 8 de janeiro.\nHoje: pode organizá-la, mas sem um dia nacional oficial.\nSe o Governo seguir a recomendação: a ação coincidiria com o Dia Nacional da Comunicação.\nDiferença: a data passaria a ser oficial. A recomendação não obriga o Governo.",
+ "sha256": "f3b3373244460254b1d1e2642ce1332db2c5cc187f7688fc060173a6ea54f85f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with the recommendation instead of the effect, the language was heavy and the example's «today» line was confusing; reworded in plain words.",
+  "strict": false
+ }
+}

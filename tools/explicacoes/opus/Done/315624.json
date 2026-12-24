@@ -1,0 +1,26 @@
+{
+ "id": "315624",
+ "tituloSimples": "Recomendar ao Governo que simplifique a defesa da floresta contra incêndios",
+ "cardText": "As entidades públicas que tratam da defesa da floresta contra incêndios seriam reorganizadas, e as que têm funções sobrepostas seriam fundidas, segundo esta recomendação ao Governo.",
+ "hoje": "O texto refere que há 52 entidades públicas a controlar os incêndios. Diz que isso torna o sistema complexo, com tarefas sobrepostas e dificuldades de coordenação.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que simplifique e reorganize a defesa da floresta contra os incêndios, como parte da Reforma do Estado.",
+  "Isso incluiria concentrar agências, eliminar repetições e fundir entidades com funções sobrepostas. O objetivo seria ter respostas mais rápidas."
+ ],
+ "quemSeriaAfetado": "As entidades públicas da proteção civil e da defesa da floresta contra incêndios. A recomendação dirige-se ao Governo.",
+ "porque": "Quem propõe diz que o sistema ficou complexo porque se foram acumulando estruturas ao longo do tempo. Defende que o Estado deve simplificar e eliminar repetições para não ser um entrave.",
+ "quando": "A proposta não indica datas nem prazos para a simplificação.",
+ "naPratica": "Duas entidades públicas têm funções sobrepostas na defesa da floresta contra incêndios.\nHoje: continuam separadas, num sistema com 52 entidades.\nSe o Governo seguir a recomendação: poderiam ser fundidas numa só.\nDiferença: haveria menos entidades a fazer o mesmo. A recomendação não obriga o Governo nem indica que entidades seriam extintas.",
+ "sha256": "08d3ad054b9f91c0b9f9258fb2dded07cd9fa4429072fe7942c12476629b37ed",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with who recommends and the two items repeated each other; reworded in plain words with the effect first.",
+  "strict": false
+ }
+}

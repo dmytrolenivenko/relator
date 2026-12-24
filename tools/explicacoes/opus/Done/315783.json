@@ -1,0 +1,28 @@
+{
+ "id": "315783",
+ "tituloSimples": "Recomendar ao Governo a criação de um contrato de desenvolvimento para o Tâmega e Sousa",
+ "cardText": "O Tâmega e Sousa teria um contrato de desenvolvimento com projetos, prazos e investimento definidos. As prioridades seriam o ensino superior público, os transportes e os espaços para empresas, recomenda a Assembleia ao Governo.",
+ "hoje": "A região do Tâmega e Sousa tem indicadores sociais e económicos abaixo da média nacional. Em 2021, o PIB per capita (a riqueza produzida por habitante) era de 15 866 euros. A escolaridade média é de 8,5 anos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um projeto-piloto: um contrato territorial de desenvolvimento com a comunidade intermunicipal do Tâmega e Sousa.",
+  "O contrato definiria os projetos principais, os calendários, os montantes de investimento e as fontes de financiamento.",
+  "Seria dada prioridade ao reforço do ensino superior público, das infraestruturas de transportes e das áreas para instalar empresas.",
+  "Seria criada uma estrutura de missão (uma equipa dedicada a esta tarefa). Acompanharia os investimentos, desbloquearia processos e faria a ligação entre a administração central e local."
+ ],
+ "quemSeriaAfetado": "A população e as empresas do Tâmega e Sousa, bem como a administração central e as autarquias locais.",
+ "porque": "Quem propõe diz que a região tem fragilidades estruturais e desigualdades. Defende que isso exige um modelo de financiamento sólido e cooperação entre instituições.",
+ "quando": "O texto não indica datas para o início do contrato ou da estrutura de missão.",
+ "naPratica": "Uma empresa quer instalar-se no Tâmega e Sousa.\nHoje: a região tem indicadores económicos abaixo da média nacional.\nSe o Governo seguir a recomendação: as áreas para empresas seriam uma prioridade de investimento. Uma equipa dedicada ajudaria a desbloquear processos ligados aos investimentos do contrato.\nDiferença: a região passaria a ter um contrato e uma equipa próprios. A recomendação não obriga o Governo.",
+ "sha256": "399d76282fe999b258ba76811c9c3c9fd3e96305d46bfaf375e8000582809865",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The card opened with who recommends; the example claimed without support that public bodies lack coordination today and did not follow the fixed shape; several terms were jargon.",
+  "strict": false
+ }
+}

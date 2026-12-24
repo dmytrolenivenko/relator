@@ -1,0 +1,26 @@
+{
+ "id": "315676",
+ "tituloSimples": "Recomendar ao Governo que mude o tratamento administrativo dos assuntos de Taiwan",
+ "cardText": "Os assuntos administrativos de Taiwan passariam de Macau para a Embaixada em Tóquio ou outra jurisdição adequada, até eventual representação em Taiwan. O Ministério dos Negócios Estrangeiros trataria dos processos dos representantes taiwaneses. É uma recomendação ao Governo.",
+ "hoje": "Os atos administrativos de cidadãos portugueses e taiwaneses são tratados através do Consulado de Portugal em Macau. Os processos dos representantes taiwaneses em Portugal são geridos pela AIMA (a agência pública das migrações).",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que transferisse os assuntos administrativos tratados em Macau para a Embaixada de Portugal em Tóquio ou outra jurisdição adequada. Seria assim até à eventual abertura de uma representação de Portugal em Taiwan.",
+  "Recomendaria também que o Ministério dos Negócios Estrangeiros passasse a gerir o tratamento administrativo e burocrático dos representantes taiwaneses em Portugal."
+ ],
+ "quemSeriaAfetado": "Os cidadãos portugueses e taiwaneses com assuntos a tratar e os representantes de Taiwan em Portugal. Também a Embaixada em Tóquio, a AIMA e o Ministério dos Negócios Estrangeiros.",
+ "porque": "Quem propõe diz que recorrer a Macau expõe cidadãos a riscos de segurança face a um regime que considera hostil. Aponta atrasos de vários anos da AIMA nas autorizações de residência e uma diferença injustificada face aos representantes da Palestina.",
+ "quando": "A proposta não indica uma data para a transferência. A solução valeria até à eventual abertura de uma representação em Taiwan.",
+ "naPratica": "Um cidadão com laços a Portugal e a Taiwan precisa de tratar de um documento oficial.\nHoje: recorre ao Consulado de Portugal em Macau, sob jurisdição da República Popular da China.\nSe o Governo seguir a recomendação: recorreria à Embaixada em Tóquio ou a outra jurisdição adequada.\nDiferença: o assunto deixaria de passar por Macau. A recomendação não obriga o Governo.",
+ "sha256": "a20ebf5e445d8a2271cddbd023ca17899cba0b100c3cce833f2519cf6b4396fd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Replaced a wrong expansion of AIMA with a plain description, restored the alternative to Tokyo and the temporary condition in the card, spelled out MNE, and gave the example a real difference line.",
+  "strict": false
+ }
+}

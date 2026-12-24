@@ -1,0 +1,29 @@
+{
+ "id": "315738",
+ "tituloSimples": "Recomendar ao Governo que comparticipe medicamentos para a obesidade e organize o seu tratamento",
+ "cardText": "Os medicamentos autorizados para a obesidade passariam a ser comparticipados pelo Serviço Nacional de Saúde, com normas de tratamento atualizadas e um modelo integrado de cuidados, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, os sistemas de saúde ainda não dão prioridade aos cuidados com a obesidade. Em 2050, mais de 60% dos adultos e 30% dos jovens em Portugal poderão ter excesso de peso. Seriam mais de seis milhões de pessoas.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a avançar com a elaboração do inquérito alimentar nacional.",
+  "Recomenda-se um modelo integrado de cuidados para prevenir e tratar a obesidade.",
+  "A Direção-Geral da Saúde atualizaria a norma sobre o tratamento da obesidade, incluindo novos medicamentos e o papel dos médicos de família.",
+  "Os medicamentos para a obesidade autorizados pelo INFARMED (a autoridade nacional do medicamento) passariam a ser comparticipados pelo SNS, ou seja, com apoio do Estado no preço.",
+  "Seria criado um subgrupo próprio para os medicamentos da obesidade, com a comparticipação máxima."
+ ],
+ "quemSeriaAfetado": "As pessoas com obesidade ou excesso de peso, os médicos de família, a Direção-Geral da Saúde e o SNS.",
+ "porque": "Quem propõe diz que a obesidade é uma doença complexa e crónica, que aumenta o risco de outras doenças. Diz também que as projeções apontam para um aumento acentuado de casos em Portugal até 2050, o que exige uma resposta imediata.",
+ "quando": "A proposta não indica uma data para estas medidas.",
+ "naPratica": "Uma pessoa com obesidade precisa de um medicamento autorizado pelo INFARMED para o seu tratamento.\nHoje: não há um subgrupo próprio de medicamentos para a obesidade com comparticipação.\nSe o Governo seguir a recomendação: o SNS comparticiparia o medicamento no nível máximo.\nDiferença: a pessoa passaria a ter apoio do Estado no preço.\nA recomendação não obriga o Governo.",
+ "sha256": "5467873e4159f6b681cc430b7ca6328ae5bb2628ca7b472911e1b7384be2b2e9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Replaced technical terms with plain words, kept the recommendation strength in each item and shortened the sentences.",
+  "strict": false
+ }
+}

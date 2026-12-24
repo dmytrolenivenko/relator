@@ -1,0 +1,27 @@
+{
+ "id": "315630",
+ "tituloSimples": "Recomendar financiamento próprio para a rede que socorre animais marinhos na costa",
+ "cardText": "As equipas que respondem a animais marinhos que dão à costa teriam financiamento adequado em 2025 e pelo menos 700 000,00 euros do Fundo Ambiental em 2026, segundo esta recomendação ao Governo.",
+ "hoje": "A Rede Nacional de Arrojamentos responde aos arrojamentos, ou seja, aos animais marinhos que dão à costa. É coordenada pelo instituto público da conservação da natureza e apoiada por redes regionais, que têm tido dificuldades de financiamento.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que dê à Rede Nacional de Arrojamentos financiamento dedicado, adequado e realista para 2025.",
+  "Recomendaria que abra com urgência avisos (concursos para pedir apoio) no Fundo Ambiental, para apoiar as redes regionais em 2025. As despesas feitas desde 1 de janeiro de 2025 poderiam ser reembolsadas.",
+  "Recomendaria que assegure para 2026 financiamento específico no Fundo Ambiental, no mínimo de 700 000,00 euros, para as redes regionais funcionarem sem interrupções."
+ ],
+ "quemSeriaAfetado": "A Rede Nacional de Arrojamentos, as suas redes regionais e os animais marinhos encontrados na costa.",
+ "porque": "Quem propõe diz que gerir e coordenar a resposta aos arrojamentos cabe ao Estado, que deve assegurar meios técnicos e financeiros permanentes para proteger a vida marinha.",
+ "quando": "O financiamento seria para 2025 e 2026. O reembolso abrangeria despesas desde 1 de janeiro de 2025.",
+ "naPratica": "Uma rede regional precisa de meios para responder a animais marinhos que dão à costa.\nHoje: depende de apoios dispersos e tem suspensões de atividade por falta de verbas.\nSe o Governo seguir a recomendação: poderia pedir apoio ao Fundo Ambiental em 2025. Para 2026, as redes regionais teriam pelo menos 700 000,00 euros.\nDiferença: passaria a haver financiamento dedicado. A recomendação não obriga o Governo.",
+ "sha256": "73a7bd1d027b6d9b2accb7dce6070d3d179a4373da89d254b775c54918f64e1c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Corrected a garbled institute name and a missing word, explained 'arrojamentos', and opened the card with the effect.",
+  "strict": false
+ }
+}

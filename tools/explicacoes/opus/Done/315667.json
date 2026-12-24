@@ -1,0 +1,28 @@
+{
+ "id": "315667",
+ "tituloSimples": "Recomendar um concurso para regularizar os contratos dos técnicos especializados das escolas públicas",
+ "cardText": "Os técnicos especializados das escolas públicas com contratos a termo sucessivamente renovados teriam um concurso extraordinário para regularizar a sua situação. Até lá, os contratos seriam renovados para 2025/2026, recomenda-se ao Governo.",
+ "hoje": "Segundo quem propõe, centenas de Técnicos Especializados para Outras Funções têm vínculos precários nas escolas públicas, com contratos renovados várias vezes. Alguns têm um contrato base de 18 horas, completado por aditamentos (horas acrescentadas ao contrato).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que abrisse com urgência um concurso extraordinário para regularizar os técnicos especializados com contratos a termo sucessivamente renovados.",
+  "Enquanto o concurso não se realizasse, recomendaria renovar os contratos a termo para o ano letivo de 2025/2026, sem discriminação entre horários de 35 horas e de 18 horas.",
+  "Alguns técnicos trabalham a tempo inteiro num só agrupamento, com um aditamento a um horário inicial de 18 horas. Poderiam manter essa situação no ano letivo seguinte, por acordo com a escola.",
+  "Recomendaria regras para impedir que a precariedade se prolongue e para valorizar a experiência profissional acumulada."
+ ],
+ "quemSeriaAfetado": "Os Técnicos Especializados para Outras Funções das escolas públicas e os agrupamentos de escolas.",
+ "porque": "Quem propõe diz que a situação atual é socialmente injusta e juridicamente questionável. Defende que usar contratos a termo e aditamentos sucessivos em funções permanentes gera insegurança e desrespeita a estabilidade no trabalho.",
+ "quando": "A renovação dos contratos seria para o ano letivo de 2025/2026. Não há prazo fixado para concluir o concurso.",
+ "naPratica": "Um técnico trabalha a tempo inteiro numa escola pública, com um contrato de 18 horas e um aditamento de 17 horas.\nHoje: depende de renovações sucessivas, sem garantia de continuar.\nSe o Governo seguir a recomendação: o contrato seria renovado para 2025/2026 e poderia manter o horário completo, por acordo com a escola.\nDiferença: haveria também um concurso para regularizar o seu vínculo. A recomendação não obriga o Governo.",
+ "sha256": "0ff4062dab2af1f5f1cd40fcc1a15ff7fc777f36f8298c65398e98c4cdb64d42",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Corrected strength ('teriam de' and 'seria assegurada' in a recommendation), put the effect first in the card, explained 'aditamento' and removed judgment wording from the example.",
+  "strict": false
+ }
+}

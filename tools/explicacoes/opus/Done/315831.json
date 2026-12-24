@@ -1,0 +1,25 @@
+{
+ "id": "315831",
+ "tituloSimples": "Mudar o Dia Nacional das Acessibilidades para a última quinta-feira de outubro",
+ "cardText": "O Dia Nacional das Acessibilidades passaria a ser celebrado na última quinta-feira de outubro de cada ano, para deixar de coincidir com o Dia Nacional da Pessoa com Paralisia Cerebral.",
+ "hoje": "O Dia Nacional das Acessibilidades é celebrado a 20 de outubro. Coincide com o Dia Nacional da Pessoa com Paralisia Cerebral.",
+ "oQueMudaria": [
+  "O Dia Nacional das Acessibilidades passaria a ser celebrado na última quinta-feira de outubro de cada ano."
+ ],
+ "quemSeriaAfetado": "As associações, os cidadãos e as entidades envolvidos na promoção da acessibilidade.",
+ "porque": "Quem propõe diz que a coincidência das duas datas sobrepõe iniciativas e impede os interessados de participarem em todos os eventos.",
+ "quando": "A partir da aprovação da resolução.",
+ "naPratica": "Uma associação quer participar nas iniciativas dos dois dias nacionais.\nHoje: ambos se celebram a 20 de outubro e os eventos podem sobrepor-se.\nCom esta alteração: o Dia Nacional das Acessibilidades passaria para a última quinta-feira de outubro.\nDiferença: as duas celebrações deixariam de calhar no mesmo dia, e a data das acessibilidades mudaria de ano para ano.",
+ "sha256": "dab1789e097eaf4737c6ee67729dc04bea7f93db20e1b580023f4869bd2a06bf",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card stated the change as certain; now conditional. Awkward reason sentence and example reworded in plain Portuguese.",
+  "strict": false
+ }
+}

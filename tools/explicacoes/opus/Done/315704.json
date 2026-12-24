@@ -1,0 +1,30 @@
+{
+ "id": "315704",
+ "tituloSimples": "Recomendar ao Governo mais apoios e cuidados públicos para as pessoas idosas",
+ "cardText": "As pessoas idosas poderiam ter uma rede pública de apoio, e os cuidadores informais mais direitos. O valor de referência dos apoios sociais seria equiparado ao limiar da pobreza, recomenda a Assembleia ao Governo.",
+ "hoje": "Em 2021, 23,6% da população tinha mais de 65 anos. A despesa em cuidados de longa duração é de 0,4% do PIB (a riqueza produzida no país). A rede de cuidados continuados tem 16,5 mil vagas. A cobertura de apoios sociais é inferior a 13%.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que consultasse associações ao definir políticas públicas para idosos.",
+  "Recomendaria mais financiamento para a hospitalização domiciliária (cuidados hospitalares em casa), para cobrir todo o país.",
+  "Recomendaria uma Rede Pública de Apoio aos idosos, com lares, apoio domiciliário e centros de proximidade.",
+  "Recomendaria um Serviço Nacional de Cuidados, com alternativas aos lares e projetos de habitação autónoma coletiva.",
+  "Recomendaria reforçar os direitos dos cuidadores informais, conforme proposto por uma associação do setor.",
+  "Recomendaria equiparar o Indexante de Apoios Sociais (IAS), o valor de referência dos apoios sociais, ao limiar da pobreza."
+ ],
+ "quemSeriaAfetado": "As pessoas idosas, os cuidadores informais e quem recebe apoios sociais calculados com base no IAS.",
+ "porque": "Quem propõe diz que o envelhecimento da população exige combater a solidão e a pobreza, assumindo os cuidados como responsabilidade do Estado.",
+ "quando": "A proposta não indica prazos para aplicar as medidas.",
+ "naPratica": "Uma pessoa recebe um apoio social calculado com base no IAS.\nHoje: o cálculo usa o valor atual do IAS.\nSe o Governo seguir a recomendação: o IAS seria equiparado ao limiar da pobreza.\nDiferença: o montante do apoio aumentaria. A recomendação não obriga o Governo.",
+ "sha256": "ac8255f92b0cc535176d6cd196697ed3967f88bac7edb0fd5bf35ebeaf8dff99",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Repeated line in the example removed, «hoje» split into readable sentences, IAS explained and recommendation wording made consistent.",
+  "strict": false
+ }
+}

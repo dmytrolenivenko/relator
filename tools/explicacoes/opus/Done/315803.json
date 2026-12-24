@@ -1,0 +1,29 @@
+{
+ "id": "315803",
+ "tituloSimples": "Recomendar uma estratégia nacional para a investigação clínica no SNS",
+ "cardText": "A investigação clínica no SNS passaria a ter uma estratégia nacional, com metas, regras de transparência, lugar nas carreiras de saúde e acesso a dados para investigação. É uma recomendação ao Governo.",
+ "hoje": "Existem centros académicos clínicos, que se dedicam à investigação clínica, e decisões do Governo sobre a sua autonomia. Segundo quem propõe, falta um documento único com uma estratégia para a investigação clínica no Serviço Nacional de Saúde (SNS).",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que elaborasse uma Estratégia Nacional para a Investigação Clínica no SNS, com metas quantitativas e qualitativas.",
+  "Haveria regras de transparência e ética sobre o financiamento e os objetivos da investigação.",
+  "A investigação passaria a fazer parte das carreiras especiais e do tempo de trabalho dos profissionais de saúde.",
+  "A autonomia dos centros académico-clínicos e de investigação clínica seria consolidada. O acesso a dados de saúde seria feito por uma plataforma dos Serviços Partilhados do Ministério da Saúde.",
+  "Seriam desenvolvidas a cooperação internacional e a capacidade de obter financiamento."
+ ],
+ "quemSeriaAfetado": "Os profissionais de saúde do SNS, as unidades locais de saúde e os centros de investigação.",
+ "porque": "Quem propõe diz que o SNS está aquém do seu potencial nesta área. Diz que a falta de uma estratégia comum causa falhas de planeamento, diferenças entre hospitais e dificuldades na avaliação dos profissionais.",
+ "quando": "A proposta não indica prazos para elaborar a estratégia. É uma recomendação ao Governo.",
+ "naPratica": "Um médico de um hospital público quer dedicar parte do seu horário à investigação clínica.\nHoje: depende de iniciativas dispersas, sem regras comuns.\nSe o Governo seguir a recomendação: uma estratégia nacional integraria a investigação na carreira e no tempo de trabalho.\nDiferença: essa atividade passaria a ter metas e regras próprias. A recomendação não obriga o Governo.",
+ "sha256": "7546811da9f15bdcd2d9fc3ff3b902cb6a24898ea2831c7f7aa16213a271254a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Card opened with the recommendation, «hoje» stated the proposers' criticism as fact and several items were jargon; reworded in plain, neutral words.",
+  "strict": false
+ }
+}

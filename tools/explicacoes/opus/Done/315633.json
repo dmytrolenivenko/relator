@@ -1,0 +1,29 @@
+{
+ "id": "315633",
+ "tituloSimples": "Criar a Ordem do Mérito dos Bombeiros Portugueses para distinguir atos de coragem",
+ "cardText": "Os bombeiros poderiam receber uma condecoração nacional própria, a Ordem do Mérito dos Bombeiros Portugueses, por atos de coragem, heroísmo ou carreiras de excecional dedicação.",
+ "hoje": "Portugal não tem uma distinção nacional suprema dedicada especificamente a reconhecer o heroísmo e a dedicação dos bombeiros.",
+ "oQueMudaria": [
+  "Seria criada a Ordem do Mérito dos Bombeiros Portugueses, integrada nas Ordens Honoríficas Portuguesas (as condecorações oficiais do Estado).",
+  "A nova ordem distinguiria bombeiros, em vida ou depois da morte, por atos de coragem, heroísmo ou carreiras de excecional dedicação.",
+  "Poderiam também ser distinguidos corpos de bombeiros, equipas ou entidades com um contributo determinante para a proteção civil.",
+  "A ordem teria cinco graus: Grã-Cruz, Grande-Oficial, Comendador, Oficial e Medalha.",
+  "Os desenhos das insígnias seriam aprovados num prazo não superior a 120 dias."
+ ],
+ "quemSeriaAfetado": "Os bombeiros portugueses. Também os corpos de bombeiros, as equipas e as entidades ligadas à proteção civil.",
+ "porque": "Quem propõe diz que é dever do Estado honrar os bombeiros com uma condecoração nacional justa, que reconheça a sua coragem e dedicação.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação. As insígnias seriam aprovadas em 120 dias, no máximo.",
+ "naPratica": "Um bombeiro destaca-se num salvamento de risco extremo.\nHoje: pode ter reconhecimento social, mas não há uma condecoração nacional específica para bombeiros.\nCom esta lei: poderia receber um dos graus da nova Ordem do Mérito dos Bombeiros Portugueses.\nDiferença: passaria a existir uma condecoração própria para os bombeiros.",
+ "sha256": "159f1263b43033407c9b9b834b56194424f166c5f85b5af465bf20e91949c15b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "Corrected a grammar error («destinaria-se») and replaced formal words such as «galardoar» and «a título póstumo» with plain ones; facts unchanged.",
+  "strict": false
+ }
+}

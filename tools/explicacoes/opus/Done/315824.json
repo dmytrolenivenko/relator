@@ -1,0 +1,29 @@
+{
+ "id": "315824",
+ "tituloSimples": "Recomendar ao Governo que reavalie a classificação do Cinema Império, em Lisboa",
+ "cardText": "O Cinema Império, em Lisboa, teria a classificação reavaliada para reforçar a sua proteção, vistorias de quatro em quatro meses e uma equipa técnica para o avaliar, recomenda a Assembleia ao Governo.",
+ "hoje": "O Cinema Império, em Lisboa, está classificado como Imóvel de Interesse Público desde 1996. Tem sido usado por uma organização religiosa, o que gerou contestação sobre a preservação do edifício.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reavaliasse a classificação do edifício, para incluir regras mais fortes de proteção de todos os seus elementos.",
+  "Seria pedido um estudo técnico detalhado sobre o estado do imóvel e criada uma equipa especializada para o avaliar.",
+  "Qualquer obra teria em conta a preservação cultural e critérios de reversibilidade (poder ser desfeita).",
+  "Os serviços de inspeção fariam vistorias conjuntas, de imediato e depois a cada quatro meses. Verificariam o cumprimento das regras e a manutenção do uso cultural.",
+  "A avaliação por uma equipa de várias especialidades seria alargada a todos os imóveis classificados no país."
+ ],
+ "quemSeriaAfetado": "Quem usa o Cinema Império e a comunidade local. Também o Governo, a autarquia de Lisboa e os serviços públicos de património cultural e de inspeção.",
+ "porque": "Quem propõe diz que é preciso reforçar a proteção do património cultural e travar a descaracterização do edifício.",
+ "quando": "As primeiras vistorias seriam imediatas e as seguintes a cada quatro meses. A proposta não fixa datas concretas para as medidas.",
+ "naPratica": "Um morador de Lisboa quer saber se o Cinema Império está a ser preservado.\nHoje: o edifício tem a classificação de 1996 e o seu uso é contestado.\nSe o Governo seguir a recomendação: a classificação seria reavaliada e os serviços de inspeção iriam ao edifício a cada quatro meses.\nA recomendação não obriga o Governo.",
+ "sha256": "80fc88b0b3b36c06c564604123c586fb0285d34612ec2944299df813a5267af8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-24"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-24",
+  "reason": "The example mixed up the technical team and the four-monthly inspections; the card opened with 'Recomendação' and the wording was heavy.",
+  "strict": false
+ }
+}
