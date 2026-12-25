@@ -1,0 +1,29 @@
+{
+ "id": "315474",
+ "tituloSimples": "Recomendar ao Governo que reabilite com urgência o Castelo de Santo Estêvão",
+ "cardText": "O Castelo de Santo Estêvão, em Chaves, seria reabilitado em seis meses, reabriria progressivamente ao público e teria manutenção preventiva. É uma recomendação ao Governo, que não o obriga.",
+ "hoje": "O Castelo de Santo Estêvão, em Chaves, está classificado como Monumento Nacional. Está fechado ao público devido à degradação e ao risco de colapso, sem intervenções recentes do Estado.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um levantamento técnico urgente do estado do castelo, para identificar danos e riscos de colapso.",
+  "Recomendaria um plano de reabilitação, preparado e executado em seis meses. Incluiria obras estruturais, correção de infiltrações e arranjo de pisos e coberturas.",
+  "Recomendaria a abertura progressiva do castelo ao público, com circuitos de visita e valorização museológica (condições para mostrar e explicar o monumento).",
+  "Recomendaria incluir o castelo em roteiros turísticos e culturais da região, com o município e a junta de freguesia.",
+  "Recomendaria um plano duradouro de gestão e manutenção preventiva, para evitar novo abandono."
+ ],
+ "quemSeriaAfetado": "A população de Chaves, a Junta de Freguesia de Santo Estêvão e os visitantes do castelo.",
+ "porque": "Quem propõe diz que o castelo está em risco de colapso por falta de intervenção do Estado. Diz também que isso gera revolta na população e perda de oportunidades na região.",
+ "quando": "O plano de reabilitação deveria ser preparado e executado no prazo máximo de seis meses.",
+ "naPratica": "Um habitante quer visitar o Castelo de Santo Estêvão.\nHoje: não pode entrar, devido à degradação e ao risco de colapso.\nSe o Governo seguir a recomendação: o castelo seria reabilitado em seis meses e reabriria ao público de forma progressiva.\nDiferença: passaria a poder visitar o castelo.\nEsta recomendação não obriga o Governo a agir.",
+ "sha256": "1aa3c5d3d6cd3a0df7a10534223eea59bc025bc71c39178eef5e0838cbfc338d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Content is clear, but the card opened with the recommendation instead of the effect, and the wording was heavy and not in the conditional.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315397",
+ "tituloSimples": "Recomendar ao Governo que crie uma empresa pública para dragar portos",
+ "cardText": "Os portos, rios e canais de acesso passariam a ter uma empresa pública dedicada à sua limpeza e um plano nacional de dragagens, a apresentar em seis meses, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, as dragagens (retirar areia e lama do fundo) têm graves atrasos. O plano 2018-2022 teve execução nula nos primeiros dois anos. O Estado recorre a empresas privadas, com contratos de valor elevado.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse a Empresa Nacional de Dragagens, E.P.E., uma empresa pública.",
+  "A empresa asseguraria, de forma permanente, a limpeza e a retirada de areias de rios, baías e canais de acesso a portos comerciais, de pesca e de recreio.",
+  "Recomendaria também que o Governo apresentasse, em seis meses, um plano nacional de dragagens para vários anos. O plano teria volumes, calendário, montantes e prazos para repor a segurança da navegação."
+ ],
+ "quemSeriaAfetado": "Tripulações de embarcações, pescadores, autoridades portuárias e o setor marítimo e portuário nacional.",
+ "porque": "Quem propõe diz que a falta de dragagens regulares põe em causa a segurança da navegação. Diz também que uma empresa pública reduz os custos face à contratação de empresas privadas estrangeiras.",
+ "quando": "O plano nacional seria apresentado no prazo de seis meses após a adoção da medida.",
+ "naPratica": "Um pescador usa um porto cujo canal de acesso está cheio de areia, o que dificulta a navegação.\nHoje: a limpeza depende de planos com atraso ou da contratação de empresas privadas.\nSe o Governo seguir a recomendação: haveria uma empresa pública dedicada e um plano nacional em seis meses.\nDiferença: passaria a haver uma estrutura pública permanente para as dragagens. A recomendação não obriga o Governo.",
+ "sha256": "90b1ca81a0507f84ebd290f8c662aa24200e5fc3436a123fe5321243267ffbbf",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Awkward «seria recomendado», jargon and overlong sentences; reworded in plain words, with criticism attributed and all numbers kept.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315462",
+ "tituloSimples": "Proibir voos civis noturnos em todos os aeroportos e aumentar as multas",
+ "cardText": "Os voos civis de passageiros ficariam proibidos entre as 00:00 e as 06:00 em todos os aeroportos, com exceções como as emergências médicas. As multas por violação poderiam chegar a 5 milhões de euros.",
+ "hoje": "Os aeroportos têm regras próprias de ruído e de horários para os voos noturnos, definidas pelo Governo. As multas vão até 250 000 euros.",
+ "oQueMudaria": [
+  "Os voos civis noturnos ficariam proibidos entre as 00:00 e as 06:00 em todos os aeroportos e aeródromos nacionais.",
+  "A proibição não se aplicaria a voos só de carga e correio, a voos humanitários ou de emergência médica, nem a desvios por segurança.",
+  "Violar as restrições aos voos noturnos passaria a ser uma infração ambiental muito grave, a categoria indicada no texto.",
+  "As multas passariam a ter um mínimo de 24 000 euros e um máximo de 5 milhões de euros.",
+  "O Governo teria de entregar à Assembleia da República, no prazo de 6 meses, um relatório de avaliação do ruído nos restantes aeroportos do continente."
+ ],
+ "quemSeriaAfetado": "As companhias aéreas, as empresas que gerem os aeroportos e as pessoas que vivem perto deles.",
+ "porque": "Quem propõe diz que o ruído noturno afeta gravemente a saúde pública e que as multas atuais são demasiado baixas.",
+ "quando": "A lei começaria a valer a 1 de janeiro de 2026. O relatório sobre o ruído teria um prazo de 6 meses.",
+ "naPratica": "Uma companhia aérea quer marcar um voo de passageiros para as 02:00 num aeroporto nacional.\nHoje: o voo pode realizar-se ou não, conforme as regras desse aeroporto.\nCom esta lei: o voo ficaria proibido, exceto se fosse humanitário, de emergência médica ou um desvio por segurança.\nDiferença: a resposta deixaria de depender das regras de cada aeroporto e a proibição seria igual em todos.",
+ "sha256": "82f07d3b49742b1b162a58ec47ee649d1c87d5435bb2aeb93b38a09b2291db5f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Conditional wording restored, the security-diversion exception added to the example, exceptions flagged in the card, and loaded or technical words simplified.",
+  "strict": false
+ }
+}

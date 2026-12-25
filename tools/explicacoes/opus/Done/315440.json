@@ -1,0 +1,28 @@
+{
+ "id": "315440",
+ "tituloSimples": "Nomear de imediato um advogado para as vítimas especialmente vulneráveis",
+ "cardText": "As vítimas especialmente vulneráveis passariam a ter um advogado nomeado de imediato, no momento em que recebem esse estatuto. O advogado seria indicado através de escalas de prevenção.",
+ "hoje": "As vítimas especialmente vulneráveis podem pedir um advogado à Segurança Social. O Estado não lhes assegura uma nomeação imediata, por escalas de prevenção, quando recebem esse estatuto. Os arguidos (pessoas formalmente suspeitas de um crime) já têm essa nomeação.",
+ "oQueMudaria": [
+  "O Estado passaria a assegurar a nomeação imediata de um advogado às vítimas especialmente vulneráveis.",
+  "A nomeação aconteceria no momento em que a vítima recebe o estatuto de especialmente vulnerável.",
+  "O advogado seria indicado através de escalas de prevenção organizadas pela Ordem dos Advogados.",
+  "O advogado nomeado seria pago nas mesmas condições que se aplicam à defesa de um arguido."
+ ],
+ "quemSeriaAfetado": "As vítimas especialmente vulneráveis, incluindo as de violência doméstica. Também os advogados nomeados e a Ordem dos Advogados, que organizaria as escalas.",
+ "porque": "Quem propõe diz que não faz sentido dar mais direitos ao arguido do que à vítima. Diz também que é preciso dar às vítimas vulneráveis meios para atenuar essa situação.",
+ "quando": "A lei começaria a valer 30 dias depois de publicada em Diário da República.",
+ "naPratica": "Uma vítima de violência doméstica recebe o estatuto de especialmente vulnerável.\nHoje: é informada de que pode pedir um advogado à Segurança Social.\nCom esta lei: seria nomeado um advogado nesse mesmo momento, através das escalas de prevenção.\nDiferença: passaria a ter advogado de imediato, sem ter de o pedir antes à Segurança Social.",
+ "sha256": "3a241b39abb6efb3a2c938c9712f105b6a4cb6fa89dab14fda261f18d4841e48",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Changed the present tense to the conditional, replaced the non-neutral title verb, removed the repeated start date and simplified the wording.",
+  "strict": false
+ }
+}

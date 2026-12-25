@@ -1,0 +1,28 @@
+{
+ "id": "315451",
+ "tituloSimples": "Recomendar ao Governo um fundo que pague parte das passagens aéreas dos residentes nas ilhas",
+ "cardText": "Os residentes na Madeira e nos Açores pagariam apenas um valor fixo pela passagem aérea, sem adiantar o resto. Um fundo de 190 milhões de euros pagaria a diferença de imediato, recomenda-se ao Governo.",
+ "hoje": "Quem vive na Madeira e nos Açores tem de pagar por inteiro as passagens aéreas. Só depois pede ao Estado o reembolso da parte coberta pelo subsídio.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a criar um Fundo de Garantia com 190 milhões de euros. O fundo pagaria de imediato a diferença entre o preço do voo e o valor fixo a cargo do passageiro.",
+  "Os residentes pagariam apenas esse valor fixo, que vai de 59 a 119 euros, consoante a região e o estatuto de estudante.",
+  "Os cidadãos deixariam de ter processos de reembolso e encargos administrativos.",
+  "O funcionamento do fundo seria avaliado todos os anos, para garantir que é sustentável e ponderar o alargamento a outras viagens."
+ ],
+ "quemSeriaAfetado": "Os residentes e estudantes das Regiões Autónomas da Madeira e dos Açores.",
+ "porque": "Quem propõe diz que o modelo atual obriga as famílias a adiantar dinheiro e cria barreiras às deslocações.",
+ "quando": "O fundo começaria com a execução do Orçamento do Estado para 2026 e seria permanente.",
+ "naPratica": "Um estudante residente na Madeira compra uma viagem para o continente que custa 200 euros.\nHoje: paga os 200 euros e pede depois o reembolso ao Estado.\nSe o Governo seguir a recomendação: pagaria 59 euros na compra e o fundo pagaria o restante.\nDiferença: deixaria de adiantar o valor total e de esperar pelo reembolso. A recomendação não obriga o Governo.",
+ "sha256": "57da3c255ac7508dda76613600991b0ed713d451403a95e20887598bc4655c23",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Clarified that 59 to 119 euros is what the passenger pays, not the subsidy, and that the fund covers only the rest of the fare; card now opens with the residents.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315382",
+ "tituloSimples": "Criar uma linha telefónica nacional e gratuita de socorro animal, o 112 Animal",
+ "cardText": "Quem encontrasse um animal em perigo, maltratado ou abandonado poderia ligar grátis para o 112 Animal, a qualquer hora. A linha avaliaria o caso e encaminharia a ocorrência.",
+ "hoje": "Quem vê um animal atropelado, maltratado ou abandonado recorre a várias entidades, sem saber qual contactar. Pode tentar a polícia, os serviços municipais ou associações.",
+ "oQueMudaria": [
+  "Seria criada uma linha telefónica nacional de socorro animal, gratuita e a funcionar 24 horas por dia.",
+  "As chamadas seriam atendidas em português, com apoio noutras línguas em casos urgentes, por uma equipa com formação específica.",
+  "A linha abrangeria animais de companhia, animais errantes (sem dono ou à solta) e animais selvagens em meio urbano ou em risco.",
+  "As ocorrências seriam encaminhadas para a polícia, veterinários municipais, centros de recolha, bombeiros e outras entidades.",
+  "O Governo definiria as regras de atuação e os tempos máximos de resposta em 120 dias após a lei começar a valer."
+ ],
+ "quemSeriaAfetado": "As pessoas que encontram animais em perigo ou maltratados. Também a polícia, os veterinários municipais, os bombeiros e os centros de recolha de animais.",
+ "porque": "Quem propõe diz que falta uma entidade que centralize a resposta e que há falta de coordenação. Considera alarmantes os números de abandono e de crimes contra animais de companhia.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à publicação da lei. O Governo teria depois 120 dias para definir as regras de atuação.",
+ "naPratica": "Uma pessoa encontra um animal atropelado na rua e não sabe a quem ligar.\nHoje: tenta a polícia, o município ou uma associação.\nCom esta lei: ligaria grátis para o 112 Animal, que avaliaria o caso e o encaminharia para a entidade competente.\nDiferença: passaria a haver um único número, disponível a qualquer hora.",
+ "sha256": "b1401f94ce6e82d7cd63e65b08aff69c44915a9b33e41ee05263bc98200bd3ad",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Changes were bare infinitives with unclear wording ('em meio urbano ou risco', 'apoio multilingue urgente'); rewritten as plain conditional sentences.",
+  "strict": false
+ }
+}

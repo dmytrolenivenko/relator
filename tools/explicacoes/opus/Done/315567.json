@@ -1,0 +1,26 @@
+{
+ "id": "315567",
+ "tituloSimples": "Recomendar ao Governo acesso facilitado a casas públicas para famílias com mobilidade reduzida",
+ "cardText": "As famílias com membros com mobilidade reduzida poderiam ter acesso facilitado a casas do Estado adaptadas ou fáceis de adaptar, que seriam identificadas. É uma recomendação ao Governo.",
+ "hoje": "O Governo está a fazer o levantamento dos imóveis do Estado e a entregar casas públicas a famílias.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que identificasse, nesse levantamento, os imóveis já adaptados ou que podem ser facilmente adaptados com rampas ou elevadores.",
+  "Recomendaria também que criasse um acesso facilitado a estas casas para famílias com membros com mobilidade reduzida."
+ ],
+ "quemSeriaAfetado": "As famílias com membros com mobilidade reduzida ou deficiência que procuram habitação pública.",
+ "porque": "Quem propõe diz que a crise na habitação afeta com mais intensidade os mais desfavorecidos. Diz também que encontrar casa é ainda mais difícil para famílias com membros com mobilidade reduzida.",
+ "quando": "A proposta não indica uma data para aplicar a medida.",
+ "naPratica": "Uma família com um membro em cadeira de rodas procura uma casa pública.\nHoje: o Governo está a fazer o levantamento dos imóveis do Estado e a entregar casas a famílias.\nSe o Governo seguir a recomendação: as casas com rampas ou elevadores, ou fáceis de adaptar, seriam identificadas. A família teria acesso facilitado a elas.\nA recomendação não obriga o Governo.",
+ "sha256": "3f2a8a65e36dfe656eacd1c05f3290d719ab9871b590b261cd4d55e5bffdca6c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The title and example said «prioridade» while the measure itself is only «acesso facilitado»; aligned to the wording of the measure, and the card now opens with the effect.",
+  "strict": false
+ }
+}

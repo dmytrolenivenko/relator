@@ -1,0 +1,28 @@
+{
+ "id": "315452",
+ "tituloSimples": "Recomendar ao Governo que manifeste preocupação com os direitos humanos em Angola",
+ "cardText": "Portugal manifestaria preocupação com as detenções e a repressão política em Angola e defenderia, na Comunidade dos Países de Língua Portuguesa, uma vigilância reforçada das liberdades fundamentais. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, multiplicaram-se em Angola os episódios de repressão política e as detenções de dirigentes associativos e da oposição. Algumas terão ocorrido sem mandado judicial ou acusação formal. O texto refere também detenções e mortes em manifestações.",
+ "oQueMudaria": [
+  "O Governo português seria aconselhado a manifestar preocupação com as recentes detenções e operações policiais e judiciais contra dirigentes associativos e da oposição em Angola.",
+  "Apelaria ao respeito pelo Estado de Direito e pelas liberdades de expressão, reunião e manifestação pacífica. Pediria também o fim da intimidação de opositores e líderes associativos.",
+  "Defenderia, na Comunidade dos Países de Língua Portuguesa (CPLP), mais mecanismos para vigiar e promover as liberdades fundamentais, com o mesmo rigor para todos os Estados-membros.",
+  "Incentivaria o diálogo entre autoridades angolanas, partidos, sociedade civil e comunidade internacional, para reduzir a tensão política e prevenir novos episódios de repressão."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem a recomendação se dirige. Também os cidadãos e opositores políticos em Angola e os Estados-membros da CPLP.",
+ "porque": "Quem propõe diz que Portugal e a CPLP não podem ignorar sinais de deterioração do Estado de Direito em países parceiros. Diz ainda que a política externa não pode depender de conveniências nem de silêncio seletivo.",
+ "quando": "A recomendação não tem data de início nem prazos definidos.",
+ "naPratica": "Um dirigente associativo em Angola é detido sem acusação formal conhecida.\nHoje: quem propõe critica o silêncio seletivo perante a repressão política.\nSe o Governo seguir a recomendação: Portugal manifestaria preocupação e defenderia na CPLP uma maior vigilância das liberdades fundamentais.\nDiferença: Portugal tomaria uma posição diplomática sobre estas situações. A recomendação não obriga o Governo.",
+ "sha256": "b32b239ac23ed96ac77511ca6f8f235f083b4179c0804102286b0b2f3492a653",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Removed named individuals and their organisations, fixed a grammar slip, attributed the claim of diplomatic silence, and changed «exigiria» to match the recommendation.",
+  "strict": false
+ }
+}

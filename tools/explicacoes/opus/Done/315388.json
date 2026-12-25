@@ -1,0 +1,28 @@
+{
+ "id": "315388",
+ "tituloSimples": "Recomendar ao Governo a criação do Museu da Resistência Antifascista no Porto",
+ "cardText": "O Edifício do Heroísmo, no Porto, passaria a receber o Museu da Resistência Antifascista, e o Museu Militar que lá funciona mudaria de lugar, recomenda a Assembleia ao Governo.",
+ "hoje": "O Edifício do Heroísmo foi a sede no Porto da PIDE, a antiga polícia política. Aloja agora o Museu Militar e conta com o projeto de museu «Do Heroísmo à Firmeza».",
+ "oQueMudaria": [
+  "Recomenda valorizar e apoiar o projeto de museu «Do Heroísmo à Firmeza», no Edifício do Heroísmo.",
+  "Recomenda envolver a associação URAP no projeto, aproveitando a sua experiência e os testemunhos de resistentes.",
+  "Recomenda definir um calendário para mudar o Museu Militar de lugar e construir o Museu da Resistência Antifascista no Porto.",
+  "Recomenda criar a Rede Nacional de Museus da Resistência, para articular os museus de Lisboa, Peniche e Porto."
+ ],
+ "quemSeriaAfetado": "Os cidadãos que visitam o edifício, a cidade do Porto e a associação URAP. Também o Governo e o Exército.",
+ "porque": "Quem propõe diz que o Edifício do Heroísmo foi um centro de detenção e tortura da PIDE. Defende que a luta contra o fascismo deve ser homenageada.",
+ "quando": "Não há prazo para a mudança do Museu Militar. A recomendação pede ao Governo que defina um calendário.",
+ "naPratica": "Uma pessoa quer visitar a antiga sede da polícia política no Porto.\nHoje: encontra no edifício o Museu Militar e o projeto «Do Heroísmo à Firmeza».\nSe o Governo seguir a recomendação: encontraria ali o Museu da Resistência Antifascista, e o Museu Militar estaria noutro lugar.\nDiferença: o edifício passaria a centrar-se na memória da resistência. A recomendação não obriga o Governo.",
+ "sha256": "faea6fe11c78fd471e179f4df49d8a2e3a938d5fb4681c4ee5448310aac0d882",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Several sentences stated the changes as certain, the card opened with the recommendation, and PIDE was not explained at first use; reworded in the conditional with the same content.",
+  "strict": false
+ }
+}

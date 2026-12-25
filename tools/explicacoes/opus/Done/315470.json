@@ -1,0 +1,29 @@
+{
+ "id": "315470",
+ "tituloSimples": "Recomendar ao Governo que suspenda temporariamente a caça em áreas ardidas",
+ "cardText": "A caça ficaria suspensa em todas as áreas ardidas do país e nas zonas de caça vizinhas, durante pelo menos o ano de 2025. É uma recomendação ao Governo, que não o obriga.",
+ "hoje": "Nas zonas de caça vizinhas das áreas ardidas, pode caçar-se segundo as regras habituais. Segundo o texto, em 2025 arderam mais de 215 mil hectares de floresta, 2,35% do território nacional.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que suspendesse temporariamente a caça em todas as áreas ardidas do território nacional, durante pelo menos o ano de 2025.",
+  "A suspensão abrangeria também as zonas de caça contíguas (vizinhas) às áreas ardidas.",
+  "Recomendaria mais fiscalização e vigilância da caça durante a suspensão.",
+  "Recomendaria o acompanhamento das populações de animais selvagens, com entidades como o Instituto da Conservação da Natureza e das Florestas e organizações ambientais.",
+  "Recomendaria reavaliar, no último trimestre de 2025, se a suspensão deveria continuar em 2026 nas áreas ardidas e não recuperadas."
+ ],
+ "quemSeriaAfetado": "Os caçadores e as entidades de fiscalização e conservação da natureza. A medida dirige-se aos animais selvagens afetados pelos incêndios, como o lobo-ibérico e o corço.",
+ "porque": "Quem propõe diz que os incêndios destruíram os habitats (os locais onde os animais vivem) e deixaram os animais vulneráveis. Considera que manter a caça nessas zonas é incompatível com essa situação.",
+ "quando": "Durante pelo menos o ano de 2025. No último trimestre desse ano seria reavaliado um eventual prolongamento em 2026.",
+ "naPratica": "Um caçador quer caçar numa zona de caça vizinha de uma área ardida.\nHoje: pode caçar ali, segundo as regras habituais.\nSe o Governo seguir a recomendação: não poderia caçar ali durante pelo menos o ano de 2025.\nDiferença: a caça passaria a estar temporariamente proibida nessa zona.\nEsta recomendação não obriga o Governo a agir.",
+ "sha256": "27aa2d9f8908165ba9e057fe9575ece3245b73abff302718955c2f3da128cf60",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Items read as direct effects rather than recommendations, \"hoje\" did not mention hunting, and terms such as «cinegética» and «moratória» needed plain words.",
+  "strict": false
+ }
+}

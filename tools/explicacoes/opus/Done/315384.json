@@ -1,0 +1,29 @@
+{
+ "id": "315384",
+ "tituloSimples": "Recomendar ao Governo a criação de equipas e meios de socorro animal em emergências",
+ "cardText": "Os bombeiros de todo o país passariam a ter equipas de socorro animal, com formação, hospitais de campanha e planos de emergência atualizados, recomenda a Assembleia ao Governo.",
+ "hoje": "Quem propõe diz que o socorro a animais em catástrofes é descoordenado e pouco eficaz. Diz também que há normas de orçamentos anteriores por cumprir.",
+ "oQueMudaria": [
+  "O Governo criaria equipas de socorro e resgate animal nos corpos de bombeiros de todo o país.",
+  "As equipas seriam formadas por bombeiros com formação em socorro animal, em articulação com a autoridade veterinária.",
+  "Haveria formação contínua em maneio (forma de lidar com os animais) e primeiros socorros, com escolas de bombeiros, ensino veterinário e proteção animal.",
+  "O Governo reforçaria o dinheiro do orçamento para as equipas, a formação, os hospitais de campanha e os meios de socorro.",
+  "Os planos de emergência de proteção civil seriam atualizados com orientações para proteger e resgatar animais."
+ ],
+ "quemSeriaAfetado": "Os corpos de bombeiros, as autoridades veterinárias e os animais em situação de emergência. A recomendação dirige-se ao Governo.",
+ "porque": "Quem propõe diz que as catástrofes e os incêndios causam a morte de milhares de animais. Diz também que o Estado tem falhado no socorro e na prevenção.",
+ "quando": "Não há data de início. É uma recomendação, e caberia ao Governo decidir se e quando a segue.",
+ "naPratica": "Um incêndio rural põe animais em perigo numa aldeia.\nHoje: segundo quem propõe, a resposta do Estado é descoordenada.\nSe o Governo seguir a recomendação: os bombeiros teriam equipas com formação para resgatar animais e meios de socorro próprios.\nDiferença: os animais passariam a contar com socorro especializado. A recomendação não obriga o Governo.",
+ "sha256": "cd14927ff816247721bc57fe47f1c136bed2fa0db28b118996e413e979585c72",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Criticism of the State was stated as fact and recommendations read as decided changes; now attributed and conditional.",
+  "strict": false
+ }
+}

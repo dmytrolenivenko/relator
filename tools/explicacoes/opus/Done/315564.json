@@ -1,0 +1,26 @@
+{
+ "id": "315564",
+ "tituloSimples": "Recomendar ao Governo o aumento do subsídio de refeição para 11 euros na função pública",
+ "cardText": "Os trabalhadores da administração pública passariam a receber um subsídio de refeição de, no mínimo, 11 euros, a partir de 1 de janeiro de 2026. É uma recomendação ao Governo.",
+ "hoje": "O subsídio de refeição da administração central e local está fixado em 6 euros desde 2023.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que atualizasse o subsídio de refeição para o valor mínimo de 11 euros.",
+  "A recomendação é que o novo valor conte a partir de 1 de janeiro de 2026."
+ ],
+ "quemSeriaAfetado": "Os funcionários e agentes da administração central e local, dos organismos de coordenação económica e dos institutos públicos.",
+ "porque": "Quem propõe diz que a falta de atualizações anuais e a inflação dos últimos anos penalizaram as famílias. Diz também que pioraram as condições de vida dos trabalhadores do setor público.",
+ "quando": "O aumento recomendado contaria a partir de 1 de janeiro de 2026.",
+ "naPratica": "Um trabalhador da administração pública com direito a subsídio de refeição.\nHoje: recebe 6 euros por dia.\nSe o Governo seguir a recomendação: passaria a receber pelo menos 11 euros por dia.\nÉ uma recomendação, por isso o Governo não é obrigado a cumpri-la.",
+ "sha256": "0947a6716b63254ea6ba093543b4dd8b5213b172265b92eea674964370affa9d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Content is clear, but the card should open with the people affected, and some wording was formal ('erodiram', 'produza efeitos').",
+  "strict": false
+ }
+}

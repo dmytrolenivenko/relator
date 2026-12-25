@@ -1,0 +1,27 @@
+{
+ "id": "315478",
+ "tituloSimples": "Recomendar ao Governo uma licença vitalícia para agricultores seniores que aplicam produtos fitofarmacêuticos",
+ "cardText": "Os agricultores seniores que aplicam produtos fitofarmacêuticos (químicos para a agricultura) poderiam ter uma licença para toda a vida, e pedir ou renovar o cartão seria mais simples, recomenda a Assembleia ao Governo.",
+ "hoje": "Quem usa produtos fitofarmacêuticos (produtos químicos para a agricultura) na sua profissão precisa de formação certificada e de um cartão de aplicador. O cartão é emitido pela Direção-Geral de Alimentação e Veterinária, vale 10 anos e tem de ser renovado, sem distinção de idade ou experiência.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a rever as regras para prolongar a validade da licença e torná-la vitalícia para os aplicadores seniores.",
+  "Pedir e renovar o cartão de aplicador seria mais simples, com procedimentos adaptados ao meio rural.",
+  "Seria dada especial atenção às populações mais envelhecidas e com menos prática no uso de meios digitais."
+ ],
+ "quemSeriaAfetado": "Os agricultores e outros profissionais agrícolas que usam estes produtos, com especial atenção às populações mais envelhecidas.",
+ "porque": "Quem propõe diz que as exigências atuais trazem burocracia, custos e dificuldades aos agricultores seniores. Diz que penalizam quem está menos habituado à formação digital e prejudicam a agricultura familiar.",
+ "quando": "A proposta não indica uma data para aplicar estas medidas.",
+ "naPratica": "Um agricultor sénior, com décadas de experiência, precisa de renovar o seu cartão de aplicador.\nHoje: tem de cumprir as mesmas exigências que os novos aplicadores, incluindo formação e burocracia digital.\nSe o Governo seguir a recomendação: teria uma licença vitalícia e procedimentos mais simples.\nDiferença: deixaria de ter de renovar a licença periodicamente. A recomendação não obriga o Governo.",
+ "sha256": "40aa00db4af77601b3c102509769f6a07ed6396f44a5863fa6611d39ed29fad4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Replaced legal wording («vitaliciedade», «regime jurídico», «trâmites»), made the title say what the licence is for, and opened the card with the people affected.",
+  "strict": false
+ }
+}

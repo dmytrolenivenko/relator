@@ -1,0 +1,26 @@
+{
+ "id": "315370",
+ "tituloSimples": "Aprovar a discussão urgente da proposta sobre gestão de crédito malparado",
+ "cardText": "A proposta que autoriza o Governo a aplicar em Portugal regras europeias sobre crédito bancário malparado teria um processo urgente no Parlamento. Todas as votações seriam feitas na mesma reunião plenária em que fosse discutida.",
+ "hoje": "As propostas de lei seguem os prazos normais de debate e votação no Parlamento.",
+ "oQueMudaria": [
+  "Passaria a ser tratada com urgência a proposta de lei que autoriza o Governo a aplicar regras europeias sobre créditos bancários não produtivos (crédito malparado).",
+  "As três votações seriam feitas na mesma reunião plenária em que a proposta fosse discutida: na generalidade (as ideias gerais), na especialidade (cada artigo) e a votação final global."
+ ],
+ "quemSeriaAfetado": "Os deputados e os serviços do Parlamento responsáveis pela discussão e votação da proposta.",
+ "porque": "Quem propõe diz que responde ao pedido de urgência feito pelo Governo sobre a gestão de créditos bancários.",
+ "quando": "A urgência valeria a partir da data desta decisão, para a reunião plenária em que a proposta fosse discutida.",
+ "naPratica": "A proposta de lei sobre crédito malparado chega ao Parlamento.\nHoje: seguiria os prazos normais de debate e votação.\nCom esta decisão: seria discutida e teria todas as votações na mesma reunião plenária.\nDiferença: o debate e as votações ficariam juntos numa só reunião. Esta decisão trata do calendário, não do conteúdo das regras sobre os créditos.",
+ "sha256": "e996e08b6dab622fdcad69413d1505eb26e2d2600a81fc33c1a75766a912da34",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Moved to the conditional, explained the type of credit in plain words, and removed the unsupported 'prazos longos' and the approving tone of the example.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315459",
+ "tituloSimples": "Recomendar ao Governo a criação do grupo de recrutamento de Ciências Sociais",
+ "cardText": "Profissionais de Ciências Sociais poderiam dar aulas de Cidadania e de disciplinas como Direito, Psicologia ou Sociologia, através de um novo grupo de recrutamento de professores. Os atuais docentes de Cidadania teriam formação específica, recomenda-se ao Governo.",
+ "hoje": "O Governo alterou a disciplina de Cidadania e Desenvolvimento para o ano letivo de 2025-2026. Apontou falta de aprendizagens essenciais e de formação dos professores.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse o grupo de recrutamento de Ciências Sociais, que habilitaria profissionais a dar certas disciplinas no ensino básico e secundário.",
+  "Essas disciplinas seriam Cidadania e Desenvolvimento, Direito, Ciência Política, Psicologia, Sociologia ou Antropologia.",
+  "Recomendaria também formação específica imediata para os professores que já dão Cidadania e Desenvolvimento, em áreas como direitos humanos, saúde sexual e reprodutiva e não-discriminação."
+ ],
+ "quemSeriaAfetado": "Os profissionais das áreas de Ciências Sociais, os professores do ensino básico e secundário e os alunos.",
+ "porque": "Quem propõe diz que é preciso atrair profissionais qualificados para o ensino e dar formação adequada aos professores de Cidadania e Desenvolvimento.",
+ "quando": "Não há data para criar o grupo de recrutamento. A formação dos professores é pedida com efeito imediato.",
+ "naPratica": "Uma pessoa formada em Sociologia quer dar aulas na escola pública.\nHoje: não existe um grupo de recrutamento específico para a sua área nestas disciplinas.\nSe o Governo seguir a recomendação: esse grupo seria criado e a pessoa poderia concorrer por essa via.\nDiferença: passaria a haver uma entrada própria para quem se formou nestas áreas.\nA recomendação não obriga o Governo.",
+ "sha256": "b25728f270acb28926a1638562564a931d28ba77e8c5f89c2e0869039edabb44",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "«Grupo de recrutamento» was unexplained, the card opened with the recommendation instead of the effect, and the wording was heavy.",
+  "strict": false
+ }
+}

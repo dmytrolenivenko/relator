@@ -1,0 +1,26 @@
+{
+ "id": "315552",
+ "tituloSimples": "Recomendar ao Governo o uso de inteligência artificial contra incêndios florestais",
+ "cardText": "A prevenção e a deteção de incêndios florestais passariam a contar com mais meios para usar inteligência artificial, na execução do plano «Floresta 2050, Futuro + Verde». É uma recomendação ao Governo.",
+ "hoje": "O plano «Floresta 2050, Futuro + Verde» define objetivos para a floresta, mas não inclui a inteligência artificial na prevenção de incêndios.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reforçasse os meios para usar inteligência artificial na prevenção e deteção de incêndios florestais.",
+  "Esse reforço seria feito na execução do plano «Floresta 2050, Futuro + Verde»."
+ ],
+ "quemSeriaAfetado": "O Governo, que receberia a recomendação e decidiria se a aplica na execução do plano florestal.",
+ "porque": "Quem propõe diz que a inteligência artificial ajuda a prever e a detetar incêndios mais cedo, reduzindo a área ardida e os custos.",
+ "quando": "A proposta não fixa um prazo para o Governo agir.",
+ "naPratica": "Uma zona de floresta com risco de incêndio.\nHoje: o plano florestal não inclui a inteligência artificial na prevenção de incêndios.\nSe o Governo seguir a recomendação: haveria mais meios para usar essa tecnologia na prevenção e deteção de fogos nessa zona.\nDiferença: a inteligência artificial passaria a apoiar a execução do plano. A recomendação não obriga o Governo.",
+ "sha256": "f143162f45a2f03f60025a67ff13264525cf6ad78f1ee1b2594fe55825275661",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Broken sentence in the affected section repaired, card aligned with the body (strengthen the means), and the example given a concrete case without the unsupported claim about traditional means.",
+  "strict": false
+ }
+}

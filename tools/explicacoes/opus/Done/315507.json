@@ -1,0 +1,26 @@
+{
+ "id": "315507",
+ "tituloSimples": "Recomendar ao Governo que rejeite a proposta europeia conhecida como «Chat Control»",
+ "cardText": "Portugal rejeitaria na União Europeia a proposta «Chat Control», sobre a prevenção do abuso sexual de crianças, se o Governo seguir esta recomendação. Quem propõe diz que ela restringe a privacidade e a encriptação das comunicações.",
+ "hoje": "A Comissão Europeia apresentou uma proposta de regulamento, conhecida como «Chat Control», para prevenir o abuso sexual de crianças. A proposta foi reformulada em 2025, no programa europeu ProtectEU. A votação no Conselho da União Europeia estava marcada para 14 de outubro de 2025.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que rejeitasse, junto do Conselho da União Europeia, a proposta de Regulamento COM/2022/209.",
+  "A recomendação abrange também a revisão dessa proposta, feita no programa ProtectEU."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem se dirige a recomendação. Indiretamente, os cidadãos e as empresas que prestam serviços de comunicações e de alojamento de conteúdos.",
+ "porque": "Quem propõe diz que a proposta viola direitos fundamentais, como a privacidade e a liberdade de expressão, conforme alertas jurídicos europeus. Opõe-se à vigilância generalizada das comunicações privadas e ao enfraquecimento da encriptação ponta-a-ponta (só quem envia e quem recebe lê a mensagem).",
+ "quando": "A recomendação foi apresentada a 1 de setembro de 2025. A votação no Conselho da União Europeia estava agendada para 14 de outubro de 2025.",
+ "naPratica": "Uma pessoa usa um serviço de mensagens encriptadas.\nHoje: a proposta europeia prevê que as empresas possam ser obrigadas a inspecionar conteúdos em tempo real.\nSe o Governo seguir a recomendação: rejeitaria essa proposta no Conselho da União Europeia.\nDiferença: Portugal tomaria posição contra a proposta, mas as regras não mudariam de imediato. A recomendação não obriga o Governo.",
+ "sha256": "1f9fabee221b42a2a4d29dbb38fac194845fb00fc21be1f2dee5a089796de2ea",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card presented the proposers' criticism as fact; the second change item was a reason, not a change; encryption was unexplained and the sentences were too long.",
+  "strict": false
+ }
+}

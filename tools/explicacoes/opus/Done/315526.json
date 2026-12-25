@@ -1,0 +1,27 @@
+{
+ "id": "315526",
+ "tituloSimples": "Recomendar ao Governo a classificação do Cartel de los Soles como organização terrorista",
+ "cardText": "O Cartel de los Soles passaria a ser formalmente classificado como organização terrorista internacional, com medidas para reforçar a prevenção, a cooperação e a repressão contra as suas atividades. É uma recomendação ao Governo.",
+ "hoje": "O texto descreve o Cartel de los Soles como uma estrutura criminosa originária da Venezuela, envolvida no narcotráfico. Cita dados das Nações Unidas sobre o aumento do consumo mundial de drogas. Refere estimativas de mais de 40 toneladas de cocaína entradas em Portugal nos últimos cinco anos, associadas a redes ligadas ao cartel.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que classificasse formalmente o Cartel de los Soles como organização terrorista internacional.",
+  "Recomendaria que promovesse a inscrição do cartel nos mecanismos europeus e internacionais de combate ao terrorismo.",
+  "Recomendaria também medidas legislativas, diplomáticas e operacionais para reforçar a prevenção, a cooperação e a repressão contra as atividades do cartel."
+ ],
+ "quemSeriaAfetado": "O Governo e as autoridades policiais e judiciais que combatem o narcotráfico. Também o cartel e as redes a ele ligadas.",
+ "porque": "Quem propõe diz que a atuação do cartel vai além da criminalidade económica comum e se assemelha ao terrorismo internacional. Diz que corrói a autoridade do Estado, financia a violência armada e introduz quantidades massivas de cocaína na Europa.",
+ "quando": "A proposta não fixa prazos nem datas para o Governo adotar estas medidas.",
+ "naPratica": "A polícia investiga uma rede de tráfico de droga ligada ao cartel.\nHoje: aplicam-se as regras sobre tráfico de droga e criminalidade organizada.\nSe o Governo seguir a recomendação: o cartel seria tratado como organização terrorista internacional, e o Estado poderia recorrer a instrumentos legais de exceção.\nDiferença: mudariam as regras e os meios usados contra o cartel. A recomendação não obriga o Governo.",
+ "sha256": "30632f46f3bec0fb595d5b866945c3403e6fa10f2d2900dcfd730dc1d422dc6c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The card was garbled («combate … à segurança nacional»), the affected groups listed a concept rather than people, and the text needed plainer sentences.",
+  "strict": false
+ }
+}

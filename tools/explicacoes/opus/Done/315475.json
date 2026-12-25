@@ -1,0 +1,29 @@
+{
+ "id": "315475",
+ "tituloSimples": "Recomendar ao Governo a recuperação urgente da Igreja e do Convento da Graça",
+ "cardText": "A Igreja e o Convento da Graça, em Lisboa, teriam um plano de recuperação, elaborado e aplicado em seis meses no máximo, com financiamento específico, recomenda a Assembleia ao Governo.",
+ "hoje": "A Igreja e o Convento de Nossa Senhora da Graça, em Lisboa, são monumentos nacionais ao serviço da Igreja Católica. O Estado é o proprietário legal e tem o dever de assegurar a sua conservação, reparação e restauro.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a fazer com urgência um levantamento técnico atualizado do estado de conservação do conjunto.",
+  "Seria elaborado e aplicado, em seis meses no máximo, um plano para a recuperação e reabilitação integrais do conjunto.",
+  "O plano incluiria obras de conservação estrutural, restauro artístico e medidas de segurança para quem visita e utiliza o espaço.",
+  "O Governo seria aconselhado a assegurar financiamento específico para as obras.",
+  "Seria promovida a coordenação entre ministérios, a Igreja Católica, a Fábrica da Igreja Paroquial da Graça e a Real Irmandade da Santa Cruz e Passos da Graça."
+ ],
+ "quemSeriaAfetado": "Quem visita e utiliza o espaço, incluindo as entidades religiosas. Também o Governo, em especial os ministérios da área da cultura e das finanças.",
+ "porque": "Quem propõe diz que o conjunto está num avançado processo de degradação e abandono, com infiltrações de água e danos visíveis. Diz também que o Estado não tem qualquer plano de reabilitação previsto.",
+ "quando": "O plano seria elaborado e aplicado no prazo máximo de seis meses após a aprovação da recomendação.",
+ "naPratica": "Uma pessoa visita a Igreja da Graça, em Lisboa.\nHoje: segundo quem propõe, encontra infiltrações de água e danos visíveis, sem plano de reabilitação previsto.\nSe o Governo seguir a recomendação: haveria um levantamento técnico urgente e um plano de obras com financiamento específico.\nDiferença: a recuperação do espaço passaria a ter plano e prazo. A recomendação não obriga o Governo.",
+ "sha256": "c5f8c589f43b25bc5f7dcc916add91ae619814162c78e254abf855a1744f2380",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "«Teria de» was used for a recommendation, the card left out that the plan is also to be applied within six months, and the example was badly ordered.",
+  "strict": false
+ }
+}

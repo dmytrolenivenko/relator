@@ -1,0 +1,29 @@
+{
+ "id": "315519",
+ "tituloSimples": "Fixar o número e a distribuição dos deputados na comissão de inquérito ao INEM",
+ "cardText": "A comissão parlamentar de inquérito ao INEM, o instituto de emergência médica, passaria a ter 24 deputados efetivos, distribuídos pelos partidos de forma proporcional.",
+ "hoje": "A Assembleia da República já aprovou criar uma comissão de inquérito ao INEM, o instituto de emergência médica. Falta definir quantos deputados a compõem e como se dividem pelos partidos.",
+ "oQueMudaria": [
+  "A comissão passaria a ter 24 deputados efetivos (os membros principais), além de suplentes (os substitutos).",
+  "O maior partido teria 8 efetivos e 2 suplentes.",
+  "Dois partidos teriam 5 efetivos cada um: um deles com 2 suplentes e o outro com 1.",
+  "Dois partidos teriam 2 efetivos e 1 suplente cada um. Outros dois teriam 1 efetivo e 1 suplente cada um.",
+  "A presidência, a primeira vice-presidência e a segunda vice-presidência da comissão caberiam a três partidos diferentes."
+ ],
+ "quemSeriaAfetado": "Os partidos com lugar na comissão de inquérito e os deputados que nela vão participar.",
+ "porque": "Quem propõe diz que cumpre a regra de que a comissão deve refletir a proporção dos grupos parlamentares. Diz também que foi ouvida a conferência de líderes.",
+ "quando": "A decisão teria efeito após a aprovação em plenário, a reunião de todos os deputados.",
+ "naPratica": "Um partido com direito a 5 lugares quer participar na comissão de inquérito ao INEM.\nHoje: a comissão está aprovada, mas os lugares não estão distribuídos.\nCom esta decisão: o partido poderia indicar 5 deputados efetivos e os suplentes que lhe cabem.\nDiferença: cada partido passaria a saber quantos lugares tem, num total de 24 efetivos.",
+ "sha256": "998d05679899ed4e5072dc336516339e466cf0deac707e9ff43d412ea6cd9be6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The seats add up to 24; moved to the conditional, merged the list to five points, explained full and substitute members, and completed the example.",
+  "strict": false
+ }
+}

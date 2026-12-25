@@ -1,0 +1,26 @@
+{
+ "id": "315835",
+ "tituloSimples": "Recomendar o reconhecimento da profissão médica como de desgaste rápido",
+ "cardText": "Os médicos passariam a ter a sua profissão formalmente reconhecida como de desgaste rápido, com medidas de proteção da saúde articuladas com os sindicatos, segundo esta recomendação ao Governo.",
+ "hoje": "A lei permite antecipar a idade da reforma em certas profissões de desgaste rápido. Os médicos não estão incluídos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reconhecesse formalmente a profissão médica como profissão de desgaste rápido.",
+  "Recomendaria também que o Governo adotasse medidas legislativas e regulamentares, incluindo de proteção da saúde, em articulação com os sindicatos e as associações profissionais do setor."
+ ],
+ "quemSeriaAfetado": "Os médicos do Serviço Nacional de Saúde e de outros setores.",
+ "porque": "Quem propõe diz que a profissão médica exige um esforço físico e psicológico excecional, com longas jornadas e risco de burnout (esgotamento ligado ao trabalho).",
+ "quando": "A proposta não indica uma data para aplicar a medida.",
+ "naPratica": "Um médico do Serviço Nacional de Saúde faz turnos longos.\nHoje: a sua profissão não é classificada como de desgaste rápido e não dá acesso aos benefícios desse estatuto.\nSe o Governo seguir a recomendação: prepararia regras para dar esse estatuto aos médicos, em articulação com os sindicatos.\nDiferença: o reconhecimento poderia avançar, mas a recomendação não obriga o Governo nem muda nada de imediato.",
+ "sha256": "1c7bca5a7727d5358209460e6fc7103e31d4560fc8786560a8dab1978172d7ee",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "«O Governo teria de adotar» was too strong for a recommendation, and the card mentioned health protection that the sections left out; both aligned.",
+  "strict": false
+ }
+}

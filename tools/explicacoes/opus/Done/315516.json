@@ -1,0 +1,25 @@
+{
+ "id": "315516",
+ "tituloSimples": "Recomendar ao Governo o fim das portagens na A1 em Vila Franca de Xira",
+ "cardText": "Os condutores deixariam de pagar portagem nos troços da autoestrada A1 situados no concelho de Vila Franca de Xira, se o Governo seguir esta recomendação.",
+ "hoje": "Os condutores pagam portagem nos troços da autoestrada A1 em Alverca e Vila Franca de Xira. Segundo quem propõe, não há alternativas viáveis que evitem o congestionamento nas estradas secundárias.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que eliminasse o pagamento de portagens nos troços da A1 situados no concelho de Vila Franca de Xira."
+ ],
+ "quemSeriaAfetado": "Os residentes e condutores que usam todos os dias os troços da A1 em Alverca e Vila Franca de Xira para trabalhar e estudar.",
+ "porque": "Quem propõe diz que as portagens são uma barreira económica e social para os residentes. Diz também que aumentam os custos das famílias e provocam congestionamentos e poluição nas estradas secundárias.",
+ "quando": "A recomendação não define uma data para o fim das portagens.",
+ "naPratica": "Um trabalhador usa todos os dias a A1 para entrar e sair do concelho de Vila Franca de Xira.\nHoje: paga portagem nos troços de Alverca e Vila Franca de Xira.\nSe o Governo seguir a recomendação: deixaria de pagar portagem nesses troços.\nDiferença: deixa de ter essa despesa. A recomendação não obriga o Governo.",
+ "sha256": "b03c47d92a3ca2aa2e99c59ef403687d4d20db99817895de48e85d13a578cbf5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card did not open with the people affected; the claim about no viable alternatives was stated as fact; sentences tightened.",
+  "strict": false
+ }
+}

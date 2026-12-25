@@ -1,0 +1,27 @@
+{
+ "id": "315528",
+ "tituloSimples": "Recomendar ao Governo prazos vinculativos e responsabilidades nas obras do hospital de Beja",
+ "cardText": "As obras de ampliação e requalificação do hospital de Beja passariam a ter prazos vinculativos em todas as fases e responsáveis pelo seu cumprimento. É uma recomendação ao Governo.",
+ "hoje": "O Hospital José Joaquim Fernandes, em Beja, serve 13 concelhos do distrito e Odemira. Tem 215 camas e 1.799 profissionais. Em abril de 2025, o Governo mandatou a administração da unidade local de saúde para lançar o concurso de arquitetura, especialidades e empreitada. As obras estão previstas para o segundo semestre de 2026.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que fixasse prazos vinculativos para todas as fases do projeto, desde o concurso até ao fim das obras.",
+  "Esses prazos seriam claramente definidos e assumidos em público.",
+  "Recomendaria também que se definisse quem responde pelo cumprimento dos prazos, incluindo consequências para atrasos injustificados."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde servidos pela Unidade Local de Saúde do Baixo Alentejo e os profissionais do hospital de Beja.",
+ "porque": "Quem propõe diz que as obras hospitalares sofrem habitualmente adiamentos sucessivos. Diz que isso prejudica o planeamento, a confiança das populações e a eficácia do investimento público, e que são necessárias garantias firmes de execução.",
+ "quando": "A proposta não fixa um prazo para o Governo aplicar a recomendação.",
+ "naPratica": "Um utente do Baixo Alentejo quer saber quando ficam prontas as obras do hospital.\nHoje: o início está previsto para o segundo semestre de 2026, sem prazos vinculativos para cada fase.\nSe o Governo seguir a recomendação: haveria prazos públicos para cada fase e consequências para atrasos injustificados.\nDiferença: o utente poderia comparar o andamento das obras com os prazos assumidos. A recomendação não obriga o Governo.",
+ "sha256": "5e1fc1cad6d2c3071a79f0321be5c696d9c2b84b226093772de16adedad07577",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The example stated the proposers' view of delays as fact, the title said «garantias» instead of responsibilities, and sentences were long.",
+  "strict": false
+ }
+}

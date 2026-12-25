@@ -1,0 +1,28 @@
+{
+ "id": "315530",
+ "tituloSimples": "Recomendar ao Governo o reforço da cooperação com o Japão face a ameaças externas",
+ "cardText": "A cooperação de Portugal com o Japão seria reforçada, com solidariedade pública face às ameaças da Rússia, da China e da Coreia do Norte. É uma recomendação ao Governo.",
+ "hoje": "Portugal e o Japão têm laços históricos desde 1543 e mantêm cooperação entre si.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que afirmasse publicamente solidariedade e apoio político e diplomático ao Japão, face às ameaças da Rússia, da China e da Coreia do Norte.",
+  "Recomendaria mais cooperação entre os dois países nas áreas política, militar, económica, científica e cultural, valorizando os laços históricos.",
+  "Recomendaria que Portugal promovesse, na União Europeia e na NATO, a solidariedade com o Japão e a defesa da segurança no Indo-Pacífico.",
+  "Recomendaria a participação portuguesa em iniciativas de vários países para a segurança marítima, aérea e tecnológica no Indo-Pacífico."
+ ],
+ "quemSeriaAfetado": "O Estado português, nas suas relações diplomáticas, de segurança e económicas com o Japão e com aliados internacionais.",
+ "porque": "Quem propõe diz que o Japão enfrenta um contexto de segurança difícil, com disputas territoriais e programas nucleares. Defende que Portugal tem a responsabilidade histórica e moral de apoiar uma democracia parceira.",
+ "quando": "A proposta foi apresentada em 8 de setembro de 2025. Não tem prazos de execução, por ser uma recomendação.",
+ "naPratica": "Um representante português participa numa reunião da União Europeia ou da NATO sobre o Indo-Pacífico.\nHoje: a cooperação com o Japão decorre nos moldes atuais.\nSe o Governo seguir a recomendação: Portugal defenderia aí a solidariedade com o Japão e a segurança na região.\nDiferença: o apoio ao Japão passaria a ser afirmado publicamente. A recomendação não obriga o Governo.",
+ "sha256": "097fe767c7f8121a9de5e6b45982e1d1fdb633a0a99a0f3f7096487128071e30",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Removed a convoluted claim in 'hoje' about cooperation not being 'formally articulated', opened the card with the effect and made the recommendation wording consistent.",
+  "strict": false
+ }
+}

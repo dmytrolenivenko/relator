@@ -1,0 +1,28 @@
+{
+ "id": "315367",
+ "tituloSimples": "Recomendar ao Governo que apoie a recuperação de património histórico em Lagos",
+ "cardText": "As Muralhas de Lagos, a Igreja de São Sebastião, o Cais da Solaria e o Forte da Meia-Praia poderiam ser recuperados com apoio do Estado. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, o município de Lagos tem investido na cultura e na valorização do seu património histórico, mas vários monumentos nacionais continuam degradados. O pontão do Cais da Solaria ruiu recentemente.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que abrisse um aviso (um concurso para pedir apoio) para financiar a preservação das Muralhas de Lagos, classificadas como Monumento Nacional.",
+  "Pediria um protocolo para que a câmara e a igreja fizessem as obras necessárias na Igreja de São Sebastião, também Monumento Nacional.",
+  "Recomendaria que fosse dada prioridade à recuperação urgente do pontão do Cais da Solaria.",
+  "Pediria obras de recuperação no Forte da Meia-Praia, para travar a sua degradação contínua."
+ ],
+ "quemSeriaAfetado": "O município de Lagos e as pessoas da região. O Governo seria quem recebe a recomendação.",
+ "porque": "Quem propõe diz que o Estado não tem acompanhado o esforço financeiro da câmara na cultura, no que toca à proteção do património classificado.",
+ "quando": "A proposta não indica prazos para cumprir as recomendações.",
+ "naPratica": "A câmara de Lagos quer preservar as muralhas da cidade.\nHoje: segundo quem propõe, o Estado não acompanha o esforço financeiro da câmara.\nSe o Governo seguir a recomendação: abriria um aviso para financiar a preservação das muralhas.\nDiferença: passaria a haver um financiamento a que recorrer para esta obra. A recomendação não obriga o Governo.",
+ "sha256": "57741e749c2f3af664c448e848e6a08a9ad0b4e138f6da772d466bee43900c02",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Proposer's claims were stated as fact in 'hoje' and in the example, and the example promised direct State funding; now attributed, conditional and marked as non-binding.",
+  "strict": false
+ }
+}

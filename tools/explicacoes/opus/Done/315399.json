@@ -1,0 +1,29 @@
+{
+ "id": "315399",
+ "tituloSimples": "Criar regras de saúde e segurança no trabalho para as forças de segurança",
+ "cardText": "Os profissionais das forças e serviços de segurança passariam a ter exames de saúde periódicos obrigatórios, serviços internos de prevenção e representantes eleitos para a segurança e saúde.",
+ "hoje": "As polícias e as forças de segurança não têm regras próprias e reunidas num só regime sobre saúde e segurança no trabalho.",
+ "oQueMudaria": [
+  "Os comandantes e diretores teriam de assegurar condições de segurança e saúde. Em caso de incumprimento grave, poderiam ser responsabilizados disciplinarmente.",
+  "Passaria a ser obrigatório criar serviços internos de segurança e saúde em unidades com pelo menos 200 efetivos, unidades especiais, escolas de formação e estabelecimentos prisionais.",
+  "Os exames de saúde seriam anuais para quem tem mais de 50 anos e de dois em dois anos para os restantes. Haveria também consultas no início de funções e após baixas superiores a 30 dias.",
+  "Os profissionais teriam direito a eleger representantes para a segurança e saúde, um por cada 200 efetivos.",
+  "Os custos dos serviços de segurança e saúde não poderiam ser cobrados nem descontados aos profissionais."
+ ],
+ "quemSeriaAfetado": "Os profissionais das forças e serviços de segurança, incluindo a Guarda Nacional Republicana, a Polícia de Segurança Pública, o Corpo da Guarda Prisional e outras forças de segurança.",
+ "porque": "Quem propõe diz que a atividade policial tem riscos elevados e taxas de suicídio superiores à média. Defende, por isso, que é urgente assegurar condições de trabalho dignas e seguras.",
+ "quando": "A lei começaria a valer com a publicação da Lei do Orçamento do Estado seguinte à sua aprovação.",
+ "naPratica": "Um agente da polícia com mais de 50 anos.\nHoje: não tem exames periódicos obrigatórios feitos por um serviço interno próprio de saúde no trabalho.\nCom esta lei: teria de fazer exames de saúde todos os anos, sem pagar por eles.\nDiferença: passa a ter exames anuais obrigatórios, com os custos a cargo da instituição.",
+ "sha256": "696b89a64b682ae80f66da214a742e57ad0eaeb6adaae3e86422b1cb3ae7ef74",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Rules are clear, but the items used value verbs (Garantir, Proibir as headings), reasons were stated as fact and sentences were long; reworded with all numbers and conditions kept.",
+  "strict": false
+ }
+}

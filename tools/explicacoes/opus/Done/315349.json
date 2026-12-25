@@ -1,0 +1,28 @@
+{
+ "id": "315349",
+ "tituloSimples": "Acelerar a votação da proposta que cria uma unidade de estrangeiros na PSP",
+ "cardText": "A proposta que cria a Unidade Nacional de Estrangeiros e Fronteiras na PSP teria processo de urgência e votação final global a 16 de julho de 2025, sem redação final em comissão nem prazo para reclamações.",
+ "hoje": "Os projetos e propostas de lei cumprem os prazos habituais de votação em comissão, de redação final (o acerto do texto aprovado) e de reclamações.",
+ "oQueMudaria": [
+  "A proposta de lei que cria a Unidade Nacional de Estrangeiros e Fronteiras na Polícia de Segurança Pública (PSP) passaria a ter caráter de urgência.",
+  "A votação final global (a última votação da proposta no Parlamento) ficaria marcada para 16 de julho de 2025.",
+  "O texto não teria de ser enviado à comissão parlamentar para redação final.",
+  "Deixaria de haver prazo para reclamar de inexatidões no texto aprovado pela Assembleia da República."
+ ],
+ "quemSeriaAfetado": "Os deputados da Assembleia da República e a Polícia de Segurança Pública.",
+ "porque": "Quem propõe diz que houve um pedido de urgência do Ministério dos Assuntos Parlamentares.",
+ "quando": "A votação final global ficaria marcada para 16 de julho de 2025.",
+ "naPratica": "A proposta que cria a nova unidade de estrangeiros na PSP chega à fase final.\nHoje: passaria pela redação final em comissão e por um prazo para reclamações.\nCom esta deliberação: teria a votação final global a 16 de julho de 2025, sem esses dois passos.\nDiferença: o processo teria menos etapas.",
+ "sha256": "856567c60df090f2106fe7efef0e5962bec66b0d8fa4942adc713d7acc7f5c62",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Mixed tenses, unexplained parliamentary terms and a judgment phrase («velocidade máxima»); reworded in plain, neutral conditional.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315363",
+ "tituloSimples": "Recomendar ao Governo medidas de emergência social para o distrito do Porto",
+ "cardText": "O distrito do Porto teria medidas de emergência social: mapear a pobreza extrema em 60 dias, impedir o abuso de contratos emprego-inserção e reforçar o apoio a pessoas em situação de sem-abrigo. É uma recomendação ao Governo.",
+ "hoje": "O distrito do Porto tem mais de 1,8 milhões de residentes. Enfrenta baixos salários, pobreza, desemprego de longa duração, falta de habitação e pessoas em situação de sem-abrigo. Tem um peso elevado de beneficiários do Rendimento Social de Inserção, com prestações médias abaixo da média nacional.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que defina medidas de emergência social para o distrito do Porto, face a situações de exclusão e pobreza extrema.",
+  "Recomendaria identificar e mapear as situações de pobreza extrema nos 60 dias seguintes à aprovação da resolução. Seriam também definidas linhas de intervenção para as superar e promover a inclusão social.",
+  "Recomendaria que os organismos competentes impeçam o abuso dos contratos emprego-inserção (CEI e CEI+). Deveriam também assegurar medidas para os converter em contratos de trabalho sem termo.",
+  "Recomendaria reforçar as medidas e os meios das respostas públicas para pessoas em situação de sem-abrigo. As instituições da área seriam envolvidas, procurando soluções para superar essa condição."
+ ],
+ "quemSeriaAfetado": "No distrito do Porto, pessoas em pobreza extrema ou em situação de sem-abrigo, desempregados com contratos emprego-inserção e famílias vulneráveis. Também os organismos públicos e as instituições de apoio social da região.",
+ "porque": "Quem propõe diz que o distrito é marcado por pobreza, exclusão social, baixos salários, trabalho precário e falta de habitação. Defende uma rutura com as políticas atuais e medidas dirigidas a situações concretas.",
+ "quando": "O levantamento da pobreza extrema deveria ser feito nos 60 dias seguintes à aprovação da resolução.",
+ "naPratica": "Um desempregado trabalha num serviço público do distrito do Porto com um contrato emprego-inserção.\nHoje: o contrato é temporário e, meses depois, é frequente ser substituído por outra pessoa na mesma situação.\nSe o Governo seguir a recomendação: os organismos competentes atuariam contra o abuso destes contratos e para os converter em contratos sem termo.\nDiferença: poderia passar a ter um contrato sem termo. A recomendação não obriga o Governo.",
+ "sha256": "fe74f02f82ecb7581b3c2dd99a783b549ed10642b67559294cffefc8ae89e64a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Splits very long sentences, uses plainer words, and shortens the affected groups and the example.",
+  "strict": false
+ }
+}

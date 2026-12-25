@@ -1,0 +1,28 @@
+{
+ "id": "315479",
+ "tituloSimples": "Recomendar ao Governo o uso de retardantes de fogo no combate a incêndios florestais",
+ "cardText": "Os meios de combate a incêndios passariam a incluir substâncias que retardam o fogo, e os bombeiros de concelhos com maior risco seriam equipados com elas, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, Portugal é o país da União Europeia com maior área ardida. O uso de retardantes (substâncias que abrandam o fogo) é praticamente inexistente, depois de ensaios realizados até 2015.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a incluir os retardantes no manual operacional nacional e nos meios de combate terrestres e aéreos.",
+  "O uso de retardantes seria privilegiado para salvaguardar vidas, bens, culturas agrícolas e habitats ecológicos valiosos.",
+  "A autoridade nacional de proteção civil, com o instituto público de meteorologia, forneceria retardantes aos bombeiros de concelhos com risco elevado, muito elevado e máximo.",
+  "Seriam desenvolvidos programas-piloto, com ensaios no terreno e acompanhamento técnico, para avaliar a eficácia e a sustentabilidade."
+ ],
+ "quemSeriaAfetado": "As corporações de bombeiros e os operacionais de combate a incêndios. Também a autoridade nacional de proteção civil e o instituto público de meteorologia.",
+ "porque": "Quem propõe diz que os retardantes reduzem a velocidade do fogo e evitam reacendimentos. Diz também que são usados com sucesso noutros países europeus.",
+ "quando": "A proposta não indica prazos para aplicar estas medidas.",
+ "naPratica": "Uma corporação de bombeiros atua num concelho com risco máximo de incêndio.\nHoje: o uso de retardantes é praticamente inexistente.\nSe o Governo seguir a recomendação: a corporação receberia retardantes para usar no combate ao fogo.\nDiferença: passaria a ter mais um meio de combate. A recomendação não obriga o Governo.",
+ "sha256": "34c30c2dabb419c6bcc638bc81b6a306ceb9a57b7565c9c9d7eb90fc56be3be2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Recommendation was worded as an order («Determinaria», «Prevê»), an attributed claim was stated as fact, and siglas and jargon were removed.",
+  "strict": false
+ }
+}

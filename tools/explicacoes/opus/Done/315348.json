@@ -1,0 +1,26 @@
+{
+ "id": "315348",
+ "tituloSimples": "Acelerar a votação da proposta que altera a Lei da Nacionalidade",
+ "cardText": "A proposta que altera a Lei da Nacionalidade teria processo de urgência e todas as suas votações na mesma reunião: a última reunião plenária com votações de setembro de 2025.",
+ "hoje": "A proposta que altera a Lei da Nacionalidade segue os prazos normais de discussão e votação previstos no regimento (as regras de funcionamento do Parlamento).",
+ "oQueMudaria": [
+  "A proposta de lei que altera a Lei da Nacionalidade passaria a ter processo de urgência.",
+  "As três votações seriam feitas na mesma reunião plenária: na generalidade (a proposta no seu conjunto), na especialidade (ponto por ponto) e a votação final global."
+ ],
+ "quemSeriaAfetado": "Os deputados da Assembleia da República e o Governo.",
+ "porque": "Quem propõe diz que houve um pedido de urgência do Ministério dos Assuntos Parlamentares.",
+ "quando": "As votações ficariam marcadas para a última reunião plenária com votações de setembro de 2025.",
+ "naPratica": "A proposta que altera a Lei da Nacionalidade está no Parlamento.\nHoje: seria discutida e votada segundo os prazos normais.\nCom esta deliberação: teria as três votações na última reunião plenária com votações de setembro de 2025.\nDiferença: as votações ficariam concentradas numa única reunião.",
+ "sha256": "d46fdfc7bbafb37e112bebc1edd1fa60e2ac742f5baf0bbfc60e360d2f2561f4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Voting stages were unexplained jargon and tenses were mixed; reworded in plain conditional with the same facts.",
+  "strict": false
+ }
+}

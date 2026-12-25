@@ -1,0 +1,26 @@
+{
+ "id": "315572",
+ "tituloSimples": "Recomendar ao Governo um plano para criar unidades de cuidados na maternidade",
+ "cardText": "Os hospitais públicos com Ginecologia e Obstetrícia poderiam vir a ter Unidades de Cuidados na Maternidade, com um plano feito com profissionais de saúde e utentes. É uma recomendação ao Governo.",
+ "hoje": "A criação destas unidades tem surgido no debate sobre a saúde. A Ordem dos Enfermeiros propôs centros de parto normal em hospitais do Serviço Nacional de Saúde de baixo risco.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um plano para incluir Unidades de Cuidados na Maternidade, pensadas para partos normais, nos hospitais do Serviço Nacional de Saúde com Ginecologia e Obstetrícia.",
+  "O plano seria feito em conjunto com médicos, enfermeiros, associações de utentes e associações de direitos no parto."
+ ],
+ "quemSeriaAfetado": "As grávidas, os profissionais de saúde dos hospitais públicos e as associações do setor.",
+ "porque": "Quem propõe diz que defender os direitos na gravidez e no parto exige investir no Serviço Nacional de Saúde. Defende também uma reorganização que evite fechar serviços e promova o parto normal e a escolha.",
+ "quando": "A proposta não indica prazos para a criação do plano.",
+ "naPratica": "Uma grávida sem complicações, seguida num hospital público com Ginecologia e Obstetrícia.\nHoje: a criação destas unidades está em debate.\nSe o Governo seguir a recomendação: poderia vir a ter acesso a uma Unidade de Cuidados na Maternidade, pensada para partos normais.\nA recomendação não obriga o Governo nem altera os serviços de forma imediata.",
+ "sha256": "f07999a0c8970ebc2caec1f662c3f67b3b2fbd25522336ba95936813a84fd7b3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The units were only explained in the example, the card opened with the recommendation instead of the effect, and the wording was heavy; reworded using only facts in the package.",
+  "strict": false
+ }
+}

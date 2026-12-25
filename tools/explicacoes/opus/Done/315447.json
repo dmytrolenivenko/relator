@@ -1,0 +1,28 @@
+{
+ "id": "315447",
+ "tituloSimples": "Criar equipas municipais de socorro animal e incluir veterinários na proteção civil",
+ "cardText": "Os municípios passariam a ter equipas de socorro animal e planos de emergência que incluem o resgate de animais. Os veterinários municipais passariam a ser agentes de proteção civil.",
+ "hoje": "A lei não obriga a incluir o resgate de animais nos planos municipais de proteção civil.",
+ "oQueMudaria": [
+  "Os planos municipais de emergência de proteção civil passariam a ter de prever medidas para resgatar e socorrer animais de companhia e de pecuária.",
+  "Os municípios criariam equipas municipais de socorro animal, através das suas comissões de proteção civil.",
+  "Os médicos veterinários municipais passariam a ser reconhecidos oficialmente como agentes de proteção civil.",
+  "Os parques e reservas naturais passariam a ter de criar planos de socorro para animais selvagens, em articulação com várias entidades."
+ ],
+ "quemSeriaAfetado": "Os municípios, os médicos veterinários municipais, os serviços de proteção civil e os parques e reservas naturais.",
+ "porque": "Quem propõe diz que faltam respostas organizadas para proteger os animais em catástrofes e incêndios.",
+ "quando": "A lei começaria a valer após a aprovação do Orçamento do Estado seguinte.",
+ "naPratica": "Um incêndio ameaça uma zona rural com explorações pecuárias e animais de companhia.\nHoje: o socorro aos animais depende da boa vontade de voluntários e associações.\nCom esta lei: o município teria uma equipa de socorro animal, e o veterinário municipal participaria como agente de proteção civil.\nDiferença: o resgate de animais passaria a fazer parte da estrutura oficial de socorro.",
+ "sha256": "6930d1c646cbf16385fb4f5f1b17c93421f6bf90372c8af96ee6a77ef52d0263",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Clear in substance; simplified wording, split long sentences and added the parks and nature reserves, which get a new duty, to the affected groups.",
+  "strict": false
+ }
+}

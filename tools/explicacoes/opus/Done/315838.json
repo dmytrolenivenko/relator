@@ -1,0 +1,26 @@
+{
+ "id": "315838",
+ "tituloSimples": "Recomendar a inclusão da travessia do Sado no programa de transportes mais baratos",
+ "cardText": "A travessia de barco entre Setúbal e Troia passaria a integrar o programa de redução de tarifas dos transportes. Residentes e trabalhadores teriam um subsídio social, segundo esta recomendação ao Governo.",
+ "hoje": "O programa que baixa o preço dos transportes públicos foi criado em 2019 e é pago pelo Fundo Ambiental. Nas áreas metropolitanas de Lisboa e do Porto, fixou passes mensais de 30 euros (municipais) e 40 euros (intermunicipais). Noutras zonas os preços descem, mas não são uniformes. A travessia do Sado entre Setúbal e Troia, feita por concessão, ficou de fora. O passe normal custa 99,30 euros por mês e o bilhete ocasional 5,50 euros por viagem, numa direção.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que incluísse a travessia entre Setúbal e Troia no programa de redução de tarifas, em articulação com municípios, comunidades intermunicipais e operadores.",
+  "Recomendaria também um subsídio social à mobilidade para os utilizadores que residem ou trabalham na península de Troia. Seriam tidas em conta as recomendações da Autoridade da Mobilidade e dos Transportes."
+ ],
+ "quemSeriaAfetado": "Os passageiros da travessia entre Setúbal e Troia, incluindo residentes e trabalhadores, e as populações da margem sul do Sado.",
+ "porque": "Quem propõe diz que deixar a travessia fora do programa cria desigualdades entre territórios e preços incomportáveis para a população. Diz também que há discriminação social no acesso às praias e aos serviços da sede de distrito.",
+ "quando": "A proposta não indica prazos para incluir a travessia no programa.",
+ "naPratica": "Uma pessoa que reside na península de Troia atravessa o rio para ir a Setúbal.\nHoje: paga 99,30 euros pelo passe mensal ou 5,50 euros por um bilhete de ida.\nSe o Governo seguir a recomendação: a travessia entraria no programa de tarifas reduzidas e haveria um subsídio social para residentes e trabalhadores.\nDiferença: poderia pagar menos, mas a recomendação não obriga o Governo nem muda os preços de imediato.",
+ "sha256": "bad731269de8d1281d9171006faba409d3c0ae54b09e43e416b1ed2e0eae566f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Unexplained abbreviations, long sentences and a card that opened with the recommendation instead of the effect; reworded in plain language.",
+  "strict": false
+ }
+}

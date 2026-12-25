@@ -1,0 +1,28 @@
+{
+ "id": "315488",
+ "tituloSimples": "Recomendar aumentos salariais e novas contratações de sapadores florestais",
+ "cardText": "Os sapadores florestais do setor público poderiam ter aumentos salariais, subsídio de risco e pagamento integral das horas extraordinárias acima do limite legal. A recomendação ao Governo inclui também um concurso para novas contratações em 2026.",
+ "hoje": "As equipas têm pelo menos cinco elementos e são geridas por entidades privadas, municípios, comunidades intermunicipais e serviços do Estado. O salário base é de 1 074,14 euros, com um suplemento mensal de 107,41 euros. Há relatos de salários inferiores, de mais de 12 horas de trabalho e de horas extraordinárias acima do limite legal de 60% por mês.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que renegociasse os salários dos sapadores florestais do setor público, com aumentos e subsídio de risco. A profissão seria reconhecida como de desgaste rápido.",
+  "Recomendaria que o instituto público da natureza e das florestas fosse autorizado a abrir em 2026 um concurso para contratar sapadores florestais sem termo, após avaliar as necessidades.",
+  "Recomendaria o pagamento integral do trabalho extraordinário feito acima do limite legal de 60% por mês devido aos incêndios rurais.",
+  "Recomendaria avaliar a aplicação das propostas do relatório de avaliação do programa de sapadores florestais, para melhorar a formação e o próprio programa."
+ ],
+ "quemSeriaAfetado": "Os sapadores florestais e quem se candidatasse a esses lugares. Também o instituto público da natureza e das florestas e o Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que a frequência dos incêndios exige mais pessoal. Diz também que o esforço físico, o risco e os baixos salários tornam a profissão pouco atrativa e causam falta de trabalhadores.",
+ "quando": "O concurso para novas contratações começaria em 2026, depois de avaliadas as necessidades.",
+ "naPratica": "Um sapador florestal do setor público faz longas horas de combate a incêndios.\nHoje: recebe 1 074,14 euros de salário base e 107,41 euros de suplemento mensal. As horas extraordinárias acima de 60% podem ficar por pagar.\nSe o Governo seguir a recomendação: teria um aumento, subsídio de risco e todas essas horas pagas.\nDiferença: receberia mais pelo mesmo trabalho. A recomendação não obriga o Governo.",
+ "sha256": "02fc9b3f3929e1ac3e2fe7f4ef65fd1cf5c0d7015ee0a9b7a0744fd71af8b8ad",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Restored the recommendation strength in the list, split long sentences, replaced abbreviations and value-laden wording; all figures kept.",
+  "strict": false
+ }
+}

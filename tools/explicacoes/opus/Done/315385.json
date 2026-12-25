@@ -1,0 +1,25 @@
+{
+ "id": "315385",
+ "tituloSimples": "Criar o Dia Nacional do Resgate Animal, a 18 de julho",
+ "cardText": "O dia 18 de julho passaria a ser o Dia Nacional do Resgate Animal, para sensibilizar para a proteção animal e para o trabalho dos animais de salvamento.",
+ "hoje": "Não existe um dia nacional dedicado ao resgate animal. Quem propõe lembra o incêndio de 18 de julho de 2020 na Serra da Agrela, em que morreram mais de 90 animais.",
+ "oQueMudaria": [
+  "O dia 18 de julho passaria a ser o Dia Nacional do Resgate Animal, por decisão da Assembleia da República."
+ ],
+ "quemSeriaAfetado": "A sociedade em geral, as entidades competentes e os animais envolvidos em operações de salvamento.",
+ "porque": "Quem propõe diz que a data serviria para sensibilizar a sociedade para o resgate animal e promover políticas e formação que evitem tragédias. Serviria também para lembrar o trabalho dos animais de salvamento.",
+ "quando": "O dia seria assinalado a 18 de julho. A proposta não diz em que ano começaria.",
+ "naPratica": "Uma associação de proteção animal quer sensibilizar as pessoas para o salvamento de animais em catástrofes.\nHoje: não há um dia nacional dedicado a este tema.\nCom esta decisão: poderia organizar ações no dia 18 de julho, o Dia Nacional do Resgate Animal.\nDiferença: passaria a haver uma data nacional para este tema.",
+ "sha256": "a64db8ea83d03cd9fb497eacc9b0403e5dba23f541a1f881f2c2fb02afd7156b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Moved to the conditional, removed notes about 'o texto', neutral title verb, clearer sections; no facts added or dropped.",
+  "strict": false
+ }
+}

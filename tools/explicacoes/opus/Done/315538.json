@@ -1,0 +1,27 @@
+{
+ "id": "315538",
+ "tituloSimples": "Recomendar ao Governo que os residentes das ilhas paguem logo apenas a tarifa fixa dos voos",
+ "cardText": "Os residentes da Madeira e dos Açores poderiam passar a pagar apenas a tarifa fixa das viagens aéreas logo na compra, sem adiantar o preço total, segundo uma recomendação ao Governo.",
+ "hoje": "Os residentes da Madeira e dos Açores pagam o preço inteiro das passagens aéreas à partida. Depois, pedem ao Estado o reembolso do que pagaram acima do valor fixo.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse uma garantia financeira com gestão pública. Esta pagaria de imediato a diferença entre o preço real da viagem e o valor fixo do subsídio de mobilidade.",
+  "Os residentes pagariam logo apenas o valor final devido, sem adiantar o preço total.",
+  "O modelo seria permanente, com avaliações periódicas para medir a sua eficácia."
+ ],
+ "quemSeriaAfetado": "Os residentes nas regiões autónomas da Madeira e dos Açores que viajam de avião.",
+ "porque": "Quem propõe diz que o atual sistema de reembolsos é demorado e burocrático, e que cria uma discriminação que penaliza as famílias das ilhas.",
+ "quando": "A proposta não indica uma data para começar a valer.",
+ "naPratica": "Um residente da Madeira compra um bilhete de avião para o continente.\nHoje: paga o valor total na compra e espera semanas pelo reembolso do Estado.\nSe o Governo seguir a recomendação: pagaria logo apenas o valor fixo, e o novo mecanismo público pagaria a diferença.\nDiferença: deixaria de adiantar dinheiro e de esperar pelo reembolso. A recomendação não obriga o Governo.",
+ "sha256": "e14a24b042a32d39f8d702ac08cc7d2cb0f8daa633feb59e40d5b9d8937b55b4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Shorter title, criticism moved out of 'hoje' into the attributed reasons, conditional wording and a clearer order in the example.",
+  "strict": false
+ }
+}

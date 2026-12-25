@@ -1,0 +1,27 @@
+{
+ "id": "315502",
+ "tituloSimples": "Recomendar ao Governo que lance os apoios de 2025 à proteção animal",
+ "cardText": "As associações de proteção animal e os municípios teriam prazos adequados para se candidatarem aos apoios do Orçamento de 2025, lançados com urgência, e haveria gabinetes de ajuda às candidaturas. É uma recomendação ao Governo.",
+ "hoje": "O Orçamento do Estado para 2025 prevê 14 500 000 € para o bem-estar animal. As associações apontam atrasos na aprovação das decisões do Governo e prazos de candidatura demasiado curtos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que aprovasse com urgência as decisões e os avisos de candidatura para distribuir os 14 500 000 € previstos no Orçamento do Estado para 2025 para o bem-estar e a proteção animal.",
+  "Recomendaria prazos de candidatura adequados, para que os apoios fossem atribuídos de forma equitativa a associações e municípios.",
+  "Recomendaria a criação de gabinetes em várias regiões, para dar ajuda técnica às candidaturas das associações zoófilas (de proteção dos animais)."
+ ],
+ "quemSeriaAfetado": "As associações de proteção animal, os municípios, os centros de recolha oficial de animais, os cuidadores de colónias e as famílias com animais de companhia.",
+ "porque": "Quem propõe diz que a demora nos avisos e a burocracia impedem que se use todo o dinheiro previsto. Diz também que associações e famílias ficam sem apoio adequado face ao aumento do custo de vida.",
+ "quando": "A resolução teria efeito após a aprovação. Pede o lançamento rápido dos apoios previstos para 2025.",
+ "naPratica": "Uma associação de proteção animal quer candidatar-se a apoios públicos para esterilizações.\nHoje: segundo quem propõe, os avisos saem tarde e os prazos são curtos.\nSe o Governo seguir a recomendação: os avisos seriam lançados com urgência, com prazos adequados, e haveria gabinetes para ajudar na candidatura.\nDiferença: a associação passaria a ter ajuda técnica para se candidatar, mas a recomendação não obriga o Governo.",
+ "sha256": "cf8d8f933e43369f4c10c3e06664dd2bccd2b0fed5c95e7b05908f58653db7c1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card opened with the Assembly instead of the effect; terms explained, and the example no longer promises more than the recommendation says.",
+  "strict": false
+ }
+}

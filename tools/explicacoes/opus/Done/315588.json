@@ -1,0 +1,29 @@
+{
+ "id": "315588",
+ "tituloSimples": "Recomendar ao Governo que reveja o número e as funções dos assistentes nas escolas",
+ "cardText": "As escolas teriam as suas necessidades de assistentes avaliadas e os rácios de pessoal revistos. Os assistentes operacionais teriam formação para apoiar alunos com necessidades especiais, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, os assistentes operacionais e técnicos têm uma forte sobrecarga de trabalho. Falta também pessoal para apoiar os alunos com necessidades educativas especiais.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que definisse conteúdos funcionais (as tarefas de cada função) adequados para os assistentes técnicos e operacionais.",
+  "Recomendaria que fosse valorizado o pessoal com funções específicas ligadas às necessidades educativas especiais.",
+  "Recomendaria um estudo sobre as necessidades reais de pessoal não docente nas escolas.",
+  "Recomendaria que os rácios (a proporção de pessoal nas escolas) fossem revistos e ajustados em conjunto com a associação de municípios.",
+  "Recomendaria ações de formação para os assistentes operacionais que apoiam alunos com necessidades especiais."
+ ],
+ "quemSeriaAfetado": "Os assistentes operacionais e os assistentes técnicos, as escolas públicas e os alunos com necessidades educativas especiais.",
+ "porque": "Quem propõe diz que a sobrecarga destes profissionais e o aumento de alunos com necessidades especiais exigem mais recursos e melhor formação.",
+ "quando": "A proposta não define prazos para o estudo, para a revisão dos rácios nem para a formação.",
+ "naPratica": "Uma escola tem poucos assistentes para acompanhar alunos com necessidades especiais.\nHoje: os assistentes que lá trabalham ficam sobrecarregados, segundo quem propõe.\nSe o Governo seguir a recomendação: um estudo avaliaria as necessidades de pessoal, os rácios seriam revistos e os assistentes operacionais teriam formação específica.\nDiferença: o número de assistentes poderia ser ajustado ao que o estudo mostrasse. A recomendação não obriga o Governo.",
+ "sha256": "c5e054c882f561e282b25a1cf0802bc9ec5e2368ea89865ddbecc6fcd196c435",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Corrected «O Governo seria recomendado», attributed the claims in «hoje», explained the jargon, and gave the example its missing «Hoje» and «Diferença» lines.",
+  "strict": false
+ }
+}

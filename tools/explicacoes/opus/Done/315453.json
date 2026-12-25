@@ -1,0 +1,28 @@
+{
+ "id": "315453",
+ "tituloSimples": "Recomendar ao Governo que pague apoios prometidos aos agricultores dos Açores e mantenha o POSEI",
+ "cardText": "Os agricultores dos Açores receberiam 19,5 milhões de euros para a produção e 3,3 milhões para o gasóleo. O regime de apoio POSEI seria permanente e os apoios nacionais em crises chegariam automaticamente às Regiões Autónomas, recomenda-se ao Governo.",
+ "hoje": "A agricultura representa cerca de 6,8% da economia dos Açores (PIB regional) e emprega cerca de 12 mil pessoas. O setor tem custos acrescidos permanentes e conta com o regime de apoio POSEI e com medidas do Estado.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a transferir 19,5 milhões de euros para apoios à agricultura e à pecuária nos Açores.",
+  "Seria também aconselhado a transferir 3,3 milhões de euros para compensar os custos com o gasóleo agrícola nos Açores.",
+  "O pagamento dos rateios do regime POSEI continuaria para além de 2025, de forma permanente e previsível.",
+  "Todas as medidas nacionais para aliviar crises agrícolas passariam a aplicar-se automaticamente às Regiões Autónomas, com justiça territorial e sem negociações caso a caso."
+ ],
+ "quemSeriaAfetado": "Os agricultores e criadores de gado dos Açores. O modelo automático de apoios abrangeria as Regiões Autónomas.",
+ "porque": "Quem propõe diz que a grande distância dos Açores traz custos acrescidos elevados e permanentes. Diz também que os apoios são essenciais para manter as explorações agrícolas e a coesão territorial.",
+ "quando": "A proposta pede a transferência imediata das verbas, sem indicar uma data. O POSEI continuaria para além de 2025.",
+ "naPratica": "Um agricultor dos Açores espera pelos apoios extraordinários prometidos.\nHoje: os 19,5 milhões e os 3,3 milhões de euros continuam por transferir. O POSEI não tem garantia permanente para além de 2025.\nSe o Governo seguir a recomendação: as verbas seriam transferidas de imediato e o POSEI seria permanente.\nDiferença: em crises futuras, os apoios nacionais chegariam sem novas negociações. A recomendação não obriga o Governo.",
+ "sha256": "cec1fced7b54c42f7e5b1979b612a71f2c24c9cbbb3c8e4165e737d988808add",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Jargon replaced with plain words, card opens with the farmers, POSEI is described, and «exigindo» and «ficariam assegurados» are toned down to fit a recommendation.",
+  "strict": false
+ }
+}

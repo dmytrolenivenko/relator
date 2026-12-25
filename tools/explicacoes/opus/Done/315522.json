@@ -1,0 +1,26 @@
+{
+ "id": "315522",
+ "tituloSimples": "Recomendar ao Governo que volte a permitir a venda de armamento a Israel",
+ "cardText": "A exportação de armamento para Israel e a passagem de material militar por Portugal voltariam a ser permitidas de imediato, se o Governo seguisse esta recomendação.",
+ "hoje": "Desde junho de 2024, o Governo mantém, na prática, um embargo (proibição de exportar) a armamento e materiais de duplo uso, civil e militar, para Israel. Também não permite o seu transporte em navios ou aviões portugueses, nem a passagem pelo território e espaço nacional.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que pusesse fim imediato ao embargo à exportação de armamento e equipamentos de duplo uso para Israel.",
+  "Recomendaria também que deixasse prontamente de proibir o acesso ao território nacional, por mar ou ar, a navios e aviões com material militar para Israel."
+ ],
+ "quemSeriaAfetado": "As empresas portuguesas da indústria de defesa, o Estado de Israel e o Governo, a quem a recomendação é dirigida.",
+ "porque": "Quem propõe diz que o embargo é inamistoso, prejudica a indústria de defesa e a economia nacional e isola Portugal dos aliados ocidentais. Diz ainda que enfraquece um parceiro democrático face a ameaças terroristas.",
+ "quando": "O texto recomenda o fim imediato das restrições. Por ser uma recomendação, a decisão caberia ao Governo.",
+ "naPratica": "Uma empresa portuguesa de defesa quer exportar equipamento militar para Israel.\nHoje: o embargo impede a exportação e o transporte por Portugal.\nSe o Governo seguir a recomendação: a empresa poderia exportar e o material poderia passar por território nacional.\nDiferença: o embargo terminaria. A recomendação não obriga o Governo.",
+ "sha256": "b17ac84591e7319f8bf0578a0d1a73a164b8e202589d2cc8bb0ec915f5c28f39",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The second point read as a certain Government action instead of a recommendation; also explained dual-use goods and embargo, and made the card open with the effect.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315424",
+ "tituloSimples": "Recomendar um programa nacional para instalar painéis solares nas escolas públicas",
+ "cardText": "As escolas públicas poderiam receber financiamento e apoio técnico para instalar painéis solares, usar a eletricidade que produzem e partilhá-la localmente. É uma recomendação ao Governo para criar o programa «Escolas Solares».",
+ "hoje": "O plano nacional de energia e clima para 2030 prevê 5,7 GW (gigawatts, medida de potência) de energia solar descentralizada, ou seja, produzida em vários locais. Já há painéis solares em escolas de alguns municípios, como Gaia, Porto e Loulé.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse o programa nacional «Escolas Solares». O programa instalaria painéis solares em escolas públicas, com financiamento adequado e apoio técnico.",
+  "Recomendaria que as escolas passassem a produzir mais eletricidade do que gastam. Também promoveriam comunidades de energia local, que partilham eletricidade na zona à volta da escola.",
+  "Recomendaria que fossem garantidos o acompanhamento técnico e a avaliação dos resultados em todo o país."
+ ],
+ "quemSeriaAfetado": "As escolas públicas, com os seus alunos, professores e funcionários, e as comunidades à sua volta. O Governo e o Ministério do Ambiente e Energia receberiam a recomendação.",
+ "porque": "Quem propõe diz que produzir energia renovável em vários locais reduz perdas no transporte e aumenta a segurança energética e a autonomia. Diz também que valoriza o património público, baixa a fatura das escolas e ajuda a ensinar os alunos.",
+ "quando": "A proposta não indica prazos para criar o programa.",
+ "naPratica": "Uma escola pública com telhados amplos e sem painéis solares.\nHoje: a instalação de painéis depende de iniciativas pontuais, como as de alguns municípios.\nSe o Governo seguir a recomendação: a escola poderia ter financiamento e apoio técnico para instalar painéis e partilhar a eletricidade a mais com famílias e serviços vizinhos.\nA recomendação não obriga o Governo.",
+ "sha256": "38e564b62b8abcfe0f8b89a5b16d2f21288652e816ca1c92c763c722ed35c8d9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Unexplained jargon (autoconsumo, produtoras líquidas, comunidades de energia) and long sentences; reworded in plain words with the same facts.",
+  "strict": false
+ }
+}

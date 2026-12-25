@@ -1,0 +1,28 @@
+{
+ "id": "315483",
+ "tituloSimples": "Recomendar ao Governo que prolongue o registo gratuito de terrenos rústicos até ao final de 2026",
+ "cardText": "Os proprietários de terrenos rústicos poderiam registá-los gratuitamente até ao final de 2026. É uma recomendação ao Governo, que inclui campanhas de informação, uma estrutura de acompanhamento e acesso digital aos dados para as administrações públicas.",
+ "hoje": "O registo de terrenos rústicos (agrícolas e florestais) no Balcão Único do Prédio (BUPi) é gratuito até ao final de 2025. Cerca de 32% da área de propriedade rústica está identificada nesse balcão.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que acelerasse, com prioridade, o registo dos terrenos rústicos através de campanhas de informação.",
+  "O registo gratuito no BUPi seria prolongado até ao final de 2026.",
+  "As entidades da administração local, regional e nacional teriam acesso, numa plataforma digital, à informação sobre a propriedade dos terrenos rústicos.",
+  "Seria criada uma estrutura permanente, com técnicos dedicados, para acompanhar e monitorizar a propriedade rústica."
+ ],
+ "quemSeriaAfetado": "Os proprietários de terrenos rústicos e as entidades da administração local, regional e nacional.",
+ "porque": "Quem propõe diz que o cadastro (o registo de quem é dono de cada terreno) é fundamental para gerir o território, prevenir incêndios e proteger os direitos dos proprietários.",
+ "quando": "O registo gratuito iria até ao final de 2026. A proposta não define uma data de início para as outras medidas.",
+ "naPratica": "Um proprietário quer registar um terreno rústico num município sem cadastro.\nHoje: o registo gratuito no BUPi termina no final de 2025.\nSe o Governo seguir a recomendação: o registo seria gratuito até ao final de 2026.\nDiferença: teria mais um ano para registar sem custos, mas a recomendação não obriga o Governo.",
+ "sha256": "ba592755300f93a340c3433707bb7d7330f340874663c951bf458e8c615fafa9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Awkward phrasing («O Governo seria recomendado a») and unexplained terms; reworded with the same facts.",
+  "strict": false
+ }
+}

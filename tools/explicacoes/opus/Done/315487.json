@@ -1,0 +1,26 @@
+{
+ "id": "315487",
+ "tituloSimples": "Recomendar a contratação de mais vigilantes da natureza",
+ "cardText": "Poderiam ser contratados mais vigilantes da natureza, sem termo, através de um concurso público a abrir ainda em 2025 pelo Instituto da Conservação da Natureza e das Florestas. É uma recomendação ao Governo.",
+ "hoje": "O Instituto da Conservação da Natureza e das Florestas tinha 286 vigilantes da natureza em 2024. Eram 11 por cento dos seus funcionários, e a cada vigilante correspondiam mais de 2500 hectares.",
+ "oQueMudaria": [
+  "Recomendaria que fossem avaliadas as necessidades de pessoal, com base na área onde o instituto intervém.",
+  "Recomendaria ao Governo que autorizasse o instituto a abrir um concurso público para contratar vigilantes da natureza por tempo indeterminado (sem termo)."
+ ],
+ "quemSeriaAfetado": "O Instituto da Conservação da Natureza e das Florestas e as pessoas que se candidatassem aos novos lugares.",
+ "porque": "Quem propõe diz que a falta de vigilantes limita a proteção das áreas naturais, a prevenção de incêndios e o cumprimento de metas ambientais.",
+ "quando": "Ainda em 2025, depois de avaliadas as necessidades de pessoal.",
+ "naPratica": "Uma pessoa quer trabalhar como vigilante da natureza.\nHoje: o instituto tem 286 vigilantes, segundo os dados de 2024, cada um com mais de 2500 hectares em média.\nSe o Governo seguir a recomendação: o instituto abriria um concurso e essa pessoa poderia concorrer a um lugar sem termo.\nDiferença: haveria novos lugares permanentes a concurso. A recomendação não obriga o Governo.",
+ "sha256": "0a88ae27dc292e74df4f3269fb7368265bf3fc02e52db89db2173bd858462f12",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Spelled out the abbreviation in the title, restored the recommendation strength, put the assessment before the hiring and tightened the example.",
+  "strict": false
+ }
+}

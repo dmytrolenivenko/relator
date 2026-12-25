@@ -1,0 +1,27 @@
+{
+ "id": "315410",
+ "tituloSimples": "Recomendar ao Governo mais 15 mil pipas de benefício no Douro em 2025",
+ "cardText": "Os viticultores do Douro poderiam ter mais 15 mil pipas de benefício para Vinho do Porto em 2025. O Estado compraria esse vinho para preservar os vinhos da Casa do Douro. É uma recomendação ao Governo.",
+ "hoje": "O «benefício» é o limite de produção de uva para Vinho do Porto. Para 2025, o instituto dos vinhos do Douro e do Porto fixou-o em 75 mil pipas, menos 15 mil do que as 90 mil da vindima anterior. O Estado guarda cerca de 14 milhões de litros de Vinho do Porto da Casa do Douro. Desde 2001 que não se repõe o vinho perdido por evaporação.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que autorize mais 15 mil pipas de benefício, além das 75 mil já fixadas para 2025.",
+  "O Estado compraria essa quantidade adicional. Serviria para o atesto dos vinhos da Casa do Douro, ou seja, para repor o que se perde por evaporação.",
+  "O Governo indicaria ao instituto dos vinhos do Douro e do Porto que tomasse medidas urgentes para concretizar esta autorização."
+ ],
+ "quemSeriaAfetado": "Os pequenos e médios viticultores da Região Demarcada do Douro e a Casa do Douro.",
+ "porque": "Quem propõe diz que a viticultura familiar do Douro vive uma crise profunda, com cortes no benefício e preços abaixo dos custos de produção. Diz também que os vinhos históricos da Casa do Douro precisam urgentemente de atesto, porque perdem cerca de 5% por ano por evaporação.",
+ "quando": "É uma recomendação, sem prazo fixo para o Governo a cumprir.",
+ "naPratica": "Um viticultor familiar do Douro com uvas para Vinho do Porto.\nHoje: o benefício de 2025 está fixado em 75 mil pipas para a região.\nSe o Governo seguir a recomendação: 75 mil + 15 mil = 90 mil pipas, com as 15 mil adicionais compradas pelo Estado.\nDiferença: mais 15 mil pipas de benefício na região. A recomendação não obriga o Governo.",
+ "sha256": "ad97c5bbc858ca44048f39cfbada8a7b62f151a7dd43eb84979af2b458600225",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Clearer wording; «determina-se» was too strong for a recommendation, and the example claimed an effect (reaching more producers) that no rule in the package supports.",
+  "strict": false
+ }
+}

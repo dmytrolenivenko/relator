@@ -1,0 +1,29 @@
+{
+ "id": "315380",
+ "tituloSimples": "Recomendar ao Governo a criação de postos de atendimento para emigrantes no estrangeiro",
+ "cardText": "Os portugueses no estrangeiro poderiam tratar de assuntos consulares em postos semelhantes às Lojas do Cidadão, começando com um projeto-piloto em Paris, recomenda a Assembleia ao Governo.",
+ "hoje": "Quem propõe diz que a rede de consulados não chega para as necessidades dos emigrantes. Aponta distâncias de centenas de quilómetros, burocracia, dificuldade em marcar atendimento e cancelamentos inesperados.",
+ "oQueMudaria": [
+  "O Governo criaria uma Rede de Postos de Atendimento ao Emigrante, semelhantes às Lojas do Cidadão, para tratar de assuntos administrativos consulares.",
+  "Haveria postos em cidades estrangeiras com pelo menos 30.000 portugueses residentes e 15.000 eleitores recenseados.",
+  "Nas cidades com maior presença portuguesa, haveria um posto por cada 100.000 residentes e 50.000 recenseados.",
+  "O plano começaria com um projeto-piloto na região metropolitana de Paris, onde, segundo quem propõe, vive mais de um milhão de portugueses.",
+  "No início, os postos dependeriam dos consulados relevantes e funcionariam como uma extensão deles."
+ ],
+ "quemSeriaAfetado": "Os portugueses que vivem no estrangeiro e os consulados a que os postos ficariam ligados.",
+ "porque": "Quem propõe diz que o Estado deve assegurar acesso igual aos serviços públicos. A medida facilitaria o contacto com o país e promoveria o recenseamento eleitoral. Teria um custo limitado para o Estado, com 40 a 50 postos na Europa e cerca de cem funcionários, segundo a sua estimativa.",
+ "quando": "Não há prazos para criar a rede. A recomendação diz que deve começar com um projeto-piloto em Paris.",
+ "naPratica": "Um português vive longe do consulado, numa cidade estrangeira com 35.000 portugueses residentes e 16.000 eleitores recenseados.\nHoje: pode ter de percorrer centenas de quilómetros e ter dificuldade em marcar atendimento.\nSe o Governo seguir a recomendação: a cidade cumpriria os critérios para ter um posto de atendimento.\nDiferença: o atendimento ficaria mais próximo. A recomendação não obriga o Governo.",
+ "sha256": "047ab09139cbe6794210d54c11781429954af27b8c065a25158c97d9189cc6d8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Attributed the criticism of the consular network, corrected 'luso-portugueses', split long sentences and simplified heavy wording; all figures kept.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315393",
+ "tituloSimples": "Recomendar ao Governo apoios à produção e transformação da lã em Portugal",
+ "cardText": "Os produtores e as pequenas empresas da lã poderiam ter linhas de crédito, benefícios fiscais temporários, incentivos por quilo entregue, preferência nacional em concursos públicos e um selo de origem, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a maior parte da lã das tosquias é deitada ao lixo todos os anos em Portugal. A última lavadora de lã fechou.",
+ "oQueMudaria": [
+  "Recomenda linhas de crédito para cooperativas de produtores e pequenas empresas que queiram investir na lavagem e transformação da lã.",
+  "Recomenda benefícios fiscais temporários para novos negócios da lã em zonas de baixa densidade (com pouca população). Nos concursos públicos de têxteis de origem animal, a produção nacional teria preferência.",
+  "Recomenda o selo «Lã 100% Portuguesa», com apoio à certificação e ao marketing internacional. Recomenda também parcerias com o setor têxtil de luxo e a moda.",
+  "Recomenda um programa de valorização por quilo de lã entregue para transformação, com um «preço mínimo justo». Os pequenos produtores teriam menos burocracia e menos carga fiscal.",
+  "Recomenda incentivar o uso da lã na construção ecológica, no isolamento, na agricultura regenerativa, em programas escolares, no turismo rural e nas indústrias criativas."
+ ],
+ "quemSeriaAfetado": "Os produtores de ovinos, as cooperativas, as pequenas empresas do setor têxtil e os novos negócios da lã em zonas de baixa densidade.",
+ "porque": "Quem propõe diz que a lã perdeu valor com o aparecimento das fibras sintéticas. Defende apoios a quem cria ovelhas, tosquia e transforma, para evitar o desperdício da lã e a miséria no mundo rural.",
+ "quando": "Não há data de início, porque se trata de uma recomendação ao Governo.",
+ "naPratica": "Um pastor tosquia as suas ovelhas.\nHoje: a lã é muitas vezes deitada ao lixo, por falta de escoamento e de apoios.\nSe o Governo seguir a recomendação: o pastor poderia entregar a lã para transformação, com um incentivo por quilo e um preço mínimo.\nDiferença: a lã passaria a ter um destino e um apoio. A recomendação não obriga o Governo.",
+ "sha256": "1b328a91f624ee08ab6f4148cedb8049593d6d18895d0e354256e86061929668",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card opened with the recommendation instead of the effect, list items mixed infinitives with no conditional, and some wording was heavy or value-laden; reworded without changing content.",
+  "strict": false
+ }
+}

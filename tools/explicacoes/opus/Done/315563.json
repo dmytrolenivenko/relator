@@ -1,0 +1,25 @@
+{
+ "id": "315563",
+ "tituloSimples": "Recomendar ao Governo que rejeite a proposta de regulamento europeu Chat Control",
+ "cardText": "Portugal votaria contra a proposta de regulamento europeu conhecida como Chat Control, no Conselho da União Europeia. É uma recomendação ao Governo, e quem propõe diz que está em causa a privacidade das comunicações.",
+ "hoje": "O Chat Control é uma proposta de regulamento europeu (COM/2022/209 final), apresentada em maio de 2022. O seu objetivo é prevenir e combater o abuso sexual de crianças.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que rejeitasse a proposta Chat Control no Conselho da União Europeia."
+ ],
+ "quemSeriaAfetado": "Os utilizadores de plataformas digitais e os cidadãos em geral, através da posição que Portugal tomasse nas instituições europeias.",
+ "porque": "Quem propõe diz que a proposta obriga as plataformas a vigiar todas as comunicações. Diz que abre caminho à vigilância em massa e à quebra da encriptação (a proteção que torna as mensagens ilegíveis para terceiros), sem ser uma resposta eficaz ao crime.",
+ "quando": "A proposta não indica prazos para a votação ou a aplicação da medida na União Europeia.",
+ "naPratica": "Uma pessoa usa uma aplicação de mensagens encriptadas.\nHoje: as suas comunicações privadas estão protegidas pelas regras atuais de confidencialidade.\nSe o Governo seguir a recomendação: Portugal votaria contra a proposta europeia no Conselho da União Europeia.\nA recomendação não obriga o Governo nem decide o resultado final na União Europeia.",
+ "sha256": "f8990a8fcb001af00fa3438d4ec95c3cba953e0ae1b535891e701359f518173d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The example stated the proposers' view (mass surveillance) as fact, 'encriptação' was not explained, and the full regulation name was repeated.",
+  "strict": false
+ }
+}

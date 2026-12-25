@@ -1,0 +1,27 @@
+{
+ "id": "315350",
+ "tituloSimples": "Acelerar a votação da proposta de lei sobre estrangeiros no Parlamento",
+ "cardText": "A proposta de lei sobre estrangeiros teria todas as votações a 16 de julho de 2025, sem ida à comissão para a redação final e sem prazo para reclamar de erros no texto.",
+ "hoje": "As propostas de lei seguem os prazos normais de debate e votação no Parlamento.",
+ "oQueMudaria": [
+  "As três votações da proposta de lei sobre estrangeiros ficariam marcadas para a reunião plenária de 16 de julho de 2025: na generalidade (as ideias gerais), na especialidade (o detalhe) e a votação final global.",
+  "O texto não teria de ser enviado à comissão parlamentar para a redação final.",
+  "Deixaria de se aplicar, neste caso, o prazo para reclamar de inexatidões no texto aprovado pela Assembleia da República."
+ ],
+ "quemSeriaAfetado": "Os deputados e os órgãos do Parlamento envolvidos no debate e na votação da proposta de lei sobre estrangeiros.",
+ "porque": "Quem propõe diz que responde ao pedido de urgência feito pelo Governo.",
+ "quando": "As votações ficariam marcadas para a reunião plenária de 16 de julho de 2025.",
+ "naPratica": "A proposta de lei sobre estrangeiros está no Parlamento.\nHoje: segue os prazos normais de debate e votação.\nCom esta decisão: seria votada em todas as fases a 16 de julho de 2025, sem ir à comissão para a redação final.\nDiferença: as votações ficariam juntas na mesma reunião, e não haveria prazo para reclamar de erros no texto.",
+ "sha256": "a9583220eddbfa4d19c19c877e6c274e6ef5d920d8617d1f8cdbc458004005a4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Clear content, but it used parliamentary jargon, stated the proposal as already approved, opened the card with who decides, and ended the example with an emphatic judgment.",
+  "strict": false
+ }
+}

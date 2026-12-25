@@ -1,0 +1,27 @@
+{
+ "id": "315569",
+ "tituloSimples": "Recomendar ao Governo mais apoio na gravidez e no pós-parto",
+ "cardText": "As grávidas e as mães poderiam ter mais acesso a cursos de preparação para o parto, equipas de apoio à amamentação nas maternidades e mais apoio psicológico no pós-parto. É uma recomendação ao Governo.",
+ "hoje": "A proposta não descreve como funcionam hoje estes apoios. Aponta apenas desafios na saúde e a queda da natalidade.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que garantisse, com as autarquias, o acesso a cursos de preparação para o parto. Seriam no Serviço Nacional de Saúde ou em parcerias privadas com mais vagas.",
+  "Recomendaria também equipas especializadas em aleitamento materno (amamentação), para dar apoio presencial nas maternidades durante o internamento.",
+  "Recomendaria ainda mais cuidados de saúde mental e apoio psicológico às mães e às famílias no pós-parto, em colaboração com as autarquias."
+ ],
+ "quemSeriaAfetado": "As grávidas, as mães, os bebés e as famílias, bem como os serviços de saúde e as autarquias.",
+ "porque": "Quem propõe diz que a natalidade e a família são prioridades nacionais. Diz também que a maternidade exige melhor acompanhamento na gravidez, no parto e no pós-parto.",
+ "quando": "A proposta não indica prazos para aplicar estas recomendações.",
+ "naPratica": "Uma grávida procura um curso de preparação para o parto.\nSe o Governo seguir a recomendação: teria mais facilidade em encontrar vaga, com o apoio da autarquia.\nNa maternidade, teria uma equipa especializada para a ajudar a amamentar. Depois do parto, teria mais apoio psicológico.\nA recomendação não obriga o Governo a aplicar estas medidas.",
+ "sha256": "55f3855252522567c9cc7e8f02b00d23776941659eb3a1442dd95b21f6048817",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The card opened with the recommendation instead of the effect, and some sentences were long or passive; reworded and tightened with the same content.",
+  "strict": false
+ }
+}

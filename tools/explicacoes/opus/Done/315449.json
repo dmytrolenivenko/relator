@@ -1,0 +1,26 @@
+{
+ "id": "315449",
+ "tituloSimples": "Permitir animais de companhia em zonas definidas das praias",
+ "cardText": "Os animais de companhia passariam a poder circular e permanecer nas praias, em zonas definidas pelos planos de ordenamento da costa, desde que cumprissem as regras legais aplicáveis.",
+ "hoje": "Os animais de companhia são proibidos na grande maioria das praias. Os donos que circulem com eles em zonas interditas arriscam multas até 2 500 euros.",
+ "oQueMudaria": [
+  "Os planos de ordenamento da orla costeira (as regras de uso da costa) passariam a prever zonas das praias onde os animais de companhia podem circular e permanecer.",
+  "Os editais de praia (os avisos oficiais com as regras) continuariam a indicar a proibição de animais. A exceção seriam os de companhia que cumpram as obrigações legais e as normas do plano."
+ ],
+ "quemSeriaAfetado": "Os donos de animais de companhia e as pessoas que frequentam as praias.",
+ "porque": "Quem propõe diz que os animais fazem parte das famílias e que permitir a sua presença ajuda a combater o abandono, que aumenta no verão.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa quer passear com o seu cão numa praia durante a época balnear.\nHoje: a permanência é proibida na generalidade das praias, sob pena de multa.\nCom esta lei: poderia estar com o cão nas zonas marcadas no plano da praia, desde que cumprisse as obrigações legais, como usar trela e recolher os dejetos.\nDiferença: passa de uma proibição na generalidade das praias a uma permissão em zonas definidas.",
+ "sha256": "2cac801ab9fd7f053dda7dc7644f8a2e3785f2c87425e327525b39d4f4322810",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Content is clear; explained the planning and notice terms in plain words, tightened sentences and added the missing difference line in the example.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "315444",
+ "tituloSimples": "Recomendar ao Governo que estude e apoie detetores de incêndio em explorações pecuárias",
+ "cardText": "As explorações pecuárias poderiam ter apoios públicos não reembolsáveis para instalar sistemas de deteção de incêndios. Recomenda-se ao Governo que inclua estes investimentos nos apoios da agricultura e estude os sistemas adequados.",
+ "hoje": "A lei já obriga a instalar sistemas de deteção de incêndios em explorações pecuárias de classe 1 e 2 em regime intensivo. Quem propõe aponta custos elevados, manutenção complexa e falsos alarmes causados por poeiras ou gases.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que estudasse a configuração e as características dos sistemas automáticos de deteção de incêndios para explorações pecuárias.",
+  "Recomendaria que a instalação destes sistemas pudesse receber apoios públicos da agricultura, como o PEPAC (um dos programas desses apoios). Uma forte parte do apoio seria não reembolsável, ou seja, não teria de ser devolvida."
+ ],
+ "quemSeriaAfetado": "Os proprietários de explorações pecuárias de classe 1 e 2 em regime intensivo.",
+ "porque": "Quem propõe diz que incêndios recentes mataram milhares de animais em explorações. Diz também que os custos de adaptação são muito elevados para os produtores.",
+ "quando": "A proposta não fixa um prazo para o Governo seguir estas recomendações.",
+ "naPratica": "Um produtor tem uma exploração pecuária intensiva de classe 1.\nHoje: é obrigado a instalar um sistema de deteção de incêndios e enfrenta custos elevados.\nSe o Governo seguir a recomendação: poderia contar com apoios públicos não reembolsáveis para essa instalação.\nA recomendação não obriga o Governo a criar os apoios.",
+ "sha256": "05200206fd1f7cef3b6b5e93f8491bd0c42faa4401b22ad9cb893b9c8f18d0b5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Explained PEPAC and non-repayable support in plain words, attributed the difficulties to the proposers, used the conditional and added the missing 'Hoje' line to the example.",
+  "strict": false
+ }
+}

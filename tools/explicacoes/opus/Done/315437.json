@@ -1,0 +1,26 @@
+{
+ "id": "315437",
+ "tituloSimples": "Apreciar com urgência a proposta sobre impostos especiais de consumo",
+ "cardText": "A proposta de lei que autoriza o Governo a alterar o Código de Impostos Especiais de Consumo passaria a ser apreciada com urgência no Parlamento.",
+ "hoje": "As propostas de lei seguem os prazos normais de debate e votação no Parlamento.",
+ "oQueMudaria": [
+  "O Parlamento passaria a apreciar com urgência a proposta de lei que autoriza o Governo a alterar o Código de Impostos Especiais de Consumo.",
+  "Esta decisão trata apenas da urgência. Não altera, por si, os impostos."
+ ],
+ "quemSeriaAfetado": "Os deputados e os órgãos do Parlamento que tratam da proposta de lei.",
+ "porque": "Quem propõe diz que responde ao pedido de urgência enviado pelo Governo.",
+ "quando": "A decisão teria efeito a partir de 31 de julho de 2025.",
+ "naPratica": "O Governo apresenta no Parlamento uma proposta de lei sobre impostos especiais de consumo.\nHoje: a proposta segue os prazos normais de marcação e debate.\nCom esta decisão: seria apreciada com urgência.\nDiferença: o Parlamento trataria da proposta mais depressa.",
+ "sha256": "b40e0a2f1a253d9fb54b2deed68d4c0338799768bd170831655a5a2ef7236e19",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Content is clear, but the card opened with who decides and used the present tense; reworded in the conditional with plainer words.",
+  "strict": false
+ }
+}

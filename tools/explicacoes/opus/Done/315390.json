@@ -1,0 +1,29 @@
+{
+ "id": "315390",
+ "tituloSimples": "Recomendar ao Governo medidas em defesa da comunidade Bahá'í no Irão",
+ "cardText": "A comunidade Bahá'í no Irão teria o apoio público de Portugal, com a condenação da perseguição, apelos à libertação de presos e pedidos de sanções europeias e de uma investigação internacional, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a comunidade Bahá'í é perseguida de forma sistemática no Irão desde a Revolução Islâmica de 1979. Refere detenções sem mandado, tortura e negação de direitos fundamentais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que mostrasse solidariedade internacional com a comunidade Bahá'í e dialogasse com organizações de direitos humanos.",
+  "Recomendaria que pedisse às Nações Unidas uma investigação independente sobre as violações de direitos humanos contra os Bahá'ís, especialmente as mulheres.",
+  "Recomendaria que pedisse à União Europeia sanções contra pessoas e entidades iranianas envolvidas na repressão.",
+  "Recomendaria que apelasse à pressão diplomática internacional sobre o Irão.",
+  "Recomendaria que condenasse publicamente a perseguição e as detenções arbitrárias, incluindo o caso de Mahvash Sabet."
+ ],
+ "quemSeriaAfetado": "A comunidade Bahá'í no Irão, em particular as mulheres e a cidadã Mahvash Sabet. O Governo português seria quem recebe a recomendação.",
+ "porque": "Quem propõe diz que a perseguição sistemática e as detenções arbitrárias no Irão violam direitos humanos fundamentais. Defende, por isso, uma posição firme de Portugal.",
+ "quando": "Não há data de início, porque se trata de uma recomendação ao Governo.",
+ "naPratica": "Uma mulher Bahá'í é detida no Irão sem mandado.\nHoje: o Governo português decide por si se toma posição e de que forma.\nSe o Governo seguir a recomendação: condenaria publicamente estas detenções e pediria uma investigação às Nações Unidas e sanções à União Europeia.\nDiferença: Portugal passaria a tomar as posições pedidas pela Assembleia. A recomendação não obriga o Governo.",
+ "sha256": "7e02884235ac7ddfd84ba127263038c1952d25b352a18e7e8b2ac6271cccd05b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The example was generic and pictured nobody, claims about today were not attributed, and the items read as if the resolution itself acted on the UN and EU; reworded from the package's own content.",
+  "strict": false
+ }
+}

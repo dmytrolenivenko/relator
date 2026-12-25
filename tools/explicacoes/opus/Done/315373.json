@@ -1,0 +1,26 @@
+{
+ "id": "315373",
+ "tituloSimples": "Recomendar ao Governo que dê prioridade à entrada de inspetores das pescas aprovados em concurso",
+ "cardText": "Os candidatos aprovados no concurso de 2024 para inspetor das pescas entrariam na carreira com prioridade, antes de a lista de aprovados perder a validade, em 6 de agosto de 2025. É uma recomendação ao Governo.",
+ "hoje": "A direção-geral que trata dos recursos naturais e da segurança marítima (DGRM) tem uma bolsa, ou seja, uma lista de candidatos aprovados num concurso de 2024. O concurso era para a carreira especial de inspetor das pescas e de navios e segurança marítima. A bolsa é válida até 6 de agosto de 2025.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que desse prioridade à entrada na carreira dos candidatos aprovados no concurso de 2024, para evitar que a bolsa perca a validade em 6 de agosto de 2025.",
+  "Recomendaria também que continuasse a valorizar e a reforçar os meios técnicos e humanos desta inspeção, para que as normas nacionais e europeias sejam cumpridas."
+ ],
+ "quemSeriaAfetado": "Os candidatos aprovados no concurso de 2024 para inspetor das pescas e de navios e segurança marítima. Também a DGRM.",
+ "porque": "Quem propõe diz que é essencial reforçar o corpo de inspetores para cumprir as obrigações da Política Comum das Pescas (as regras europeias da pesca). Diz também que é preciso evitar que a bolsa perca a validade.",
+ "quando": "Com prioridade, tendo em conta que a bolsa de candidatos é válida até 6 de agosto de 2025.",
+ "naPratica": "Uma pessoa aprovada no concurso de 2024 espera ser chamada para inspetor das pescas.\nHoje: está na bolsa, que perde a validade em 6 de agosto de 2025.\nSe o Governo seguir a recomendação: a sua entrada na carreira seria tratada com prioridade, antes dessa data.\nDiferença: passaria a ter prioridade na entrada, mas a recomendação não obriga o Governo.",
+ "sha256": "f107d2819b7255132073dbedb3f7c7b59b90aca78bfa88f380aff43cacfe2fba",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Title said 'urgente' where the body says priority; long sentences, unexplained terms and an example that promised an effective entry were reworded.",
+  "strict": false
+ }
+}

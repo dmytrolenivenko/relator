@@ -1,0 +1,28 @@
+{
+ "id": "315460",
+ "tituloSimples": "Recomendar ao Governo campanhas contra símbolos da agressão russa e apoio à Ucrânia",
+ "cardText": "A comunidade ucraniana em Portugal teria mais apoio institucional, e haveria campanhas sobre símbolos da agressão russa, como a fita de São Jorge e as letras «Z» e «V». É uma recomendação ao Governo, que também pede a condenação desses símbolos.",
+ "hoje": "A Ucrânia enfrenta uma invasão da Federação Russa desde fevereiro de 2022. Segundo o texto, houve em Portugal, em 2025, vários episódios de provocação e agressão ligados à exibição destes símbolos. Incluem confrontos em Setúbal, com 12 pessoas hospitalizadas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que condenasse o uso de símbolos associados à agressão russa, como a fita de São Jorge e as letras «Z» e «V», como propaganda de guerra ou intimidação política.",
+  "Pediria campanhas públicas sobre o significado atual desses símbolos e os riscos de os usar sem sentido crítico, tendo em conta o sofrimento das vítimas.",
+  "Pediria mais apoio institucional à comunidade ucraniana residente em Portugal, ouvindo as suas preocupações.",
+  "Pediria que as autoridades competentes acompanhassem os casos de provocação, intimidação ou discurso de ódio."
+ ],
+ "quemSeriaAfetado": "A comunidade ucraniana residente em Portugal e o Governo, que receberia as recomendações.",
+ "porque": "Quem propõe diz que a exibição destes símbolos alarma a comunidade ucraniana e é uma hostilidade moral e psicológica para as vítimas. Diz também que vários países europeus já limitaram a sua presença ou reforçaram a sensibilização.",
+ "quando": "É uma recomendação, sem data de início nem prazo.",
+ "naPratica": "Uma pessoa ucraniana que vive em Portugal é provocada na rua com símbolos de guerra russos.\nHoje: pode recorrer às autoridades, sem campanhas nem apoio reforçado para esta situação.\nSe o Governo seguir a recomendação: haveria campanhas públicas, mais apoio institucional e acompanhamento destes casos.\nDiferença: passaria a contar com mais apoio, mas os símbolos não ficariam proibidos.\nA recomendação não obriga o Governo.",
+ "sha256": "25ae76035723be1dc802f4cc7d0233508eb175ddc6f083eb77aa452da5099792",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Too long and repetitive; tightened, card now opens with the effect, and the example's difference line now states the actual difference.",
+  "strict": false
+ }
+}

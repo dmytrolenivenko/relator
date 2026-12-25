@@ -1,0 +1,25 @@
+{
+ "id": "315365",
+ "tituloSimples": "Recomendar ao Governo que retome a revisão do Conceito Estratégico de Defesa Nacional",
+ "cardText": "A revisão do Conceito Estratégico de Defesa Nacional, o documento que define a estratégia de defesa de Portugal, seria retomada pelo Governo. É uma recomendação, que não o obriga a agir.",
+ "hoje": "O Conceito Estratégico de Defesa Nacional é o documento que define a estratégia de defesa de Portugal. O atual vale desde 2013. O processo para o atualizar foi interrompido em 2024 e o Governo atual ainda não apresentou um novo texto.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que retome o processo de revisão do Conceito Estratégico de Defesa Nacional."
+ ],
+ "quemSeriaAfetado": "O Governo e as Forças Armadas portuguesas.",
+ "porque": "Quem propõe diz que as novas tensões geopolíticas, a guerra na Ucrânia e as alterações tecnológicas exigem atualizar com urgência a estratégia de defesa de Portugal.",
+ "quando": "A proposta não define um prazo para o Governo cumprir esta recomendação.",
+ "naPratica": "O Governo tem por atualizar o documento que define a estratégia de defesa do país.\nHoje: Portugal continua a usar o documento de 2013 e a revisão está parada.\nSe o Governo seguir a recomendação: os trabalhos de atualização seriam retomados.\nDiferença: a revisão passaria de parada a retomada. A recomendação não obriga o Governo a agir.",
+ "sha256": "9d60bff173f25ef2e24f0a450224fff9a031ed0ca42ca7cf490bd659b2840d3f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Explains the document's name in plain words, and puts today and the recommendation in the right order in the example.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315520",
+ "tituloSimples": "Recomendar ao Governo que financie a estabilização dos solos após os incêndios",
+ "cardText": "As áreas ardidas teriam financiamento excecional para estabilizar os solos e seriam vigiadas durante pelo menos dois anos. O texto recomenda ainda ao Governo abrir já avisos para contratos-programa.",
+ "hoje": "Segundo quem propõe, os apoios e regras para recuperar solos ardidos centram-se sobretudo em zonas de caça. Faltam também prazos e clareza sobre o financiamento do Fundo Ambiental.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que definisse e disponibilizasse financiamento excecional para estabilizar solos e recuperar ecossistemas.",
+  "Recomendaria a abertura imediata de avisos (convites a candidaturas) para contratos-programa «Territórios Resilientes», para atuar em áreas ardidas.",
+  "Recomendaria mais cooperação com o outro lado da fronteira, com dinheiro e pessoal, para tornar os territórios mais resistentes.",
+  "Recomendaria que as áreas ardidas fossem vigiadas de forma regular, por um período nunca inferior a dois anos."
+ ],
+ "quemSeriaAfetado": "As autarquias e os proprietários de terrenos florestais atingidos por incêndios, e o Governo, a quem a recomendação é dirigida.",
+ "porque": "Quem propõe diz que é urgente agir rapidamente após os incêndios, para evitar a erosão dos solos e proteger as populações.",
+ "quando": "A recomendação valeria após a aprovação, sem data fixa para o Governo a cumprir. A abertura dos avisos é pedida de imediato.",
+ "naPratica": "Um município tem terrenos florestais ardidos.\nHoje: aguarda avisos, sem prazos claros, para obter apoios de recuperação.\nSe o Governo seguir a recomendação: os avisos para contratos-programa abririam de imediato e haveria financiamento excecional.\nDiferença: o município poderia pedir apoio mais cedo. A recomendação não obriga o Governo.",
+ "sha256": "a333a0cb9ce14773858828146125bf409e20af02a40b0ccd01bb176285e384fe",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Corrected grammar errors (\"foca-se\", \"abri-se\"), attributed the criticism of the current rules, and used plainer words with the effect first in the card.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315432",
+ "tituloSimples": "Reduzir impostos na compra, construção e venda da primeira habitação",
+ "cardText": "Os portugueses que comprem ou construam a primeira habitação ficariam isentos de IMI por 10 anos. A construção e a reabilitação teriam taxa mínima de IVA, e os vendedores uma redução de 75% nas mais-valias tributáveis em IRS.",
+ "hoje": "A construção, a reabilitação, a compra da primeira habitação e a venda desses imóveis seguem as regras gerais do IVA, do IMI e do IRS.",
+ "oQueMudaria": [
+  "A construção de novas habitações e a reabilitação para primeira habitação própria e permanente de cidadãos portugueses passariam a ter a taxa mínima de IVA.",
+  "Quem comprasse ou construísse a primeira habitação própria e permanente ficaria isento de IMI (o imposto municipal sobre os imóveis) durante 10 anos.",
+  "A isenção de IMI acabaria se o imóvel deixasse de ser usado como habitação própria e permanente.",
+  "Quem vendesse um imóvel para primeira habitação teria uma redução de 75% no valor das mais-valias (o ganho com a venda) sujeito a IRS.",
+  "Essa redução só valeria se o comprador usasse o imóvel para esse fim e o vendedor cumprisse as obrigações fiscais e urbanísticas."
+ ],
+ "quemSeriaAfetado": "Os cidadãos portugueses que compram, constroem ou reabilitam a sua primeira habitação própria e permanente. Também quem lhes vende esses imóveis.",
+ "porque": "Quem propõe diz que a medida facilita o acesso à habitação digna e reduz os impostos pagos pelas famílias. Diz também que dinamiza o mercado imobiliário e a reabilitação urbana.",
+ "quando": "Começaria a valer com a lei do Orçamento do Estado posterior à sua aprovação.",
+ "naPratica": "Um cidadão português compra a sua primeira habitação própria e permanente por 200 000 €.\nHoje: segue as regras gerais do IMI, e o vendedor as regras gerais do IRS.\nCom esta lei: o comprador ficaria isento de IMI durante 10 anos, enquanto lá vivesse. O vendedor teria uma redução de 75% nas mais-valias sujeitas a IRS, se cumprisse as condições.\nDiferença: menos IMI para quem compra e menos IRS para quem vende com ganho.",
+ "sha256": "0e64d7bdd6081e27d36d32aa777d5581dcbe0e3d5bcc4919231a1e963131b323",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The card and example suggested the minimum VAT rate applies to buying a home, while the body limits it to construction and rehabilitation; aligned, and terms explained.",
+  "strict": false
+ }
+}

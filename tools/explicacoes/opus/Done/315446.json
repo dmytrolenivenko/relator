@@ -1,0 +1,30 @@
+{
+ "id": "315446",
+ "tituloSimples": "Recomendar ao Governo um levantamento urgente das famílias em situação de vulnerabilidade habitacional",
+ "cardText": "As famílias em vulnerabilidade habitacional seriam identificadas num levantamento urgente, com apoio às autarquias para alojamento, uso do Fundo de Emergência para a Habitação e relatórios anuais públicos, recomenda a Assembleia ao Governo.",
+ "hoje": "Existem habitações precárias e demolições sem aviso suficiente ou sem alternativas. Há 298 municípios com Estratégias Locais de Habitação aprovadas no programa 1.º Direito e 299 acordos com o instituto público da habitação (IHRU).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que fizesse, com as autarquias, um levantamento urgente das famílias em risco ou já desalojadas e dos novos núcleos precários.",
+  "Pediria apoio às autarquias, pelo programa Porta de Entrada, para alojamento temporário ou definitivo e planos de atuação. Pediria também o uso rápido do Fundo de Emergência para a Habitação em alojamento temporário.",
+  "Pediria a atualização das Estratégias Locais de Habitação com as autarquias, para manter o financiamento após o Plano de Recuperação e Resiliência.",
+  "Recomendaria que autarquias, IHRU e Segurança Social dessem um apoio conjunto em situações de despejo.",
+  "Pediria a revisão dos apoios financeiros, ajustados às rendas de cada município, e respostas para famílias monoparentais e em desalojamento.",
+  "Pediria um relatório anual público com dados de execução."
+ ],
+ "quemSeriaAfetado": "As famílias em vulnerabilidade habitacional ou em risco de despejo, as autarquias, o IHRU e a Segurança Social.",
+ "porque": "Quem propõe diz que demolições recentes deixaram dezenas de famílias sem alternativa de realojamento e com avisos insuficientes, o que agravou a crise habitacional e a precariedade extrema.",
+ "quando": "A proposta não fixa prazos para cumprir as recomendações.",
+ "naPratica": "Uma família vive numa habitação precária que vai ser demolida.\nHoje: pode ter um aviso de apenas 48 horas e não ter garantia de realojamento.\nSe o Governo seguir a recomendação: seria incluída no levantamento urgente e teria apoio conjunto da autarquia, do IHRU e da Segurança Social.\nDiferença: passaria a haver identificação e apoio articulado, mas a recomendação não obriga o Governo.",
+ "sha256": "1f69efc7cc788d9d59be0dbf2dd36ec15ad02dc9bdff615b455d614b9517bfeb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Title was awkward, the card opened with the recommendation instead of the people, and the last item fused several measures; reordered and simplified.",
+  "strict": false
+ }
+}

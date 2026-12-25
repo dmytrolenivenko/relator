@@ -1,0 +1,29 @@
+{
+ "id": "315542",
+ "tituloSimples": "Recomendar ao Governo que apoie a participação de Taiwan na Organização da Aviação Civil Internacional",
+ "cardText": "Taiwan poderia ter o apoio de Portugal para participar de forma significativa na Organização da Aviação Civil Internacional, com acesso ao portal de segurança e à coordenação de crises, recomenda a Assembleia ao Governo.",
+ "hoje": "Taiwan está excluído da Organização da Aviação Civil Internacional (OACI) desde 1971. Não tem acesso direto ao portal seguro da organização nem participa nas suas reuniões técnicas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que apoie, na OACI e nas Nações Unidas, o acesso da autoridade aeronáutica de Taiwan ao portal seguro e aos sistemas técnicos.",
+  "Pediria ao Governo que apoie a participação de Taiwan em reuniões técnicas, grupos de trabalho, formações e Assembleias da OACI.",
+  "Recomendaria a inclusão de Taiwan na partilha de dados de segurança e na coordenação de crises.",
+  "Pediria ao Governo que promova esta posição junto da União Europeia e de parceiros internacionais, como medida estritamente técnica.",
+  "Recomendaria o reforço do diálogo direto com Taiwan na aviação civil, para partilhar boas práticas."
+ ],
+ "quemSeriaAfetado": "A autoridade aeronáutica de Taiwan, as companhias aéreas internacionais, incluindo as europeias, e os passageiros que usam o espaço aéreo gerido por Taipé.",
+ "porque": "Quem propõe diz que a segurança da aviação civil é um bem público global. Diz também que excluir um dos espaços aéreos mais movimentados do mundo é uma vulnerabilidade operacional.",
+ "quando": "É uma recomendação, sem data de início nem prazo fixado.",
+ "naPratica": "Uma companhia aérea europeia tem voos na região da Ásia-Pacífico.\nHoje: o espaço aéreo gerido por Taipé não tem coordenação formal entre a OACI e Taiwan.\nSe o Governo seguir a recomendação: Portugal apoiaria a entrada de Taiwan na partilha de dados e na coordenação de crises da OACI.\nDiferença: Taiwan passaria a ter o apoio de Portugal para esse acesso. A recomendação não obriga o Governo.",
+ "sha256": "98bc0be05591a1ef9cd25e202c5564a6e7c7ecbba79359781993da29b0959d01",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Removed the unexplained term FIR and a risk claim stated as fact, opened the card with the effect, and used plainer, conditional wording.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315464",
+ "tituloSimples": "Recomendar ao Governo que meça e reduza as partículas ultrafinas da aviação",
+ "cardText": "Os aeroportos e as zonas vizinhas passariam a ter medição regular de partículas ultrafinas, com dados públicos e medidas para proteger trabalhadores e moradores. A recomendação ao Governo pede também combustíveis sustentáveis e regras europeias.",
+ "hoje": "As partículas ultrafinas vêm da queima de combustível e entram nos pulmões e no sangue. Segundo o texto, 14% das emissões ocorrem na descolagem e na aterragem. Em 2023, uma associação ambiental mediu, junto ao Aeroporto Humberto Delgado, valores 40 vezes acima do recomendável.",
+ "oQueMudaria": [
+  "Recomendaria um sistema de medição regular destas partículas nos aeroportos nacionais e zonas vizinhas, com divulgação periódica dos dados.",
+  "Recomendaria medidas específicas para proteger a saúde dos trabalhadores dos aeroportos e das populações vizinhas.",
+  "Recomendaria incentivos a uma aviação mais sustentável, com a aplicação das regras europeias RefuelEU Aviation e a promoção de combustíveis sustentáveis.",
+  "Recomendaria que Portugal defendesse na União Europeia níveis seguros de partículas ultrafinas no ar. Defenderia também menos aromáticos (compostos químicos) e menos enxofre no combustível convencional."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores dos aeroportos, quem vive perto dos aeroportos nacionais e os cidadãos em geral.",
+ "porque": "Quem propõe diz que estas partículas aumentam o risco de doenças respiratórias, cardiovasculares, neurológicas, endócrinas e gestacionais. Cita alertas da Organização Mundial de Saúde, com mais de uma década e meia. Refere uma estimativa europeia de que possam estar na origem de milhares de casos de hipertensão, diabetes e demência na zona de Lisboa. Diz que os níveis no Aeroporto Humberto Delgado não têm paralelo na Europa.",
+ "quando": "A proposta não indica uma data para estas medidas.",
+ "naPratica": "Uma pessoa vive junto ao Aeroporto Humberto Delgado.\nHoje: não há um sistema regular que meça estas partículas, nem limites específicos para o ar.\nSe o Governo seguir a recomendação: haveria medições regulares e dados públicos.\nDiferença: passaria a poder saber os níveis de partículas na sua zona.\nA recomendação não obriga o Governo.",
+ "sha256": "c267f248e23f2cfed8f999a7664569717036129170419093936b59cd0a921b6c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Over the word cap with a long background section; tightened, jargon explained and claims about health attributed.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315398",
+ "tituloSimples": "Recomendar ao Governo que avalie e requalifique as aquaculturas abandonadas na costa",
+ "cardText": "As aquaculturas abandonadas ao longo da costa seriam identificadas e essas áreas requalificadas. Os apoios públicos recebidos seriam avaliados, com resultados em 90 dias, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, há unidades de aquacultura (criação de peixe ou marisco) abandonadas ao longo da costa portuguesa. Causam poluição, riscos para a navegação e prejuízos para a pesca local. Muitas receberam apoios públicos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um levantamento urgente das aquaculturas abandonadas na costa, com destaque para o Algarve.",
+  "Recomendaria também medidas para requalificar essas áreas e que o Governo ponderasse libertá-las para a pesca e a navegação.",
+  "Pediria uma avaliação das responsabilidades e dos apoios públicos recebidos por estas instalações.",
+  "Os resultados desta avaliação seriam entregues à Assembleia da República no prazo de 90 dias."
+ ],
+ "quemSeriaAfetado": "Os pescadores locais e as comunidades costeiras. O Governo ficaria encarregado do levantamento e da avaliação, se seguisse a recomendação.",
+ "porque": "Quem propõe diz que estas instalações abandonadas poluem e prejudicam a segurança e a pesca. Diz também que são um desperdício de dinheiros públicos que não fez crescer a produção.",
+ "quando": "A recomendação pede ao Governo que entregue os resultados da avaliação à Assembleia da República no prazo de 90 dias.",
+ "naPratica": "Um pescador trabalha numa zona do Algarve onde há uma aquacultura abandonada.\nHoje: a estrutura continua ao abandono, sem uma avaliação pública dos apoios recebidos.\nSe o Governo seguir a recomendação: faria um levantamento urgente, avaliaria responsabilidades e apresentaria resultados em 90 dias.\nA recomendação não obriga o Governo.",
+ "sha256": "0f13b0d53ad0dbc8ea8f33c2dae7872f17689fcfdaa2a1d42ef2bf09ddc80541",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card opened with the Assembly, and «teria de» and «seria exigida» were too strong for a recommendation; claims in «hoje» are now attributed.",
+  "strict": false
+ }
+}

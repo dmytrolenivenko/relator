@@ -1,0 +1,27 @@
+{
+ "id": "315396",
+ "tituloSimples": "Recomendar ao Governo que corrija as falhas nas plataformas digitais da pesca",
+ "cardText": "Os pescadores teriam apoio no uso das plataformas digitais BMar e Capitania online e medidas imediatas para evitar prejuízos quando elas falham, recomenda a Assembleia ao Governo.",
+ "hoje": "Os pescadores são obrigados a ter a bordo as licenças de pesca e a lista da tripulação atualizadas. Segundo quem propõe, as plataformas digitais BMar e Capitania online falham com frequência. Essas falhas impedem o acesso e a emissão de faturas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que fizesse e publicasse um relatório detalhado sobre o funcionamento das duas plataformas. Os pescadores e as organizações que os representam participariam.",
+  "Recomendaria medidas de precaução, com efeitos imediatos, para evitar prejuízos no setor quando o sistema falha.",
+  "Recomendaria também medidas de apoio ao uso das plataformas, articuladas com as Capitanias, as Delegações Marítimas, as Associações de Armadores e os Sindicatos."
+ ],
+ "quemSeriaAfetado": "Os profissionais da pesca, os mariscadores e os armadores (donos ou responsáveis de embarcações), além das entidades públicas e associações ligadas ao setor.",
+ "porque": "Quem propõe diz que a digitalização não teve em conta as características e a literacia digital destes profissionais. Com falhas nas plataformas e no apoio telefónico, ficam em terra com prejuízo ou vão para o mar em situação irregular, arriscando multa.",
+ "quando": "As medidas de precaução teriam efeitos imediatos, se o Governo seguisse a recomendação. Não há prazos concretos para o resto.",
+ "naPratica": "Um pescador precisa de atualizar os documentos de bordo, mas a plataforma BMar não funciona.\nHoje: fica em terra com prejuízo ou vai para o mar e arrisca uma multa.\nSe o Governo seguir a recomendação: haveria medidas imediatas para evitar estes prejuízos e apoio no uso da plataforma.\nA recomendação não obriga o Governo.",
+ "sha256": "9d086d0f874e044087fe353d9c4bd1253526b151ba85faba6ab1e9e064707767",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card opened with the recommendation instead of the effect, «coima» and «rol de tripulação» needed plain words, and claims about failures needed attribution.",
+  "strict": false
+ }
+}

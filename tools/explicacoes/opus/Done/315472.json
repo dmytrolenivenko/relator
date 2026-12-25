@@ -1,0 +1,29 @@
+{
+ "id": "315472",
+ "tituloSimples": "Recomendar ao Governo que apoie a compra de geradores para rádios locais",
+ "cardText": "As rádios locais voltariam a ter um programa público de apoio à compra de geradores e seriam integradas nos planos de Proteção Civil. É uma recomendação ao Governo, que não o obriga.",
+ "hoje": "Segundo o texto, o apagão elétrico de 28 de abril de 2025 deixou a esmagadora maioria das rádios locais em silêncio. Faltavam-lhes sistemas próprios de alimentação elétrica.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reativasse com urgência um programa público de apoio à compra de geradores para rádios locais. O programa teria comparticipação (pagamento de parte do custo) e regras de acesso.",
+  "Recomendaria que fosse reconhecido o papel estratégico das rádios locais na Proteção Civil.",
+  "Recomendaria um plano de capacitação técnica e logística com a Associação Portuguesa de Radiodifusão.",
+  "Recomendaria mais articulação com a Autoridade Nacional de Emergência e Proteção Civil, através de protocolos e da integração das rádios em planos de emergência.",
+  "Recomendaria regras específicas para manter as rádios locais a funcionar durante estados de exceção ou de emergência."
+ ],
+ "quemSeriaAfetado": "As rádios locais, a Autoridade Nacional de Emergência e Proteção Civil e as populações em situações de emergência nacional.",
+ "porque": "Quem propõe diz que o apagão de 28 de abril de 2025 mostrou o efeito da falta de autonomia energética. As rádios locais calam-se e milhares de cidadãos ficam sem informação essencial.",
+ "quando": "O texto pede urgência, mas não define prazos concretos.",
+ "naPratica": "Uma rádio local do interior, sem gerador, quer manter as emissões durante um apagão.\nHoje: fica em silêncio quando falha a energia.\nSe o Governo seguir a recomendação: poderia recorrer a um programa público de apoio para comprar um gerador, segundo as regras de acesso.\nDiferença: passaria a haver apoio público para essa compra.\nEsta recomendação não obriga o Governo a agir.",
+ "sha256": "a0fbaa358774919e103bdf77eb9768f406b4db2c10a3ab850d188b18d19b15d8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Several items read as direct effects rather than recommendations, and the example promised guaranteed technical means, which is stronger than a support programme.",
+  "strict": false
+ }
+}

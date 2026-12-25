@@ -1,0 +1,27 @@
+{
+ "id": "315360",
+ "tituloSimples": "Dar às regiões autónomas representantes nas estruturas de qualificações e certificação da formação",
+ "cardText": "As Regiões Autónomas da Madeira e dos Açores passariam a ter assento de pleno direito nas estruturas nacionais que regulam as qualificações e a certificação das entidades formadoras.",
+ "hoje": "As Regiões Autónomas da Madeira e dos Açores participam apenas como observadoras no conselho que acompanha a certificação das entidades formadoras. Não têm assento no conselho geral da agência pública para a qualificação.",
+ "oQueMudaria": [
+  "Passaria a ser obrigatório incluir um representante de cada Região Autónoma na estrutura que acompanha a certificação das entidades formadoras.",
+  "O conselho geral da agência pública para a qualificação passaria a incluir um representante de cada Região Autónoma, até ao limite de 25 membros.",
+  "Os representantes seriam nomeados por decisão do secretário regional responsável pela formação profissional."
+ ],
+ "quemSeriaAfetado": "Os governos das Regiões Autónomas da Madeira e dos Açores e as entidades ligadas à formação profissional.",
+ "porque": "Quem propõe diz que é necessário assegurar a participação ativa das regiões autónomas nas matérias de qualificações e de financiamento da formação.",
+ "quando": "Começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "A Região Autónoma da Madeira quer participar nas decisões sobre a certificação de entidades formadoras.\nHoje: participa como observadora, sem direito a voto.\nCom esta lei: teria um representante com assento, nomeado pelo secretário regional responsável pela formação profissional.\nDiferença: passaria de observadora a membro de pleno direito.",
+ "sha256": "f78c863de90d9cd5d9d9f00420ad0e1c149eff7137bfef1e6c5ee5b7127e5125",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Neutral title verb, conditional wording, card aligned with the body (training entities, not trainers), and an example about the region itself with the missing difference line.",
+  "strict": false
+ }
+}

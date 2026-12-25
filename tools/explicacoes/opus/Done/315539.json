@@ -1,0 +1,29 @@
+{
+ "id": "315539",
+ "tituloSimples": "Recomendar ao Governo a inclusão da travessia fluvial Setúbal-Tróia no Passe Navegante",
+ "cardText": "A travessia fluvial Setúbal-Tróia passaria a estar incluída no Passe Navegante, com condições negociadas com a concessionária e um calendário apresentado em 120 dias. É uma recomendação ao Governo.",
+ "hoje": "A travessia fluvial entre Setúbal e Tróia custa 9,30 euros por viagem. É gerida por uma empresa privada (Atlantic Ferries), com um contrato de concessão que expira em 2027.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que incluísse a travessia no sistema de tarifas da Área Metropolitana de Lisboa (Passe Navegante), que junta vários transportes.",
+  "Recomendaria que o Governo negociasse com a concessionária as condições dessa inclusão, dando prioridade ao interesse público.",
+  "Pediria um calendário concreto em 120 dias, com estimativa de custos e do impacto no contrato.",
+  "Recomendaria um estudo atualizado do impacto económico e social.",
+  "Pediria que a renovação do contrato de concessão, em 2027, salvaguardasse a acessibilidade e evitasse tarifas desproporcionadas."
+ ],
+ "quemSeriaAfetado": "Os residentes da Península de Setúbal e da região da Comporta e Grândola, e todas as pessoas que usam a travessia para trabalho ou lazer.",
+ "porque": "Quem propõe diz que os preços atuais são excessivos e penalizam os utentes, em comparação com outras travessias públicas no Tejo. Defende a justiça nas tarifas e a coesão territorial.",
+ "quando": "O calendário seria apresentado no prazo de 120 dias. Não há data fixa para a travessia entrar no passe.",
+ "naPratica": "Uma pessoa usa o ferry entre Setúbal e Tróia para se deslocar.\nHoje: paga 9,30 euros por viagem, fora do sistema de passes.\nSe o Governo seguir a recomendação: poderia usar o Passe Navegante na travessia.\nDiferença: o ferry ficaria integrado na rede metropolitana de transportes. A recomendação não obriga o Governo.",
+ "sha256": "09365e0d5a9eb669e3e127776efd23bedbc7b6856f5fb656132f88be72c1d77f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card now opens with the crossing instead of the recommendation; long items and jargon simplified, all figures kept.",
+  "strict": false
+ }
+}

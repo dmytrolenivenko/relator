@@ -1,0 +1,28 @@
+{
+ "id": "315490",
+ "tituloSimples": "Criar uma comissão parlamentar de inquérito aos fogos florestais de 2025",
+ "cardText": "A prevenção e o combate aos incêndios florestais do verão de 2025 seriam investigados por uma comissão parlamentar de inquérito, durante um prazo máximo de 90 dias.",
+ "hoje": "Os incêndios florestais de 2025 afetaram mais de 216 000 hectares até meados de agosto e causaram quatro vítimas mortais, num contexto de seca extrema.",
+ "oQueMudaria": [
+  "Seria criada uma comissão parlamentar de inquérito, temporária, sobre a prevenção e o combate aos fogos florestais do verão de 2025. Duraria no máximo 90 dias.",
+  "A comissão iria apurar a responsabilidade do Governo na disponibilidade, contratação e manutenção dos meios aéreos de combate, como helicópteros e aviões Canadair.",
+  "Iria analisar a coordenação entre a proteção civil, o instituto das florestas, as autarquias e as forças de segurança. O objetivo seria identificar falhas de comando e atrasos no envio de meios.",
+  "Iria investigar os sistemas de vigilância e deteção precoce, incluindo as razões para tempos médios de alerta superiores a 25 minutos em vários concelhos."
+ ],
+ "quemSeriaAfetado": "O Governo e as entidades públicas ligadas à proteção civil e à gestão florestal, que seriam investigados, e os deputados que integrassem a comissão.",
+ "porque": "Quem propõe diz que houve falhas na contratação de meios aéreos, descoordenação entre instituições e atrasos na vigilância. Diz que isso permitiu que fogos previsíveis se tornassem mega-incêndios, com graves prejuízos humanos e económicos.",
+ "quando": "A comissão começaria a funcionar logo após a aprovação e duraria no máximo 90 dias.",
+ "naPratica": "Uma região do país sofreu um grande incêndio florestal no verão de 2025.\nHoje: o Parlamento fiscaliza o caso através do trabalho regular das comissões e de perguntas ao Governo.\nCom esta iniciativa: uma comissão de inquérito investigaria diretamente o Governo e os organismos de proteção civil.\nDiferença: passaria a haver um inquérito próprio, com prazo fixo, para apurar responsabilidades políticas na prevenção e no combate.",
+ "sha256": "7a9b10eb010828ca4b624db85075de3f7daba1dccff6aa11bec79cde3ee4fe24",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Moved to the conditional, corrected a word error («evolucionassem»), split long sentences and used plainer words; no facts changed.",
+  "strict": false
+ }
+}

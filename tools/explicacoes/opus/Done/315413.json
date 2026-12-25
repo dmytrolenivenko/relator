@@ -1,0 +1,29 @@
+{
+ "id": "315413",
+ "tituloSimples": "Recomendar novas orientações para a educação sexual nas escolas e contracetivos gratuitos",
+ "cardText": "Os alunos teriam contracetivos e artigos de higiene menstrual gratuitos, mais psicólogos nas escolas e orientações atualizadas de educação sexual. É uma recomendação ao Governo.",
+ "hoje": "A educação sexual nas escolas segue uma lei de 2009. Estudos oficiais apontam falhas na aplicação, como falta de recursos humanos (28%), de crédito de horas (21%) e de espaço físico (20%).",
+ "oQueMudaria": [
+  "Recomenda-se atualizar as orientações da educação sexual com base em recomendações internacionais e científicas. Incluiriam a diversidade, a prevenção da violência e o conhecimento sobre contraceção e saúde.",
+  "Recomenda-se que os estudantes participem na definição dos objetivos pedagógicos. A discussão fora das aulas seria incentivada, com o apoio das associações de estudantes.",
+  "Recomenda-se reforçar o número de técnicos especializados, como psicólogos, e garantir espaços adequados para os gabinetes de apoio ao aluno.",
+  "Recomenda-se dar formação permanente a professores e educadores. As unidades de saúde receberiam meios para cooperar com as escolas.",
+  "Recomenda-se distribuir gratuitamente métodos contracetivos e artigos de higiene menstrual, como parte da educação sexual."
+ ],
+ "quemSeriaAfetado": "Os alunos dos ensinos básico e secundário, os professores e os educadores. Também as escolas públicas e as unidades de saúde.",
+ "porque": "Quem propõe diz que a educação sexual nas escolas está aquém do necessário. Rejeita também a intenção do Governo de a retirar da disciplina de Cidadania e Desenvolvimento.",
+ "quando": "A distribuição gratuita de contracetivos e artigos de higiene menstrual seria feita de imediato, se o Governo seguir a recomendação.",
+ "naPratica": "Uma escola secundária quer apoiar os alunos em saúde sexual, mas não tem espaço nem técnicos suficientes.\nHoje: o apoio fica limitado por essas faltas.\nSe o Governo seguir a recomendação: teria mais técnicos, um espaço adequado e contracetivos gratuitos para distribuir.\nDiferença: a escola teria mais meios. A recomendação não obriga o Governo.",
+ "sha256": "aff95337a85d3afa4eb8c5237ce183978928854f500060a304d9d2f5d963ce9b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card now opens with the effect, the title is neutral, wording is plainer, and the example no longer mentions building works that the measures do not state.",
+  "strict": false
+ }
+}

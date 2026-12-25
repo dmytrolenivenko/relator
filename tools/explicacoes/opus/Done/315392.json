@@ -1,0 +1,29 @@
+{
+ "id": "315392",
+ "tituloSimples": "Escolher o Governador e os administradores do Banco de Portugal por concurso público",
+ "cardText": "O Governador e os administradores do Banco de Portugal passariam a ser escolhidos por concurso público internacional. Quem tivesse estado no Governo nos três anos anteriores não poderia ocupar estes cargos.",
+ "hoje": "O Governo escolhe diretamente o Governador e os membros do Conselho de Administração do Banco de Portugal. A proposta é do Ministro das Finanças. O Parlamento dá um parecer não vinculativo (uma opinião que o Governo não tem de seguir).",
+ "oQueMudaria": [
+  "O Governador e os membros do Conselho de Administração passariam a ser escolhidos por concurso público internacional. O concurso seria organizado pelo Conselho de Ética, Nomeações e Remunerações.",
+  "O Conselho de Ministros continuaria a nomear o Governador, mas sob proposta desse Conselho de Ética e depois de um parecer fundamentado do Parlamento.",
+  "Os restantes administradores seriam nomeados pelo Conselho de Ministros, sob proposta do Governador e com parecer do Conselho de Ética.",
+  "Ficaria proibido de assumir estes cargos quem tivesse exercido funções no Governo nos três anos anteriores.",
+  "O Conselho de Ética passaria a ter três membros nomeados pelo Governo. A proposta caberia ao Conselho de Auditoria do Banco de Portugal, com parecer do Parlamento."
+ ],
+ "quemSeriaAfetado": "Os candidatos a Governador e a administrador do Banco de Portugal, incluindo antigos membros do Governo. Também o Governo e o Parlamento, que participam na escolha.",
+ "porque": "Quem propõe diz que é preciso garantir a independência da gestão do Banco de Portugal face ao Governo. Quer também assegurar a qualidade e a transparência na escolha dos dirigentes.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma pessoa que saiu do Governo há um ano quer ser administradora do Banco de Portugal.\nHoje: pode ser nomeada diretamente pelo Governo.\nCom esta lei: teria de esperar até passarem três anos desde que saiu do Governo e de ir a concurso público internacional.\nDiferença: passaria a haver um tempo de espera e um concurso antes da nomeação.",
+ "sha256": "3e5f7481e1010020203bf23745706aac8098245321274e24362ec20dcbede88f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Long sentences and an unexplained term («parecer não vinculativo»), and the example had no difference line; tightened with the same rules.",
+  "strict": false
+ }
+}

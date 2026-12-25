@@ -1,0 +1,30 @@
+{
+ "id": "315498",
+ "tituloSimples": "Criar uma comissão parlamentar de inquérito aos incêndios de agosto de 2025",
+ "cardText": "Os incêndios rurais de agosto de 2025 no Norte e Centro seriam investigados por uma comissão parlamentar de inquérito, para apurar responsabilidades políticas, operacionais e nos contratos.",
+ "hoje": "Segundo o texto, Portugal vive de forma cíclica grandes incêndios rurais. Já existem uma lei de bases da proteção civil, um sistema de gestão integrada de fogos rurais e planos nacionais e regionais de defesa da floresta.",
+ "oQueMudaria": [
+  "Seria criada uma comissão de inquérito aos incêndios de agosto de 2025 no Norte e Centro, focada nos distritos de Viseu, Coimbra, Castelo Branco, Guarda e Bragança.",
+  "Apuraria responsabilidades políticas e administrativas, avaliando a atuação da Autoridade Nacional de Emergência e Proteção Civil, da GNR e do Instituto da Conservação da Natureza e das Florestas.",
+  "Investigaria eventuais interesses privados, conflitos de interesse ou redes de influência na contratação de meios aéreos, equipamentos de proteção e serviços de prevenção e combate.",
+  "Avaliaria a aplicação das leis nacionais e europeias sobre ordenamento florestal e a execução do plano nacional de gestão de fogos rurais.",
+  "Analisaria o acionamento tardio do Mecanismo Europeu de Proteção Civil (ajuda entre países europeus), os seus impactos e se pesaram fatores políticos.",
+  "Investigaria porque não foram integrados meios oferecidos por bombeiros de várias regiões e das Regiões Autónomas. No fim, proporia medidas estruturais e de financiamento para a proteção civil."
+ ],
+ "quemSeriaAfetado": "Os serviços do Estado ligados à proteção civil, às florestas e à segurança, os corpos de bombeiros e as populações das regiões afetadas.",
+ "porque": "Quem propõe diz que o Estado falhou na prevenção e na resposta aos incêndios. Aponta falhas estruturais e atrasos no apoio internacional, e quer apurar a verdade e as responsabilidades políticas.",
+ "quando": "O pedido foi apresentado a 27 de agosto de 2025 e prevê a constituição imediata da comissão.",
+ "naPratica": "Um corpo de bombeiros ofereceu meios para combater os incêndios de agosto de 2025, mas não foram integrados.\nHoje: não há uma comissão parlamentar dedicada a analisar essa decisão.\nCom esta comissão: o Parlamento investigaria porque não foram usados esses meios.\nDiferença: o caso passaria a ser analisado num inquérito parlamentar próprio.",
+ "sha256": "20509426fc581a0e2a3125e7a45d7c8bfe933a541c290c7485f991484c44a946",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Wording made conditional and plainer, claims attributed, and the confusing practical example rewritten; all bodies, districts and dates kept.",
+  "strict": false
+ }
+}

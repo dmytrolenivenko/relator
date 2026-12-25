@@ -1,0 +1,27 @@
+{
+ "id": "315533",
+ "tituloSimples": "Recomendar ao Governo prazos e compensações por atrasos nos apoios agrícolas e das pescas",
+ "cardText": "Os apoios à agricultura, à floresta e às pescas passariam a ter prazos máximos de pagamento e compensações financeiras automáticas em caso de atraso. É uma recomendação ao Governo.",
+ "hoje": "O Instituto de Financiamento da Agricultura e Pescas é o organismo que paga os apoios ao setor. Há atrasos recorrentes nos pagamentos, que criam problemas financeiros aos produtores.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que definisse prazos máximos para pagar os apoios agrícolas, florestais e das pescas.",
+  "Recomendaria compensações automáticas ou juros de mora (juros pagos por atraso) quando esses prazos não fossem cumpridos.",
+  "Recomendaria procedimentos internos mais simples, com modernização digital e mais meios humanos e técnicos."
+ ],
+ "quemSeriaAfetado": "Agricultores, pescadores e agentes florestais que recebem estes apoios, e o Instituto de Financiamento da Agricultura e Pescas, que os paga.",
+ "porque": "Quem propõe diz que os atrasos prejudicam o dinheiro disponível no dia a dia, os investimentos e a sustentabilidade das explorações.",
+ "quando": "A proposta não indica uma data de início.",
+ "naPratica": "Um agricultor espera pelos apoios comunitários para pagar despesas da sua exploração.\nHoje: o pagamento pode atrasar-se sem compensação fixa.\nSe o Governo seguir a recomendação: haveria um prazo máximo e, em caso de atraso, juros de mora ou uma compensação.\nDiferença: o atraso passaria a dar direito a compensação. A recomendação não obriga o Governo.",
+ "sha256": "b922f72129d06a1606a3c0d7d9f86768792df1f3c93a422933fd7e6f89d58bf5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card now opens with the people affected; late-payment interest explained, recommendation strength made explicit and jargon removed.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315427",
+ "tituloSimples": "Aumentar para 25 dias úteis o mínimo de férias anuais de todos os trabalhadores",
+ "cardText": "Todos os trabalhadores passariam a ter pelo menos 25 dias úteis de férias por ano. Na função pública, os dias de férias voltariam a aumentar com a idade.",
+ "hoje": "No setor privado, o mínimo é de 22 dias úteis de férias por ano. Na função pública, as regras são semelhantes, sem o aumento por idade que existia antes de 2014.",
+ "oQueMudaria": [
+  "O mínimo anual de férias passaria a ser de 25 dias úteis para todos os trabalhadores.",
+  "No setor privado, o trabalhador poderia renunciar aos dias de férias acima de 23 dias úteis, sem perder salário nem subsídio de férias.",
+  "Na função pública, seriam 25 dias úteis até aos 39 anos, 26 até aos 49, 27 até aos 59 e 28 a partir dessa idade. Somaria um dia por cada dez anos de serviço.",
+  "Antes de mudar a organização do tempo de trabalho para cumprir a lei, seria preciso consultar os sindicatos ou os trabalhadores, com dez dias de antecedência.",
+  "Violar as regras sobre a duração mínima das férias ou sobre a renúncia a dias de férias seria uma infração muito grave do empregador, punida com multa."
+ ],
+ "quemSeriaAfetado": "Todos os trabalhadores do setor privado e da administração pública, e os seus empregadores.",
+ "porque": "Quem propõe diz que a alta intensidade do trabalho exige momentos de descanso adequados e que é preciso repor direitos retirados aos trabalhadores.",
+ "quando": "A lei começaria a valer 30 dias após a sua publicação.",
+ "naPratica": "Um trabalhador do setor privado tem 22 dias úteis de férias por ano.\nHoje: 22 dias úteis de férias pagas.\nCom esta lei: 25 dias úteis de férias pagas.\nDiferença: mais três dias úteis de férias por ano, com o mesmo salário e subsídio de férias.",
+ "sha256": "747d4b0302596cad1bb1b88e43f6a542b112cbc98233ca1de67de4a98be91d36",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Neutral title verb, plainer words, long public-service item split into short sentences, and the start date reworded; all numbers and conditions kept.",
+  "strict": false
+ }
+}

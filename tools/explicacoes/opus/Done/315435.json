@@ -1,0 +1,27 @@
+{
+ "id": "315435",
+ "tituloSimples": "Recomendar ao Governo a vacina gratuita contra a Zona no Programa Nacional de Vacinação",
+ "cardText": "A vacina contra a Zona passaria a ser gratuita para os grupos recomendados, dentro do Programa Nacional de Vacinação, com uma campanha pública de sensibilização. É uma recomendação ao Governo.",
+ "hoje": "A vacina contra a Zona (Herpes Zoster) não está no Programa Nacional de Vacinação. Quem a quer tem de a pagar do seu bolso. Desde julho de 2024 existe um parecer técnico favorável da Comissão Técnica de Vacinação.",
+ "oQueMudaria": [
+  "A Assembleia da República recomendaria ao Governo que incluísse, com celeridade, a vacina contra a Zona no Programa Nacional de Vacinação.",
+  "Recomendaria também que a vacina fosse gratuita para os grupos indicados no parecer da Comissão Técnica de Vacinação.",
+  "Recomendaria ainda uma campanha de sensibilização, liderada por entidades públicas, sobre a importância da vacinação no adulto."
+ ],
+ "quemSeriaAfetado": "Os adultos, em especial a partir dos 50 anos, e as pessoas com o sistema imunitário fragilizado. Teriam acesso gratuito à vacina se o Governo seguisse a recomendação.",
+ "porque": "Quem propõe diz que a Zona afeta um em cada três cidadãos e provoca dor aguda e complicações duradouras. Diz também que tem custos avultados para os serviços de saúde e que hoje só quem pode pagar tem acesso à prevenção.",
+ "quando": "A proposta não indica uma data. Recomenda que seja feito com celeridade.",
+ "naPratica": "Uma pessoa com mais de 50 anos, de um dos grupos recomendados, quer vacinar-se contra a Zona.\nHoje: tem de pagar a vacina do seu bolso.\nSe o Governo seguir a recomendação: receberia a vacina gratuitamente, no Programa Nacional de Vacinação.\nDiferença: deixaria de pagar a vacina. A recomendação não obriga o Governo.",
+ "sha256": "768b0d240ec97cf9e19a252f3bc320d178738fafcbe0fc07b80d3295e4dc72f8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "«O Governo teria de garantir» was too strong for a recommendation; also shortened long sentences, simplified terms and reordered the example.",
+  "strict": false
+ }
+}

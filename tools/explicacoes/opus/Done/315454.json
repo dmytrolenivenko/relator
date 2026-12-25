@@ -1,0 +1,29 @@
+{
+ "id": "315454",
+ "tituloSimples": "Recomendar ao Governo um estudo sobre o custo de vida na Madeira e nos Açores",
+ "cardText": "O custo de vida real na Madeira e nos Açores seria estudado por peritos, governos e partidos, em 12 meses no máximo, para servir de base ao financiamento público das ilhas. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, os governos decidem sobre a Madeira e os Açores sem um estudo científico oficial, comparado e verificado. Falta saber quanto custa viver, trabalhar, estudar ou viajar nas ilhas, em comparação com o continente.",
+ "oQueMudaria": [
+  "O parlamento recomendaria ao Governo que criasse uma Estrutura de Missão (um grupo de trabalho), independente e com várias especialidades, para avaliar quanto custa viver nas ilhas.",
+  "O grupo teria representantes de todos os partidos com assento parlamentar, do Governo da República e dos Governos Regionais. Teria também peritos académicos e científicos em economia regional, finanças públicas e coesão territorial.",
+  "O grupo faria um relatório final, com dados oficiais e provas económicas, num prazo não superior a 12 meses.",
+  "O estudo compararia ilhas e continente em saúde, educação, transportes de bens e pessoas, construção e habitação, energia e abastecimento, alimentação e bens essenciais. Incluiria diferenças de impostos e salários e o efeito nos orçamentos familiares.",
+  "O relatório seria publicado na íntegra e discutido no parlamento. Serviria de referência técnica e política para rever o modelo de financiamento do Estado às Regiões Autónomas."
+ ],
+ "quemSeriaAfetado": "Os residentes na Madeira e nos Açores. Indiretamente, o Governo da República e os governos regionais, que teriam um estudo oficial para apoiar decisões futuras.",
+ "porque": "Quem propõe diz que sucessivos governos legislam sem conhecer os custos a mais das famílias das ilhas. Defende que é preciso trocar discursos por dados objetivos, para alcançar justiça e reformular o financiamento público.",
+ "quando": "O relatório final teria um prazo não superior a 12 meses.",
+ "naPratica": "Uma pessoa que vive na Madeira e tem despesas de saúde, habitação e transportes.\nHoje: segundo quem propõe, não há um estudo oficial que compare essas despesas com as do continente.\nSe o Governo seguir a recomendação: um grupo mediria essas diferenças em 12 meses, no máximo.\nDiferença: passaria a haver dados oficiais, mas nenhum apoio automático. A recomendação não obriga o Governo.",
+ "sha256": "39fa5c8b1f1cca2dd236d87951ee8727163660958ff2048d76d838b3202f1e97",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card and title now open with the effect in plain words, long items are split or tightened, «Estrutura de Missão» is explained, and the claim about today is attributed.",
+  "strict": false
+ }
+}

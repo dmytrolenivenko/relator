@@ -1,0 +1,27 @@
+{
+ "id": "315517",
+ "tituloSimples": "Recomendar ao Governo que se oponha à lei europeia de controlo de mensagens",
+ "cardText": "Portugal opor-se-ia, na União Europeia, à lei que quem propõe diz criar uma vigilância em massa das mensagens privadas. É uma recomendação ao Governo, em defesa da privacidade das comunicações digitais.",
+ "hoje": "As autoridades não analisam de forma generalizada e automática as mensagens privadas e os e-mails encriptados (codificados para que terceiros não os leiam) de cidadãos sem suspeitas concretas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que se opusesse, na União Europeia, à aprovação da lei de controlo de mensagens («Chat Control Law»).",
+  "Pediria ao Governo que defendesse alternativas eficazes contra o abuso infantil, sem violar direitos, liberdades e garantias.",
+  "Pediria ainda que liderasse a defesa dos valores fundadores da União Europeia, como a liberdade e a privacidade."
+ ],
+ "quemSeriaAfetado": "Os cidadãos da União Europeia que usam comunicações digitais e mensagens encriptadas, e o Governo, a quem a recomendação é dirigida.",
+ "porque": "Quem propõe diz que a lei europeia cria uma vigilância em massa desproporcionada, que viola a privacidade, o sigilo das comunicações e a soberania nacional. Diz também que é ineficaz contra criminosos sofisticados na «dark web», a parte oculta da internet.",
+ "quando": "O texto foi apresentado em 4 de setembro de 2025. Não tem data fixa para produzir efeitos, por ser uma recomendação.",
+ "naPratica": "Uma pessoa envia uma mensagem privada encriptada a um familiar.\nHoje: o conteúdo mantém-se privado e confidencial.\nSe o Governo seguir a recomendação: Portugal opor-se-ia, na União Europeia, à análise automática dessas mensagens.\nDiferença: mudaria a posição defendida por Portugal, não as regras em vigor na União Europeia. A recomendação não obriga o Governo.",
+ "sha256": "e4a6ba85aece22deb94b1527d149b195f517d6094360260f8842098f02a9ee8d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The package never said plainly what the European law would do; brought that forward from its own content, attributed it, and simplified the wording.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315484",
+ "tituloSimples": "Recomendar ao Governo apoios para arrancar eucaliptos e limpar terrenos",
+ "cardText": "Os proprietários rurais teriam apoios para arrancar eucaliptos em áreas sensíveis e mais dinheiro para limpar terrenos: 850 euros por hectare em candidaturas individuais e 1 100 euros em coletivas. É uma recomendação ao Governo, que abrange também os baldios.",
+ "hoje": "O eucalipto cobre cerca de 845 000 hectares, grande parte por gerir ou abandonada. Limpar terrenos é obrigatório, com multas até 5 000 euros para pessoas singulares. O programa Floresta Ativa apoia a limpeza até 650 euros por hectare (candidaturas individuais) e 800 euros (coletivas), sem incluir os baldios.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um programa de apoio financeiro para arrancar eucaliptos em áreas sensíveis e plantar espécies autóctones (próprias da região) no seu lugar.",
+  "Os proprietários teriam formação e acompanhamento técnico sobre a gestão do terreno após o arranque e sobre espécies nativas.",
+  "Haveria mais articulação com instituições locais e científicas para acompanhar o impacto ambiental e a biodiversidade.",
+  "O apoio à limpeza subiria para 850 euros por hectare em candidaturas individuais e 1 100 euros por hectare em candidaturas coletivas.",
+  "O programa Floresta Ativa passaria a incluir apoios específicos para limpar e gerir baldios (terrenos usados e geridos por comunidades locais)."
+ ],
+ "quemSeriaAfetado": "Os proprietários rurais, as comunidades locais e os gestores de baldios.",
+ "porque": "Quem propõe diz que a expansão e o abandono de eucaliptos agravam o risco de grandes incêndios. Diz também que os custos elevados da limpeza impedem os proprietários de atuar.",
+ "quando": "A proposta não fixa prazos para criar os apoios nem para alterar os programas.",
+ "naPratica": "Um proprietário rural candidata-se sozinho a apoio para limpar o seu terreno.\nHoje: pode receber até 650 euros por hectare.\nSe o Governo seguir a recomendação: o apoio subiria para 850 euros por hectare.\nDiferença: teria um apoio maior por hectare, mas a recomendação não obriga o Governo.",
+ "sha256": "0f3a55809cd6f8e6fc4b4fe6f6ef754d5a356540ca55514c4f2ffe230daf0fc7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The example was confusing («sem acesso a baldios») and terms were unexplained; clarified with all amounts kept.",
+  "strict": false
+ }
+}

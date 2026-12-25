@@ -1,0 +1,29 @@
+{
+ "id": "315430",
+ "tituloSimples": "Adaptar a idade da reforma na Madeira à menor esperança de vida",
+ "cardText": "Quem vive na Madeira poderia reformar-se mais cedo, com uma idade adaptada à menor esperança de vida da região. Teria de lá ter vivido pelo menos 30 anos e feito dois terços da carreira de descontos.",
+ "hoje": "A idade normal da reforma calcula-se com base na esperança média de vida em Portugal continental. Vale para a segurança social e para a Caixa Geral de Aposentações (o sistema de pensões de funcionários públicos), sem distinção para quem vive nas regiões autónomas.",
+ "oQueMudaria": [
+  "Quem reside na Madeira passaria a ter uma idade de reforma mais baixa, adaptada à menor esperança média de vida na região face ao continente.",
+  "Para ter este direito, a pessoa teria de ter vivido pelo menos 30 anos na Madeira e ter dois terços da carreira de descontos registados na região.",
+  "Esta reforma não seria considerada antecipada. Se o regime geral fosse mais favorável, seria esse a aplicar-se.",
+  "As mesmas regras valeriam para os funcionários públicos da Caixa Geral de Aposentações.",
+  "O Governo fixaria a idade exata todos os anos, por portaria (uma decisão publicada do Governo)."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores e os funcionários públicos que vivem há muito tempo na Madeira e lá fizeram a maior parte dos descontos.",
+ "porque": "Quem propõe diz que os residentes na Madeira vivem menos tempo. Por isso, contribuem de forma desproporcional face ao período em que recebem a pensão, o que justificaria uma diferenciação positiva.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação, com efeitos a 1 de janeiro de 2025.",
+ "naPratica": "Uma pessoa vive na Madeira há 30 anos e fez lá dois terços da carreira de descontos.\nHoje: tem de esperar pela idade da reforma calculada com a esperança de vida do continente.\nCom esta lei: teria uma idade de reforma mais baixa, fixada todos os anos pelo Governo.\nDiferença: poderia reformar-se mais cedo, sem que isso contasse como reforma antecipada.",
+ "sha256": "17c8c653de06a6fff6eb15ada208cfb8ac3d419b3abfa60265a8e01c3095b7e7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The example left out the 30-year and two-thirds conditions; added them from the package, and put the changes in plain conditional sentences.",
+  "strict": false
+ }
+}

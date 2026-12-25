@@ -1,0 +1,28 @@
+{
+ "id": "315477",
+ "tituloSimples": "Recomendar ao Governo a criação de uma carreira especial de Técnico Auxiliar de Educação",
+ "cardText": "Os trabalhadores de apoio educativo das escolas passariam a ter uma carreira especial, com funções definidas, progressão salarial e eventual integração na Caixa Geral de Aposentações, recomenda a Assembleia ao Governo.",
+ "hoje": "A maioria dos trabalhadores de apoio educativo está nas carreiras gerais de assistente técnico e assistente operacional. Estas carreiras não têm funções específicas nem formação adequada para o acompanhamento escolar.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a iniciar negociações com autarquias e sindicatos para criar a carreira especial de Técnico Auxiliar de Educação.",
+  "A carreira abrangeria todos os trabalhadores de apoio educativo do ensino pré-escolar, básico e secundário, incluindo os dos quadros municipais.",
+  "As funções destes trabalhadores ficariam claramente definidas.",
+  "Uma regra de transição garantiria a progressão salarial e a eventual integração na Caixa Geral de Aposentações (o sistema de pensões da função pública)."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores de apoio educativo das escolas, incluindo os assistentes operacionais. Também as autarquias, os sindicatos e o Governo, que negociariam a carreira.",
+ "porque": "Quem propõe diz que é preciso dignificar estes profissionais e garantir a sua exclusividade na Escola Pública. Defende também boas condições de trabalho, face à violência escolar e à precariedade.",
+ "quando": "A proposta não indica uma data para criar a carreira.",
+ "naPratica": "Um assistente operacional de uma escola básica apoia alunos com necessidades especiais.\nHoje: está numa carreira geral, sem funções específicas para a educação.\nSe o Governo seguir a recomendação: haveria uma carreira especial, com funções próprias e regras de progressão.\nDiferença: o seu trabalho na escola passaria a ter uma carreira própria. A recomendação não obriga o Governo.",
+ "sha256": "706b18cfa72640bbeff402c7c9d5850d682f942b3ff707a2b7ab38a6ec08f867",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card presented pension rules as guaranteed while the body says only «eventual»; also simplified jargon and split long sentences.",
+  "strict": false
+ }
+}

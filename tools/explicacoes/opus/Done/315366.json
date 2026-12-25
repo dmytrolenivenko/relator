@@ -1,0 +1,27 @@
+{
+ "id": "315366",
+ "tituloSimples": "Recomendar ao Governo apoio à investigação e remoção de alga invasora no Algarve",
+ "cardText": "Os municípios teriam apoio financeiro para remover uma alga invasora das praias algarvias, e a Universidade do Algarve teria apoio para a investigar. A recomendação ao Governo inclui também meios para recuperar a natureza marinha.",
+ "hoje": "Uma alga invasora afeta a costa do Algarve, a Arrábida e Cascais. Segundo quem propõe, prejudica a vida marinha, a pesca e o turismo. Os municípios suportam os custos elevados da limpeza contínua das praias.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que apoiasse a Universidade do Algarve na investigação sobre os efeitos da alga, formas de conter a sua expansão e possíveis usos com valor comercial.",
+  "Recomendaria que assegurasse meios para recuperar o ecossistema marinho, os habitats e a biodiversidade, ao abrigo das regras europeias de restauro da natureza.",
+  "Recomendaria que criasse uma linha de apoio financeiro aos municípios para a remoção contínua das algas e para redes e barreiras que as impeçam de chegar ao areal."
+ ],
+ "quemSeriaAfetado": "Os municípios algarvios e a Universidade do Algarve. Também os setores da pesca e do turismo da região.",
+ "porque": "Quem propõe diz que a acumulação da alga causa prejuízos ambientais, económicos e turísticos graves. Defende, por isso, uma resposta coordenada e apoio financeiro urgente.",
+ "quando": "A recomendação não fixa um prazo para o Governo.",
+ "naPratica": "Uma câmara municipal do Algarve remove continuamente algas da praia.\nHoje: o município suporta os custos dessa limpeza.\nSe o Governo seguir a recomendação: poderia contar com uma linha de apoio financeiro para a remoção e para colocar redes e barreiras.\nDiferença: passaria a ter apoio para uma despesa que hoje suporta. A recomendação não obriga o Governo.",
+ "sha256": "b0d1f497a14636a43d9c1aeda7ebeba2296535ddc8b0e67fa90ed41285b279ed",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Reworded in plain, conditional and attributed language; dropped the species name, which looks misspelled ('Rugopteryx Oxamurae') and is not needed to understand the measure.",
+  "strict": false
+ }
+}

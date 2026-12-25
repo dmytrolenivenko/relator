@@ -1,0 +1,27 @@
+{
+ "id": "315523",
+ "tituloSimples": "Recomendar ao Governo que proíba a entrada em Portugal do juiz brasileiro Alexandre de Moraes",
+ "cardText": "O juiz do Supremo Tribunal Federal do Brasil Alexandre de Moraes ficaria proibido de entrar em Portugal, se o Governo seguisse esta recomendação. Quem propõe acusa-o de perseguição política e censura.",
+ "hoje": "Quem propõe lembra os laços profundos entre Portugal e o Brasil. Diz que o antigo presidente brasileiro é alvo de perseguição judicial, com prisão domiciliária e proibição de usar redes sociais. Refere que os Estados Unidos aplicaram a este juiz a Lei Magnitsky em julho de 2025.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que proibisse a entrada de Alexandre de Moraes em Portugal, pela sua atuação, que quem propõe considera contrária à liberdade e à democracia.",
+  "Recomendaria também que o Governo reafirmasse, em instâncias internacionais, o compromisso de Portugal com a democracia, os direitos políticos e a independência dos tribunais.",
+  "Nessa posição, o Governo rejeitaria o que o texto chama «judicialização autoritária da política»."
+ ],
+ "quemSeriaAfetado": "O juiz brasileiro Alexandre de Moraes, que ficaria impedido de entrar, e o Governo português, a quem a recomendação é dirigida.",
+ "porque": "Quem propõe diz que a atuação deste juiz tem sido marcada por abusos de autoridade, censura e perseguição política. Considera-a uma ameaça à liberdade e aos direitos fundamentais, que justifica uma posição firme de Portugal.",
+ "quando": "Não há data nem prazo para o Governo agir, por se tratar de uma recomendação.",
+ "naPratica": "O juiz Alexandre de Moraes quer viajar para Portugal.\nHoje: pode entrar, se cumprir os requisitos normais de circulação.\nSe o Governo seguir a recomendação: seria impedido de entrar.\nDiferença: passaria de poder entrar a ter a entrada proibida. A recomendação não obriga o Governo.",
+ "sha256": "faf6c92030e9da5efb08a1451f507ded1d2ebf716262c9243950c535f808a3ea",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Claims about the judge were stated as fact and the example did not use the actual case; now attributed, neutral and concrete. The judge's name is kept because he is the subject of the measure.",
+  "strict": false
+ }
+}

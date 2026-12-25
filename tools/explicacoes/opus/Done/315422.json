@@ -1,0 +1,28 @@
+{
+ "id": "315422",
+ "tituloSimples": "Aumentar os apoios da segurança social para quem vive na Madeira e nos Açores",
+ "cardText": "Quem vive na Madeira ou nos Açores passaria a receber prestações e apoios da segurança social com um valor acrescido, para compensar os custos de viver nas ilhas. Só teria efeito com o próximo Orçamento do Estado.",
+ "hoje": "A lei geral da segurança social tem princípios gerais de equidade. Mas não prevê, para todas as prestações de cidadania e solidariedade, um aumento próprio para quem vive na Madeira e nos Açores.",
+ "oQueMudaria": [
+  "As prestações e os apoios da segurança social pagos a quem vive nas regiões autónomas passariam a ter um valor acrescido. O objetivo seria compensar a distância e os custos de viver numa ilha.",
+  "Nas prestações de cidadania (uma das partes da segurança social), o aumento seguiria a percentagem que o salário mínimo de cada região tem a mais.",
+  "Nas prestações de solidariedade, a lei passaria a prever expressamente um aumento nas regiões autónomas.",
+  "Os apoios de proteção familiar e de ação social também passariam a ser aumentados nas regiões autónomas."
+ ],
+ "quemSeriaAfetado": "As pessoas que vivem na Madeira e nos Açores e recebem prestações ou apoios da segurança social.",
+ "porque": "Quem propõe diz que viver nas ilhas custa mais, por causa da distância e da insularidade. Defende que o Estado deve compensar essa diferença para garantir a equidade social.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação, mas só teria efeito com a entrada em vigor do próximo Orçamento do Estado.",
+ "naPratica": "Uma pessoa que vive nos Açores e recebe uma prestação de cidadania da segurança social.\nHoje: recebe o valor nacional, sem aumento automático por viver numa ilha.\nCom esta lei: o valor subiria segundo a percentagem que o salário mínimo da região tem a mais.\nDiferença: passaria a receber mais do que o valor nacional.",
+ "sha256": "9a329d0d555442d1ef10e04775e80019a7a1b4ec57d86a86a7dddfed5044c4cc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Jargon (majorados, subsistema, ultraperiferia), start date repeated in two sections, and the example applied the minimum-wage rule to every benefit; clarified without new facts.",
+  "strict": false
+ }
+}

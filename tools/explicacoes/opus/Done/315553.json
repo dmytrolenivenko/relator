@@ -1,0 +1,27 @@
+{
+ "id": "315553",
+ "tituloSimples": "Recomendar ao Governo que pondere atualizar mais cedo o Inventário Florestal Nacional",
+ "cardText": "Os dados oficiais sobre as florestas, hoje atualizados de 10 em 10 anos, poderiam passar a ser atualizados mais cedo, com atualizações parciais pelo meio. Recomenda-se ao Governo que pondere esta mudança.",
+ "hoje": "O Inventário Florestal Nacional recolhe dados sobre as florestas, com medições e imagens aéreas. É atualizado de 10 em 10 anos. A última atualização foi publicada em 2019, com dados de 2015, apesar de ter havido grandes incêndios em anos seguintes.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que ponderasse encurtar o prazo de atualização do Inventário Florestal Nacional.",
+  "O Governo analisaria também a possibilidade de fazer atualizações parciais intermédias.",
+  "Estas mudanças seriam feitas na execução do plano «Floresta 2050, Futuro + Verde»."
+ ],
+ "quemSeriaAfetado": "O Governo, que receberia a recomendação, e quem usa os dados do inventário sobre as florestas.",
+ "porque": "Quem propõe diz que a regra dos 10 anos não permite planear de forma realista o território, a floresta e a prevenção de incêndios. Diz também que está desajustada da evolução tecnológica e da prática de outros países.",
+ "quando": "A proposta não fixa um prazo para o Governo ponderar ou aplicar estas mudanças.",
+ "naPratica": "Uma entidade que acompanha a floresta quer consultar dados recentes sobre as áreas ardidas.\nHoje: a última atualização, publicada em 2019, mostra a situação de 2015, e a regra é atualizar de 10 em 10 anos.\nSe o Governo seguir a recomendação: ponderaria um prazo mais curto e atualizações parciais pelo meio.\nDiferença: os dados poderiam ficar mais recentes. A recomendação não obriga o Governo a mudar o prazo.",
+ "sha256": "c8159b6ec9506a1681763edc03ec79e53370c2e35e79ba9e54c1e47c4ee6aa36",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card reworded to open with the effect, bureaucratic phrases removed, repetition cut and the example made clearer; no facts changed.",
+  "strict": false
+ }
+}

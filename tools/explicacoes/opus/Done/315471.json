@@ -1,0 +1,27 @@
+{
+ "id": "315471",
+ "tituloSimples": "Recomendar ao Governo alimento, água e apoios para animais selvagens afetados por incêndios",
+ "cardText": "Os animais selvagens afetados pelos incêndios de 2025 teriam pontos de alimento e água, e os centros que os recuperam receberiam mais apoio financeiro. É uma recomendação ao Governo, que não o obriga.",
+ "hoje": "Segundo o texto, em 2025 arderam mais de 215 mil hectares de floresta. Os animais selvagens enfrentam a destruição dos seus habitats (os locais onde vivem).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse programas para colocar pontos de alimento e água para os animais selvagens afetados.",
+  "Recomendaria mais apoio financeiro aos centros de recuperação de animais selvagens e às associações de proteção animal. O dinheiro seria para alimentação e cuidados veterinários.",
+  "Recomendaria uma estratégia para recuperar a biodiversidade (a variedade de plantas e animais) nas zonas afetadas, em conjunto com universidades e organizações não governamentais."
+ ],
+ "quemSeriaAfetado": "Os centros de recuperação de animais selvagens, as associações de proteção animal e os agricultores afetados pela aproximação de animais. A medida dirige-se aos animais selvagens atingidos pelos incêndios.",
+ "porque": "Quem propõe diz que os incêndios destruíram os habitats e deixaram os animais sem abrigo, água e alimento. Diz que isso põe em risco espécies como o lobo-ibérico.",
+ "quando": "O texto pede uma atuação urgente do Governo, mas não indica uma data de início.",
+ "naPratica": "Um centro de recuperação acolhe animais selvagens feridos pelos incêndios.\nHoje: depende dos apoios existentes, sem garantia de um reforço para esta crise.\nSe o Governo seguir a recomendação: receberia mais apoio financeiro para alimentação e cuidados veterinários.\nDiferença: teria um reforço além dos apoios existentes.\nEsta recomendação não obriga o Governo a agir.",
+ "sha256": "76c3b5a8abd8b944a37bfa8269fcc9dfbcd38c0a20cf3f69428271f8672f57f3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Items 2 and 3 read as guarantees instead of recommendations, and the card mixed up who would get money and who would get food and water.",
+  "strict": false
+ }
+}

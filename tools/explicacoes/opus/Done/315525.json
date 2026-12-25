@@ -1,0 +1,28 @@
+{
+ "id": "315525",
+ "tituloSimples": "Recomendar ao Governo a saída do projeto EUVABECO e a recusa do Cartão Europeu de Vacinação",
+ "cardText": "Portugal sairia do projeto europeu EUVABECO e não adotaria o Cartão Europeu de Vacinação. A partilha de dados de saúde com organismos estrangeiros exigiria consentimento explícito. É uma recomendação ao Governo.",
+ "hoje": "O projeto europeu EUVABECO está no início e inclui o Cartão Europeu de Vacinação, previsto para 2026. A fase-piloto abrange cinco Estados-membros, incluindo Portugal. O país já tem o Boletim de Vacinas Eletrónico, acessível no portal SNS 24 ou na aplicação móvel.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que não aplicasse o Cartão Europeu de Vacinação em Portugal e rejeitasse a sua adoção no projeto EUVABECO.",
+  "Recomendaria a saída imediata de Portugal desse projeto.",
+  "A partilha de dados de saúde com organismos estrangeiros ou supranacionais deveria cumprir as regras europeias de proteção de dados, com consentimento informado e explícito dos titulares (as pessoas a quem os dados pertencem).",
+  "Recomendaria que Portugal se opusesse com firmeza à centralização de dados pessoais sensíveis em organismos comunitários (da União Europeia)."
+ ],
+ "quemSeriaAfetado": "Os cidadãos portugueses com dados de vacinação registados, o Governo e as autoridades de saúde que gerem esses dados.",
+ "porque": "Quem propõe diz que o cartão e o projeto ameaçam a privacidade, os direitos fundamentais e a soberania do Estado. Considera-os uma intrusão na vida privada, com riscos de discriminação e exclusão social.",
+ "quando": "A saída do projeto EUVABECO é pedida de imediato. A proposta não fixa datas para as medidas.",
+ "naPratica": "Uma pessoa tem as suas vacinas registadas no Boletim de Vacinas Eletrónico.\nHoje: o registo é gerido a nível nacional, e Portugal participa na fase-piloto do projeto europeu.\nSe o Governo seguir a recomendação: Portugal sairia do projeto e a pessoa não teria o cartão europeu. Partilhar os seus dados de saúde com organismos estrangeiros exigiria o seu consentimento explícito.\nDiferença: o país deixaria o projeto-piloto. A recomendação não obriga o Governo.",
+ "sha256": "468989def13b43a2a3fe769a85ef17b9ce0a7ac147319a49b6b29ec9b323e841",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The card stated the proposers' aim (protecting privacy) as fact, and wording was formal, repetitive and heavy with abbreviations.",
+  "strict": false
+ }
+}

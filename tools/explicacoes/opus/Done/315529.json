@@ -1,0 +1,29 @@
+{
+ "id": "315529",
+ "tituloSimples": "Recomendar ao Governo um estudo independente sobre os custos e alternativas do setor elétrico",
+ "cardText": "Os custos, fragilidades e alternativas do setor elétrico nacional seriam analisados num estudo técnico e económico, independente e público, com cenários que incluem energia nuclear e hidrogénio. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, Portugal depende de importações de energia e aposta em fontes renováveis intermitentes (que não produzem sempre). Não há um estudo público e independente que detalhe os custos reais da eletricidade e os encargos do sistema.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que promovesse com urgência um estudo técnico e económico, independente e público, sobre o setor elétrico.",
+  "O estudo calcularia os custos de produção, intermitência, armazenamento, reforço de redes e subsídios por tecnologia.",
+  "Incluiria cenários até 2050, comparando o papel de tecnologias como a energia nuclear, o hidrogénio e as redes inteligentes.",
+  "Participariam entidades académicas e técnicas, para assegurar o rigor, e os resultados seriam publicados na íntegra.",
+  "Os resultados completos seriam entregues à Assembleia da República, para debate público."
+ ],
+ "quemSeriaAfetado": "O Governo, os consumidores de eletricidade e as entidades académicas ou técnicas chamadas a realizar o estudo.",
+ "porque": "Quem propõe diz que é necessário tornar transparentes os custos da energia e reduzir a dependência externa. Defende também que a estratégia energética nacional seja fundamentada «sem tabus ou preconceitos».",
+ "quando": "O estudo deveria ser promovido com urgência. A proposta não define uma data para a sua conclusão.",
+ "naPratica": "Um consumidor quer saber quanto custa produzir eletricidade com cada tecnologia.\nHoje: não encontra esses custos reunidos num único estudo público e independente.\nSe o Governo seguir a recomendação: poderia consultar um estudo independente, publicado na íntegra.\nDiferença: passaria a haver um estudo único e público. A recomendação não obriga o Governo.",
+ "sha256": "672501d5a41af37198a36536ce7b54272039d8f311190b6894158e13b20f576f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "An English word was left in («quantified»), some wording was not neutral, the example lacked an ordinary case, and long sentences needed splitting.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "315346",
+ "tituloSimples": "Recomendar ao Governo que negoceie mais quotas de pesca, com quotas próprias para as ilhas",
+ "cardText": "Os pescadores portugueses poderiam vir a ter quotas de pesca maiores, com quotas específicas para a Madeira e os Açores, se o Governo seguisse a recomendação de as negociar na Europa.",
+ "hoje": "Segundo o texto, a quota de atum de Portugal (a quantidade que o país pode pescar) baixou de cerca de 11 000 toneladas para cerca de 2 700 toneladas. Esgota-se em poucas semanas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que iniciasse contactos e aprofundasse negociações com parceiros europeus. O objetivo seria fazer acordos bilaterais de troca de quotas e aumentar as quotas da pesca nacional, incluindo a do atum patudo.",
+  "Recomendaria ao Governo que iniciasse conversações com a União Europeia para criar quotas de pesca específicas para a Madeira e os Açores. Essas quotas teriam em conta as comunidades piscatórias e as espécies locais."
+ ],
+ "quemSeriaAfetado": "Os pescadores e armadores (donos de barcos de pesca), em particular da Madeira e dos Açores. O Governo receberia a recomendação.",
+ "porque": "Quem propõe diz que a quota atual é muito pequena, esgota-se depressa e prejudica as comunidades costeiras. Defende que é urgente proteger a pesca artesanal e a coesão social.",
+ "quando": "A proposta não fixa uma data de início nem um prazo para concluir as negociações.",
+ "naPratica": "Um pescador de atum na Madeira ou nos Açores.\nHoje: tem de parar quando a quota se esgota, o que acontece em poucas semanas.\nSe o Governo seguir a recomendação: haveria negociações na Europa para obter quotas específicas e acordos de troca.\nDiferença: poderia vir a pescar mais, se as negociações tivessem resultado. A recomendação não obriga o Governo.",
+ "sha256": "d3a4c33d48b5da56085356d21db48b3e96754c1543b2f6c618d18b8c20af38a3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The example stated unemployment and debt as facts and used loaded words; sentences were long and heavy. Reworded with the same content.",
+  "strict": false
+ }
+}

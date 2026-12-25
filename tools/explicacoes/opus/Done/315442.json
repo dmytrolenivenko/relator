@@ -1,0 +1,26 @@
+{
+ "id": "315442",
+ "tituloSimples": "Recomendar a desclassificação dos documentos dos serviços de informações sobre as FP-25",
+ "cardText": "Os registos e arquivos dos serviços de informações sobre a organização terrorista FP-25, da criação à amnistia, poderiam deixar de ser secretos. Recomenda-se ao Diretor do Serviço de Informações de Segurança que o proponha ao Primeiro-Ministro.",
+ "hoje": "O Serviço de Informações de Segurança (SIS) analisa documentos de 1985 a 1990 para eventual desclassificação, desde que não ponha em causa a segurança nacional. O período das FP-25 é mais longo: vai da criação, em abril de 1980, à amnistia, em março de 1996.",
+ "oQueMudaria": [
+  "Recomendaria ao Diretor do SIS que propusesse ao Primeiro-Ministro a desclassificação (retirar o caráter secreto) de todos os registos, documentos, dossiers e arquivos sobre as FP-25.",
+  "A recomendação abrange todo o período desde a criação da organização até à data da amnistia."
+ ],
+ "quemSeriaAfetado": "O Diretor do SIS, que faria a proposta, e o Primeiro-Ministro, que a receberia. Também quem queira consultar estes arquivos.",
+ "porque": "Quem propõe diz que a desclassificação é um passo importante para compreender com rigor a história contemporânea. Diz também que o povo português tem interesse em conhecer todo o período de atuação da organização.",
+ "quando": "A proposta não fixa prazos para a desclassificação.",
+ "naPratica": "Um historiador quer consultar os arquivos do SIS sobre as FP-25 de 1982.\nHoje: os documentos estão classificados e o acesso é restrito.\nSe o Diretor do SIS seguir a recomendação: proporia ao Primeiro-Ministro a desclassificação de toda a documentação até à amnistia, em 1996.\nA abertura dos arquivos dependeria da decisão do Primeiro-Ministro. A recomendação não obriga a fazê-lo.",
+ "sha256": "50fcbd79631af4d6c567cdd46b879cce4a6af31639014afd9b4858eaf03134a3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Split the overlong 'hoje' sentence, explained declassification, and corrected the example: the recommendation is addressed to the SIS Director, not the Government.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315527",
+ "tituloSimples": "Recomendar ao Governo o reconhecimento formal da fibromialgia como doença crónica",
+ "cardText": "A fibromialgia passaria a ser formalmente reconhecida como doença crónica e incluída nas tabelas de incapacidade, com mais formação para os profissionais de saúde. É uma recomendação ao Governo.",
+ "hoje": "A Direção-Geral da Saúde reconheceu a fibromialgia como condição relevante para incapacidade em 2003 e emitiu normas de diagnóstico. Segundo o texto, a revisão da Organização Mundial da Saúde, em vigor desde 2022, ainda não foi totalmente adotada. O texto refere também dificuldades e falta de apoios para os doentes.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que atualizasse a lei e as normas da Direção-Geral da Saúde, para reconhecer formalmente a fibromialgia como doença crónica.",
+  "Esse reconhecimento seguiria a classificação internacional da Organização Mundial da Saúde.",
+  "Recomendaria a atualização urgente da Tabela Nacional de Incapacidades e da Tabela Nacional de Funcionalidade, para incluírem expressamente a fibromialgia e as suas especificidades.",
+  "Recomendaria também o reforço da formação especializada dos profissionais de saúde sobre a doença, em articulação com as ordens profissionais."
+ ],
+ "quemSeriaAfetado": "As pessoas com fibromialgia, os profissionais de saúde e o Governo.",
+ "porque": "Quem propõe diz que a doença tem forte impacto na qualidade de vida e na produtividade. Diz também que a falta de reconhecimento institucional e de normas atualizadas impede um tratamento atempado e adequado.",
+ "quando": "A atualização das tabelas é pedida com urgência, mas a proposta não fixa uma data.",
+ "naPratica": "Uma pessoa com fibromialgia pede uma avaliação da sua incapacidade.\nHoje: as normas portuguesas ainda não seguem totalmente a última revisão da Organização Mundial da Saúde.\nSe o Governo seguir a recomendação: a doença seria formalmente reconhecida como crónica e estaria expressamente nas tabelas de incapacidade.\nDiferença: a avaliação passaria a contar com tabelas que referem a doença. A recomendação não obriga o Governo.",
+ "sha256": "e9f21e5517f3ff6a64a917dc90f37f7b5e7d5c0eb11a63f60bbb9ac9d1adfa19",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Sentences were long and formal, «seria possibilitado» was unclear, and the disability tables needed plainer wording.",
+  "strict": false
+ }
+}

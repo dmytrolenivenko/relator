@@ -1,0 +1,26 @@
+{
+ "id": "315359",
+ "tituloSimples": "Recomendar ao Governo que aprove regras para o mercado de criptoativos",
+ "cardText": "O setor dos criptoativos passaria a ter regras nacionais, aprovadas com urgência, e os direitos das empresas já registadas seriam protegidos. É uma recomendação ao Governo.",
+ "hoje": "Portugal ainda não aprovou as regras nacionais para aplicar o regulamento europeu dos criptoativos, que vale na União Europeia desde dezembro de 2024. Por falta destas regras, o Banco de Portugal parou de aceitar novos pedidos de empresas do setor.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que aprove com urgência a lei nacional para aplicar o regulamento europeu dos criptoativos. Essa lei indicaria a autoridade que vai autorizar e fiscalizar as empresas.",
+  "Recomendaria ao Governo que proteja os direitos das empresas já registadas e assegure uma transição clara para as novas regras europeias."
+ ],
+ "quemSeriaAfetado": "As empresas que prestam serviços de criptoativos, as que querem entrar no mercado e os investidores do setor.",
+ "porque": "Quem propõe diz que a falta de regras nacionais gera instabilidade jurídica, impede a entrada de novas empresas e prejudica a competitividade do país num setor em crescimento.",
+ "quando": "A proposta pede aprovação urgente, mas não define uma data exata para as regras começarem a valer.",
+ "naPratica": "Uma empresa quer autorização para prestar serviços de criptoativos em Portugal.\nHoje: o Banco de Portugal não aceita novos pedidos, porque falta a lei nacional.\nSe o Governo seguir a recomendação: a lei seria aprovada, indicaria a autoridade competente e a empresa poderia avançar com o pedido.\nDiferença: passaria de não poder pedir a poder pedir. A recomendação não obriga o Governo a agir.",
+ "sha256": "c3da2cdfd86a0035f831ed126baa1272b4a199e3c1cca35e3e5608ac8da685ca",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card now opens with the effect, the recommendations are worded as such, and the example states a real difference.",
+  "strict": false
+ }
+}

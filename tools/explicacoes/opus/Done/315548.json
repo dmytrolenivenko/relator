@@ -1,0 +1,30 @@
+{
+ "id": "315548",
+ "tituloSimples": "Recomendar ao Governo um programa nacional de obras e eficiência energética nas escolas públicas",
+ "cardText": "As escolas públicas teriam um programa nacional de obras para melhorar o conforto térmico, o isolamento e a eficiência energética, a começar pelos edifícios em pior estado. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, muitas escolas públicas têm salas frias no inverno, calor excessivo no verão, humidade e desperdício de energia. Diz também que não há um plano global.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um levantamento nacional sobre o estado das escolas básicas e secundárias.",
+  "Seria criado um programa nacional de reabilitação, com obras por fases e prioridade aos edifícios em pior estado.",
+  "As obras dariam preferência ao isolamento, às janelas, à ventilação natural e à proteção solar, antes de instalar equipamentos como o ar condicionado.",
+  "Haveria metas para reduzir o consumo de energia e melhorar a qualidade do ar, com painéis solares.",
+  "O Governo publicaria todos os anos um relatório com as escolas abrangidas e os resultados.",
+  "Seria promovida a participação da comunidade educativa e o envolvimento de pequenas e médias empresas locais."
+ ],
+ "quemSeriaAfetado": "Os alunos, os professores e o pessoal não docente das escolas públicas. Também as autarquias e as empresas locais de construção.",
+ "porque": "Quem propõe diz que as más condições de muitas escolas prejudicam a aprendizagem e a saúde e causam desperdício de dinheiro.",
+ "quando": "A proposta não fixa datas nem prazos para o Governo cumprir as recomendações.",
+ "naPratica": "Uma escola pública com salas frias no inverno.\nHoje: não há um plano global que a abranja, segundo quem propõe.\nSe o Governo seguir a recomendação: o estado da escola seria avaliado e ela poderia entrar no programa de obras. O isolamento e as janelas viriam antes do ar condicionado.\nDiferença: passaria a haver um programa nacional com prioridades. A recomendação não obriga o Governo.",
+ "sha256": "9199c85700af682d91e10f6d082abd4f2072b81c41576db5d854fb73096b480f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Description of today's schools attributed to the proposers, technical terms made plain, and the example given the today / with the text / difference shape.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315499",
+ "tituloSimples": "Recomendar ao Governo um programa nacional para reflorestar áreas ardidas com espécies autóctones",
+ "cardText": "As áreas ardidas seriam reflorestadas com espécies autóctones (próprias do país), com perímetros de segurança obrigatórios à volta de aldeias em zonas de risco e apoios a pequenos e médios proprietários. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, Portugal enfrenta uma das épocas de incêndios mais devastadoras desde 2017, com mais de 200 mil hectares ardidos, aldeias evacuadas e vítimas mortais. Já é obrigatório recuperar as áreas ardidas (Decreto-Lei n.º 82/2021).",
+ "oQueMudaria": [
+  "Recomendaria um programa nacional de reflorestação com espécies autóctones, pago pelo Orçamento do Estado e por fundos comunitários.",
+  "Recomendaria tornar obrigatórios, e fiscalizar, perímetros de segurança com espécies autóctones resistentes ao fogo à volta de aldeias em zonas de risco.",
+  "Recomendaria a recuperação de todas as áreas ardidas, coordenada pela agência pública para os fogos rurais, em articulação com as autarquias.",
+  "Recomendaria incentivos para pequenos e médios proprietários: apoios que não têm de ser devolvidos, apoio técnico, manutenção inicial e certificação.",
+  "Recomendaria ligar o programa ao sistema nacional de gestão de fogos rurais e fazer campanhas de sensibilização ambiental."
+ ],
+ "quemSeriaAfetado": "Os proprietários florestais, sobretudo os pequenos e médios no caso dos incentivos, as aldeias em zonas de risco, as autarquias e a agência pública para os fogos rurais.",
+ "porque": "Quem propõe diz que a reflorestação desordenada e a falta de zonas de proteção são falhas graves. Diz que espécies como carvalhos e castanheiros reduzem o material que arde e a propagação dos incêndios.",
+ "quando": "A proposta não indica uma data para o início do programa.",
+ "naPratica": "Uma aldeia fica numa zona de risco de incêndio.\nHoje: segundo o texto, faltam perímetros de proteção, o que agrava os danos.\nSe o Governo seguir a recomendação: passaria a ser obrigatório um perímetro de segurança à volta da aldeia, com espécies autóctones resistentes ao fogo.\nDiferença: a aldeia passaria a ter essa zona de proteção, mas a recomendação não obriga o Governo.",
+ "sha256": "c2aacb693f0e348126945b732f969377efd75523477b36d95216e168bf39eb1c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Title and card tightened, unexplained acronyms spelled out, value claims attributed to the text, long sentences split.",
+  "strict": false
+ }
+}

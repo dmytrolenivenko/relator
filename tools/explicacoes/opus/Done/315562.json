@@ -1,0 +1,30 @@
+{
+ "id": "315562",
+ "tituloSimples": "Criar um plano nacional para a segurança digital e a prevenção da radicalização de jovens",
+ "cardText": "Crianças e jovens passariam a ter, em todos os níveis de ensino, conteúdos sobre igualdade e direitos. A medida faria parte de um plano nacional de segurança digital e prevenção da radicalização, com financiamento próprio.",
+ "hoje": "O Conselho da Europa assinala a educação para a cidadania digital. Existem registos de violência online e de tentativas de recrutamento de jovens por extremistas.",
+ "oQueMudaria": [
+  "O Governo teria 90 dias para regulamentar um Plano Nacional de Ação para a Segurança Digital e Prevenção da Radicalização.",
+  "O plano faria parte da Estratégia Única dos Direitos das Crianças e Jovens, para o período de 2025 a 2035.",
+  "Seriam criadas medidas de sensibilização e formação contra a violência digital, a desinformação e a manipulação online.",
+  "Profissionais da saúde, da educação, da justiça e das forças de segurança receberiam formação para identificar riscos e apoiar vítimas.",
+  "Todos os níveis de ensino, públicos e privados, teriam conteúdos educativos sobre igualdade e direitos.",
+  "O plano teria financiamento específico, assegurado todos os anos pelo Orçamento do Estado."
+ ],
+ "quemSeriaAfetado": "Crianças, jovens, pais, professores, profissionais de saúde e da justiça, forças de segurança e administração local.",
+ "porque": "Quem propõe diz que a exposição digital a conteúdos violentos e a grupos extremistas põe em risco a saúde, a segurança e a democracia.",
+ "quando": "A lei começaria a valer com o Orçamento do Estado seguinte. O Governo teria 90 dias para a regulamentar.",
+ "naPratica": "Um professor suspeita que um aluno está a ser alvo de violência digital ou de radicalização.\nCom esta lei: o professor receberia formação para identificar esses sinais e apoiar o aluno.\nA escola, pública ou privada, teria também conteúdos educativos sobre igualdade e direitos.\nDiferença: a formação e os conteúdos fariam parte de um plano nacional, pago por verbas do Orçamento do Estado.",
+ "sha256": "13a5d7a4674c3b56150243347a0c11af22969abcf4d3b8fe1054153477ee195e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card did not open with who is affected, the start date was repeated and unclear, and the example had no concrete case.",
+  "strict": false
+ }
+}

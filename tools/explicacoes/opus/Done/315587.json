@@ -1,0 +1,25 @@
+{
+ "id": "315587",
+ "tituloSimples": "Autorizar a deslocação do Presidente da República a Angola",
+ "cardText": "O Presidente da República poderia deslocar-se a Angola entre 10 e 12 de novembro, para as comemorações dos 50 anos da Independência, com a autorização da Assembleia da República.",
+ "hoje": "O Presidente da República precisa da autorização da Assembleia da República para sair do território nacional.",
+ "oQueMudaria": [
+  "A Assembleia da República autorizaria o Presidente da República a deslocar-se a Angola, nos dias 10 a 12 de novembro."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem ocorre por ocasião das comemorações dos 50 anos da Independência.",
+ "quando": "A autorização seria para os dias 10 a 12 de novembro.",
+ "naPratica": "O Presidente da República pretende deslocar-se a Angola.\nHoje: precisa da autorização da Assembleia da República para sair do país.\nCom esta iniciativa: a Assembleia autorizaria a viagem nos dias 10 a 12 de novembro.\nDiferença: o Presidente passaria a ter a autorização de que precisa para esta viagem.",
+ "sha256": "cfb15d16a64e4218db298333ef9bd45034d8598e8e82f2c46df2d03302a60879",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Content is clear, but «assentimento» is jargon, the proposal was stated as already decided, and the example lacked its difference line.",
+  "strict": false
+ }
+}

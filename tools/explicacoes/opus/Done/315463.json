@@ -1,0 +1,28 @@
+{
+ "id": "315463",
+ "tituloSimples": "Proibir voos internos com alternativa de comboio até três horas e meia",
+ "cardText": "Os voos comerciais e privados de passageiros dentro de Portugal continental ficariam proibidos nas rotas com comboio direto de três horas e meia ou menos. A proibição valeria de 2026 a 2030, com exceções.",
+ "hoje": "Os voos curtos em Portugal não têm restrições ligadas à existência de comboios alternativos.",
+ "oQueMudaria": [
+  "Ficariam proibidos os voos comerciais e privados de passageiros em rotas dentro de Portugal continental com comboio direto, sem transbordo, que demore três horas e meia ou menos.",
+  "As rotas exatas seriam fixadas todos os anos, até 15 de setembro, por portaria (uma decisão do Governo).",
+  "A proibição não abrangeria voos de Estado, das Forças Armadas, de emergência médica, de combate a incêndios, de proteção civil e de teste, nem escalas técnicas.",
+  "Violar a proibição seria uma contraordenação muito grave (uma infração punida com multa)."
+ ],
+ "quemSeriaAfetado": "As companhias aéreas, os operadores de jatos privados e os passageiros que viajam dentro de Portugal continental.",
+ "porque": "Quem propõe diz que a aviação é um grande emissor de gases com efeito de estufa. Diz também que é preciso cumprir metas ambientais, articulando os transportes com o comboio.",
+ "quando": "A proibição valeria de 1 de janeiro de 2026 até 31 de dezembro de 2030.",
+ "naPratica": "Um passageiro quer voar entre duas cidades de Portugal continental ligadas por comboio direto em três horas e meia ou menos.\nHoje: o voo pode realizar-se.\nCom esta lei: o voo ficaria proibido, se a rota estivesse na lista anual.\nDiferença: o passageiro deixaria de ter o avião nessa rota, mas teria o comboio direto.",
+ "sha256": "50dbd0faf1135dce49abb636ac6d842eb14f68c6fd65b2ee362d00060e9aed62",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card said 'less than' three and a half hours while the body says 'equal or less'; mood made conditional, scope limited to mainland Portugal, example no longer assumes the passenger takes the train.",
+  "strict": false
+ }
+}

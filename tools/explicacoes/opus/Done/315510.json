@@ -1,0 +1,28 @@
+{
+ "id": "315510",
+ "tituloSimples": "Recomendar ao Governo um apoio financeiro extraordinário aos bombeiros voluntários",
+ "cardText": "As associações de bombeiros voluntários que combateram incêndios rurais teriam um apoio de 50 milhões de euros. O subsídio diário dos bombeiros duplicaria e as faturas em dívida seriam pagas em 30 dias, recomenda-se ao Governo.",
+ "hoje": "O subsídio diário para quem combate incêndios é de 75 euros. Segundo quem propõe, as associações acumulam défices devido a financiamento insuficiente, faturas por pagar de entidades públicas e custos com a emergência pré-hospitalar (o socorro antes do hospital).",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que regularizasse as faturas em dívida no prazo de 30 dias.",
+  "Seriam repostas todas as viaturas perdidas nos incêndios.",
+  "O subsídio diário aumentaria 100%, ou seja, para o dobro, para todos os bombeiros.",
+  "Haveria 50 milhões de euros de apoio extraordinário para as associações que integraram o dispositivo especial de combate aos incêndios rurais."
+ ],
+ "quemSeriaAfetado": "As associações humanitárias de bombeiros voluntários e os bombeiros que integram os corpos de combate aos incêndios.",
+ "porque": "Quem propõe diz que as associações passam por graves dificuldades financeiras e de recursos humanos. Diz também que suportam parte da emergência pré-hospitalar, com défices acumulados.",
+ "quando": "A recomendação não define uma data de início. Prevê o prazo de 30 dias para regularizar as faturas em dívida.",
+ "naPratica": "Uma associação que integrou o dispositivo especial tem faturas por receber e perdeu uma viatura num incêndio.\nHoje: aguarda o pagamento, e o subsídio diário é de 75 euros por bombeiro.\nSe o Governo seguir a recomendação: receberia em 30 dias, teria a viatura reposta e parte dos 50 milhões de euros.\nDiferença: mais apoio à associação e o dobro do subsídio para os bombeiros. A recomendação não obriga o Governo.",
+ "sha256": "518d8e0b85da997bd81a5b7d63aa6e9857ce2a0797c9bc067e62bb7f871d1674",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Example said 'danificadas' where the measure covers vehicles lost in fires, and omitted the condition for the 50 million support; card and sentences made clearer.",
+  "strict": false
+ }
+}

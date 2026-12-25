@@ -1,0 +1,29 @@
+{
+ "id": "315389",
+ "tituloSimples": "Recomendar ao Governo medidas para prevenir e punir furtos na agricultura",
+ "cardText": "Os agricultores poderiam ter apoios para videovigilância e portões e apresentar queixa online. O gado teria identificação eletrónica obrigatória e os intermediários de venda seriam mais fiscalizados, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a GNR registou 8.070 furtos em contexto agrícola entre 2020 e 2024. O texto refere ainda 1.639 furtos «no ano passado» e 534 até maio de 2025.",
+ "oQueMudaria": [
+  "Recomenda mais fiscalização aos intermediários que vendem produtos agrícolas, cobre e alfaias (ferramentas e máquinas agrícolas). Participariam a GNR, a autoridade de segurança alimentar e económica e a autoridade tributária.",
+  "Recomenda que seja obrigatório identificar por meios eletrónicos os animais de uma exploração agrícola.",
+  "Recomenda que as queixas e denúncias sejam mais simples e possam ser enviadas online, diretamente para as autoridades competentes.",
+  "Recomenda desenvolver, em parceria com universidades, marcadores que permitam seguir o percurso da cortiça.",
+  "Recomenda apoios financeiros para instalar portões e videovigilância em propriedades rurais. Recomenda também incentivar e regulamentar contratos coletivos de segurança entre proprietários."
+ ],
+ "quemSeriaAfetado": "Os agricultores, os proprietários rurais e os intermediários que vendem produtos agrícolas, cobre e alfaias. Também as autoridades de fiscalização e segurança.",
+ "porque": "Quem propõe diz que os furtos agrícolas causam prejuízos elevados e que a impunidade dos culpados leva os agricultores a não apresentar queixa. Defende mais prevenção, fiscalização e apoios.",
+ "quando": "Não há data de início, porque se trata de uma recomendação ao Governo.",
+ "naPratica": "Um agricultor sofre furtos frequentes de colheitas e de cobre.\nHoje: apresenta queixa pelos meios habituais e suporta os prejuízos, sem apoios específicos de segurança.\nSe o Governo seguir a recomendação: poderia apresentar queixa online e ter apoio para instalar portões e videovigilância.\nDiferença: teria uma queixa mais simples e ajuda para prevenir furtos. A recomendação não obriga o Governo.",
+ "sha256": "2eb1e6ba9d38803c145565047fac9b5abc866c047f129b901d35ccc6a801ab32",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The figures in «hoje» wrongly placed 2025 thefts inside the 2020-2024 total, and the wording was bureaucratic («desmaterializada», «seria recomendado a»); clarified with all numbers kept.",
+  "strict": false
+ }
+}

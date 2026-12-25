@@ -1,0 +1,27 @@
+{
+ "id": "315466",
+ "tituloSimples": "Recomendar ao Governo uma estratégia integrada contra o incendiarismo",
+ "cardText": "Os incendiários com dependências e doença mental passariam a ter equipas de saúde mental e de reinserção social, dentro de uma estratégia integrada contra o incendiarismo. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, as medidas contra o incendiarismo (atear fogos de propósito) assentam sobretudo na vigilância e na investigação criminal. Não dão resposta às dependências e às perturbações mentais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que aprovasse uma estratégia integrada contra o incendiarismo, dentro do sistema de gestão dos fogos rurais.",
+  "Recomendaria que os ministérios da Administração Interna, da Justiça, da Saúde e do Trabalho e Segurança Social trabalhassem em conjunto.",
+  "Recomendaria a criação de equipas com profissionais de várias áreas, para a reinserção social e a saúde mental de incendiários com dependências e doença mental."
+ ],
+ "quemSeriaAfetado": "Os incendiários com diagnóstico de dependência combinado com doença mental, e os serviços do Estado.",
+ "porque": "Quem propõe diz que a maioria da área ardida tem origem em incêndios provocados. Diz também que falta uma resposta às causas sociais e de saúde mental.",
+ "quando": "A proposta não indica uma data para a aprovação da estratégia.",
+ "naPratica": "Um incendiário com uma dependência e doença mental é detido.\nHoje: segundo o texto, a resposta assenta na vigilância e na investigação, sem tratar a dependência.\nSe o Governo seguir a recomendação: seria acompanhado por uma equipa de saúde mental e reinserção social.\nDiferença: à investigação juntava-se o acompanhamento da pessoa.\nA recomendação não obriga o Governo.",
+ "sha256": "f13ed266342698a9f974e898fdbf637549128c8177fdc92294e9fa5ffc790e67",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Recommendation strength made explicit in every point, the proposers' view of today attributed, and jargon replaced with plain words.",
+  "strict": false
+ }
+}

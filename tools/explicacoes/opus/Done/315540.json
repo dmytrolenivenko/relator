@@ -1,0 +1,26 @@
+{
+ "id": "315540",
+ "tituloSimples": "Autorizar a deslocação oficial do Presidente da República à Alemanha",
+ "cardText": "O Presidente da República ficaria autorizado a deslocar-se oficialmente à Alemanha, de 11 a 13 de setembro, a convite do Presidente alemão.",
+ "hoje": "O Presidente da República precisa da autorização da Assembleia da República para se deslocar ao estrangeiro.",
+ "oQueMudaria": [
+  "O Presidente da República ficaria autorizado a fazer uma deslocação oficial à Alemanha, de 11 a 13 de setembro.",
+  "A viagem incluiria a participação na festa «Burgerfest», em Berlim."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que o Presidente da República pediu esta autorização por ter sido convidado pelo Presidente alemão.",
+ "quando": "A deslocação decorreria de 11 a 13 de setembro.",
+ "naPratica": "O Presidente da República pretende fazer uma viagem oficial ao estrangeiro.\nHoje: precisa de autorização do Parlamento.\nCom esta decisão: a Comissão Permanente da Assembleia autorizaria a viagem à Alemanha, de 11 a 13 de setembro.\nDiferença: passa de precisar de autorização a tê-la, para esta viagem e estas datas.",
+ "sha256": "4a4f38b28ef005b63aaac3a1ba44903c997682c83f7992a222626897c43c70c3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Replaced \"assentimento\", \"homólogo\" and \"luz verde\" with plain neutral words, opened the card with the person affected and added the missing difference line.",
+  "strict": false
+ }
+}

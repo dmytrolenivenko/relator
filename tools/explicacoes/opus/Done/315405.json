@@ -1,0 +1,29 @@
+{
+ "id": "315405",
+ "tituloSimples": "Recomendar ao Governo medidas para reativar a fileira da lã e apoiar os produtores",
+ "cardText": "Os produtores e as indústrias da lã poderiam ter incentivos, apoio à certificação, mais investigação e cursos de tosquiadores. É uma recomendação ao Governo.",
+ "hoje": "O preço da lã em Portugal caiu para zero euros por quilo. A tosquia custa entre 1,8 e 2,3 euros por ovelha, o que dá prejuízo aos criadores.",
+ "oQueMudaria": [
+  "Recomenda-se ao Governo que crie incentivos para reativar as indústrias ligadas à fileira da lã (as atividades que vão da produção à transformação).",
+  "O Governo apoiaria o Centro de Competências para a Lã a criar propostas de certificação e campanhas de promoção.",
+  "Seriam criados apoios para as associações de produtores melhorarem e valorizarem as lãs das raças autóctones (raças próprias do país).",
+  "Seriam reforçadas a investigação científica e a partilha de conhecimento, através do instituto público de investigação agrária e da comissão de coordenação regional do Alentejo.",
+  "Seriam disponibilizados dados estatísticos fiáveis e criados cursos de tosquiadores, em colaboração com o instituto do emprego."
+ ],
+ "quemSeriaAfetado": "Os criadores de ovelhas, as associações de produtores e a indústria têxtil. Também os organismos públicos ligados à agricultura e ao emprego.",
+ "porque": "Quem propõe diz que a produção de lã enfrenta uma crise grave, com preços nulos e falta de apoios. Defende que é preciso valorizar esta matéria-prima nacional.",
+ "quando": "É uma recomendação, sem data de início nem prazo fixado.",
+ "naPratica": "Um criador de ovelhas paga a tosquia, mas não consegue vender a lã.\nHoje: assume o prejuízo e muitas vezes abandona a lã nos campos.\nSe o Governo seguir a recomendação: poderia contar com apoios à valorização da lã, propostas de certificação e cursos de tosquiadores.\nDiferença: passaria a poder ter apoios que hoje lhe faltam. A recomendação não obriga o Governo, por isso nada muda de imediato.",
+ "sha256": "2c76c7c613ac9f69dc879be7f5e66f73e5cdf8a2cdd926dea95605777e1439ea",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "The card did not open with who is affected, abbreviations were unexplained, and the measures needed to read as recommendations in plainer words.",
+  "strict": false
+ }
+}

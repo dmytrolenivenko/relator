@@ -1,0 +1,27 @@
+{
+ "id": "315486",
+ "tituloSimples": "Recomendar mais formação para quem trabalha na gestão de fogos rurais",
+ "cardText": "Os operacionais e o pessoal especializado que trabalham na gestão de fogos rurais poderiam ter formação contínua e um plano nacional de qualificação posto em prática. É uma recomendação ao Governo.",
+ "hoje": "Existe um plano nacional para qualificar quem trabalha no Sistema de Gestão Integrada de Fogos Rurais. A sua aplicação está à espera de aprovação do Governo desde o final de 2021.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que aplicasse o plano nacional de qualificação dos agentes deste sistema, com os meios necessários.",
+  "Recomendaria que o Governo investisse na formação contínua destes agentes, com base em conhecimento técnico.",
+  "Recomendaria também promover a investigação científica e reforçar os sistemas de informação e comunicação."
+ ],
+ "quemSeriaAfetado": "Quem trabalha no Sistema de Gestão Integrada de Fogos Rurais: operacionais, pessoal especializado e bombeiros de associações humanitárias.",
+ "porque": "Quem propõe diz que a profissionalização e a formação são essenciais para combater os incêndios com conhecimento técnico. Diz que melhoram a segurança dos profissionais e as decisões, e reduzem os riscos para a população.",
+ "quando": "A proposta não indica prazos para o Governo cumprir as recomendações.",
+ "naPratica": "Um bombeiro de uma associação humanitária trabalha no combate a fogos rurais e procura formação contínua.\nHoje: o plano nacional de qualificação está à espera de aprovação desde o final de 2021.\nSe o Governo seguir a recomendação: o plano seria aplicado e haveria investimento na formação contínua destes agentes.\nDiferença: o plano passaria da espera à prática. A recomendação não obriga o Governo.",
+ "sha256": "a953dcc46f329fdbd37a1c1cabfd8bd7619415e0a8268e03537f04f5c1d5d93c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Shortened the title and card, explained the system in plain words, split the long list item and made the example clearer.",
+  "strict": false
+ }
+}

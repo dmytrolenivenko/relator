@@ -1,0 +1,25 @@
+{
+ "id": "315514",
+ "tituloSimples": "Criar o Dia Nacional das Raças Autóctones a 11 de novembro",
+ "cardText": "O dia 11 de novembro passaria a ser o Dia Nacional das Raças Autóctones, dedicado às raças de animais próprias do país.",
+ "hoje": "O texto não indica que exista um dia oficial dedicado às raças autóctones (raças de animais próprias do país) em Portugal.",
+ "oQueMudaria": [
+  "O dia 11 de novembro, dia de São Martinho, passaria a ser o Dia Nacional das Raças Autóctones."
+ ],
+ "quemSeriaAfetado": "Os criadores de gado, as comunidades rurais e os cidadãos envolvidos na preservação e gestão sustentável destas raças de animais.",
+ "porque": "Quem propõe diz que Portugal tem uma elevada diversidade de raças autóctones, quase todas ameaçadas de extinção. Diz que são essenciais para a alimentação, a gestão do território e a diminuição do risco de incêndio.",
+ "quando": "A partir da aprovação da resolução. O dia seria assinalado todos os anos a 11 de novembro.",
+ "naPratica": "Uma associação de criadores promove raças autóctones em Portugal.\nHoje: faz esse trabalho sem um dia nacional oficial dedicado ao tema.\nCom esta resolução: passaria a existir um dia nacional a 11 de novembro.\nDiferença: a associação teria uma data oficial para dar visibilidade a estas raças.",
+ "sha256": "68a8d5505e9423be0464f41dddedf256edcb2ded9eb1c88a2339e1bb34726358",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card stated the proposal as already decided and opened with the Assembly; 'autóctones' was unexplained and the example was wordy.",
+  "strict": false
+ }
+}

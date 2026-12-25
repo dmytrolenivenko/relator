@@ -1,0 +1,27 @@
+{
+ "id": "315505",
+ "tituloSimples": "Recomendar ao Governo apoios para apicultores afetados pelos incêndios de 2025",
+ "cardText": "Os apicultores afetados pelos incêndios de 2025 poderiam ter compensação financeira extraordinária, crédito com juros reduzidos e apoio à recuperação da flora de que as abelhas se alimentam. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, em 2025 houve 8 280 incêndios rurais e cerca de 271 mil hectares de área ardida. Os fogos destruíram mais de 14 mil colmeias. As quebras na produção de mel são estimadas entre 50% e 90%, dependendo da região.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo um programa extraordinário de compensação financeira para apicultores que perderam colmeias e infraestruturas nos incêndios de 2025.",
+  "Recomendaria medidas para recuperar, nas zonas afetadas, a flora de que as abelhas se alimentam, para manter a produção de mel.",
+  "Recomendaria linhas de crédito bonificado (com juros reduzidos) e apoio técnico especializado, para recuperar a atividade e evitar o fim de explorações familiares."
+ ],
+ "quemSeriaAfetado": "Os apicultores que perderam colmeias e infraestruturas nos incêndios rurais de 2025.",
+ "porque": "Quem propõe diz que os incêndios destruíram milhares de colmeias e causaram uma das piores safras dos últimos 15 anos. Defende que é urgente apoiar a sobrevivência do setor e preservar a biodiversidade.",
+ "quando": "O texto foi apresentado a 13 de maio de 2026. Não fixa prazos para o Governo aplicar as medidas.",
+ "naPratica": "Um apicultor perdeu colmeias e infraestruturas nos incêndios de 2025.\nHoje: não tem um programa extraordinário de compensação específico para estes incêndios.\nSe o Governo seguir a recomendação: poderia contar com compensação financeira, crédito com juros reduzidos e apoio técnico.\nDiferença: passaria a haver apoios próprios para estes casos, mas a recomendação não obriga o Governo.",
+ "sha256": "15dc7f12055cd86ba4765b3d5da63bb19591ed0856af310118aedee85c41594d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-25",
+  "reason": "Card now opens with the people affected; value words and repetition cut, sentences shortened, all figures kept.",
+  "strict": false
+ }
+}
