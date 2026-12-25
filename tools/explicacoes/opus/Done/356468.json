@@ -1,0 +1,28 @@
+{
+ "id": "356468",
+ "tituloSimples": "Aumentar os apoios da segurança social nos Açores e na Madeira",
+ "cardText": "Quem vive nos Açores ou na Madeira passaria a receber prestações e apoios sociais da segurança social com um aumento, para compensar os custos de viver nas ilhas.",
+ "hoje": "O rendimento social de inserção e as prestações de parentalidade já têm aumentos próprios nas Regiões Autónomas. O salário mínimo regional também é majorado. Quem propõe quer alargar esta compensação a todos os apoios sociais da segurança social.",
+ "oQueMudaria": [
+  "As prestações sociais do sistema de proteção social de cidadania (uma das partes da segurança social) passariam a ser aumentadas nos Açores e na Madeira.",
+  "Esse aumento seguiria «o acréscimo percentual» do salário mínimo em vigor em cada Região. A proposta não esclarece se é a diferença face ao salário mínimo nacional ou a subida anual.",
+  "A lei de bases da segurança social passaria também a prever, em geral, o aumento das prestações e dos apoios sociais nas duas Regiões. Nesta regra geral, a proposta não indica a percentagem."
+ ],
+ "quemSeriaAfetado": "As pessoas que vivem nos Açores e na Madeira e recebem prestações ou apoios sociais da segurança social.",
+ "porque": "Quem propõe diz que a distância e o isolamento tornam os bens e serviços, em regra, mais caros do que no continente. Diz também que as medidas atuais não eliminam essas desigualdades.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à publicação da lei. Na apresentação da proposta, o objetivo indicado é 1 de janeiro de 2027.",
+ "naPratica": "Uma pessoa vive na Madeira e recebe uma prestação social de 200 €, ainda sem aumento regional.\nHoje: recebe 200 €.\nCom esta lei, se a percentagem aplicável fosse 5%: 200 € × 5% = 10 €, e 200 € + 10 € = 210 €.\nDiferença: mais 10 €. Os valores são só um exemplo.",
+ "sha256": "fa2c999dbbbe7418d547ba96b6cb79b77437324f40c02332b889080b89784582",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "The rule can be explained; the unclear percentage, its limited scope and the two dates are stated openly.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356548",
+ "tituloSimples": "Pôr fim à lei que cria a Agência para a Investigação e Inovação",
+ "cardText": "A lei que cria a Agência para a Investigação e Inovação deixaria de valer. Voltariam as regras que essa lei tinha revogado, por decisão da própria Assembleia da República.",
+ "hoje": "Uma lei do Governo de 24 de dezembro de 2025 cria a Agência para a Investigação e Inovação. Para isso, transforma a Agência Nacional de Inovação e funde a Fundação para a Ciência e a Tecnologia. Também aprova as regras da nova agência.",
+ "oQueMudaria": [
+  "A lei que cria a nova agência deixaria de valer, incluindo as regras de funcionamento que aprovou.",
+  "Voltariam a valer as regras que essa lei tinha revogado.",
+  "A decisão seria da própria Assembleia da República. Não é uma recomendação ao Governo."
+ ],
+ "quemSeriaAfetado": "A nova agência, a Agência Nacional de Inovação e a Fundação para a Ciência e a Tecnologia. Também a comunidade científica, que quem propõe diz ser maioritariamente contra a mudança.",
+ "porque": "Quem propõe diz que a criação da agência não se apoia em estudos prévios conhecidos, em comparações internacionais nem na consulta dos cientistas. Defende que o caminho está errado e não se corrige com alterações pontuais.",
+ "quando": "A proposta não indica a data em que a lei deixaria de valer.",
+ "naPratica": "Uma investigadora acompanha o futuro da Fundação para a Ciência e a Tecnologia.\nHoje: a lei prevê a fusão da Fundação, no processo que cria a nova agência.\nCom esta decisão: essa lei deixaria de valer e voltariam as regras anteriores.\nDiferença: a fusão deixaria de ter essa lei como base. A proposta não explica como se faria a passagem.",
+ "sha256": "0aa60414cc6b63731a7dea83dbca983dabe03f43fedebed73862d8ed13c3feaa",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "The operative clause is clear: the Assembly itself approves ending the decree-law and restoring the revoked rules; it is not a recommendation, and no date is given.",
+  "lane": "source",
+  "strict": false
+ }
+}

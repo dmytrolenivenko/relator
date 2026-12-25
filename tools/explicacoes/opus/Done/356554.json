@@ -1,0 +1,27 @@
+{
+ "id": "356554",
+ "tituloSimples": "Recomendar ao Governo que isente de IRS as compensações por abusos sexuais na Igreja Católica",
+ "cardText": "As vítimas de abusos sexuais ocorridos no contexto da Igreja Católica em Portugal não pagariam IRS sobre as compensações financeiras que lhes são atribuídas, recomenda-se ao Governo.",
+ "hoje": "Em 27 de fevereiro de 2026, os bispos portugueses aprovaram 57 pedidos de compensação, entre 9 mil e 45 mil euros por vítima. O total supera 1,6 milhões de euros. Estes valores podem pagar IRS, por não resultarem de decisão judicial nem de acordo validado por um tribunal.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que garantisse a isenção de IRS destas compensações. As vítimas não pagariam este imposto sobre o valor atribuído.",
+  "O Governo trataria da isenção em articulação com a Autoridade Tributária e Aduaneira (os serviços públicos dos impostos)."
+ ],
+ "quemSeriaAfetado": "As vítimas de abusos sexuais ocorridos no contexto da Igreja Católica em Portugal a quem sejam atribuídas compensações financeiras. Há ainda pedidos em avaliação.",
+ "porque": "Quem propõe diz que o Estado não deve ganhar dinheiro com o sofrimento das vítimas. Diz também que o imposto poderia render 320 mil euros ao Estado e, em alguns casos, reduzir a compensação para perto de metade.",
+ "quando": "A proposta não indica data de início nem prazo para o Governo agir. Também não esclarece se a isenção abrangeria compensações já pagas.",
+ "naPratica": "Exemplo com 1 vítima que recebe uma compensação de 10 000 €.\nHoje: esse valor pode estar sujeito a IRS, e a vítima pode ficar com menos.\nSe o Governo seguir a recomendação: não pagaria IRS sobre a compensação e ficaria com os 10 000 €.\nA recomendação não obriga o Governo.",
+ "sha256": "97fe6bbe589fb227df815f4cda59ac419eb4723456c61e42456683e5f8f5a96a",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "Clear one-measure recommendation; all facts and amounts confirmed in the text.",
+  "lane": "source",
+  "strict": false
+ }
+}

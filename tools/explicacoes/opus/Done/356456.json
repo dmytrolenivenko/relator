@@ -1,0 +1,29 @@
+{
+ "id": "356456",
+ "tituloSimples": "Recomendar ao Governo que dê dimensão nacional aos 900 anos da Batalha de São Mamede",
+ "cardText": "As comemorações dos 900 anos da Batalha de São Mamede ganhariam dimensão nacional e juntariam o trabalho já feito em Guimarães ao do Comissariado Nacional, recomenda a Assembleia ao Governo.",
+ "hoje": "O Município de Guimarães criou uma estrutura de missão, uma equipa própria para celebrar os 900 anos da batalha. O Governo, pela Resolução n.º 44/2026, decidiu realizar comemorações a partir de 24 de junho de 2026 e criou um Comissariado Nacional para elas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que articulasse o trabalho já feito pela equipa de Guimarães, com o município, com o novo Comissariado Nacional.",
+  "Recomendaria também apoio aos projetos em curso, integrados na missão do Comissariado diretamente ou em colaboração. Um exemplo são as publicações previstas, com a primeira edição já lançada em 2025 e o Alto Patrocínio da Presidência da República.",
+  "As comemorações deveriam ter dimensão nacional e envolver toda a população.",
+  "Não deveriam ficar limitadas ao património histórico ligado ao momento da batalha. Deveriam celebrar os 900 anos de história do país até à atualidade."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem se dirige a recomendação, o Comissariado Nacional, o Município de Guimarães e a sua equipa. A população seria chamada a participar.",
+ "porque": "Quem propõe diz que Guimarães já tem uma equipa a preparar celebrações de alcance nacional. Diz também que dela resultaram um vasto programa e várias publicações.",
+ "quando": "As comemorações decididas pelo Governo estão marcadas a partir de 24 de junho de 2026. A recomendação não fixa prazo para o Governo agir.",
+ "naPratica": "Uma pessoa que vive longe de Guimarães interessa-se pelas comemorações.\nHoje: há uma equipa do município e um Comissariado Nacional criado pelo Governo.\nSe o Governo seguir a recomendação: os dois trabalhos seriam articulados e as comemorações procurariam envolver toda a população.\nDiferença: o programa abrangeria a história do país até hoje, e não só a batalha. A recomendação não obriga o Governo.",
+ "sha256": "181221c72a71fb621c5eeb320fa2497b8d873a37f96a13d77e00c9edf411f0b9",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "The text is clear and complete; the Government resolution number 44/2026 is kept in «hoje».",
+  "lane": "source",
+  "strict": false
+ }
+}

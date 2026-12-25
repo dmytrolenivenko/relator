@@ -1,0 +1,30 @@
+{
+ "id": "356480",
+ "tituloSimples": "Recomendar ao Governo que reveja e alargue o apoio à vida independente",
+ "cardText": "As pessoas com deficiência poderiam ter mais acesso a assistência pessoal, com mais centros de apoio, mais meios e regras revistas com a participação das suas organizações, recomenda a Assembleia ao Governo.",
+ "hoje": "O Modelo de Apoio à Vida Independente dá assistência pessoal a pessoas com deficiência. Segue as regras do Governo de 7 de dezembro de 2023 (Portaria n.º 415/2023). O Orçamento do Estado para 2026 já prevê um reforço. Segundo quem propõe, os centros estão mal distribuídos e há pessoas sem acesso.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que revisse as regras de 2023. Deveriam respeitar a convenção da ONU sobre os direitos das pessoas com deficiência e o Comentário Geral n.º 5 do seu comité.",
+  "A pessoa com deficiência deveria estar no centro da definição e do controlo da sua assistência pessoal.",
+  "O Governo deveria aplicar o reforço do Orçamento de 2026, com pessoal, meios técnicos e dinheiro. O objetivo é apoiar mais pessoas e alargar o acesso a todos, de forma progressiva.",
+  "A rede de Centros de Apoio à Vida Independente deveria crescer e ficar distribuída de forma equilibrada pelo território.",
+  "As organizações das pessoas com deficiência deveriam participar na revisão das regras, na aplicação e na avaliação do modelo. Essa avaliação deveria ser regular."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência que têm ou procuram assistência pessoal. Também as organizações que as representam e os Centros de Apoio à Vida Independente.",
+ "porque": "Quem propõe diz que as regras atuais tiveram pouca participação das organizações do setor e não cumprem orientações internacionais. Diz também que os meios são insuficientes e que o acesso depende do local onde se vive.",
+ "quando": "A proposta não fixa prazos para o Governo agir. O reforço de meios referido é o do Orçamento do Estado para 2026.",
+ "naPratica": "Uma pessoa com deficiência precisa de assistência pessoal e vive longe de um centro de apoio.\nHoje: pode ficar sem apoio por causa do local onde vive.\nSe o Governo seguir a recomendação: a rede de centros seria alargada e ela teria mais controlo sobre a sua assistência.\nDiferença: o acesso dependeria menos da morada. A recomendação não obriga o Governo.",
+ "sha256": "1fc7291da065413918e8d159e016f21606924399b6f2ebf67bd8c1e5bae2aeb1",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "The text is clear; all five recommendations are covered and Portaria n.º 415/2023 is kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356531",
+ "tituloSimples": "Recomendar ao Governo que inclua as cooperativas nos apoios da tempestade Kristin",
+ "cardText": "As cooperativas passariam a estar entre os beneficiários dos apoios criados após a tempestade Kristin, e seria divulgado o dinheiro já aplicado. É uma recomendação ao Governo.",
+ "hoje": "Em fevereiro de 2026, o Governo criou apoios para as zonas afetadas, incluindo um layoff simplificado (regras para empresas em dificuldade). Uma associação de agricultores de regadio do Vale do Lis pediu apoio para manter postos de trabalho. O instituto do emprego recusou, por excluir entidades de direito público.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a rever o decreto desses apoios, para incluir as cooperativas entre os beneficiários.",
+  "Seria também aconselhado a ativar uma regra de uma lei de 2002, para responder às expectativas das associações de beneficiários e fazer chegar apoios aos afetados. A proposta não explica o que essa regra prevê.",
+  "Recomendaria ainda identificar todas as entidades que beneficiaram das medidas aprovadas pelo Governo a 29 de janeiro e divulgar o montante já aplicado."
+ ],
+ "quemSeriaAfetado": "As cooperativas, as associações de beneficiários, como a do Vale do Lis, e quem foi atingido pelo mau tempo de janeiro e fevereiro.",
+ "porque": "Quem propõe diz que os apoios ficaram incompletos e que a agricultura teve danos de cerca de 500 milhões de euros. Defende que a ajuda deve chegar a todos os afetados, seja qual for a sua natureza.",
+ "quando": "A proposta não fixa prazos para o Governo agir.",
+ "naPratica": "Uma associação de regantes, equiparada por lei a cooperativa, pede apoio para manter postos de trabalho.\nHoje: o pedido pode ser recusado, por ser uma entidade de direito público.\nSe o Governo seguir a recomendação: as cooperativas seriam incluídas e a associação poderia vir a ter acesso, conforme as novas regras.\nA recomendação não obriga o Governo.",
+ "sha256": "013485686abed33557d1b2a61262ee58fc95ebb6d399043aa42f4cd7018d23a2",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "The text supports an explanation; it never says what the 2002 provision does, and the explanation says so plainly.",
+  "lane": "source",
+  "strict": false
+ }
+}

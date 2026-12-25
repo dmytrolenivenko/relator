@@ -1,0 +1,28 @@
+{
+ "id": "356452",
+ "tituloSimples": "Dar prioridade nas creches financiadas a famílias de origem portuguesa que descontam",
+ "cardText": "As famílias de origem portuguesa, com pais que contribuem para a segurança social, passariam a ter prioridade nas vagas de creche com financiamento público.",
+ "hoje": "Uma lei de 2022 alargou, por fases, a gratuitidade das creches. A medida chegou depois a creches privadas com fins lucrativos. Os critérios de admissão e de prioridade nas vagas estão definidos em regras do Governo.",
+ "oQueMudaria": [
+  "As vagas em creches com financiamento público passariam a seguir um princípio de «prioridade nacional», privilegiando as famílias «de origem portuguesa». A proposta não define esta expressão.",
+  "A prioridade juntaria uma segunda condição: os pais (mães e pais) teriam de ser contribuintes da segurança social.",
+  "O membro do Governo responsável pela Segurança Social fixaria as regras de admissão e prioridade, respeitando estes dois critérios."
+ ],
+ "quemSeriaAfetado": "As famílias que procuram vaga em creches com financiamento público. As que não cumprissem os dois critérios não teriam esta prioridade.",
+ "porque": "Quem propõe diz que faltam vagas e que as famílias que trabalham não têm prioridade suficiente. Diz ainda que isso afeta sobretudo famílias de origem portuguesa com a vida em Portugal, que dependem da creche para conciliar trabalho e família.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação. O Governo teria 30 dias, a contar da publicação, para aprovar as regras necessárias.",
+ "naPratica": "Uma família de origem portuguesa, com pais que descontam para a segurança social, pede vaga numa creche com financiamento público.\nHoje: o pedido segue os critérios de prioridade já definidos pelo Governo.\nCom esta lei: a família teria prioridade por cumprir os dois critérios, segundo as regras que o Governo aprovasse.\nDiferença: a origem portuguesa e os descontos dos pais passariam a contar para a prioridade.",
+ "sha256": "e2676d5ca34953d681a2d003738d1e7c317f7892c498174bd82b71237b7771fa",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "The article settles it: priority goes to households «de origem portuguesa» and («e») whose parents contribute to social security; work, residence and tax status appear only in the preamble.",
+  "lane": "source",
+  "strict": false
+ }
+}

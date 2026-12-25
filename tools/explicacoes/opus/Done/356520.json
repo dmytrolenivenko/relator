@@ -1,0 +1,28 @@
+{
+ "id": "356520",
+ "tituloSimples": "Baixar temporariamente os limites mínimos do imposto sobre a gasolina e o gasóleo",
+ "cardText": "O imposto sobre a gasolina sem chumbo e o gasóleo poderia descer mais do que hoje, até 30 de junho de 2026, porque os seus limites mínimos baixariam temporariamente.",
+ "hoje": "O ISP, o imposto sobre os combustíveis, tem limites mínimos fixados na lei. O Governo decidiu dar um desconto temporário neste imposto, no continente. Aplica-se quando a gasolina sem chumbo ou o gasóleo rodoviário sobem mais de 10 cêntimos face à semana de 2 a 6 de março.",
+ "oQueMudaria": [
+  "O limite mínimo do ISP passaria a ser de 199,89 € para a gasolina sem chumbo e de 156,66 € para o gasóleo.",
+  "A proposta não indica a que quantidade de combustível correspondem estes valores, nem quais são os mínimos atuais.",
+  "As outras regras sobre os valores entre os quais o imposto pode variar continuariam a aplicar-se."
+ ],
+ "quemSeriaAfetado": "As famílias e as empresas que compram gasolina sem chumbo ou gasóleo. Também o Governo, que teria mais margem para baixar o imposto.",
+ "porque": "Quem propõe diz que os combustíveis subiram muito devido à crise no Médio Oriente. Diz que é preciso margem para manter o desconto, que devolve a receita adicional do IVA, respeitando os limites europeus.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação e valeria até 30 de junho de 2026.",
+ "naPratica": "Uma pessoa abastece o carro a gasóleo no continente, numa altura em que o preço subiu mais de 10 cêntimos face à semana de referência.\nHoje: o desconto não pode levar o imposto abaixo do mínimo atual.\nCom esta lei: o imposto poderia descer até um mínimo mais baixo, de 156,66 €.\nDiferença: haveria mais margem para o desconto, mas o preço não baixaria automaticamente.",
+ "sha256": "d282136513993883973c31775f5d425d962f94870df65c703ca653b0f4111d4f",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "The text confirms a temporary reduction of the minimum limits; it gives neither the unit of the two amounts nor the current minimums, and the package says so.",
+  "lane": "source",
+  "strict": false
+ }
+}

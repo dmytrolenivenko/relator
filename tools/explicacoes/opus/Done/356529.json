@@ -1,0 +1,30 @@
+{
+ "id": "356529",
+ "tituloSimples": "Recomendar ao Governo um apoio excecional para pescadores que perderam dias de mar",
+ "cardText": "Os profissionais da pesca teriam um apoio excecional pelos rendimentos perdidos em seis meses de fortes restrições, sem precisarem de 120 dias de venda em lota nos últimos dois anos. É uma recomendação ao Governo.",
+ "hoje": "Desde outubro de 2025, as tempestades têm afetado a pesca. Segundo quem propõe, muitos profissionais ficam sem apoios por não chegarem a 120 dias de venda em lota nos últimos dois anos. Há também pagamentos em atraso do fundo de compensação salarial da pesca.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a criar um apoio excecional para recuperar rendimentos perdidos durante os seis meses de forte restrição da atividade.",
+  "O apoio corresponderia aos dias de mar perdidos, contados por cada barra (a entrada do porto) e por cada embarcação.",
+  "Para receber este apoio, não seria preciso ter 120 dias de venda em lota nos últimos dois anos.",
+  "Recomendaria também reforçar com dinheiro o fundo de compensação salarial dos profissionais da pesca.",
+  "Recomendaria ainda medidas para pagar rapidamente o que esse fundo tem em atraso."
+ ],
+ "quemSeriaAfetado": "Os profissionais da pesca que perderam rendimentos por não poderem ir ao mar e os que esperam pagamentos em atraso do fundo.",
+ "porque": "Quem propõe diz que as tempestades reduziram muito os rendimentos da pesca e que as verbas previstas no plano de recuperação do Governo só respondem a parte do problema.",
+ "quando": "A proposta não fixa prazos para criar o apoio ou pagar os atrasos, nem indica as datas exatas dos seis meses.",
+ "naPratica": "Um pescador perdeu dias de mar porque a barra esteve fechada à sua embarcação. Tem 100 dias de venda em lota nos últimos dois anos.\nHoje: pode ficar fora de apoios que exigem 120 dias.\nSe o Governo seguir a recomendação: poderia receber o apoio pelos dias perdidos, mesmo com 100 dias.\nA recomendação não obriga o Governo, e a proposta não indica o valor por dia.",
+ "sha256": "23e94995f1311703e23cf66e798838e53ccf9fee2aa62d3f7523860947523d4a",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "The text is clear: the six months are the period of lost income, and the support matches days at sea lost per harbour bar and vessel.",
+  "lane": "source",
+  "strict": false
+ }
+}

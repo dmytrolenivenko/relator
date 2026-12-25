@@ -1,0 +1,30 @@
+{
+ "id": "356556",
+ "tituloSimples": "Recomendar preços máximos nos combustíveis e apoios mensais às atividades mais afetadas",
+ "cardText": "Os combustíveis e o gás butano e propano teriam preços máximos. Empresas de vários setores e bombeiros receberiam apoio mensal enquanto os combustíveis estivessem mais de 10% acima do início de março de 2026, recomenda-se ao Governo.",
+ "hoje": "Os preços dos combustíveis e da energia subiram com a guerra no Irão. O apoio já criado pelo Governo não cobre os consumos de março.",
+ "oQueMudaria": [
+  "Haveria preços máximos para a gasolina IO95, o gasóleo rodoviário e o GPL auto, com um preço de referência. O gás butano e propano, em garrafa ou canalizado, também teria preços máximos.",
+  "As tarifas reguladas da energia seriam definitivas. Seria mais simples contratar ou mudar para o comercializador de último recurso (o fornecedor que vende a essas tarifas).",
+  "Haveria um pagamento mensal pelo aumento da despesa em combustíveis, para o mesmo consumo, enquanto os preços estivessem mais de 10% acima do início de março de 2026.",
+  "As empresas industriais e da restauração teriam um apoio mensal semelhante para o gás, com o mesmo limite de 10%.",
+  "O instituto público da agricultura e pescas compraria adubos, produtos para tratar plantas e rações, para fornecer a preço controlado a pequenos e médios agricultores e criadores de gado."
+ ],
+ "quemSeriaAfetado": "Micro, pequenas e médias empresas, empresários individuais e cooperativas dos transportes públicos (incluindo táxi e TVDE), reboques, indústria, feiras, comércio itinerante, agricultura, pesca e florestas. Também bombeiros, restauração e consumidores.",
+ "porque": "Quem propõe diz que o apoio atual é insuficiente e que os custos das empresas mais expostas não devem subir mais de 10%.",
+ "quando": "É uma recomendação: não obriga o Governo nem tem data de início. Quem propõe quer incluir os consumos desde o início da subida.",
+ "naPratica": "Uma pequena transportadora gastava 1 000 € em gasóleo no início de março.\nHoje: paga a subida, com o apoio atual do Governo.\nSe o Governo seguir a recomendação: uma subida de 5% não daria apoio; uma de 20% (200 €) daria.\nA proposta não esclarece se cobriria os 200 € ou só os 100 € acima dos 10%.",
+ "sha256": "387975d3f3142308980fb4217f149faa13cfef5cae795bee6911e8ba4ef29e53",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "Written from the resolution text; whether the support covers the whole increase or only the part above 10% is unclear in the text and is stated openly.",
+  "lane": "source",
+  "strict": false
+ }
+}

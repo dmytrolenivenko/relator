@@ -1,0 +1,30 @@
+{
+ "id": "356459",
+ "tituloSimples": "Recomendar ao Governo uma auditoria nacional aos terminais rodoviários e à concorrência no setor",
+ "cardText": "Os terminais rodoviários e a concorrência entre operadores seriam analisados numa auditoria nacional. O relatório final seria público e proporia mudanças na lei para corrigir irregularidades, recomenda a Assembleia ao Governo.",
+ "hoje": "Um terminal só pode recusar o acesso a uma transportadora por falta de capacidade e deve indicar alternativas viáveis. Recusar sem fundamentar é uma infração grave (Decreto-Lei n.º 140/2019, de 18 de setembro, artigos 12.º e 17.º).",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo uma auditoria nacional aos terminais rodoviários e às práticas de concorrência.",
+  "A auditoria deveria identificar os operadores dominantes em cada terminal e eventuais ligações de grupo entre quem gere os terminais e quem presta os serviços.",
+  "Deveria também verificar as regras de acesso, possíveis barreiras a novos operadores, pedidos recusados sem justificação devida e critérios de gestão arbitrários.",
+  "Deveria ainda calcular os efeitos económicos para os utilizadores e verificar se os prazos legais são cumpridos.",
+  "O Governo deveria elaborar um relatório final público, com propostas concretas e prioritárias de mudança na lei para corrigir eventuais irregularidades."
+ ],
+ "quemSeriaAfetado": "Os operadores que gerem os terminais rodoviários e as empresas de transporte de passageiros. Também os passageiros e o Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que, segundo a presidente do regulador dos transportes, a maioria dos terminais não cumpre a lei (68%, segundo uma notícia citada). A responsável alertou também para a concorrência enviesada, porque alguns terminais são geridos por operadores que os utilizam.",
+ "quando": "A proposta não indica prazo para a auditoria nem para o relatório.",
+ "naPratica": "Uma transportadora pede para usar um terminal gerido por uma concorrente e recebe uma recusa sem explicação.\nHoje: a lei já proíbe essa recusa sem fundamento.\nSe o Governo seguir a recomendação: a auditoria procuraria casos como este e o relatório público proporia correções à lei.\nDiferença: haveria uma análise nacional destes casos. A recomendação não obriga o Governo nem muda já as regras de acesso.",
+ "sha256": "5b9bb8e3f6e62ac719fab51f6a5b2c33e1e70a0da78b4f5cf683df02919d682c",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "Clear recommendation. The decree-law and article numbers appear once, in brackets, because the checks asked for them. The 68% figure comes only from the news link cited in the text and is attributed to it.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356466",
+ "tituloSimples": "Permitir que dirigentes associativos partilhem horas e tenham formação e apoio jurídico",
+ "cardText": "Os dirigentes associativos voluntários poderiam partilhar entre si o crédito de horas e teriam direito a formação e consulta jurídica. Não responderiam pessoalmente pelas dívidas da associação, salvo se causassem de propósito a falta de património.",
+ "hoje": "Já existe uma lei de apoio aos dirigentes associativos voluntários (Lei n.º 20/2004, de 5 de junho). Essa lei prevê um crédito de horas, ou seja, tempo para a atividade na associação. A proposta altera essa lei.",
+ "oQueMudaria": [
+  "O crédito de horas de um dirigente poderia ser usado por outro ou repartido por vários. A direção teria de o decidir e enviar a ata aos empregadores ou aos responsáveis do serviço público.",
+  "Os dirigentes teriam direito a formação permanente, informação e consulta jurídica. O Governo faria a ligação aos serviços jurídicos existentes e promoveria a formação, através de acordos com as estruturas do movimento associativo.",
+  "Os dirigentes não responderiam pessoalmente perante os credores se o património da associação não chegasse para pagar as dívidas. A exceção seria o dirigente que causasse essa falta de propósito.",
+  "Os dirigentes voluntários que são estudantes passariam a ter, com adaptações, regras previstas na lei do associativismo jovem (Lei n.º 23/2006, de 23 de junho). A proposta não descreve essas regras."
+ ],
+ "quemSeriaAfetado": "Os dirigentes associativos voluntários, incluindo os que são estudantes. Também as associações, os seus credores, os empregadores e os serviços públicos onde os dirigentes trabalham.",
+ "porque": "Quem propõe diz que a precariedade e os horários desregulados dificultam a atividade destes dirigentes. Diz também que eles não devem ser prejudicados nos seus direitos laborais e sociais por exercerem esta função.",
+ "quando": "No dia seguinte à publicação. As medidas que aumentem a despesa do Estado só começariam a valer com o Orçamento do Estado seguinte. O Governo teria de criar regras de aplicação, sem prazo indicado.",
+ "naPratica": "Uma dirigente voluntária de uma coletividade não precisa de todo o seu crédito de horas.\nHoje: a lei já prevê o crédito de horas para dirigentes.\nCom esta lei: a direção poderia decidir passar essas horas a outro dirigente e enviar a ata aos empregadores dos dois.\nDiferença: a lei diria claramente que as horas podem ser usadas por outro dirigente.",
+ "sha256": "923e9e05660ad11f252da1ce3d57b7e425151b9f6908c777acb1534a4f7c1434",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "Clear text. The two law numbers appear once each, in brackets, because the checks asked for them. The text cites article 6 but reprints article 4 (hours credit), which does not affect the content.",
+  "lane": "source",
+  "strict": false
+ }
+}

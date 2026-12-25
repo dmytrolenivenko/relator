@@ -1,0 +1,28 @@
+{
+ "id": "356543",
+ "tituloSimples": "Pagar retroativos aos enfermeiros desde a entrada em posições salariais automáticas",
+ "cardText": "Os enfermeiros colocados em posições salariais criadas automaticamente teriam direito a retroativos desde a data dessa colocação, e não apenas desde 1 de novembro de 2024.",
+ "hoje": "Uma lei de 2025 eliminou as posições salariais intermédias dos enfermeiros, também chamadas «virtuais», e mandou reconstituir o seu percurso salarial. Mas só tem efeitos desde 1 de novembro de 2024. Os retroativos (valores em atraso) anteriores ficaram de fora.",
+ "oQueMudaria": [
+  "A lei de 2025 passaria a ter efeitos desde o dia em que cada enfermeiro foi colocado numa posição salarial criada automaticamente. Deixaria de contar a data de 1 de novembro de 2024.",
+  "A mudança abrangeria as posições criadas pelas regras da carreira de 2019 e as que resultam da aplicação de uma lei de 2022.",
+  "Uma regra nova diria que os pagamentos relativos a 2027 incluem a atualização ligada a essa nova data. A proposta não indica valores nem explica como se faria a conta."
+ ],
+ "quemSeriaAfetado": "Os enfermeiros colocados em posições salariais criadas automaticamente pelas regras de 2019 ou por aplicação da lei de 2022.",
+ "porque": "Quem propõe diz que a data de novembro de 2024 deixou muitos enfermeiros sem valores que lhes eram devidos. Diz também que mantém diferenças salariais injustificadas entre enfermeiros com o mesmo tempo de serviço e as mesmas qualificações.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à publicação da lei. Os efeitos recuariam à data de colocação de cada enfermeiro.",
+ "naPratica": "Imagine uma enfermeira colocada numa dessas posições em janeiro de 2020.\nHoje: a lei só tem efeitos para ela desde 1 de novembro de 2024.\nCom esta lei: os efeitos contariam desde janeiro de 2020.\nDiferença: passaria a contar também o período entre janeiro de 2020 e o fim de outubro de 2024. Receberia os valores que lhe fossem devidos nesse período.",
+ "sha256": "cc5062c4ca5be16d5191952cd298bea29c5336007c491286215436f19e99d76c",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "The text marks the 2027 rule as new and its «artigo seguinte» is the new start date for effects; no amount is given, and the package says so.",
+  "lane": "source",
+  "strict": false
+ }
+}

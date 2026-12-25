@@ -1,0 +1,27 @@
+{
+ "id": "356451",
+ "tituloSimples": "Permitir dados biométricos na videovigilância para prevenir atos terroristas",
+ "cardText": "Quem é filmado por videovigilância das forças de segurança ou da Proteção Civil poderia ter dados biométricos (dados do corpo que identificam uma pessoa) recolhidos e tratados, para prevenir atos terroristas. Hoje, isso é proibido.",
+ "hoje": "A lei da videovigilância, de 2021 (Lei n.º 95/2021), permite analisar com um sistema informático os dados captados, incluindo para prevenir atos terroristas. Mas proíbe captar e tratar dados biométricos, ou seja, dados do corpo que permitem identificar uma pessoa.",
+ "oQueMudaria": [
+  "Passaria a ser permitido captar e tratar dados biométricos nos sistemas de videovigilância abrangidos por esta lei.",
+  "Essa permissão valeria para prevenir atos terroristas. A proposta não a prevê para outros fins."
+ ],
+ "quemSeriaAfetado": "As pessoas filmadas por estes sistemas. Também as forças e serviços de segurança e a Autoridade Nacional de Emergência e Proteção Civil, que os utilizam.",
+ "porque": "Quem propõe diz que a estratégia nacional contra o terrorismo dificilmente pode ser aplicada sem dados biométricos. Diz também que a videovigilância ajudou a identificar e a capturar terroristas noutras cidades europeias, como Londres, em 2005.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação da lei.",
+ "naPratica": "Uma pessoa passa por uma câmara de videovigilância usada pela polícia.\nHoje: a imagem pode ser captada e analisada, mas sem recolher dados biométricos.\nCom esta lei: a polícia poderia também captar e tratar os dados biométricos dessa pessoa, para prevenir atos terroristas.\nDiferença: a recolha destes dados passa de proibida a permitida para esse fim.",
+ "sha256": "fcd838151d3c29fe0dfcf552c900cb901d18d7111a973b3fc7188ab4acbe8d99",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-25"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-25",
+  "reason": "Clear one-rule amendment. The heading of article 2 cites «Lei n.º 91/2025», but the title, article 1 and the body of article 2 all say 95/2021, which is used here.",
+  "lane": "source",
+  "strict": false
+ }
+}
