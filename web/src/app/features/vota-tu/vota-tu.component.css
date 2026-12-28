@@ -2429,6 +2429,18 @@
 .vt.g-cartas:where(:not(:has(.scr.entry))) .eg-l a:hover { background: var(--deep-3); }
 .vt .eg-r { flex-wrap: nowrap; } .vt .eg-l { margin-left: auto; flex-wrap: nowrap; }
 @media (max-width: 400px) { .vt .eg-l a { padding: 0 10px; font-size: 14px; } .vt .eg-p { min-width: 0; } }
+/* «Seguir estes partidos» (S.followEnd): under «Conhece melhor» on every result, and before the end buttons of O teu percurso. One tap fills the
+   heart (pressed = tinted); the line under it names the parties and, once followed, leads to /seguir. */
+.vt .end-follow { display: grid; gap: 6px; margin: 12px 0 0; }
+.vt .end-follow .btn { gap: 8px; }
+.vt .end-follow svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.vt .end-follow .btn[aria-pressed="true"] { background: var(--green-soft); border-color: var(--green); }
+.vt .end-follow .btn[aria-pressed="true"] svg { fill: currentColor; }
+.vt .end-follow small { font-size: 13px; color: var(--muted); text-align: center; }
+.vt .end-follow small a { color: var(--green); font-weight: 600; }
+.vt .pt-next .end-follow { margin: 0 0 12px; }
+.vt.g-cartas:where(:not(:has(.scr.entry))) .end-follow small { color: var(--on-deep-muted); }
+.vt.g-cartas:where(:not(:has(.scr.entry))) .end-follow small a { color: var(--yellow); }
 
 /* «Duas filas» (owner pick 11-12-2026, docs/prototipos/resultado-carta-2026-12-11.html A): a card's result after the answer, in every game
    (S.sides). Green row «✓ Como tu», red row «✕ Ao contrário», grey «Abstiveram-se» only when there is one; the parties as white pills inside,

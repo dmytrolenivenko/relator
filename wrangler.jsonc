@@ -1,4 +1,4 @@
-// Cloudflare Worker that serves the built site (static assets) and, for /api/* only, two small endpoints (worker/index.mjs).
+// Cloudflare Worker that serves the built site (static assets) and, for /api/* only, the counts and the email alerts (worker/index.mjs).
 // Live: .github/workflows/deploy-prod.yml runs `wrangler deploy` from release.
 // Test: .github/workflows/deploy-master.yml runs `wrangler versions upload` from master (preview address).
 {
@@ -15,6 +15,13 @@
   },
   // Counts of what is read and the feedback lines (Analytics Engine: no database to create, kept for 3 months). VERIFY the retention.
   "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "relator_events" }],
+  // The email alerts of «Seguir» (worker/follow.mjs, plan docs/ToDo/plano-seguir-email.md §5): emails, lists, consent, sending log.
+  // Created 28-12-2026 with `--jurisdiction eu` (stored and processed only in the EU; set at creation, cannot change). Runbook: docs/avisos-operacao.md.
+  // Secrets (set with `wrangler secret put`, never here): TOKEN_SECRET (makes the private links), TURNSTILE_SECRET, RESEND_API_KEY,
+  // DISPATCH_SECRET (the data run's call to /api/dispatch), RESEND_WEBHOOK_SECRET (bounces). Migrations: worker/migrations/.
+  "d1_databases": [{ "binding": "DB", "database_name": "relator-avisos", "database_id": "3093e159-8bb3-41c7-96bd-f0597eefa4ac", "migrations_dir": "worker/migrations" }],
+  // The alerts' fallback: sends at 14:00 UTC whatever the morning's dispatch did not (worker/dispatch.mjs; never twice to anyone).
+  "triggers": { "crons": ["0 14 * * *"] },
   // The Worker never logs request metadata.
   "observability": { "enabled": false },
   // Preview addresses for master's test versions.

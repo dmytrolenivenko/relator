@@ -1,5 +1,5 @@
 import { VotaTuData } from './vota-tu-data';
-import { Arg, GameId, RegistoSink } from './vota-tu-types';
+import { Arg, FollowSink, GameId, RegistoSink } from './vota-tu-types';
 import { Game, createShared } from './vota-tu-shared';
 import { createFunil, } from './vota-tu-funil';
 import { createMaioria } from './vota-tu-maioria';
@@ -18,8 +18,8 @@ import { entryBack, entryReset, entryTap } from './vota-tu-entry';
  * Every value shown goes through esc(); links are official https addresses only (vota-tu-data.ts).
  * This file is only the shell (render, navigation, clicks); each game lives in its own vota-tu-<game>.ts.
  */
-export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string) => void, registo?: RegistoSink): { destroy(): void; home(): void; open(g: string): void; theme(tema: string | null, sub: string | null, comissao: string | null): boolean } {
-  const S = createShared(scr, d, track, registo);
+export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string) => void, registo?: RegistoSink, follows?: FollowSink): { destroy(): void; home(): void; open(g: string): void; theme(tema: string | null, sub: string | null, comissao: string | null): boolean } {
+  const S = createShared(scr, d, track, registo, follows);
   const { later, timers, animState, resetAnim } = S;
   const funil = createFunil(S);
   // Created in the order the sections used to run, so the random draws (colours, the featured game) stay in the same order.
@@ -171,6 +171,8 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
     if (a === 'open') { openGame(String(arg)); return; }
     if (a === 'gloss') return showToast(`Glossário do Parlamento, «Votação na Generalidade»: «${d.gloss()}»`);
     if (a === 'share') { S.track('share:' + (G === 'funil' ? funil.gameName() : G)); void share(); return; }
+    // «Seguir estes partidos» on any result (S.followEnd): the browser's list only; not counted (a followed party is an opinion).
+    if (a === 'follow-parties') { const said = S.followAct(String(arg ?? '')); if (said) showToast(said); return; }
     if (a === 'title-more') {
       const t = b.parentElement?.querySelector('.q-title, .lt, h3');
       const open = t?.classList.toggle('clamp') === false;

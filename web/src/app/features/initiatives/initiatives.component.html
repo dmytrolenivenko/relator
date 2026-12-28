@@ -8,7 +8,6 @@
         de qualquer autor, com o título oficial e a última fase registada.
       </vp-info>
     </p>
-    <p class="strip-src"><vp-src [items]="totalItems().concat(shownItems())" title="Iniciativas nesta página" /></p>
     <vp-checked [files]="checkedFiles()" />
   </section>
 
@@ -21,6 +20,7 @@
         <span role="status"><strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'iniciativa' : 'iniciativas' }}</span>
         @if (range()) { <span>· {{ range() }}</span> }
       }
+      <vp-src [items]="totalItems().concat(shownItems())" title="Iniciativas nesta página" />
     </p>
   </vp-filters>
 

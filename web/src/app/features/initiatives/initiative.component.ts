@@ -1,3 +1,4 @@
+import { FollowButtonComponent } from '../../shared/follow-button.component';
 import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -41,7 +42,7 @@ import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component
   selector: 'vp-initiative',
   standalone: true,
   imports: [SectionHeadComponent, RouterLink, CheckedTagComponent, JointComponent, LawFootprintComponent, PercursoComponent, ResumoComponent, ThemeChipComponent, VoteBarComponent,
-    L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent, L3AuthorsComponent],
+    L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent, L3AuthorsComponent, FollowButtonComponent],
   template: `
     @if (file(); as f) {
       @if (item(); as i) {
@@ -54,6 +55,7 @@ import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component
                 @if (i.stage) { <span class="result" [class.ok]="i.stage.end === 'publicada'" [class.no]="i.stage.end === 'rejeitada' || i.stage.end === 'nao-admitida'">{{ i.stage.label }}</span> }
                 <vp-l3-authors [groups]="i.authors.groups" [text]="otherAuthors(i.authors)" />
               </ng-container>
+              <ng-container acts><vp-follow kind="iniciativa" [ref]="i.iniId" [name]="i.title" /></ng-container>
             </vp-l3-head>
             <!-- An open public consultation: the one thing a reader can do, so it sits in the head (owner, 09-12-2026). -->
             @if (consulta(); as c) {

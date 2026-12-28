@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { BudgetService } from '../../core/data/budget.service';
 import { DerivedService } from '../../core/data/derived.service';
 import { InfoComponent } from '../../core/ui/info.component';
-import { BudgetYear } from '../../core/models/budget.models';
+import { MoneyYear, moneyYears } from '../../core/models/budget.models';
 import { pageTitle } from '../../core/site/page-title';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
@@ -18,6 +18,7 @@ import { AREA_SHORT, eurS } from '../financas/fin-format';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { nf } from '../barometro/barometro.util';
+import { PickComponent, PickOption } from '../../shared/pick.component';
 import { MONTHS, areaMinistries, areaPace, areaParts, eurM, partsLine, pctOf, shareText } from './budget-area.util';
 
 /** "SERVIÇOS GERAIS DAS ADMINISTRAÇÕES PÚBLICAS " → "Serviços gerais das administrações públicas". */
@@ -34,7 +35,7 @@ const BODIES = 5;
 @Component({
   selector: 'vp-budget-area',
   standalone: true,
-  imports: [SectionHeadComponent, RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, InfoComponent, NotFoundComponent, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent],
+  imports: [SectionHeadComponent, RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, InfoComponent, NotFoundComponent, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent, PickComponent],
   template: `
     @if (a(); as a) {
       @let yr = y()!;
@@ -52,8 +53,12 @@ const BODIES = 5;
             </ng-container>
           </vp-l3-head>
           @if (partsLine(parts()); as w) { <p class="lead">{{ w }}</p> }
-          <!-- Every budget year, its own line (five chips beside the heading pushed a phone's page wider than the screen). -->
-          <nav class="years" aria-label="Ano">@for (o of years(); track o.year) { <a [routerLink]="[]" [queryParams]="{ ano: o.year }" queryParamsHandling="merge" [class.on]="o.year === yr.year" [attr.aria-current]="o.year === yr.year ? 'true' : null">{{ o.year }}</a> }</nav>
+          <!-- The page's two choices, on one line: which area (the ten, each with its theme's square) and which year (every budget year
+               as a chip; they wrap on a phone). Both keep the other: another area opens in the same year. -->
+          <div class="choose">
+            <div class="area-pick"><vp-pick label="Área do Orçamento" prefix="Área" [options]="areaOptions()" [value]="a.code" (pick)="goArea($event)" /></div>
+            <nav class="years" aria-label="Ano">@for (o of years(); track o.year) { <a [routerLink]="[]" [queryParams]="{ ano: o.year }" queryParamsHandling="merge" [class.on]="o.year === yr.year" [attr.aria-current]="o.year === yr.year ? 'true' : null">{{ o.year }}</a> }</nav>
+          </div>
           <vp-stat-strip [cells]="facts()" />
         </ng-container>
 
@@ -81,11 +86,16 @@ const BODIES = 5;
           </vp-section-head>
             <ol class="mo">
               @for (m of ms; track m.month) {
+                @if (m.pct === null) {
+                  <!-- A month with no file published keeps its row, said in words: a missing row read as a broken list. -->
+                  <li class="gap"><span class="mo-m">{{ m.label }}</span><span class="mo-none">Sem ficheiro publicado para este mês</span><span class="mo-n"><small>—</small></span></li>
+                } @else {
                 <li>
                   <span class="mo-m">{{ m.label }}</span>
                   <span class="vs-bar"><i class="fill" [style.width.%]="m.pct"></i>@if (m.before !== null) { <i class="tick" [style.left]="'calc(' + m.before + '% - 1.5px)'"></i> }</span>
                   <span class="mo-n">{{ m.pct }}%@if (m.before !== null) { <small>{{ prev()!.year }}: {{ m.before }}%</small> }</span>
                 </li>
+                }
               }
             </ol>
           </section>
@@ -168,6 +178,10 @@ const BODIES = 5;
     .yr-n small.under { color: var(--warn); font-weight: 600; }
     .mo li { display: grid; grid-template-columns: 6em minmax(0, 1fr) 8em; gap: 14px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--line); }
     .mo-m { font-size: 14px; }
+    .mo li.gap .mo-m, .mo-none { color: var(--muted); }
+    .mo-none { font-size: 13px; font-style: italic; }
+    .choose { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+    .area-pick { min-width: 240px; max-width: 340px; flex: 0 1 300px; }
     /* O que inclui: each part a row that opens in place (vp-orow, the chevron right after the name; only parts with years open). */
     .part { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(60px, 1fr) 7em; gap: 14px; align-items: center; padding: 8px 4px; font-size: 14px; color: var(--ink); }
     .od .none { font-size: 13px; font-weight: 400; color: var(--muted); }
@@ -194,8 +208,8 @@ export class BudgetAreaComponent {
   readonly file = toSignal(inject(BudgetService).file$);
   private readonly tutelas = toSignal(inject(DerivedService).tutelas$);
 
-  readonly years = computed(() => this.file()?.years ?? []);
-  readonly y = computed((): BudgetYear | null => { const ys = this.years(); return ys.find(x => String(x.year) === this.ano()) ?? ys.at(-1) ?? null; });
+  readonly years = computed(() => moneyYears(this.file()?.years));
+  readonly y = computed((): MoneyYear | null => { const ys = this.years(); return ys.find(x => String(x.year) === this.ano()) ?? ys.at(-1) ?? null; });
   readonly prev = computed(() => { const y = this.y(); return y ? this.years().find(x => x.year === y.year - 1) ?? null : null; });
   readonly gm = computed(() => this.file()!.groupMoney);
 
@@ -207,6 +221,17 @@ export class BudgetAreaComponent {
   readonly parts = computed(() => { const f = this.file(), a = this.a(); return f && a ? areaParts(f, a.code, a.includes) : []; });
   readonly ministries = computed(() => { const a = this.a(); return a ? areaMinistries(this.tutelas(), a.code) : []; });
   readonly theme = computed(() => { const a = this.a(); return a ? areaTheme(a.code) : null; });
+  /** The ten areas, largest approved in the chosen year first, each with its theme's square (as the rows of /orcamento). */
+  readonly areaOptions = computed((): PickOption[] => {
+    const f = this.file(), y = this.y();
+    if (!f || !y) return [];
+    return [...f.areas].sort((p, q) => (y.plan.byArea[q.code] ?? 0) - (y.plan.byArea[p.code] ?? 0))
+      .map(x => ({ key: x.code, label: AREA_SHORT[x.code] ?? sentence(x.name.value), color: areaColor(x.code), square: true }));
+  });
+  /** Another area, the same year; its parts start closed. */
+  goArea(code: string): void {
+    void this.router.navigate(['/orcamento/area', code], { queryParams: { parte: null }, queryParamsHandling: 'merge' });
+  }
 
   /** The chosen year's key numbers: approved, spent so far (against the months gone by), its share of the Budget, against the year before. */
   readonly facts = computed(() => {
@@ -250,9 +275,12 @@ export class BudgetAreaComponent {
     const a = this.a(), y = this.y(), p = this.prev();
     if (!a || !y?.months?.length) return [];
     const plan = y.plan.byArea[a.code] ?? 0, pPlan = p?.plan.byArea[a.code] ?? 0;
-    return [...y.months].sort((m1, m2) => m1.month - m2.month).map(m => {
-      const b = p?.months?.find(x => x.month === m.month);
-      return { month: m.month, label: MONTHS[m.month - 1], pct: Math.min(100, pctOf(m.byArea[a.code] ?? 0, plan)), before: b && pPlan > 0 ? Math.min(100, pctOf(b.byArea[a.code] ?? 0, pPlan)) : null };
+    // January to the last month published, every month a row; one with no file has pct null (drawn as a line of words).
+    const last = Math.max(...y.months.map(m => m.month));
+    return Array.from({ length: last }, (_, i) => {
+      const n = i + 1, m = y.months!.find(x => x.month === n), b = p?.months?.find(x => x.month === n);
+      return { month: n, label: MONTHS[i], pct: m ? Math.min(100, pctOf(m.byArea[a.code] ?? 0, plan)) : null,
+        before: m && b && pPlan > 0 ? Math.min(100, pctOf(b.byArea[a.code] ?? 0, pPlan)) : null };
     });
   });
 

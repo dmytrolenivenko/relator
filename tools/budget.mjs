@@ -320,11 +320,15 @@ const ACCOUNT_FIELD = 'AtividadesGerais.Relatorios[] (Tipo "CGE"): Assunto, Data
  * ------------------------------------------------------------------ */
 const money = (t, field) => ({ byArea: t.byArea, total: t.total, src: { source: t.source, field, rule: TOTAL_RULE } });
 const EXEC_FIELD = 'Código, Descrição, Mês Atual (despesa acumulada até ao fim do mês)';
-const years = [...tables.plan.keys()].sort((a, b) => a - b).map(year => {
+// A budget Parliament has voted but whose approved money the Entidade Orçamental has not published yet (it does a few months after
+// the law: OE2026 on 12 Mar 2026, OE2025 on 30 May 2025) gets its row now, with plan null: its vote and its amendments are shown
+// at once, and the money fills in by itself on the first run after the file appears. Only years after the newest money file.
+const votedAhead = [...votes.keys()].filter(y => y > lastPlan);
+const years = [...tables.plan.keys(), ...votedAhead].sort((a, b) => a - b).map(year => {
   const plan = tables.plan.get(year), spent = tables.spent.get(year);
   return {
     year,
-    plan: money(plan, 'Código, Descrição, Orçamento Aprovado'),
+    plan: plan ? money(plan, 'Código, Descrição, Orçamento Aprovado') : null,
     spent: spent ? { ...money(spent, 'Código, Descrição, Valor CGE'), untilMonth: null }
       : soFar?.year === year ? { ...money(soFar, EXEC_FIELD), untilMonth: soFar.month } : null,
     // D6: one entry per monthly file published (accumulated from January), only for the two budgets the screen shows.
@@ -335,6 +339,7 @@ const years = [...tables.plan.keys()].sort((a, b) => a - b).map(year => {
   };
 });
 for (const y of years) if (!y.vote) console.warn(`  budget ${y.year}: no final overall vote found (shown as "por votar").`);
+for (const y of votedAhead) console.log(`  budget ${y}: voted, approved money not on dados.gov.pt yet (shown with its vote and amendments only).`);
 for (const [year, a] of accounts) {
   if (!years.some(y => y.year === year)) { console.warn(`  Conta Geral do Estado de ${year}: no budget row for that year, not shown.`); continue; }
   console.log(`  Conta Geral do Estado de ${year}: ${a.plenary.length ? a.plenary.map(v => `${v.result} a ${v.date}`).join('; ') : 'sem votação em plenário ainda'}.`);
@@ -424,4 +429,4 @@ const areas = AREAS.map(code => ({
 }));
 
 writeOut('budget.json', { generatedAt: new Date().toISOString(), firstYear: FIRST_YEAR, parties: inParliament, areas, groupMoney, years, sources });
-console.log(`budget.json: ${years.length} budgets (${years[0].year}–${years.at(-1).year}), ${years.filter(y => y.vote).length} with their final vote, ${sources.length} official files.`);
+console.log(`budget.json: ${years.length} budgets (${years[0].year}–${years.at(-1).year}), ${years.filter(y => y.vote).length} with their final vote, ${years.filter(y => !y.plan).length} without their money yet, ${sources.length} official files.`);

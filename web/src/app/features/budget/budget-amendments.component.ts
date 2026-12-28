@@ -3,7 +3,11 @@ import { Component, computed, effect, inject, input, signal, untracked } from '@
 import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AmendmentsService } from '../../core/data/amendments.service';
-import { AmendmentGroup, AmendmentRow, BudgetAmendments } from '../../core/models/amendments.models';
+import { AmendmentCounts, AmendmentGroup, AmendmentRow, BudgetAmendments } from '../../core/models/amendments.models';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NO_THEME_FILTER, THEME_FILTER_OFF, committeeCode, matchesCommittee, themeFilterLabel, themeFilterOn } from '../../core/site/themes';
+import { leaveTheme, themeFromRoute, themeQuery } from '../../core/site/theme-route';
+import { keyToTheme, themeToKey } from '../../shared/filters/filters.model';
 import { SourceRef } from '../../core/models/party.models';
 import { InfoComponent } from '../../core/ui/info.component';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/site/party-colors';
@@ -21,6 +25,22 @@ import { StatStripComponent } from '../../shared/ui/stat-strip.component';
 
 /** For the search: no case, no accents. */
 const fold = (s: string | null | undefined) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+type Counts = Required<AmendmentCounts>;
+/** Official states per bucket: the pipeline's own lists (tools/lib/amendments.mjs STATES), word for word; keep the two in step. */
+const STATES: Record<'approved' | 'partial' | 'rejected' | 'notVoted' | 'pending', readonly string[]> = {
+  approved: ['Aprovado(a) em Comissão', 'Aprovado(a) por Unanimidade em Comissão', 'Aprovado(a) em Plenário', 'Aprovado(a) por Unanimidade em Plenário'],
+  partial: ['Aprovado(a) Parcialmente em Comissão', 'Aprovado(a) Parcialmente em Plenário'],
+  rejected: ['Rejeitado(a) em Comissão', 'Rejeitado(a) em Plenário'],
+  notVoted: ['Retirado(a)', 'Não Admitida', 'Prejudicado(a)'],
+  pending: ['Entrada (via IPA)', 'Admitida', 'Aguarda Voto em Comissão']
+};
+/** An amendment's bucket: no state yet is pending (a budget still being voted); a state the lists do not have is «other». */
+function bucketOf(state: string | null | undefined): keyof Omit<Counts, 'proposed'> {
+  if (!state) return 'pending';
+  for (const [k, xs] of Object.entries(STATES)) if (xs.includes(state)) return k as keyof typeof STATES;
+  return 'other';
+}
 
 /**
  * D1.1, a section of /orcamento: the State Budget amendments each group proposed and what happened to them (counts,
@@ -43,11 +63,13 @@ const fold = (s: string | null | undefined) => String(s ?? '').normalize('NFD').
             @if (hasVotes(b)) { Cada proposta abre-se para mostrar o voto de cada partido, votação a votação, como o Parlamento os publica: uma proposta votada por partes tem uma votação por parte. Uma proposta que nunca foi votada mostra o estado oficial, que diz porquê. }
             {{ colorRule }}</vp-info></p>
 
+        @let v = view()!;
+        @if (themeOn()) { <p class="section-note" role="status">@if (v.loading) { A contar as propostas de {{ themeLabel() }}… } @else { Só as propostas votadas nas comissões de {{ themeLabel() }}. }</p> }
         <vp-stat-strip [cells]="[
-          { n: nf(b.total.value.proposed), label: 'Propostas' },
-          { n: nf(b.total.value.approved), label: 'Aprovadas' },
-          { n: nf(b.total.value.partial), label: 'Aprovadas em parte' },
-          { n: nf(b.total.value.rejected), label: 'Rejeitadas' }
+          { n: nf(v.total.proposed), label: 'Propostas' },
+          { n: nf(v.total.approved), label: 'Aprovadas' },
+          { n: nf(v.total.partial), label: 'Aprovadas em parte' },
+          { n: nf(v.total.rejected), label: 'Rejeitadas' }
         ]" />
 
         <!-- One row per proposer, as Partidos' «No Parlamento» (.rank-list): who and how it voted the Budget, its proposals as one
@@ -56,7 +78,7 @@ const fold = (s: string | null | undefined) => String(s ?? '').normalize('NFD').
           <li><i class="approved"></i>Aprovadas</li><li><i class="part"></i>Aprovadas em parte</li><li><i class="rejected"></i>Rejeitadas</li><li><i class="no"></i>Não votadas</li>
         </ul>
         <ol class="rank-list am-rows">
-          @for (g of b.groups.value; track g.key) {
+          @for (g of v.groups; track g.key) {
             <li>
               <button type="button" class="rank-row" [class.on]="open() && who() === g.key" [attr.aria-pressed]="open() && who() === g.key" [attr.aria-label]="'Ver as ' + nf(g.counts.proposed) + ' propostas de ' + label(g)" (click)="pick(g.key)">
                 <span class="rank-who">
@@ -81,17 +103,17 @@ const fold = (s: string | null | undefined) => String(s ?? '').normalize('NFD').
         </ol>
 
         @if (listCount(b); as n) {
+          <!-- The list's filters (docs/design.md §6.5), always in sight; any filter opens the list. On a phone, the Filtros sheet. -->
+          <vp-filters [defs]="filterDefs()" [values]="filterValues()" (changed)="onFilter($event)" (cleared)="clear()">
+            <p hits class="hits" role="status">@if (open()) { <b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'proposta' : 'propostas' }}@if (filtered()) { de {{ nf(all().length) }} } } @else { <b>{{ nf(themeOn() ? v.total.proposed : n) }}</b> {{ b.others ? 'propostas' : 'aprovadas' }}, uma a uma, com o PDF oficial e o voto de cada partido }</p>
+          </vp-filters>
           <div>
-            <vp-more mode="all" [shown]="0" [total]="n" [noun]="b.others ? ['proposta', 'propostas'] : ['aprovada', 'aprovadas']" [expanded]="open()" (more)="open.set(!open())" />
+            <vp-more mode="all" [shown]="0" [total]="themeOn() ? v.total.proposed : n" [noun]="b.others ? ['proposta', 'propostas'] : ['aprovada', 'aprovadas']" [expanded]="open()" (more)="setOpen(!open())" />
           </div>
           @if (open()) {
             <div class="panel" id="alteracoes-lista" tabindex="-1">
               @if (restState() === 'loading') { <p class="section-note" role="status">A carregar as propostas não aprovadas…</p> }
               @if (restState() === 'error') { <p class="section-note" role="status">As propostas não aprovadas não carregaram: a lista mostra só as aprovadas.</p> }
-              <!-- The list's filters (docs/design.md §7.3): official words with their counts; on a phone, the Filtros sheet. -->
-              <vp-filters [defs]="filterDefs()" [values]="filterValues()" (changed)="onFilter($event)" (cleared)="clear()">
-                <p hits class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'proposta' : 'propostas' }}@if (filtered()) { de {{ nf(all().length) }} }</p>
-              </vp-filters>
               <vp-row-list [rows]="rows()" [parties]="partyOrder()" label="Propostas de alteração" />
               @if (!shown().length) { <p class="section-note">Nenhuma proposta com estes filtros.</p> }
               @if (shown().length > limit()) {
@@ -130,7 +152,7 @@ const fold = (s: string | null | undefined) => String(s ?? '').normalize('NFD').
     /* The list sits on the page as every list does (Iniciativas): no card around it, PC and phone alike. */
     .panel { display: grid; gap: 12px; min-width: 0; padding: 0; border: 0; background: none; }
     /* The list's filters sit inside the opened fold: not sticky (the fold is short-lived), on the panel's white. */
-    :host ::ng-deep .panel .fx-bar { position: static; padding-top: 0; }
+    :host ::ng-deep .fx-bar { position: static; padding-top: 0; }
   `
 })
 export class BudgetAmendmentsComponent {
@@ -141,7 +163,7 @@ export class BudgetAmendmentsComponent {
   private readonly doc = inject(DOCUMENT);
 
   /** The longest bar is the proposer with most proposals; every bar is on that one scale. */
-  readonly maxProposed = computed(() => Math.max(1, ...(this.b()?.groups.value ?? []).map(g => g.counts.proposed)));
+  readonly maxProposed = computed(() => Math.max(1, ...(this.view()?.groups ?? []).map(g => g.counts.proposed)));
   /** A row's vote on the Budget, in words: one word when its groups voted alike; none for deputies signing in their own name. */
   voteWord(g: AmendmentGroup): { key: string; word: string } | null {
     const pos = this.positions();
@@ -155,8 +177,7 @@ export class BudgetAmendmentsComponent {
   /** A proposer's row: its proposals in the list below (the list opens filtered to it); the same row again lets the filter go. */
   pick(key: string): void {
     const again = this.open() && this.who() === key;
-    this.who.set(again ? '' : key);
-    this.open.set(true);
+    this.go({ pquem: again ? null : key, propostas: '1' });
     this.reset();
     if (!again) setTimeout(() => this.doc.getElementById('alteracoes-lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   }
@@ -165,15 +186,40 @@ export class BudgetAmendmentsComponent {
   private readonly file = toSignal(this.service.file$);
   readonly b = computed((): BudgetAmendments | null => this.file()?.budgets.find(x => x.year === this.year()) ?? null);
 
-  readonly open = signal(false);
-  /* The list's filters: search, official state, proposer, official theme. */
-  readonly q = signal('');
-  readonly state = signal('');
-  readonly who = signal('');
-  readonly theme = signal('');
-  readonly kind = signal('');
-  readonly month = signal('');
-  readonly voted = signal('');
+  /*
+   * Every filter of the list is in the address (docs/design.md §6.5 «every filter that changes what a page shows is in its address»),
+   * under its own keys so they never clash with the areas' (?q, ?gasto): ?propostas=1 opens the list, ?pq ?pestado ?pquem ?ptipo
+   * ?pmes ?pvoto narrow it. The theme is the site's own (?tema/&sub, or /tema/:key/orcamento), the same one the areas read.
+   */
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly qp = toSignal(this.route.queryParamMap);
+  private readonly pm = toSignal(this.route.paramMap);
+  private param(k: string): string { return this.qp()?.get(k) ?? ''; }
+  readonly open = computed(() => this.param('propostas') === '1');
+  readonly q = computed(() => this.param('pq'));
+  readonly state = computed(() => this.param('pestado'));
+  readonly who = computed(() => this.param('pquem'));
+  readonly kind = computed(() => this.param('ptipo'));
+  readonly month = computed(() => this.param('pmes'));
+  readonly voted = computed(() => this.param('pvoto'));
+  private readonly KEYS: Record<string, string> = { q: 'pq', state: 'pestado', who: 'pquem', kind: 'ptipo', month: 'pmes', voted: 'pvoto' };
+  private go(q: Record<string, string | null>): void {
+    void this.router.navigate([], { queryParams: q, queryParamsHandling: 'merge', replaceUrl: true, preserveFragment: true });
+  }
+  setOpen(on: boolean): void { this.go({ propostas: on ? '1' : null }); }
+
+  /* The site's theme (docs/design.md §6.6, «only the theme»): an amendment belongs to a theme through the committee that voted it. */
+  private readonly rt = computed(() => { this.qp(); this.pm(); return themeFromRoute(this.route); });
+  readonly themeF = computed(() => this.rt().filter);
+  readonly themeFixed = computed(() => this.rt().fixed);
+  readonly themeOn = computed(() => themeFilterOn(this.themeF()));
+  readonly themeLabel = computed(() => themeFilterLabel(this.themeF())?.label ?? '');
+  /** The file names the committee without «Comissão de/da» («Saúde», «Reforma do Estado e Poder Local»). */
+  private inTheme(a: AmendmentRow): boolean {
+    if (!this.themeOn()) return true;
+    return (a.themes ?? []).some(t => matchesCommittee(committeeCode(t) ?? committeeCode('Comissão de ' + t) ?? committeeCode('Comissão da ' + t), this.themeF()));
+  }
   monthName(m: string): string { const [y, mm] = m.split('-'); return ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][+mm - 1] + ' ' + y; }
   /** The proposals shown: PAGE at first, PAGE more at a time. */
   readonly PAGE = LIST_PAGE;
@@ -191,24 +237,36 @@ export class BudgetAmendmentsComponent {
     if (this.types().length) defs.push({ kind: 'select', key: 'kind', label: 'Tipo de proposta', group: g, options: [{ value: '', label: 'Todos os tipos' }, ...items(this.types())] });
     if (this.months().length) defs.push({ kind: 'select', key: 'month', label: 'Mês da proposta', group: g, options: [{ value: '', label: 'Todos os meses' }, ...items(this.months(), v => this.monthName(v))] });
     defs.push({ kind: 'select', key: 'voted', label: 'Votação', group: g, options: [{ value: '', label: 'Com ou sem votos por partido' }, { value: 'com', label: 'Com votos por partido' }, { value: 'sem', label: 'Sem votos por partido' }] });
-    if (this.themes().length) defs.push({ kind: 'select', key: 'theme', label: 'Tema (Parlamento)', group: g, options: [{ value: '', label: 'Todos os temas (Parlamento)' }, ...items(this.themes())] });
+    // The site's one theme control, the same value as the areas above (it changes both).
+    if (this.themeFixed()) defs.push({ kind: 'tag', key: 'tema', label: 'Tema' });
+    else if (this.hasThemes()) defs.push({ kind: 'theme', key: 'tema', label: 'Tema', group: g });
+    else defs.push({ kind: 'theme', key: 'tema', label: 'Tema', group: g, off: true, offText: THEME_FILTER_OFF });
     return defs;
   });
-  readonly filterValues = computed((): FilterValues => ({ q: this.q(), state: this.state(), who: this.who(), kind: this.kind(), month: this.month(), voted: this.voted(), theme: this.theme() }));
+  readonly filterValues = computed((): FilterValues => ({ q: this.q(), state: this.state(), who: this.who(), kind: this.kind(), month: this.month(), voted: this.voted(),
+    tema: this.themeFixed() ? this.themeLabel() : themeToKey(this.themeF()) }));
   onFilter(c: FilterChange): void {
-    const s: Record<string, { set(v: string): void }> = { q: this.q, state: this.state, who: this.who, kind: this.kind, month: this.month, voted: this.voted, theme: this.theme };
-    s[c.key]?.set(c.key === 'q' ? c.value.trim() : c.value);
+    if (c.key === 'tema') {
+      if (this.themeFixed() && !c.value) leaveTheme(this.router, this.route, 'orcamento');
+      else this.go({ ...themeQuery(keyToTheme(c.value), this.themeFixed()), propostas: '1' });
+    } else if (this.KEYS[c.key]) this.go({ [this.KEYS[c.key]]: (c.key === 'q' ? c.value.trim() : c.value) || null, propostas: '1' });
     this.reset();
   }
-  clear(): void { this.q.set(''); this.state.set(''); this.who.set(''); this.theme.set(''); this.kind.set(''); this.month.set(''); this.voted.set(''); this.reset(); }
-  readonly filtered = computed(() => !!(this.q() || this.state() || this.who() || this.theme() || this.kind() || this.month() || this.voted()));
+  clear(): void {
+    this.go({ pq: null, pestado: null, pquem: null, ptipo: null, pmes: null, pvoto: null, ...(this.themeOn() && !this.themeFixed() ? themeQuery(NO_THEME_FILTER, false) : {}) });
+    this.reset();
+  }
+  readonly filtered = computed(() => !!(this.q() || this.state() || this.who() || this.themeOn() || this.kind() || this.month() || this.voted()));
+  /** Files built before 30 Oct 2026 have no committee on their rows: the theme cannot be read, so the control is off. */
+  readonly hasThemes = computed(() => (this.b()?.approved.value ?? []).some(a => a.themes?.length));
 
   /* ---------- the amendments not approved: their own file, loaded the first time the list opens for that year */
   private readonly rest = signal<{ file: string; rows: AmendmentRow[]; src: SourceRef } | null>(null);
   readonly restState = signal<'idle' | 'loading' | 'ok' | 'error'>('idle');
   private readonly loadRest = effect(() => {
     const file = this.b()?.others?.file;
-    if (!this.open() || !file || untracked(this.rest)?.file === file) return;
+    // Under a theme the counts above are recounted from every row, so the rest is needed at once, not only when the list opens.
+    if (!(this.open() || this.themeOn()) || !file || untracked(this.rest)?.file === file) return;
     untracked(() => this.restState.set('loading'));
     this.service.others(file).subscribe(f => {
       if (f?.others?.value && this.b()?.others?.file === file) { this.rest.set({ file, rows: f.others.value, src: f.others.src }); this.restState.set('ok'); }
@@ -228,9 +286,9 @@ export class BudgetAmendmentsComponent {
     return rows.sort((x, y) => (at.get(x.proposer) ?? 999) - (at.get(y.proposer) ?? 999) || num(x.id) - num(y.id) || x.id.localeCompare(y.id));
   });
   readonly shown = computed((): AmendmentRow[] => {
-    const q = fold(this.q()), s = this.state(), w = this.who(), t = this.theme(), k = this.kind(), mo = this.month(), v = this.voted();
-    return this.all().filter(a =>
-      (!s || (a.state ?? '') === s) && (!w || a.proposer === w) && (!t || (a.themes ?? []).includes(t)) &&
+    const q = fold(this.q()), s = this.state(), w = this.who(), k = this.kind(), mo = this.month(), v = this.voted();
+    return this.inThemeRows().filter(a =>
+      (!s || (a.state ?? '') === s) && (!w || a.proposer === w) &&
       (!k || a.type === k) && (!mo || (a.date ?? '').slice(0, 7) === mo) && (!v || (v === 'com') === (a.votes !== undefined)) &&
       (!q || fold(`${a.number} ${a.about ?? ''} ${a.title ?? ''}`).includes(q)));
   });
@@ -240,14 +298,34 @@ export class BudgetAmendmentsComponent {
     for (const v of values) m.set(v, (m.get(v) ?? 0) + 1);
     return [...m].map(([value, count]) => ({ value, count })).sort((a, b) => a.value.localeCompare(b.value, 'pt'));
   }
-  readonly states = computed(() => this.count(this.all().map(a => a.state ?? '').filter(Boolean)));
-  readonly types = computed(() => this.count(this.all().map(a => a.type ?? '').filter(Boolean)));
-  readonly months = computed(() => this.count(this.all().map(a => (a.date ?? '').slice(0, 7)).filter(Boolean)).sort((a, b) => a.value.localeCompare(b.value)));
-  readonly themes = computed(() => this.count(this.all().flatMap(a => a.themes ?? [])));
+  readonly states = computed(() => this.count(this.inThemeRows().map(a => a.state ?? '').filter(Boolean)));
+  readonly types = computed(() => this.count(this.inThemeRows().map(a => a.type ?? '').filter(Boolean)));
+  readonly months = computed(() => this.count(this.inThemeRows().map(a => (a.date ?? '').slice(0, 7)).filter(Boolean)).sort((a, b) => a.value.localeCompare(b.value)));
+  /** Every row of the theme (all of them with no theme on). */
+  readonly inThemeRows = computed(() => this.themeOn() ? this.all().filter(a => this.inTheme(a)) : this.all());
+
+  /**
+   * The proposers' rows and the totals. With no theme, the file's own counts. Under a theme they are recounted from the theme's rows,
+   * each state in its bucket by the pipeline's own word lists (tools/lib/amendments.mjs STATES); a proposer with none in the theme is left out.
+   */
+  readonly view = computed((): { groups: AmendmentGroup[]; total: Counts; loading: boolean } | null => {
+    const b = this.b();
+    if (!b) return null;
+    if (!this.themeOn()) return { groups: b.groups.value, total: { other: 0, ...b.total.value }, loading: false };
+    const loading = !!b.others && !this.restRows();
+    const rows = this.inThemeRows(), zero = (): Counts => ({ proposed: 0, approved: 0, partial: 0, rejected: 0, notVoted: 0, pending: 0, other: 0 });
+    const by = new Map<string, Counts>(), total = zero();
+    for (const a of rows) {
+      const c = by.get(a.proposer) ?? zero(), k = bucketOf(a.state);
+      for (const x of [c, total]) { x.proposed++; x[k]++; }
+      by.set(a.proposer, c);
+    }
+    return { groups: b.groups.value.filter(g => by.has(g.key)).map(g => ({ ...g, counts: by.get(g.key)! })), total, loading };
+  });
   /** Proposers in seat order (the table's order), only those with a row in the list. */
   readonly proposers = computed(() => {
     const n = new Map<string, number>();
-    for (const a of this.all()) n.set(a.proposer, (n.get(a.proposer) ?? 0) + 1);
+    for (const a of this.inThemeRows()) n.set(a.proposer, (n.get(a.proposer) ?? 0) + 1);
     return (this.b()?.groups.value ?? []).filter(g => n.has(g.key)).map(g => ({ value: g.key, label: this.label(g), count: n.get(g.key)! }));
   });
 

@@ -1,6 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AREA_MINISTRIES, matchesMinistry, themeFilterOn } from '../../core/site/themes';
+import { themeFromRoute, themeQuery } from '../../core/site/theme-route';
+import { fold } from '../../core/util/text';
+import { FiltersComponent } from '../../shared/filters/filters.component';
+import { FilterChange, FilterDef, FilterValues, keyToTheme, themeToKey } from '../../shared/filters/filters.model';
 import { GovernoService } from '../../core/data/governo.service';
 import { Ministry } from '../../core/models/governo.models';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
@@ -16,6 +21,10 @@ import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { StatCell, StatStripComponent } from '../../shared/ui/stat-strip.component';
 import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
 
+/** «Saúde» → «Ministério da Saúde», the name AREA_MINISTRIES keeps (null when the ministry heads no budget area). */
+const govMinistry = (area: string): string | null =>
+  Object.values(AREA_MINISTRIES).flat().find(n => n.replace(/^Ministério d[aoe]s? /, '') === area) ?? null;
+
 /** Hearings listed in an opened row. */
 const HEARINGS_OPEN = 3;
 type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
@@ -30,7 +39,7 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
 @Component({
   selector: 'vp-governo',
   standalone: true,
-  imports: [RouterLink, ParliamentTabsComponent, CheckedTagComponent, InfoComponent, StatStripComponent, SectionHeadComponent, OrowComponent, OrowNameComponent, RowListComponent],
+  imports: [RouterLink, ParliamentTabsComponent, CheckedTagComponent, InfoComponent, StatStripComponent, SectionHeadComponent, OrowComponent, OrowNameComponent, RowListComponent, FiltersComponent],
   template: `
     <section class="intro">
       <vp-parliament-tabs tab="governo" />
@@ -43,7 +52,12 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
     @if (file(); as f) {
 
       <section aria-labelledby="h-min">
-      <vp-section-head id="h-min" title="Ministérios" [note]="(f.ministries.length + 1) + ' áreas'" [src]="stripItems()" srcTitle="Ministérios, perguntas e propostas de lei" />
+      <vp-section-head id="h-min" title="Ministérios" [note]="f.ministries.length + ' ministérios e o Primeiro-Ministro'" [src]="stripItems()" srcTitle="Ministérios, perguntas e propostas de lei" />
+      <!-- The one filter bar of the site (docs/design.md §6.5): search, theme, unanswered; every value in the address. The column
+           headers stay the order. -->
+      <vp-filters [defs]="filterDefs()" [values]="filterValues()" (changed)="onFilter($event)" (cleared)="clearFilters()">
+        <p hits class="hits" role="status"><b>{{ rows().length + (showPm() ? 1 : 0) }}</b>@if (filtered()) { de {{ f.ministries.length + 1 }} } {{ rows().length + (showPm() ? 1 : 0) === 1 ? 'linha' : 'linhas' }}@if (themeOn()) { · só os ministérios com uma área do Orçamento no tema }</p>
+      </vp-filters>
       <div class="stats" style="--n: 5">
         <div class="stats-head">
           @for (c of cols; track c.key) {
@@ -53,7 +67,8 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
           }
         </div>
         <ol class="orows">
-          <!-- The Prime Minister: always the first row of the same list. No page of his own, so his name is plain text. -->
+          <!-- The Prime Minister: always the first row of the same list (unless a filter leaves him out). No page of his own, so his name is plain text. -->
+          @if (showPm()) {
           <li vp-orow [open]="opened() === 'pm'" key="pm" [label]="f.primeMinister.name" (toggle)="toggle('pm')">
             <div class="grow">
               <span class="who"><vp-orow-name>{{ f.primeMinister.name }}</vp-orow-name><span class="meta">Primeiro-Ministro</span></span>
@@ -81,6 +96,7 @@ type SortKey = 'area' | 'due' | 'answered' | 'open' | 'median' | 'hearings';
               </div>
             }
           </li>
+          }
           @for (m of rows(); track m.slug) {
             <li vp-orow [open]="opened() === m.slug" [key]="m.slug" [label]="m.name" (toggle)="toggle(m.slug)">
               <div class="grow">
@@ -200,13 +216,45 @@ export class GovernoComponent {
     const k = this.sortKey(), dir = this.sortDir();
     const val = (m: Ministry): number | null => k === 'due' ? (m.answers?.due ?? 0) : k === 'answered' ? (m.answers?.answered ?? 0)
       : k === 'open' ? (m.answers?.open ?? 0) : k === 'median' ? (m.answers?.median ?? null) : k === 'hearings' ? m.hearings.n : null;
-    return [...(this.file()?.ministries ?? [])].sort((a, b) => {
+    const q = fold(this.q() ?? '').trim(), r = this.resposta(), t = this.themeF();
+    const keep = (m: Ministry) => (!q || fold(`${m.name} ${m.area} ${m.post}`).includes(q)) && (!r || (m.answers?.open ?? 0) > 0)
+      && (!t.theme || matchesMinistry(govMinistry(m.area), t));
+    return (this.file()?.ministries ?? []).filter(keep).sort((a, b) => {
       if (k === 'area') return dir * a.area.localeCompare(b.area, 'pt');
       const x = val(a), y = val(b);
       if (x == null || y == null) return x == null ? (y == null ? 0 : 1) : -1; // no value: always last
       return dir * (x - y) || a.area.localeCompare(b.area, 'pt');
     });
   });
+  /* ---------- the filter bar: ?q (a minister, an area or a post), ?tema/&sub (the site's theme, through the ministry's budget area,
+     as Contratos › Ministérios), ?resposta=sem (only those with questions past their deadline still unanswered) */
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly qp = toSignal(this.route.queryParamMap);
+  readonly q = computed(() => this.qp()?.get('q') ?? '');
+  readonly resposta = computed(() => this.qp()?.get('resposta') ?? '');
+  readonly themeF = computed(() => { this.qp(); return themeFromRoute(this.route).filter; });
+  readonly themeOn = computed(() => themeFilterOn(this.themeF()));
+  readonly filtered = computed(() => !!(this.q() || this.resposta() || this.themeOn()));
+  /** The Prime Minister heads no area: out under a theme or «sem resposta» he has none; in when the search names him. */
+  readonly showPm = computed(() => {
+    const f = this.file(), q = fold(this.q()).trim();
+    if (!f || this.themeOn()) return false;
+    if (this.resposta() && !(f.primeMinister.answers?.open)) return false;
+    return !q || fold(`${f.primeMinister.name} primeiro-ministro`).includes(q);
+  });
+  readonly filterDefs = computed((): FilterDef[] => [
+    { kind: 'search', key: 'q', label: 'Procurar', placeholder: 'Procurar um ministro ou um ministério' },
+    { kind: 'theme', key: 'tema', label: 'Tema', primary: true },
+    { kind: 'select', key: 'resposta', label: 'Respostas', primary: true, options: [{ value: '', label: 'Todas as respostas' }, { value: 'sem', label: 'Com perguntas sem resposta' }] }
+  ]);
+  readonly filterValues = computed((): FilterValues => ({ q: this.q(), resposta: this.resposta(), tema: themeToKey(this.themeF()) }));
+  onFilter(c: FilterChange): void {
+    const q = c.key === 'tema' ? themeQuery(keyToTheme(c.value), false) : { [c.key]: c.value || null };
+    void this.router.navigate([], { queryParams: q, queryParamsHandling: 'merge', replaceUrl: true });
+  }
+  clearFilters(): void { void this.router.navigate([], { queryParams: { q: null, resposta: null, tema: null, sub: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
+
   /** The open row: a ministry's slug, or 'pm' for the Prime Minister. */
   readonly opened = signal<string | null>(null);
   toggle(slug: string): void { this.opened.set(this.opened() === slug ? null : slug); }

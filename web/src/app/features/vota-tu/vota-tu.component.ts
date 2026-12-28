@@ -9,6 +9,7 @@ import { PartiesService } from '../../core/data/parties.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { AnalyticsService } from '../../core/site/analytics.service';
 import { RegistoService } from '../../core/reader/registo.service';
+import { FollowService } from '../../core/reader/follow.service';
 import { VotesService } from '../../core/data/votes.service';
 import { PrimeiraVezService } from '../../core/data/primeira-vez.service';
 import { readPrimeira } from './primeira';
@@ -49,6 +50,8 @@ export class VotaTuComponent {
   private readonly router = inject(Router);
   private readonly analytics = inject(AnalyticsService);
   private readonly registo = inject(RegistoService);
+  /** «Seguir estes partidos» on a result: this browser's follow list (FollowService), nothing sent. */
+  private readonly follows = inject(FollowService);
   private readonly resumos = inject(ResumosService);
   /** The summaries (resumos.json, which the games read anyway): undefined while loading, null when the file is not there. The deck is cut by them (isPlayable). */
   private readonly summaries = toSignal(inject(ResumosService).optional$);
@@ -89,7 +92,8 @@ export class VotaTuComponent {
         const quick = (iniId: string) => { const r = sums?.items[iniId]; return r ? { ...r, cardText: cards[iniId] ?? r.cardText, plainTitle: titles[iniId] ?? r.plainTitle } : null; }, simple = (iniId: string) => titles[iniId] ?? sums?.items[iniId]?.plainTitle ?? null;
         this.widget = mountVotaTu(el.nativeElement, Object.assign(buildVotaTuData(votes, parties, gloss, text,
           () => firstValueFrom(this.deputies.file$).then(f => f.deputies.filter(x => x.status.value?.startsWith('Efetivo')).map(x => ({ id: x.id, name: x.name.value, party: x.party.value ?? '', district: x.district.value ?? '' }))),
-          () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira), sums ? law => isPlayable(law, sums.items[law.iniId], partyList, titles[law.iniId]) : null, cf?.candidaturas ?? [], () => firstValueFrom(this.perguntas.optional$)), { quick, simple }), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
+          () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira), sums ? law => isPlayable(law, sums.items[law.iniId], partyList, titles[law.iniId]) : null, cf?.candidaturas ?? [], () => firstValueFrom(this.perguntas.optional$)), { quick, simple }), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) },
+          { has: g => this.follows.has('partido', g), follow: gs => this.follows.addAll(gs.map(g => ({ kind: 'partido' as const, ref: g.code, name: g.name }))), unfollow: gs => { for (const g of gs) if (this.follows.has('partido', g)) this.follows.flip('partido', g, g); } });
         // ?jogo=percurso|funil|cartas|cegas|primeira|quem (opens Às cegas)|duo|claras|mini (the home page's links, /vota-tu/percurso) opens that door instead of the three doors.
         // ?tema=&sub= (or an old ?tema=<committee>, ?comissao=<code>) opens the Funil with that theme chosen (docs/design.md §6.6).
         const q = this.route.snapshot.queryParamMap, jogo = q.get('jogo') ?? (this.route.snapshot.data['jogo'] as string | undefined) ?? null;

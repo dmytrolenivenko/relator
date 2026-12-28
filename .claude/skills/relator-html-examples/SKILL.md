@@ -9,7 +9,7 @@ One self-contained HTML page in `docs/prototipos/`: a dark control bar at the to
 for the chosen option, and the option itself drawn in a white "device" frame. The frame is fixed in `assets/template.html`; this skill fills
 in the shared CSS, the options and the data. **Never change the FRAME blocks per prototype**, so every prototype page works the same.
 
-The first page built this way, before the skill existed, is `docs/prototipos/lista-linha-2026-12-04.html` (four looks for `vp-list-row`: Faixa
+The first page built this way, before the skill existed, is `docs/prototipos/lista-linha-2014-12-04.html` (four looks for `vp-list-row`: Faixa
 de cor, Carimbo, Três blocos, Barra por baixo). Read it before the first prototype in a session: that is the bar.
 
 ## 1. Understand what is being changed

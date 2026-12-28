@@ -1,4 +1,4 @@
-import { BudgetFile, BudgetYear } from '../../core/models/budget.models';
+import { BudgetFile, MoneyYear } from '../../core/models/budget.models';
 import { TutelasFile } from '../../core/models/derived.models';
 import { AREA_MINISTRIES } from '../../core/site/themes';
 
@@ -53,7 +53,7 @@ export function areaMinistries(t: TutelasFile | null | undefined, code: string) 
  * The area's pace at one month of the year: spent so far over its approved money, the even pace of the months gone by (only while
  * the year runs), and the same month of the year before over that year's approved. Null without that month's file.
  */
-export function areaPace(y: BudgetYear | null, prev: BudgetYear | null, month: number | null, code: string) {
+export function areaPace(y: MoneyYear | null, prev: MoneyYear | null, month: number | null, code: string) {
   const plan = y?.plan.byArea[code] ?? 0, m = month ? y?.months?.find(x => x.month === month) : null;
   if (!m || !(plan > 0)) return null;
   const spent = m.byArea[code] ?? 0, pct = pctOf(spent, plan);

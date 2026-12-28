@@ -131,7 +131,7 @@ function contractTotals(read) {
 /** Money in millions of euros where the files keep it so (budget), euros elsewhere: the key says which. */
 function financas(read, budget, concursos) {
   const contratos = contractTotals(read);
-  const latest = budget?.years.at(-1);
+  const latest = budget?.years.filter(y => y.plan).at(-1);
   const fundos = read('derived/fundos.json');
   const out = {
     budget: latest ? { year: latest.year, plannedM: latest.plan?.total ?? null, spentM: latest.spent?.total ?? null } : null,

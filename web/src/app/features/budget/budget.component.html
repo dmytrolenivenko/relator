@@ -3,28 +3,25 @@
   <!-- The Finanças head (the same on the four screens): name, question, answer, then the year and its key numbers. -->
   <vp-fin-head screen="orcamento" title="Orçamento do Estado" [files]="checkedFiles()">
     <ng-container top>
-      <!-- The year (vp-switch carries its own «Ano») and the theme (a labelled field), bottoms aligned. -->
+      <!-- The year: it changes every block of the page, so it sits in the head. The theme is in the areas' filter bar below. -->
       <div class="head-row">
         <div class="year-field">
           <vp-switch label="Ano" [options]="yearOptions()" [value]="'' + y.year" (pick)="setYear(+$event)" />
         </div>
-        <!-- The site's one theme filter (docs/design.md §6.6); inside a theme page the path holds it. -->
-        @if (!themeFixed()) {
-          <div class="theme-field"><span class="theme-label">Tema</span>
-            <vp-theme-pick [value]="themeF()" [counts]="themeCounts" (themeChange)="setTheme($event)" />
-          </div>
-        }
       </div>
       <vp-stat-strip [cells]="findings()" />
     </ng-container>
   </vp-fin-head>
 
+  <!-- The money of the chosen year (m): absent for a budget voted whose money the Entidade Orçamental has not published yet;
+       that year shows its vote and amendments, then the one line below. -->
+  @if (money(); as m) {
   <!-- ============ The one chart (docs/design.md §6.5), Month by month (D6): the spending accumulated from January, one column per
        month published, on the approved total's scale (under a theme, the theme's areas' approved total). The areas are the list
        below; the flow that drew them a second time is gone (QA audit 30 Oct 2026). -->
   @if (pace(); as p) {
   <section aria-labelledby="mes-a-mes">
-    <vp-section-head id="mes-a-mes" title="Mês a mês" [note]="y.year" [src]="monthItems(y)" [srcTitle]="'Execução do Orçamento de ' + y.year" />
+    <vp-section-head id="mes-a-mes" title="Mês a mês" [note]="y.year" [src]="monthItems(m)" [srcTitle]="'Execução do Orçamento de ' + y.year" />
     <vp-month-stack [months]="p.months" [scale]="p.scale" [format]="eur" [colors]="['var(--amount)']" [names]="['Gasto até ao fim do mês']"
                     [selected]="p.picked" [label]="'Gasto acumulado de ' + y.year + ', mês a mês, sobre ' + p.of" (pick)="setMonth($event)" />
     <p class="pace">{{ p.sentence }}<vp-info label="Sobre a execução mês a mês">Cada coluna é o que a Administração Central já tinha gasto do início do ano até ao fim desse mês (Entidade Orçamental, execução orçamental), sobre {{ p.of }}: a coluna inteira seria o aprovado todo. Um mês sem coluna é um mês cujo ficheiro não foi publicado. Clica num mês para o comparar com o mesmo mês do ano anterior e ver, em «Para onde vai o dinheiro», quanto cada área tinha gasto até ao fim dele.</vp-info></p>
@@ -33,7 +30,7 @@
 
   <!-- ============ Where the money goes: one row per area, a bar (approved) and an ink tick (spent) -->
   <section aria-labelledby="para-onde">
-    <vp-section-head id="para-onde" title="Para onde vai o dinheiro" [note]="y.year" [src]="moneyItems(y)" [srcTitle]="'Orçamento de ' + y.year" />
+    <vp-section-head id="para-onde" title="Para onde vai o dinheiro" [note]="y.year" [src]="moneyItems(m)" [srcTitle]="'Orçamento de ' + y.year" />
     <!-- Two systems, as in Parlamento (docs/design.md §3): the bar's colour is the area's theme (who the money is for),
          the ink tick is what was spent (what happened). -->
     <p class="key">
@@ -45,13 +42,14 @@
       @for (t of themes(); track t.key) { <span><i class="sw" [style.background]="t.color"></i>{{ t.label }}</span> }
       <vp-info label="Sobre as cores">{{ themeRule }}</vp-info>
     </p>
-    @if (themeOn()) {
-      <p class="theme-line"><vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
-        @if (noArea()) { <span>O Orçamento não separa este assunto.</span> }</p>
-    }
-    @if (rows().length) {
-      <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'área' : 'áreas' }} · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button></p>
-    }
+    <!-- The one filter bar of the site (docs/design.md §6.5): search, theme, spent, order; every value is in the address. -->
+    <vp-filters [defs]="filterDefs()" [values]="filterValues()" [order]="filterOrder" (changed)="onFilter($event)" (cleared)="clearFilters()">
+      <p hits class="hits" role="status">
+        @if (noArea()) { O Orçamento não separa este assunto. }
+        @else if (rows().length) { <b>{{ rows().length }}</b>@if (filtered()) { de {{ allRows() }} } {{ allRows() === 1 ? 'área' : 'áreas' }} · {{ orderLabel() }} · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }
+        @else { Nenhuma área com estes filtros. }
+      </p>
+    </vp-filters>
     <ol class="orows areas" vpReveal>
       @for (r of rows(); track r.code; let i = $index) {
         <li vp-orow [id]="'area-' + r.code" [open]="open() === r.code" [key]="r.code" [label]="r.name" (toggle)="toggle(r.code)">
@@ -67,7 +65,7 @@
               @let parts = partsOf(r.code, r.includes.value);
               @if (partsLine(parts); as w) { <p class="od-what">{{ w }}</p> }
               <dl class="od-facts">
-                <div><dt>Aprovado para {{ y.year }}</dt><dd>{{ eur(r.plan) }}<small>{{ pctOf(r.plan, y.plan.total) }}% do Orçamento</small></dd></div>
+                <div><dt>Aprovado para {{ y.year }}</dt><dd>{{ eur(r.plan) }}<small>{{ pctOf(r.plan, m.plan.total) }}% do Orçamento</small></dd></div>
                 @if (areaPaceAt(r.code); as ap) {
                   <div><dt>Gasto até {{ ap.month }}</dt><dd [class.under]="ap.under">{{ ap.pct }}%<small>{{ eur(ap.spent) }}</small></dd></div>
                   @if (ap.even !== null) { <div><dt>Ao ritmo do ano</dt><dd>{{ ap.even }}%<small>meses passados</small></dd></div> }
@@ -112,6 +110,7 @@
       }
     </ol>
   </section>
+  }
 
   <!-- ============ Who approved the chosen year (docs/design.md §6.5): a section of its own, the answer in the open: the result, one
        sentence on how it came out, the deputies as one bar, the count of each column and its parties. #quem-aprovou (from the
@@ -125,6 +124,13 @@
     <vp-vote-bar [positions]="vc.v.positions" [parties]="file()!.parties" [seats]="vc.v.seats.value" style="--vb-h: 14px" />
   </section>
   @if (amendmentYears().includes(y.year)) { <vp-budget-amendments [year]="y.year" [positions]="vc.v.positions" /> }
+  }
+
+  @if (!money()) {
+  <section aria-labelledby="para-onde">
+    <vp-section-head id="para-onde" title="Para onde vai o dinheiro" [note]="y.year" />
+    <p class="pace">A Entidade Orçamental ainda não publicou o dinheiro de {{ y.year }} por área.@if (lastMoney(); as lm) { <button type="button" class="link" (click)="setYear(lm.year)">Ver {{ lm.year }} ›</button> }</p>
+  </section>
   }
 
   <!-- ============ The year's State account (Conta Geral do Estado) as Parliament voted it, folded like «Quem aprovou»: each group by

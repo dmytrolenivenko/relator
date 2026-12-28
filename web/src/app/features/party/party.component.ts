@@ -1,3 +1,4 @@
+import { FollowButtonComponent } from '../../shared/follow-button.component';
 import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
@@ -35,7 +36,7 @@ const isSingle = (x: Position | null | undefined): boolean => x === 'F' || x ===
 @Component({
   selector: 'vp-party',
   standalone: true,
-  imports: [OrowComponent, OrowNameComponent, SectionHeadComponent, L3HeadComponent, TabsComponent, RouterLink, SourceChipComponent, TermComponent, StatStripComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent, NgTemplateOutlet, PartyThemesComponent],
+  imports: [OrowComponent, OrowNameComponent, SectionHeadComponent, L3HeadComponent, TabsComponent, RouterLink, SourceChipComponent, TermComponent, StatStripComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent, NgTemplateOutlet, PartyThemesComponent, FollowButtonComponent],
   // The party's colour (--pc): the stripe by its name and its own bars (party-colors.ts, "cores indicativas").
   host: { '[style.--pc]': 'pc()' },
   templateUrl: './party.component.html',

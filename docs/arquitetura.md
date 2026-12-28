@@ -61,6 +61,8 @@ Three rules hold across all of it:
 | `candidaturas.mjs` | `candidaturas.json` | The lists of the 2025 ballot and the parliamentary groups each became (AD = PSD + CDS-PP; PCP ran as CDU; the coalition had another name in the Açores). No download: reads `tools/frozen/eleicoes/ar-2025.json`, kept by hand once per election next to the official map it was read from (sha256 checked), and `votes.json`; stops when a group of the vote line belongs to no candidacy or to two, or when `tools/programas/sources.json` disagrees about who ran together. The games read it through `core/data/candidaturas.service.ts` and `vota-tu/candidaturas.ts` (pure); without the file every group is its own candidacy |
 | `programas/game-cards.mjs` (by hand, with the frozen programmes) | `web/public/programas/ideias-frases.json` | Programme quote cards, read by the dossier of «O teu percurso» (first made for «Diz e faz», retired 24 Nov 2026), made from `tools/frozen/programas/*.json`; outside `web/public/data/`, which `run.mjs` replaces whole |
 | `worker/index.mjs` | `POST /api/event`, `POST /api/feedback` | The only server code: counts of what is read (name, path, day) and feedback lines, redacted, in Analytics Engine; no IP, no cookies; only `/api/*` runs it |
+| `worker/follow.mjs` + `mail.mjs`, `digest.mjs`, `dispatch.mjs`, `webhook.mjs` (built 24-12-2026, not live yet) | `POST /api/subscribe`, `confirm`, `eu`, `follow`, `unsubscribe`, `delete`, `resend-link`; `dispatch` (the data run, with a secret) and the 14:00 UTC cron; `email-events` (Resend's signed bounces) | The email alerts of «Seguir» (`ToDo/plano-seguir-email.md`): D1 `relator-avisos` (`worker/migrations/`) keeps the email, the list (codes and ids), consent and sending dates; tokens only as SHA-256; parties only with the separate consent; Resend (EU) sends |
+| `events.mjs` (+ `lib/events.mjs`; not in `run.mjs`) | `events/<day>.json`, `events/index.json` | «Seguir»: what changed in the Parliament data since the copy in git (new initiative, route ended, stage moved, new plenary vote, each party's votes of the day), the last 90 days, no personal data; run by the PROD data job after the data and committed with it. Read by `/seguir` (`core/data/events.service.ts`, `core/reader/follow-rules.ts`) |
 | `summary.mjs`, `history.mjs`, `sitemap.mjs`, `check-flags.mjs` | `summary.json`, `history.json`, `sitemap.xml` | Home numbers, the day's numbers in R2 (`history/<date>.json`, locked; the full data of each day is in git) and the list of saved days, the sitemap, data flags |
 | `lib/health.mjs` | – | Numbers that only fall when a parser broke (records read, share of changes joined, share with a documents link…). `run.mjs` measures each passed step against the published copy; a fall over 30% keeps the published file like a failed step. Not for steps with their own flags (parties, votes, glossary, deputies); `accept_data_drop` accepts a fall |
 | `change-report.mjs` (+ `lib/shape.mjs`) | `.data-changes.md` (not published) | When a step fails or its numbers fell: the step's last error lines (long quoted text cut) and what changed in the shape of each official file it reads against the last copy (field kinds, masked value patterns, emptier fields, new or gone fields; never the values). In the report job's log and the run summary |
@@ -270,7 +272,7 @@ are its short summary. Where they differ, design.md wins.
 | **Matching** | New events × profiles → deliveries | Scheduled, after each pipeline run |
 | **Channels** | Email (instant / daily / weekly), SMS (urgent only), web push, Slack / Teams webhooks, Telegram later, RSS | One delivery log for all |
 | **Generated documents** | Weekly dossier, monthly report (PDF / Word), briefings, sector reports | Built from data + labelled AI, never written by a person |
-| **Public follows** | A citizen follows one **law** by email or push, no account | Party and deputy follows stay in the browser or RSS: never on the server (GDPR art. 9) |
+| **Public follows** | A citizen follows parties, laws, themes and companies by email, **free**, no account: the private page `/eu/<token>` is the identity | Built (24-12-2026) as the Worker's «Seguir» alerts (`ToDo/plano-seguir-email.md`, risk page [`avisos-riscos.md`](avisos-riscos.md)), not on this paid backend. Party and deputy follows reach the server **only with a separate explicit consent** (GDPR art. 9(2)(a), owner's decision 23-12-2026); without it they stay in the browser |
 | **Data API** | `/api/v1/…` for licensed clients | Later (P10), serving our normalised data |
 
 ---
@@ -370,7 +372,7 @@ digest jobs (daily 07:00, weekly Monday 07:00)
 | `profile_filter` | `(profile_id, kind, value)`: kind = topic, initiative, nif, cpv, municipio, committee, keyword |
 | `channel` | Where to send: email, sms, push, slack, telegram; address, verified at, **consent at** |
 | `delivery` | `(event_id, profile_id, channel_id)`, status, sent at, error |
-| `public_follow` | Citizen follows of **one law**, by verified email or push endpoint, no account; double opt-in |
+| `public_follow` | Not needed: the free follows live in the Worker's D1 `relator-avisos` (`worker/migrations/`: subscriber, follow, consent_log, delivery), double opt-in; a paid account may later read them only with the reader's own link |
 | `consent_log` | Every opt-in and opt-out with time and wording shown (proof under GDPR) |
 | `api_key` | Licensed data API clients (later) |
 
@@ -391,8 +393,10 @@ digest jobs (daily 07:00, weekly Monday 07:00)
 
 - **Data in the EU**; a DPA with every processor (database, email, SMS, payments, invoicing, errors), listed on the
   privacy page.
-- **No political opinion on the server:** no stored quiz answers, no server-side party or deputy follows. Laws,
-  topics, companies and professions only.
+- **No political opinion on the server without explicit consent:** no stored quiz answers, ever. Party and deputy follows
+  only through the email alerts, behind their own unticked, logged checkbox (GDPR art. 9(2)(a); decided 23-12-2026,
+  [`avisos-riscos.md`](avisos-riscos.md)): withdrawing it deletes them at once. Laws, topics, companies and professions
+  need no such box.
 - **Retention:** deliveries 12 months, consent log as long as the law requires, an account deleted on request with
   all its profiles and channels.
 - **Secrets** only in Cloudflare and GitHub environments, never in a bundle or the repo. Webhooks (Stripe, providers)

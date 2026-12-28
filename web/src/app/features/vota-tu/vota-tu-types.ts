@@ -13,6 +13,8 @@ export type GameId = 'hub' | 'funil' | 'cartas' | 'cegas' | 'primeira' | 'percur
 export type Arg = string | number | undefined;
 /** Where the games write the reader's answers (the voting record, kept in this browser by RegistoService): the widget never touches storage itself. */
 export interface RegistoSink { record(items: { id: string; a: string; pos: Record<string, string | null | undefined> }[], via: string): void }
+/** «Seguir estes partidos» on a result (FollowService, this browser only): the widget never touches storage itself. Groups by code (PS), not candidacies. */
+export interface FollowSink { has(group: string): boolean; follow(groups: { code: string; name: string }[]): void; unfollow(groups: string[]): void }
 export interface Score { s: number; m: number; pct: number | null }
 /** One line of the end report (S.report): the question, the reader's answer (word and tone) and the parties by what they did: like the reader (w), the other way (x), in between (m). */
 export interface RepRow { q: string; a: string; tone: 'S' | 'N' | 'q'; w: readonly string[]; x: readonly string[]; m: readonly string[] }

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabeçalho · 4 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from the real component's CSS) ===== */
+.i{display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.15em}
+.i .sh,.i .ln,.i .ct{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.i .pt{fill:currentColor}
+.hdr{position:relative;margin:-24px -32px 0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.phone .hdr{margin:-16px -16px 0}
+.flag{display:flex;height:5px}.flag .g{width:40%;background:var(--green)}.flag .r{flex:1;background:var(--red)}
+.row{display:flex;align-items:center;gap:18px;height:72px;padding:0 32px}
+.row-ph{display:none}
+.phone .row-pc{display:none}.phone .row-ph{display:flex;height:60px;padding:0 16px;gap:8px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand .tld{color:var(--green)}
+.mk{display:inline-flex;width:18px;height:6px}.mk i:first-child{width:40%;background:var(--green)}.mk i:last-child{flex:1;background:var(--red)}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav + .tools{margin-left:12px}
+.it{font:inherit;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.it:hover,.it.open{background:var(--band)}
+.it.on{color:var(--green);box-shadow:inset 0 -3px 0 var(--green);border-radius:8px 8px 0 0}
+.it .i{font-size:18px}
+.chev{width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.open > .chev,.open .chev{transform:translateY(1px) rotate(-135deg)}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--green);font-size:20px;text-decoration:none;cursor:pointer;flex:none}
+.ib:hover{border-color:var(--green)}
+.vtp{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:10px;background:var(--green);color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;border:0;font-family:inherit;cursor:pointer}
+.vtp:hover{background:#035a30}
+.vtp .i{font-size:18px}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative}
+.burger span::before,.burger span::after{content:'';position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger.open span{background:transparent}.burger.open span::before{top:0;transform:rotate(45deg)}.burger.open span::after{top:0;transform:rotate(-45deg)}
+/* The sheet under the whole row (the real .acc-panel). */
+.sheet{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 12px 32px rgba(28,38,33,.16);animation:pin .14s ease-out both}
+.sheet.open{display:block}
+@keyframes pin{from{opacity:0;transform:translateY(-4px)}}
+.sheet-in{padding:22px 32px 18px}
+.phone .sheet-in{padding:12px 16px 16px}
+.cols{display:grid;gap:20px 28px}
+.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pcol ul{list-style:none;margin:6px 0 0;padding:0;display:grid}
+.ph{display:flex;align-items:center;gap:8px;padding:6px 8px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;border-radius:8px}
+.ph .i{font-size:20px;color:var(--sec)}
+.pcol li a{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+.pcol li a .i{font-size:18px;color:var(--sec)}
+.pcol li a:hover,.ph:hover{background:color-mix(in srgb,var(--sec,var(--green)) 9%,transparent)}
+.pcol li a.here{background:color-mix(in srgb,var(--sec) 16%,transparent);font-weight:700}
+.sq{flex:none;width:12px;height:12px;margin:0 3px;border-radius:3px;background:var(--sec)}
+.vh{margin:0 0 4px;padding:6px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pcol.vt li a{display:grid;gap:0}
+.pcol.vt li b{font-weight:600}
+.pcol.vt li small{font-size:13px;color:var(--muted)}
+.pfoot{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;font-weight:600}
+.pfoot a{text-decoration:none}
+/* Phone menu list. */
+.mlist{display:grid}
+.mlist > a,.mlist summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 8px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;cursor:pointer;border-bottom:1px solid var(--line);list-style:none}
+.mlist summary::-webkit-details-marker{display:none}
+.mlist summary::after{content:'';margin-left:auto;width:7px;height:7px;border-right:1.7px solid var(--muted);border-bottom:1.7px solid var(--muted);transform:rotate(45deg)}
+.mlist details[open] summary::after{transform:rotate(-135deg)}
+.mlist .i{font-size:20px;color:var(--sec,var(--green))}
+.mlist .vt-row{color:var(--green)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:6px 0 10px}
+.chips a{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+.chips a .i{font-size:18px}
+/* A page under the header, so the header is seen in place. */
+.page{min-height:560px;padding-top:26px}
+.ver{margin:0 0 10px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.ver i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.kick{margin:0;font-size:13px;font-weight:700;color:#87673C}
+.page h1{margin:2px 0 18px;font-size:44px;letter-spacing:-.03em;line-height:1.05}
+.phone .page h1{font-size:32px}
+.gl{height:14px;border-radius:7px;background:var(--band-2);margin:12px 0}
+.gl:nth-child(odd){width:82%}.gl:nth-child(3n){width:64%}
+.tip{font-size:12px;color:var(--muted);margin:22px 0 0}
+
+
+/* ===== OPTIONS: each scoped under its key (.A … .E) ===== */
+/* A · Arrumado: the same entries, Vota tu one button, Seguidos a bell beside the magnifier. */
+.A .vtb{background:var(--green);color:#fff}
+.A .vtb:hover,.A .vtb.open{background:#035a30}
+/* B · Secções à vista: each section is its own entry with a small dropdown. */
+.B .dd{position:relative}
+.B .it .i{color:var(--sec)}
+.B .it.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--sec)}
+.B .drop{display:none;position:absolute;top:calc(100% + 12px);left:0;min-width:260px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(28,38,33,.16);z-index:6}
+.B .drop.open{display:block;animation:pin .14s ease-out both}
+.B .drop ul{margin:0}
+.B .drop li a{display:grid;grid-template-columns:auto 1fr;column-gap:10px}
+.B .drop li a small{grid-column:2;font-size:13px;color:var(--muted)}
+.B .drop .dfoot{display:block;margin-top:4px;padding:10px 8px 4px;border-top:1px solid var(--line);font-size:14px;font-weight:600;text-decoration:none}
+/* C · Duas portas: the two branches as one control of two equal halves in the middle. */
+.C .doors{display:flex;margin:0 auto;padding:4px;border-radius:14px;background:var(--band);gap:4px}
+.C .door{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-weight:700;font-size:16px;cursor:pointer;min-width:170px}
+.C .door .i{font-size:19px}
+.C .door:hover{background:#fff}
+.C .door.on{background:#fff;box-shadow:0 1px 3px rgba(28,38,33,.12);color:var(--ink)}
+.C .door.vt{color:var(--green)}
+.C .door.open{background:#fff;box-shadow:0 0 0 2px var(--green)}
+.C .tools{margin-left:0}
+.C .row-pc .brand{min-width:180px}
+.C .row-pc .tools{min-width:180px;justify-content:flex-end}
+.phone .C .doors{margin:0 16px 12px;display:flex}
+.phone .C .door{flex:1;min-width:0;padding:0 10px;font-size:15px}
+.C .doors-ph{display:none}
+.phone .C .doors-ph{display:flex}
+/* D · Procurar primeiro: the search is the header; everything else sits behind one «Menu». */
+.D .sf{flex:1;max-width:460px;margin-left:auto;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:12px;color:var(--muted);font-size:15px;text-decoration:none;background:#fff}
+.D .sf .i{font-size:19px;color:var(--green)}
+.D .sf:hover{border-color:var(--green)}
+.D .tools{margin-left:12px}
+.D .menu-b{font:inherit;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 14px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.D .menu-b:hover,.D .menu-b.open{border-color:var(--green)}
+.D .acc-label{margin:0 0 4px;padding:0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.D .vtcol{padding:12px 14px;border-radius:12px;background:var(--green-soft)}
+.D .vtcol .ph{color:var(--green)}
+.D .vtcol .ph .i{color:var(--green)}
+.D .cols-5{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.1fr)}
+
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA: real rows from web/public/data when possible; mark DEMO=true if any is made up ===== */
+const DEMO = false;
+const DATA = {"sections":[{"key":"parlamento","label":"Parlamento","tint":"#87673C","band":"#F8F5EF","screens":[{"key":"partidos","label":"Partidos","note":"Grupos parlamentares"},{"key":"deputados","label":"Deputados","note":"Quem tem lugar"},{"key":"votacoes","label":"Votações","note":"Na generalidade"},{"key":"iniciativas","label":"Iniciativas","note":"Projetos e propostas"},{"key":"governo","label":"Governo","note":"Quem governa"}],"ask":"Quem decide"},{"key":"financas","label":"Finanças","tint":"#2B568B","band":"#F1F4F9","screens":[{"key":"orcamento","label":"Orçamento","note":"Quanto há e para onde vai"},{"key":"contratos","label":"Contratos","note":"Quem gasta e em quê"},{"key":"entidades","label":"Entidades","note":"Empresas e organismos"},{"key":"concorrencia","label":"Concorrência","note":"O Estado compra bem?"},{"key":"oportunidades","label":"Oportunidades","note":"A terminar e abertos"}],"ask":"Quem paga"},{"key":"influencia","label":"Influência","tint":"#5F5168","band":"#F6F4F7","screens":[{"key":"leis","label":"Leis publicadas","note":"E quem foi ouvido"},{"key":"em-discussao","label":"Em discussão","note":"Ainda no Parlamento"},{"key":"audicoes","label":"Audições","note":"Chamadas pelas comissões"},{"key":"registo-ue","label":"Registo UE","note":"Lobby em Bruxelas"},{"key":"lei-do-lobby","label":"Lei do lobby","note":"O que vem aí"}],"ask":"Quem influencia"}],"themes":[{"key":"social","label":"Saúde e social","color":"#9E4C5C"},{"key":"educacao","label":"Educação e cultura","color":"#2F6E8F"},{"key":"economia","label":"Economia e infraestruturas","color":"#9C7629"},{"key":"seguranca","label":"Segurança e justiça","color":"#3D4A61"},{"key":"ambiente","label":"Ambiente","color":"#616200"},{"key":"estado","label":"Estado e finanças","color":"#AB836E"}],"vt":[{"label":"Começa aqui","items":[{"id":"mini","label":"Rápido e simples","note":"10 leis reais. Sim ou Não · 3 min"},{"label":"O teu percurso","note":"Do que queres mudar até ao boletim · 20 min"}]},{"label":"Jogos","items":[{"id":"funil","label":"Linhas vermelhas","note":"Marca o inegociável. Vê quem o cruzou · 4 min"},{"id":"cegas","label":"Às cegas","note":"Propostas sem autor. No fim, destapas · 5 min"},{"id":"cartas","label":"Faz maioria","note":"Junta 116 deputados · 3 min"},{"id":"claras","label":"Dizem e fazem?","note":"Diz, propõe, vota. Tu apostas · 6 min"},{"id":"duo","label":"A dois","note":"As mesmas leis, um telemóvel · 6 min"}]},{"label":"Ler e preparar","items":[{"label":"Como funciona o Parlamento","note":"Quatro animações curtas"},{"label":"O que defendem","note":"Programas, propostas e votos, tema a tema"},{"label":"Posso votar?","note":"6 perguntas da CNE · 1 min"},{"label":"As tuas respostas","note":"Todas as leis em que votaste"}]}],"icons":{"inicio":[["sh","path","M4.5 10.5 12 4.5l7.5 6V19.5h-15z"],["ct","path","M10 19.5v-4.5h4v4.5"]],"parlamento":[["sh","path","M2.5 18a9.5 9.5 0 0 1 19 0z"],["ct","path","M7.5 18a4.5 4.5 0 0 1 9 0"]],"financas":[["sh","circle",12,12,8.5],["ct","path","M14.6 9.3a3.6 3.6 0 1 0 0 5.4M8.6 11h4.4M8.6 13h4.4"]],"influencia":[["sh","circle",12,12,2.8],["ln","path","M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"]],"procurar":[["sh","circle",10.5,10.5,6],["ln","path","M15 15l5 5"]],"acompanhar":[["sh","rect",4,4,16,16,2.5],["ct","path","M12 4v16M4 12h16"]],"temas":[["sh","path","M3.5 4.5v7l9 9 8-8-9-9h-7a1 1 0 0 0-1 1z"],["ct","circle",8,8,1.6]],"seguir":[["sh","path","M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"],["ln","path","M10 21h4"]],"vota-tu":[["sh","rect",4,11,16,9.5,2],["ln","path","M8.5 6.5l2.5 2.5 5-5.5"]],"partidos":[["ln","path","M6.5 21V3.5"],["sh","path","M6.5 4.5h11l-2.5 3.75 2.5 3.75h-11z"]],"deputados":[["sh","circle",12,8,3.6],["sh","path","M5 20.5a7 7 0 0 1 14 0z"]],"votacoes":[["sh","rect",8,3.5,8,8,1],["sh","rect",4,11,16,9.5,2],["ct","path","M9.5 14.5h5"]],"iniciativas":[["sh","rect",5.5,3,13,18,2],["ct","path","M12 8.5v7M8.5 12h7"]],"governo":[["sh","path","M3 9.5 12 4l9 5.5z"],["ln","path","M6 11.5v6M10 11.5v6M14 11.5v6M18 11.5v6"],["sh","rect",3,18.5,18,2.5,0.5]],"orcamento":[["sh","circle",12,12,8.5],["ct","path","M12 12V3.5M12 12l6 6"]],"contratos":[["sh","rect",5.5,3,13,18,2],["ct","path","M9 8h6M9 12h6M9 16h3"]],"entidades":[["sh","rect",5.5,5,13,15.5,1.5],["ct","path","M9 9h2M13 9h2M9 13h2M13 13h2"],["ln","path","M3 20.5h18"]],"concorrencia":[["sh","rect",4,12,4,8.5,1],["sh","rect",10,6,4,14.5,1],["sh","rect",16,9.5,4,11,1]],"oportunidades":[["sh","rect",4,5.5,16,15,2],["ct","path","M4 10h16"],["ln","path","M8.5 3.5v3.5M15.5 3.5v3.5"]],"leis":[["sh","path","M3.5 5.5h6a2.5 2.5 0 0 1 2.5 2.5v12a2.5 2.5 0 0 0-2.5-2.5h-6z"],["sh","path","M20.5 5.5h-6A2.5 2.5 0 0 0 12 8v12a2.5 2.5 0 0 1 2.5-2.5h6z"]],"em-discussao":[["sh","path","M4 5h16v11h-9l-4.5 3.5V16H4z"],["ct","path","M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"]],"audicoes":[["sh","rect",9,3,6,11,3],["ln","path","M6 11a6 6 0 0 0 12 0M12 17v4"]],"registo-ue":[["pt","circle",12,4,1.35],["pt","circle",16,5.07,1.35],["pt","circle",18.93,8,1.35],["pt","circle",20,12,1.35],["pt","circle",18.93,16,1.35],["pt","circle",16,18.93,1.35],["pt","circle",12,20,1.35],["pt","circle",8,18.93,1.35],["pt","circle",5.07,16,1.35],["pt","circle",4,12,1.35],["pt","circle",5.07,8,1.35],["pt","circle",8,5.07,1.35]],"lei-do-lobby":[["sh","path","M5 5.5h11l3 3-3 3H5z"],["ln","path","M9 11.5V21"]],"s-count":[["ln","path","M9.5 4 8 20M16 4l-1.5 16M4.5 9h15.5M4 15h15.5"]],"s-people":[["sh","circle",9,8.5,3],["sh","path","M3.5 19.5a5.5 5.5 0 0 1 11 0z"],["ln","path","M15.5 5.8a3 3 0 0 1 0 5.4M17.5 14.3a5.5 5.5 0 0 1 3 5.2"]],"s-star":[["sh","path","M12 3.5l2.5 5.4 5.9.7-4.4 4 1.2 5.8L12 16.4l-5.2 3 1.2-5.8-4.4-4 5.9-.7z"]],"s-date":[["sh","rect",4,5.5,16,15,2],["ct","path","M4 10h16M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.2h.01M12 17.2h.01"],["ln","path","M8.5 3.5v3.5M15.5 3.5v3.5"]],"s-clock":[["sh","circle",12,12,8.5],["ct","path","M12 7.5V12l3 2"]],"s-pin":[["sh","path","M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"],["ct","circle",12,10,2.2]],"s-check":[["sh","circle",12,12,8.5],["ct","path","M8 12.3l2.8 2.8 5.2-5.6"]],"s-cross":[["sh","circle",12,12,8.5],["ct","path","M9 9l6 6M15 9l-6 6"]],"s-euro":[["ln","path","M18 7a6.5 6.5 0 1 0 0 10M4.5 10.5h9M4.5 13.5h9"]],"s-percent":[["ln","path","M18 6 6 18"],["sh","circle",7.5,7.5,2.2],["sh","circle",16.5,16.5,2.2]],"s-doc":[["sh","path","M6 3.5h8l4 4V20.5H6z"],["ct","path","M9 12h6M9 16h6"]],"s-book":[["sh","path","M5 18.5v-13a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0 0 4h12"],["ct","path","M9 8h6"]],"s-vote":[["ln","path","M4.5 8l2 2 3.5-4M13.5 8H20M4.5 16l2 2 3.5-4M13.5 16H20"]],"s-chat":[["sh","path","M3.5 4.5h11v8H9l-3.5 3v-3h-2z"],["ln","path","M17.5 8.5h3v8h-2v3l-3.5-3h-4.5V15"]],"s-mic":[["sh","circle",12,7.5,4],["ln","path","M12 11.5v9M8.5 20.5h7"]],"s-building":[["sh","rect",4,9.5,7,11,1],["sh","rect",11,3.5,9,17,1],["ct","path","M14.5 7.5h2M14.5 11.5h2M14.5 15.5h2"]],"s-folder":[["sh","path","M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"]],"s-job":[["sh","rect",3.5,8,17,11.5,2],["ln","path","M9 8V6h6v2M3.5 13.5h17"]],"s-seat":[["ln","path","M6 12.5V7.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"],["sh","path","M3 12.5a1.5 1.5 0 0 1 3 0V15h12v-2.5a1.5 1.5 0 0 1 3 0V18H3z"],["ln","path","M5 18v2M19 18v2"]],"s-flag":[["ln","path","M6.5 21V3.5"],["sh","path","M6.5 4.5 18.5 8.5l-12 4z"]],"s-link":[["ln","path","M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"]],"t-saude":[["ln","path","M12 5v14M5 12h14"]],"t-trabalho":[["sh","rect",4,8,16,11,2],["ln","path","M9 8V6h6v2"]],"t-educacao":[["sh","path","M3 9l9-4 9 4-9 4z"],["ln","path","M7 11.5V16c3 2 7 2 10 0v-4.5"]],"t-cultura":[["ln","path","M9 17V6l10-2v11"],["sh","circle",7,17,2],["sh","circle",17,15,2]],"t-economia":[["ln","path","M5 19V11M12 19V6M19 19v-6"]],"t-habitacao":[["ln","path","M4 11l8-6 8 6M6 10v9h12v-9"]],"t-agricultura":[["ln","path","M12 20V8M12 12c-3 0-4-2-4-4 3 0 4 2 4 4zM12 12c3 0 4-2 4-4-3 0-4 2-4 4zM12 17c-3 0-4-2-4-4 3 0 4 2 4 4zM12 17c3 0 4-2 4-4-3 0-4 2-4 4z"]],"t-defesa":[["sh","path","M12 4l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V7z"]],"t-justica":[["ln","path","M12 5v14M7 19h10M5 8h14M5 8l-2 5h4zM19 8l-2 5h4z"]],"t-ambiente":[["sh","circle",12,12,3.5],["ln","path","M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4"]],"t-financas":[["ln","path","M3 9l9-5 9 5M6 10v8M10 10v8M14 10v8M18 10v8M4 19h16"]],"t-externos":[["sh","circle",12,12,8],["ln","path","M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"]],"t-reforma":[["sh","circle",12,12,3],["ln","path","M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"]]}};
+/* helpers */
+const ic = n => { const p = DATA.icons[n]; if (!p) return ''; return `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p.map(x =>
+  x[1] === 'path' ? `<path class="${x[0]}" d="${x[2]}"/>` : x[1] === 'circle' ? `<circle class="${x[0]}" cx="${x[2]}" cy="${x[3]}" r="${x[4]}"/>`
+  : `<rect class="${x[0]}" x="${x[2]}" y="${x[3]}" width="${x[4]}" height="${x[5]}" rx="${x[6]}"/>`).join('')}</svg>`; };
+const lens = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle class="sh" cx="10.5" cy="10.5" r="6.5"/><path class="ln" d="M15.5 15.5 21 21"/></svg>';
+const chev = '<span class="chev" aria-hidden="true"></span>';
+const flag = () => '<div class="flag" aria-hidden="true"><span class="g"></span><span class="r"></span></div>';
+const brand = () => '<a class="brand" href="#"><span>Relator<span class="tld">.pt</span></span><span class="mk" aria-hidden="true"><i></i><i></i></span></a>';
+const burger = id => `<button class="ib burger" data-open="${id}" aria-expanded="false" aria-label="Menu"><span></span></button>`;
+const search = () => `<a class="ib" href="#" title="Procurar" aria-label="Procurar">${lens}</a>`;
+const bell = () => `<a class="ib" href="#" title="Seguidos" aria-label="Seguidos">${ic('seguir')}</a>`;
+const themeCol = d => `<div class="pcol" style="--sec:var(--green)"><a class="ph" href="#">${ic('temas')}Temas</a><ul>${d.themes.map(t =>
+  `<li><a href="#" style="--sec:${t.color}"><i class="sq"></i>${t.label}</a></li>`).join('')}</ul></div>`;
+const secCol = s => `<div class="pcol" style="--sec:${s.tint}"><a class="ph" href="#">${ic(s.key)}${s.label}</a><ul>${s.screens.map(x =>
+  `<li><a href="#" class="${x.key === 'votacoes' ? 'here' : ''}">${ic(x.key)}${x.label}</a></li>`).join('')}</ul></div>`;
+const accCols = d => d.sections.map(secCol).join('') + themeCol(d);
+const vtCols = d => d.vt.map(c => `<div class="pcol vt"><p class="vh">${c.label}</p><ul>${c.items.map(x =>
+  `<li><a href="#"><b>${x.label}</b><small>${x.note}</small></a></li>`).join('')}</ul></div>`).join('');
+const sheet = (id, inner, foot) => `<div class="sheet" data-sheet="${id}"><div class="sheet-in">${inner}${foot ? `<div class="pfoot">${foot}</div>` : ''}</div></div>`;
+/* The phone's folded menu: every section opens in place to its screens. */
+const menuList = (d, withVt) => `<div class="mlist"><a href="#">${ic('inicio')}Início</a>`
+  + (withVt ? `<a href="#" class="vt-row">${ic('vota-tu')}Vota tu</a>` : '')
+  + d.sections.map(s => `<details ${s.key === 'parlamento' ? 'open' : ''} style="--sec:${s.tint}"><summary>${ic(s.key)}${s.label}</summary><div class="chips">${s.screens.map(x =>
+    `<a href="#">${ic(x.key)}${x.label}</a>`).join('')}</div></details>`).join('')
+  + `<details style="--sec:var(--green)"><summary>${ic('temas')}Temas</summary><div class="chips">${d.themes.map(t =>
+    `<a href="#" style="--sec:${t.color}"><i class="sq"></i>${t.label}</a>`).join('')}</div></details>`
+  + `<a href="#">${ic('seguir')}Seguidos</a></div>`;
+const page = () => `<div class="page"><p class="ver"><i></i>Verificado a 23-12-2026</p><p class="kick">Parlamento ›</p><h1>Votações</h1>`
+  + '<div class="gl"></div>'.repeat(7) + '<p class="tip">Página de exemplo: estás em Votações. Carrega nos menus.</p></div>';
+const accFoot = '<a href="#">Tudo em Acompanhar ›</a><a href="#">Seguidos ›</a>';
+const vtFoot = '<a href="#">Tudo em Vota tu ›</a>';
+
+
+void 0;
+
+/* ===== OPTIONS: 3 to 5. key, short name, one-paragraph note (pt-PT), render(data) -> HTML ===== */
+const OPTIONS = [
+
+{ key: 'A', name: 'Arrumado',
+  note: 'A mais segura: as mesmas entradas, sem nada de novo. O «Vota tu» deixa de ser um botão partido em dois (nome + seta): é um só botão verde que abre o seu painel, e o painel tem «Tudo em Vota tu ›». As maiúsculas saem do menu. «Seguidos» deixa de ser palavra no menu e passa a sino, ao lado da lupa. Fica: Início · Vota tu ▾ · Acompanhar ▾ e dois ícones. Telemóvel: igual a hoje.',
+  render: d => `<div class="hdr">${flag()}
+    <div class="row row-pc">${brand()}<nav class="nav">
+      <a class="it" href="#">Início</a>
+      <button class="it vtb" data-open="vt" aria-expanded="false">${ic('vota-tu')}Vota tu${chev}</button>
+      <button class="it on" data-open="acc" aria-expanded="false">Acompanhar${chev}</button>
+    </nav><div class="tools">${bell()}${search()}</div></div>
+    <div class="row row-ph">${brand()}<div class="tools"><a class="vtp" href="#">Vota tu!</a>${search()}${burger('m')}</div></div>
+    ${sheet('vt', `<div class="cols cols-3">${vtCols(d)}</div>`, vtFoot)}
+    ${sheet('acc', `<div class="cols cols-4">${accCols(d)}</div>`, accFoot)}
+    ${sheet('m', menuList(d, false))}
+  </div>${page()}` },
+
+{ key: 'B', name: 'Secções à vista',
+  note: 'A palavra «Acompanhar» sai do cabeçalho: as quatro partes aparecem logo, cada uma com o seu símbolo e a sua cor (Parlamento, Finanças, Influência, Temas), e cada uma abre uma lista pequena só com os seus ecrãs. O «Vota tu!» é um botão verde à direita, que leva direto aos jogos, sem menu. Início é a marca. É a que mais se lê sem clicar, mas tira o «Acompanhar» do menu, e isso foi decisão tua (31-10-2026, os dois ramos).',
+  render: d => `<div class="hdr">${flag()}
+    <div class="row row-pc">${brand()}<nav class="nav">
+      ${d.sections.map(s => `<div class="dd" style="--sec:${s.tint}"><button class="it ${s.key === 'parlamento' ? 'on' : ''}" data-open="b-${s.key}" aria-expanded="false">${ic(s.key)}${s.label}${chev}</button>
+        <div class="drop" data-sheet="b-${s.key}"><div class="pcol"><ul>${s.screens.map(x =>
+          `<li><a href="#" class="${x.key === 'votacoes' ? 'here' : ''}">${ic(x.key)}${x.label}<small>${x.note}</small></a></li>`).join('')}</ul></div><a class="dfoot" href="#">Tudo em ${s.label} ›</a></div></div>`).join('')}
+      <div class="dd" style="--sec:var(--green)"><button class="it" data-open="b-temas" aria-expanded="false">${ic('temas')}Temas${chev}</button>
+        <div class="drop" data-sheet="b-temas"><div class="pcol"><ul>${d.themes.map(t => `<li><a href="#" style="--sec:${t.color}"><i class="sq"></i>${t.label}</a></li>`).join('')}</ul></div><a class="dfoot" href="#">Todos os temas ›</a></div></div>
+    </nav><div class="tools"><a class="vtp" href="#">${ic('vota-tu')}Vota tu!</a>${bell()}${search()}</div></div>
+    <div class="row row-ph">${brand()}<div class="tools"><a class="vtp" href="#">Vota tu!</a>${search()}${burger('m')}</div></div>
+    ${sheet('m', menuList(d, false))}
+  </div>${page()}` },
+
+{ key: 'C', name: 'Duas portas',
+  note: 'O site faz duas coisas, e o cabeçalho mostra só essas duas: um controlo ao centro com duas metades iguais, «Acompanhar» e «Vota tu». Cada metade abre o seu painel inteiro (o mesmo de hoje). Sem «Início» (a marca leva lá), sem botão partido, sem maiúsculas; Seguidos é o sino ao lado da lupa. A metade onde estás fica branca. No telemóvel as duas portas ficam por baixo da marca, a toda a largura.',
+  render: d => {
+    const doors = `<div class="doors"><button class="door on" data-open="acc" aria-expanded="false">${ic('acompanhar')}Acompanhar${chev}</button><button class="door vt" data-open="vt" aria-expanded="false">${ic('vota-tu')}Vota tu${chev}</button></div>`;
+    return `<div class="hdr">${flag()}
+    <div class="row row-pc">${brand()}${doors}<div class="tools">${bell()}${search()}</div></div>
+    <div class="row row-ph">${brand()}<div class="tools">${bell()}${search()}</div></div>
+    <div class="doors-ph">${doors}</div>
+    ${sheet('vt', `<div class="cols cols-3">${vtCols(d)}</div>`, vtFoot)}
+    ${sheet('acc', `<div class="cols cols-4">${accCols(d)}</div>`, accFoot)}
+  </div>${page()}`; } },
+
+{ key: 'D', name: 'Procurar primeiro',
+  note: 'O cabeçalho fica com três coisas: a caixa de procura bem visível («Procura uma lei, um deputado, uma empresa»), o botão verde «Vota tu!» e um botão «Menu». O Menu abre uma folha com tudo de uma vez: as quatro partes do Acompanhar e, à direita, numa coluna verde, os jogos do Vota tu; Seguidos no rodapé. É a mais calma à vista, mas tudo o que não é procurar ou jogar fica a um clique de distância.',
+  render: d => `<div class="hdr">${flag()}
+    <div class="row row-pc">${brand()}<a class="sf" href="#">${lens}Procura uma lei, um deputado, uma empresa</a>
+      <div class="tools"><a class="vtp" href="#">${ic('vota-tu')}Vota tu!</a><button class="menu-b" data-open="all" aria-expanded="false"><span class="burger"><span></span></span>Menu</button></div></div>
+    <div class="row row-ph">${brand()}<div class="tools">${search()}<a class="vtp" href="#">Vota tu!</a>${burger('m')}</div></div>
+    ${sheet('all', `<div class="cols cols-5">${accCols(d)}<div class="pcol vtcol"><a class="ph" href="#">${ic('vota-tu')}Vota tu</a><ul>${d.vt.flatMap(c => c.items).map(x =>
+      `<li><a href="#">${x.label}</a></li>`).join('')}</ul></div></div>`, '<a href="#">' + ic('seguir') + ' Seguidos ›</a><a href="#">Tudo em Acompanhar ›</a>')}
+    ${sheet('m', menuList(d, true))}
+  </div>${page()}` },
+
+];
+
+/* ===== Optional: wire interaction after each draw (open rows, tabs…). Receives the device element. ===== */
+function wire(root){
+const closeAll = () => {
+  root.querySelectorAll('.sheet.open,.drop.open').forEach(x => x.classList.remove('open'));
+  root.querySelectorAll('[data-open]').forEach(x => { x.setAttribute('aria-expanded', 'false'); x.classList.remove('open'); });
+};
+root.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', e => {
+  e.stopPropagation();
+  const s = root.querySelector(`[data-sheet="${b.dataset.open}"]`), was = s.classList.contains('open');
+  // The phone's doors in C are a copy of the PC's: open the sheet, mark whichever button was pressed.
+  closeAll();
+  if (!was) { s.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.classList.add('open'); }
+}));
+root.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+if (!root.dataset.w) {
+  root.dataset.w = '1';
+  root.addEventListener('click', e => { if (!e.target.closest('.sheet,.drop,[data-open]')) closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+}
+
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

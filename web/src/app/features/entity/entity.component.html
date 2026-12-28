@@ -9,7 +9,7 @@
           @if (answer(); as a) { <span class="answer"><b>{{ a.big }}</b> {{ a.text }}</span> }
         </ng-container>
         <ng-container acts>
-          <button type="button" class="follow" [class.on]="following()" [attr.aria-pressed]="following()" (click)="toggleFollow()">{{ following() ? 'A seguir' : 'Seguir' }}</button>
+          <vp-follow kind="entidade" [ref]="e.nif" [name]="e.name" />
         </ng-container>
       </vp-l3-head>
       <vp-stat-strip [cells]="facts()" />

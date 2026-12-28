@@ -14,7 +14,8 @@
 #   - R2 bucket with a lock rule (no overwrite, no delete) and a public address;
 #   - tools/r2.config.json committed: { "endpoint", "bucket", "publicUrl" };
 #   - repo secrets: VP_R2_ACCESS_KEY_ID, VP_R2_SECRET_ACCESS_KEY (R2 token for that bucket,
-#     Object Read & Write), CLOUDFLARE_API_TOKEN (Workers Scripts: Edit), CLOUDFLARE_ACCOUNT_ID, HC_PING_URL;
+#     Object Read & Write), CLOUDFLARE_API_TOKEN (Workers Scripts: Edit, and D1: Edit for the alerts' migrations), CLOUDFLARE_ACCOUNT_ID,
+#     HC_PING_URL;
 #   - a Healthchecks.io check (daily, with grace) whose ping URL is HC_PING_URL: it alerts when
 #     the job stops running at all, which a failure email cannot.
 name: Deploy PROD (release + daily data)
@@ -177,6 +178,15 @@ jobs:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
           VP_ACCEPT_DATA_DROP: ${{ inputs.accept_data_drop && '1' || '' }}
           VP_RESUMOS_MAX: '300'
+
+      # «Seguir»: what changed today in the Parliament data, against the copy committed in release (git HEAD), as
+      # web/public/data/events/<day>.json + index.json (90 days). No personal data. The data run replaced the folder, so the
+      # script first puts the committed files back. Committed with the data below; never holds back a release.
+      - name: 'Events of the day for Seguir (tools/events.mjs)'
+        id: events
+        if: ${{ steps.data.outcome == 'success' }}
+        continue-on-error: true
+        run: node tools/events.mjs
 
       # Read-only: says in plain words whether the register of law texts (resumos.mjs, the last of the 12 scripts above) ran in this
       # run and how many new texts it found for Gemini. No AI call. Its own line, else it is only a block inside the data step. Never fails the job.
@@ -389,12 +399,29 @@ jobs:
           name: site
           path: web/dist/relator-web/browser
 
+      # The email alerts' database (D1 relator-avisos, worker/migrations/): new migrations only, before the Worker that reads them.
+      # It never holds back the site: if it fails (the token lacks D1: Edit, say), the alerts' endpoints answer 503 and the run says so.
+      - name: 'Database migrations (D1 relator-avisos)'
+        continue-on-error: true
+        run: npx --yes wrangler@4.147.0 d1 migrations apply relator-avisos --remote
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
       - name: 'Deploy to Cloudflare Workers'
         # Pinned: the token below must not run whatever wrangler npm has today.
         run: npx --yes wrangler@4.147.0 deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # The email alerts of the day, now that the day's events are live (worker/dispatch.mjs decides who gets what; never twice on one
+      # day). Without the secret it does nothing; a failure never turns the release red: the 14:00 UTC cron sends what this missed.
+      - name: 'Email alerts of the day (tools/dispatch.mjs)'
+        continue-on-error: true
+        run: node tools/dispatch.mjs
+        env:
+          DISPATCH_SECRET: ${{ secrets.DISPATCH_SECRET }}
 
       # The Gemini explanations moved out on 2026-11-24 to explicacoes-gemini.yml: once a day, its own job, so a red test or a
       # kept-yesterday data step here can no longer stop them. This workflow only PUBLISHES what is committed (build job).

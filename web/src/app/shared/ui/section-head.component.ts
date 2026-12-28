@@ -13,6 +13,8 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
  */
 @Component({
   selector: 'vp-section-head',
+  // The id goes on the h2/h3 only: as a plain attribute it also stayed on this tag, so every heading's id was on the page twice.
+  host: { '[attr.id]': 'null' },
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet, SourceChipComponent],
