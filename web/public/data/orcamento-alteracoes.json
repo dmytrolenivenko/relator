@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T15:29:25.098Z",
+  "generatedAt": "2026-12-28T18:10:36.819Z",
   "legislature": "XVII",
   "names": {
     "PSD": "Partido Social Democrata",
@@ -32,7 +32,7 @@
       "id": "ar-oe-alteracoes-2026:48c4a115922a",
       "name": "Assembleia da República · Orçamento do Estado 2026: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=1b7ab4b1-fa0b-476a-b1d4-d8e2036e5d82&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=235a9e08-a2bb-4cdd-bf28-4b32a7980395&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -40,7 +40,7 @@
       "copy": "data/raw/48c4a115922a-OEPropostasAlteracao2026Or_json.txt",
       "bytes": 6716719,
       "sha256": "48c4a115922ae50048770eefb0234b3444b2b3650b2b84356bdb8d4621d0ea5f",
-      "fetchedAt": "2026-12-17T15:29:10.675Z"
+      "fetchedAt": "2026-12-28T18:10:34.087Z"
     },
     {
       "id": "ar-oe-alteracoes-2027:172aadf90494",
@@ -54,7 +54,7 @@
       "copy": "data/raw/172aadf90494-OEPropostasAlteracao2027Or_json.txt",
       "bytes": 8865937,
       "sha256": "172aadf90494cd6449ccd1eaf398122554c4b9f6242ae37b1429ddca1cc0343e",
-      "fetchedAt": "2026-12-17T15:29:24.745Z"
+      "fetchedAt": "2026-12-28T18:10:36.504Z"
     }
   ],
   "budgets": [

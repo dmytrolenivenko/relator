@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T17:18:51.658Z",
+  "generatedAt": "2026-12-28T18:12:04.723Z",
   "items": [
     {
       "kind": "vote-changed",
@@ -123,93 +123,39 @@
     },
     {
       "kind": "deputy",
-      "id": "1657",
-      "name": "João Pinho de Almeida",
-      "list": "speeches",
-      "was": 244,
-      "now": 0,
-      "wasDate": "2026-12-16"
-    },
-    {
-      "kind": "deputy",
-      "id": "4328",
-      "name": "Maurício Marques",
+      "id": "6962",
+      "name": "Susana Correia",
       "list": "hearings",
-      "was": 98,
-      "now": 20,
-      "wasDate": "2026-12-16"
+      "was": 148,
+      "now": 17,
+      "wasDate": "2026-12-17"
     },
     {
       "kind": "deputy",
-      "id": "7723",
-      "name": "José Barreira Soares",
+      "id": "8962",
+      "name": "Sandra Lopes",
       "list": "hearings",
-      "was": 53,
-      "now": 9,
-      "wasDate": "2026-12-16"
+      "was": 111,
+      "now": 43,
+      "wasDate": "2026-12-17"
     },
     {
       "kind": "deputy",
-      "id": "8017",
-      "name": "Felicidade Vital",
+      "id": "9358",
+      "name": "Pedro Soares Pimenta",
       "list": "hearings",
-      "was": 97,
-      "now": 10,
-      "wasDate": "2026-12-16"
+      "was": 74,
+      "now": 16,
+      "wasDate": "2026-12-17"
     },
     {
       "kind": "deputy",
-      "id": "8091",
-      "name": "Sónia Monteiro",
+      "id": "9428",
+      "name": "Miguel Rangel",
       "list": "hearings",
-      "was": 22,
-      "now": 118,
-      "wasDate": "2026-12-16"
-    },
-    {
-      "kind": "deputy",
-      "id": "8418",
-      "name": "Madalena Cordeiro",
-      "list": "hearings",
-      "was": 138,
-      "now": 5,
-      "wasDate": "2026-12-16"
-    },
-    {
-      "kind": "deputy",
-      "id": "8723",
-      "name": "Paulo Núncio",
-      "list": "speeches",
-      "was": 255,
-      "now": 0,
-      "wasDate": "2026-12-16"
-    },
-    {
-      "kind": "deputy",
-      "id": "8863",
-      "name": "Dulcineia Catarina Moura",
-      "list": "hearings",
-      "was": 120,
-      "now": 20,
-      "wasDate": "2026-12-16"
-    },
-    {
-      "kind": "deputy",
-      "id": "8921",
-      "name": "Ricardo Aires",
-      "list": "hearings",
-      "was": 113,
-      "now": 20,
-      "wasDate": "2026-12-16"
-    },
-    {
-      "kind": "deputy",
-      "id": "9641",
-      "name": "Armando Mourisco",
-      "list": "hearings",
-      "was": 142,
-      "now": 31,
-      "wasDate": "2026-12-16"
+      "was": 85,
+      "now": 14,
+      "wasDate": "2026-12-17"
     }
   ]
 }
