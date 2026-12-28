@@ -8,6 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { flagLine } from './flags.mjs';
 import { weeklyDue, weeklyMark } from './weekly.mjs';
+import { withAllSessions } from './iniciativas-sessoes.mjs';
 
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..', '..');
 // What the site serves. tools/run.mjs points OUT_DIR at a staging folder (VP_OUT_DIR) and
@@ -238,9 +239,12 @@ export async function arFolder(page) {
 export async function fetchArDataset(page, id, name) {
   const { buf, receipt, kept } = await fetchOrKept(id, async () => {
     const ds = await arDataset(page);
-    const buf = await download(ds.url);
+    let buf = await download(ds.url), extra = {};
+    // Parliament sometimes serves the Iniciativas file cut to the current session: the missing sessions come from the last full
+    // copy kept in R2 (lib/iniciativas-sessoes.mjs), before the size guard in keepRaw sees it.
+    if (id === 'ar-iniciativas') ({ buf, meta: extra } = await withAllSessions(buf, { legislature: ds.legislature, previous: publishedReceipt(id), download }));
     return { buf, receipt: keepRaw(ds.fileName, buf, {
-      id, name, page: ds.page, url: ds.url, legislature: ds.legislature, licence: AR_LICENCE, licenceUrl: AR_LICENCE_URL
+      id, name, page: ds.page, url: ds.url, legislature: ds.legislature, licence: AR_LICENCE, licenceUrl: AR_LICENCE_URL, ...extra
     }) };
   });
   return { receipt, data: parseJson(buf), legislature: receipt.legislature, kept };

@@ -170,6 +170,9 @@ jobs:
           VP_ACCEPT_DATA_DROP: ${{ inputs.accept_data_drop && '1' || '' }}
           # tools/resumos.mjs: at most this many new law texts downloaded and registered a run (no AI call since 2026-11-18).
           VP_RESUMOS_MAX: '300'
+          # The Iniciativas file: a full one is kept in R2, a cut one completed from it (lib/iniciativas-sessoes.mjs). Write access only.
+          VP_R2_ACCESS_KEY_ID: ${{ secrets.VP_R2_ACCESS_KEY_ID }}
+          VP_R2_SECRET_ACCESS_KEY: ${{ secrets.VP_R2_SECRET_ACCESS_KEY }}
 
       # A site refused the run (.data-skipped.md says "unreachable"): the official sites refuse GitHub's machines for minutes at a
       # time, not all day. Wait 10 minutes and run the data once more, on top of the first pass (what passed is already published
@@ -188,6 +191,9 @@ jobs:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
           VP_ACCEPT_DATA_DROP: ${{ inputs.accept_data_drop && '1' || '' }}
           VP_RESUMOS_MAX: '300'
+          # The Iniciativas file: a full one is kept in R2, a cut one completed from it (lib/iniciativas-sessoes.mjs). Write access only.
+          VP_R2_ACCESS_KEY_ID: ${{ secrets.VP_R2_ACCESS_KEY_ID }}
+          VP_R2_SECRET_ACCESS_KEY: ${{ secrets.VP_R2_SECRET_ACCESS_KEY }}
 
       # «Seguir»: what changed today in the Parliament data, against the copy committed in release (git HEAD), as
       # web/public/data/events/<day>.json + index.json (90 days). No personal data. The data run replaced the folder, so the

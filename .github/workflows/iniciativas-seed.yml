@@ -1,0 +1,41 @@
+# Keeps one full Iniciativas file in R2 by hand (tools/iniciativas-arquivo.mjs seed). Manual only, on the PC runner, which can
+# read the file from the owner's local copy. Used on 28 Dec 2026 for the file of 23 Dec (SEED in tools/lib/iniciativas-sessoes.mjs);
+# after that the daily job keeps a new copy by itself every day Parliament serves a full file.
+name: Keep a full Iniciativas file in R2 (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Path of the full IniciativasXVII_json.txt on the PC'
+        default: 'C:/repos/relator/web/public/data/raw/8f4c15956340-IniciativasXVII_json.txt'
+      day:
+        description: 'Day it was downloaded (YYYY-MM-DD)'
+        default: '2026-12-23'
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    runs-on: relator-data
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release
+          persist-credentials: false
+          sparse-checkout: tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 'Keep it in R2'
+        run: node tools/iniciativas-arquivo.mjs seed "${{ inputs.file }}" "${{ inputs.day }}"
+        env:
+          VP_R2_ACCESS_KEY_ID: ${{ secrets.VP_R2_ACCESS_KEY_ID }}
+          VP_R2_SECRET_ACCESS_KEY: ${{ secrets.VP_R2_SECRET_ACCESS_KEY }}
+      - name: 'Read it back through the public address'
+        run: node tools/iniciativas-arquivo.mjs check

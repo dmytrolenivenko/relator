@@ -33,3 +33,16 @@ green while the site kept 17 Dec's data.
 - Runner offline: sign in, or run `run.cmd` in the runner folder. Re-register: Settings → Actions → Runners, or `config.cmd` with a new token.
 - Netskope certificate renewed: export it again (PowerShell, `Cert:\LocalMachine\Root` + `Cert:\LocalMachine\CA`, subjects matching `goskope`) into `netskope-ca.pem`.
 - Back to GitHub's machines (parlamento.pt lifts the block): set the data job's `runs-on` to `ubuntu-latest`.
+
+## The home PC: Relator Runner app (tools/runner-app)
+
+A tray app, one self-contained `RelatorRunner.exe` (build: `dotnet publish tools/runner-app -c Release -o out`). On the home PC:
+
+1. Run `RelatorRunner.exe`. The set-up window opens.
+2. Open the link it shows (GitHub → Settings → Actions → Runners → New self-hosted runner), copy the token after `--token`, paste, **Install**.
+   It downloads GitHub's runner (checked against GitHub's SHA-256), installs Git with winget if missing, registers the PC as
+   `relator-<pc name>` with the label `relator-data`, and tests parlamento.pt.
+3. Done. It starts with Windows (HKCU Run), runs the runner hidden, restarts it if it stops, keeps the PC awake. Tray light:
+   green = waiting, blue = working, red = offline; a balloon when a job fails. Files: `%LOCALAPPDATA%\RelatorRunner\` (runner, app.log).
+
+Several PCs can carry the label: GitHub gives the job to whichever is online.
