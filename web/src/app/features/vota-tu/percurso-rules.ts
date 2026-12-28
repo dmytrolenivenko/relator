@@ -17,7 +17,7 @@ export interface Scored { pts: number | null; n: number }
 export const CLOSE_SHARE = 0.25;
 /** Percurso 12 (panel r5: «Dividida» at +3 against 0 read as dodging): two points or less is a tie (one answer each way). */
 // Extra cards 2 → 0 (final round, Magdalena and Mika: «muito perto» is enough; the result already shows the two).
-export const CLOSE_POINTS = 2, N_FRENTE = 3, N_TIEBREAK = 0, N_FRENTE_BILLS = 2, N_FRENTE_DIZ = 2; // debate sentence rounds 3 → 2 (length; simulation: no change, p 1.0)
+export const CLOSE_POINTS = 2, N_FRENTE = 3, N_TIEBREAK = 0, N_FRENTE_BILLS = 2, N_FRENTE_DIZ = 2; // debate sentence rounds 3 → 2 (length; simulation: no change, p 1.0); vote cards stay 3 (simulation 28-12-2026: 2 cards lost 1% of clones, p < 0.001; it is the act that decides)
 /**
  * The proposer cap (2026-11-24, docs/ToDo/plano-pontos-2.md; the Questionário's «at most 2 per proposer» brought here): the panel's
  * Percurso dealt one finalist 11–12 of its own bills against 4–7 for the others, and every «queria» on them paid the proposer. So Frente

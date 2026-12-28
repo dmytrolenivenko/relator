@@ -541,7 +541,10 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   function cardFolds(law: Law, kind: string, by = ""): string {
     const r = RES.get(law.iniId), hasText = !!r?.explicacao || !!r?.sentences?.length;
     const none = !hasText ? (r?.tooLong ? '<p class="q-by">Texto demasiado longo para resumir.</p>' : by ? `<p class="q-by">${by}</p>` : '') : '';
-    return `${none}${hasText ? whatIsIt(law) : ''}<details class="q-off" data-keep="off-${kind}-${esc(law.id)}"><summary>Título oficial</summary><p class="q-offt">«${esc(law.title.trim())}» <span class="q-num">${esc(law.num)}</span></p>${srcOf(law)}</details>`;
+    // Owner 28-12-2026: two folds above the answer («Ler mais», «Título oficial») read as homework; with a text, the title closes «Ler mais».
+    const off = `<p class="q-offt">«${esc(law.title.trim())}» <span class="q-num">${esc(law.num)}</span></p>${srcOf(law)}`;
+    return hasText ? `${none}${whatIsIt(law, false, '', `<div class="q-off in"><p class="q-off-k">Título oficial</p>${off}</div>`)}`
+      : `${none}<details class="q-off" data-keep="off-${kind}-${esc(law.id)}"><summary>Título oficial</summary>${off}</details>`;
   }
   /**
    * The head of a law on every card: its short text big, «Resumido com IA» (the only thing said about how it was made), then the two folds
@@ -619,12 +622,12 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     if (r?.tooLong) return `<p>Texto demasiado longo para resumir${r.pages ? ` (${r.pages} páginas)` : ''}.</p>`;
     return '<p>Ainda sem resumo.</p>';
   }
-  function whatIsIt(law: Law, reveal = false, by = ""): string {
+  function whatIsIt(law: Law, reveal = false, by = "", tail = ""): string {
     // Loaded and nothing to show (no description, not too long): no fold at all, never «Ainda sem resumo.».
     const r = RES.get(law.iniId);
     if (RES.has(law.iniId) && !r?.explicacao && !r?.sentences?.length && !r?.tooLong) return '';
     // A law with an AI package shows its six sections («Ler mais»); the others keep the summary («Ver descrição completa»).
-    return `<details class="rule what" data-keep="what${reveal ? 'b' : ''}-${esc(law.id)}" data-law="${esc(law.id)}" data-ini="${esc(law.iniId)}" data-rev="${reveal ? 1 : 0}"><summary>${r?.explicacao ? 'Ler mais' : 'Descrição'}${by ? ' <small>· ' + by.charAt(0).toLowerCase() + by.slice(1) + '</small>' : ''}</summary><div class="what-b">${whatBody(law, reveal)}</div></details>`;
+    return `<details class="rule what" data-keep="what${reveal ? 'b' : ''}-${esc(law.id)}" data-law="${esc(law.id)}" data-ini="${esc(law.iniId)}" data-rev="${reveal ? 1 : 0}"><summary>${r?.explicacao ? 'Ler mais' : 'Descrição'}${by ? ' <small>· ' + by.charAt(0).toLowerCase() + by.slice(1) + '</small>' : ''}</summary><div class="what-b">${whatBody(law, reveal)}</div>${tail}</details>`;
   }
   /** A fold was opened: load the summary once, then fill that fold's body in place (no re-render of the card). */
   function openWhat(el: HTMLDetailsElement): void {

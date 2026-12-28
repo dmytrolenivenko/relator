@@ -92,7 +92,7 @@ test('every act deals only laws carrying one of the reader\'s tags (official the
   assert.deepEqual(off, []);
 });
 
-test('act 2 «Quem foi?» (owner 21-12-2026): after the answer a tap shows the games\' «Duas filas» with the names; the answer stays, no undo', async () => {
+test('act 2 «Quem foi?» (owner 21-12-2026): after the answer a tap turns the numbers of the vote rows into names, the author marked «propôs»; the answer stays, no undo', async () => {
   const G = g.G; await picked(['social:saude', 'social:trabalho']); G.act('p-done'); G.after();
   for (let k = 0; k < 80 && G.probe().CH !== 'queres'; k++) { const P = G.probe().P; G.act(P.cover ? 'p-go' : G.probe().CH === 'prometem' ? 'pm-next' : 'p-done'); G.after(); }
   assert.equal(G.probe().CH, 'queres');
@@ -100,13 +100,13 @@ test('act 2 «Quem foi?» (owner 21-12-2026): after the answer a tap shows the g
   const b = G.probe().P.bills[0]; assert.ok(b, 'a bill to answer');
   assert.ok(!G.view().includes('data-act="b-peek"'), 'no tap before the answer');
   G.act('b-ans', 'y'); G.after();
-  assert.ok(G.view().includes('data-act="b-peek"') && !G.view().includes('class="sides"'), 'masked discs and the tap');
+  assert.ok(G.view().includes('data-act="b-peek"') && !G.view().includes('class="vs-n'), 'masked discs and the tap');
   G.act('b-peek'); G.after();
   const v = G.view();
-  assert.ok(v.includes('class="sides"') && v.includes('propôs'), 'the names, as in the games');
+  assert.ok(v.includes('class="vs-n') && v.includes('propôs'), 'the names, the author marked');
   assert.ok(!v.includes('data-act="b-undo"') && !v.includes('data-act="b-peek"'), 'no undo, no second tap');
   G.act('b-undo'); G.after();
   assert.equal(G.probe().P.bv[b.law.id], 'y', 'the masked answer stays');
   G.act('b-next'); G.after();
-  assert.ok(!G.view().includes('class="sides"'), 'the next bill is masked again');
+  assert.ok(!G.view().includes('class="vs-n'), 'the next bill is masked again');
 });

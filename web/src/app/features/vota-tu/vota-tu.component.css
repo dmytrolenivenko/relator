@@ -689,7 +689,7 @@
   .vt .rep-h b { font-size: 30px; }
   .vt .rp-s { padding: 14px 24px; }  .vt .rep-f { padding: 10px 24px; }
   .vt .dgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-  .vt .lgrid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .vt .lgrid { gap: 16px; } /* one red-line card at a time, full width (owner 28-12-2026: it showed as half a card) */
   .vt .duo { grid-template-columns: minmax(0, 1fr) 0 minmax(0, 1fr); gap: 0 28px; align-items: stretch; }
   .vt .duo .ou { margin: 0 -20px; align-self: center; }
   .vt .prop { padding: 22px; }
@@ -1070,8 +1070,8 @@
 }
 
 /* The timeline of the seven chapters (on the Decidir door and on every chapter cover). On a phone only the current name shows. */
-.vt .pt-line { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); position: relative; }
-.vt .pt-line::before { content: ""; position: absolute; left: 6%; right: 6%; top: 15px; height: 2px; background: currentColor; opacity: .22; }
+.vt .pt-line { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); position: relative; }
+.vt .pt-line::before { content: ""; position: absolute; left: calc(50% / var(--n, 6)); right: calc(50% / var(--n, 6)); top: 15px; height: 2px; background: currentColor; opacity: .22; }
 .vt .pt-line li { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; }
 .vt .pt-n { position: relative; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px;
   background: var(--bg); color: var(--muted); box-shadow: inset 0 0 0 2px var(--line-strong); transition: background .3s, color .3s, box-shadow .3s; }
@@ -1872,8 +1872,12 @@
 .vt .bl-stamp.o-lei { color: #2F5A22; background: color-mix(in srgb, var(--pos-f) 14%, #fff); }
 .vt .bl-stamp.o-caiu { color: #8E2A20; background: color-mix(in srgb, var(--pos-c) 12%, #fff); }
 .vt .bl-stamp.o-curso { color: #5B6761; background: #fff; }
+.vt .bl-st { justify-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.vt .bl-st small { font-size: 14px; font-weight: 600; color: var(--muted); }
 .vt .bl-who { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 16px; }
 .vt .bl-who .pm-p { width: 40px; flex: none; }
+.vt .q-off.in { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.vt .q-off-k { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 @keyframes bl-stamp { from { transform: rotate(-14deg) scale(1.8); opacity: 0; } to { transform: rotate(-4deg) scale(1); opacity: 1; } }
 @keyframes bl-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 /* The race: the map's closest wears a star; every cover from act 3 shows the podium. */
@@ -2721,7 +2725,7 @@
 /* The result's red-line switches: on = the line counts; off = «E se…», the map and the headline follow. */
 .vt .pt-lsw { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 6px 0 2px; }
 .vt .pt-lsw button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--pos-c); background: var(--tint-no); color: var(--ink); font: 600 14px var(--sans); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
-.vt .pt-lsw button i { width: 22px; height: 4px; border-radius: 2px; background: var(--pos-c); transition: background .2s, transform .3s; }
+.vt .pt-lsw button i { flex: none; width: 22px; height: 4px; border-radius: 2px; background: var(--pos-c); transition: background .2s, transform .3s; }
 .vt .pt-lsw button.off { background: var(--bg); border-color: var(--line-strong); color: var(--muted); text-decoration: line-through; }
 .vt .pt-lsw button.off i { background: var(--line-strong); transform: scaleX(.4); }
 .vt .bv-ese .bv-k { color: var(--pos-c); }
@@ -2783,11 +2787,16 @@
 .vt .rib .rib-x { margin-left: 6px; font-size: 12px; min-height: 0; padding: 0 4px; text-decoration: underline; }
 /* Final round: where am I, on every act screen. */
 .vt .pt-prog { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
-.vt .pt-prog ol { display: flex; gap: 4px; flex: 1; margin: 0; padding: 0; list-style: none; }
-.vt .pt-prog li { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
-.vt .pt-prog li.done { background: var(--ink); opacity: .55; }
-.vt .pt-prog li.now { background: var(--green); }
-.vt .pt-prog span { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* The covers' numbered dots, small (owner 28-12-2026: one look for «where am I» on covers and act screens). */
+.vt .pt-prog ol { display: flex; align-items: center; flex: 1; margin: 0; padding: 0; list-style: none; }
+.vt .pt-prog li { position: relative; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: var(--muted); background: #fff; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.vt .pt-prog li + li { margin-left: 14px; }
+.vt .pt-prog li + li::before { content: ""; position: absolute; right: 100%; top: 50%; width: 14px; height: 1.5px; background: var(--line-strong); }
+.vt .pt-prog li.done { background: var(--green); color: #fff; box-shadow: none; }
+.vt .pt-prog li.now { background: var(--yellow); color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 30%, transparent); }
+.vt .pt-prog ol { flex: none; }
+.vt .pt-prog span { min-width: 0; flex: 1; text-align: right; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 420px) { .vt .pt-prog li + li { margin-left: 10px; } .vt .pt-prog li + li::before { width: 10px; } }
 .vt .pt-recap { margin: 10px 0; padding: 8px 12px; border-left: 3px solid var(--green); background: var(--bg-soft, #f4f6f5); font-size: 15px; }
 .vt .pt-last { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin: 8px 0 0; font-size: 14px; }
 .vt .pt-last-k { flex-basis: 100%; text-align: center; color: var(--muted); font-size: 13px; }
@@ -2845,3 +2854,105 @@
    already named it. One mask turning on its own turns at once; the staggered delay is for the whole map turning together. */
 .vt .rd.flip.flip1 .rp { animation-delay: .1s; }
 .vt .rd.flip.flip1 b { animation-delay: .35s; }
+
+/* ===== O teu percurso, owner 28-12-2026: no map. Each act's cover shows how it works in three pictures; the answers show who voted what. ===== */
+/* The cover strip: what you see → what you tap → what it does to the points. */
+.vt .pt-how { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; counter-reset: hw; }
+.vt .pt-how li { position: relative; display: grid; justify-items: center; align-content: start; gap: 8px; padding: 14px 6px 12px; border-radius: 14px; background: var(--green-soft); text-align: center; }
+.vt .pt-how li + li::before { content: "→"; position: absolute; left: -9px; top: 34px; transform: translateX(-50%); font-weight: 700; color: var(--green); font-size: 15px; }
+.vt .pt-how small { font-size: 13px; line-height: 1.25; font-weight: 600; color: var(--ink); }
+.vt .hw-v { min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.vt .hw-q { font-size: 26px; font-weight: 800; color: var(--ink); background: #fff; border-radius: 12px; padding: 4px 12px; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.vt .hw-card { width: 46px; height: 42px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line-strong); display: grid; align-content: center; gap: 5px; padding: 0 9px; }
+.vt .hw-card i { display: block; height: 4px; border-radius: 2px; background: var(--line-strong); }
+.vt .hw-card i:nth-child(2) { width: 75%; } .vt .hw-card i:nth-child(3) { width: 55%; }
+.vt .hw-card.hw-voted i:first-child { background: var(--green); }
+.vt .hw-card.hw-red { box-shadow: inset 0 0 0 2.5px var(--red, #DA291C); }
+.vt .hw-b { display: grid; gap: 4px; }
+.vt .hw-b em { font-style: normal; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #fff; white-space: nowrap; }
+.vt .hw-b em.y { box-shadow: inset 0 0 0 1.5px var(--green); color: var(--green); }
+.vt .hw-b em.n { box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--ink); }
+.vt .hw-d { position: relative; display: inline-grid; }
+.vt .hw-d i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #8FB9A1; color: var(--ink); font-style: normal; font-weight: 800; font-size: 13px; }
+.vt .hw-d b { position: absolute; top: -9px; right: -12px; font-size: 11px; font-weight: 800; padding: 1px 5px; border-radius: 999px; color: #fff; }
+.vt .hw-d b.up { background: var(--green); } .vt .hw-d b.dn { background: var(--red, #DA291C); }
+.vt .hw-d.x i { box-shadow: 0 0 0 2.5px var(--red, #DA291C); }
+.vt .hw-mask { display: flex; align-items: center; gap: 4px; }
+.vt .hw-ar { font-weight: 700; color: var(--green); }
+.vt .hw-nm { font-weight: 800; font-size: 14px; padding: 5px 8px; border-radius: 999px; background: var(--ink); color: #fff; }
+.vt .hw-pod { display: flex; align-items: flex-end; gap: 3px; height: 40px; }
+.vt .hw-pod i { width: 16px; border-radius: 4px 4px 0 0; background: var(--green); color: #fff; font-style: normal; font-size: 10px; font-weight: 800; display: grid; justify-items: center; padding-top: 1px; }
+.vt .hw-vs { font-weight: 800; font-size: 12px; color: var(--green); }
+@media (max-width: 420px) { .vt .pt-how small { font-size: 12px; } .vt .pt-how li { padding: 12px 4px 10px; } }
+
+/* Who voted what: one row per side, the numbered discs (or the names once known), the points the side gets. */
+.vt .vs { display: grid; gap: 6px; margin: 10px 0 4px; justify-self: stretch; align-self: auto; text-transform: none; letter-spacing: 0; font-size: inherit; font-weight: inherit; color: inherit; }
+.vt .vs-r { margin: 0; display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 10px; padding: 7px 10px; border-radius: 12px; background: var(--bg-soft, #F3F5F4); }
+.vt .vs-r.ok { background: var(--green-soft); } .vt .vs-r.bad { background: #FBEAEA; }
+.vt .vs-l { font-size: 14px; font-weight: 600; line-height: 1.2; color: var(--ink); text-transform: none; letter-spacing: 0; }
+.vt .vs-l b { font-weight: 800; } .vt .vs-r.ok .vs-l b { color: var(--green); } .vt .vs-r.bad .vs-l b { color: var(--red, #B3261E); }
+.vt .vs-ds { display: flex; flex-wrap: wrap; gap: 5px; }
+.vt .vs-d { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--nc, #8FB9A1); color: var(--ink); font-style: normal; font-weight: 800; font-size: 13px; }
+.vt .vs-n { font-style: normal; font-weight: 800; font-size: 13px; padding: 4px 9px; border-radius: 999px; background: var(--c); color: #fff; }
+
+/* Act 5, «Caem as máscaras»: the ranking of numbered rows; each mask turns on its row. */
+.vt .rv-l { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; gap: 6px; }
+.vt .rv-l li { display: grid; grid-template-columns: 34px 64px minmax(0, 1fr) 38px; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; background: var(--bg-soft, #F3F5F4); }
+.vt .rv-k { font-size: 13px; font-weight: 700; color: var(--muted); }
+.vt .rv-p i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: var(--ink); font-style: normal; font-weight: 800; font-size: 13px; }
+.vt .rv-l li.on .rv-p { font-weight: 800; font-size: 15px; color: var(--c); }
+.vt .rv-l li.new { animation: rv-in .5s var(--ease-move, ease-out); }
+.vt .rv-b { height: 10px; border-radius: 5px; background: rgba(0, 0, 0, .06); overflow: hidden; }
+.vt .rv-b i { display: block; height: 100%; width: var(--w); border-radius: 5px; background: var(--c); }
+.vt .rv-s { text-align: right; font-size: 15px; }
+@keyframes rv-in { from { transform: scale(.96); background: var(--yellow-soft, #FFF6CC); } }
+/* Act 5: every mask comes off on one tap; the rows turn one after another, furthest first (about 2 s for nine). */
+.vt .rv-l li.turn { animation: rv-turn .45s var(--ease-move, ease-out) both; animation-delay: calc(var(--i, 0) * .22s); }
+@keyframes rv-turn { from { transform: rotateX(90deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .vt .rv-l li.turn { animation: none; } }
+/* The result's red-line chips: the number and the law's first words. */
+.vt .pt-lsw button { max-width: 100%; }
+.vt .pt-lsw button b { font-weight: 800; }
+.vt .pt-lsw-t { min-width: 0; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.vt .pt-lsw button.off .pt-lsw-t { text-decoration: line-through; }
+@media (prefers-reduced-motion: reduce) { .vt .rv-l li.new { animation: none; } }
+/* The size of the act on its first picture («×4»), and the ranking after each act with the one-tap guess. */
+.vt .hw-v { position: relative; }
+.vt .hw-x { position: absolute; top: -8px; right: -14px; min-width: 26px; padding: 2px 6px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; line-height: 1.3; }
+.vt .pt-arank, .vt .pt-guess { display: grid; gap: 8px; margin: 14px 0 18px; padding: 14px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.vt .pt-arank-k { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+.vt .pt-guess-q { margin: 0; font-size: 19px; }
+.vt .pt-guess-b { display: flex; flex-wrap: wrap; gap: 8px; }
+.vt .pt-guess-b button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--nc, #8FB9A1); color: var(--ink); font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; transition: transform .15s; }
+.vt .pt-guess-b button:hover { transform: scale(1.08); }
+.vt .pt-guess-b button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.vt .pt-guess .link { justify-self: start; }
+.vt .pt-guess-r { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; padding: 8px 12px; border-radius: 10px; background: var(--bg-soft, #F3F5F4); }
+.vt .pt-guess-r small { flex-basis: 100%; color: var(--muted); font-size: 13px; }
+.vt .pt-guess-r.ok { background: var(--green-soft); color: var(--green); }
+.vt .pt-arank .rv-l { margin: 0; }
+.vt .rv-d { display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; color: var(--muted); }
+.vt .rv-d.up { color: var(--green); } .vt .rv-d.dn { color: var(--red, #B3261E); }
+.vt .rv-d i { font-style: normal; font-size: 11px; font-weight: 700; }
+/* The act ranking: one compact row per party, this act's change as a bar from the middle (owner 28-12-2026). */
+.vt .ra-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.vt .ra-l li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 36px; align-items: center; gap: 10px; padding: 3px 10px; border-radius: 10px; background: var(--bg-soft, #F3F5F4); }
+.vt .ra-l li.hot { box-shadow: inset 0 0 0 2px var(--yellow); }
+.vt .ra-l .rv-p i { width: 26px; height: 26px; font-size: 12px; }
+.vt .ra-l li .rv-p { font-weight: 800; font-size: 14px; color: var(--c); }
+.vt .ra-b { position: relative; height: 8px; border-radius: 4px; background: rgba(0, 0, 0, .06); }
+.vt .ra-b::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--line-strong); }
+.vt .ra-b i { position: absolute; top: 0; bottom: 0; width: var(--w); }
+.vt .ra-b.up i { left: 50%; background: var(--green); border-radius: 0 4px 4px 0; }
+.vt .ra-b.dn i { right: 50%; background: var(--red, #B3261E); border-radius: 4px 0 0 4px; }
+.vt .ra-more summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--green); padding: 6px 2px; list-style-position: inside; }
+.vt .ra-more[open] summary { margin-bottom: 4px; }
+/* 5: the vote rows are shorter than the law's front; the percurso's card back sizes to them, not to the shared 270px floor. */
+.vt .pt .face.back { min-height: 0; }
+/* The result's end, shorter (owner 28-12-2026): the explainers as one quiet line of links. */
+.vt .pt-next-l { margin: 6px 0 2px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; font-size: 15px; }
+.vt .pt-next-l span { flex-basis: 100%; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vt .pt-next-l a, .vt .pt-next-l .link { color: var(--green); font-weight: 600; }
+.vt .pt-next .pt-share { margin: 0; }
+.vt .vs-d.au { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); }
+.vt .vs-n small { font-weight: 600; font-size: 11px; opacity: .9; }

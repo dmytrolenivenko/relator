@@ -46,6 +46,9 @@ export const VARIANTS = {
   short: { label: '4 cards, 2 debate rounds, at most 6 proposals', patches: {
     [GAME]: [['const N_CARDS = 6, MIN_LINES = 1;', 'const N_CARDS = 4, MIN_LINES = 1;'], ['P.pq = P.bills.map(b => b.law); P.bi = 0;', 'P.bills = P.bills.slice(0, 6); P.pq = P.bills.map(b => b.law); P.bi = 0;']],
     [RULES]: [['N_FRENTE_BILLS = 2, N_FRENTE_DIZ = 3;', 'N_FRENTE_BILLS = 2, N_FRENTE_DIZ = 2;']] } },
+  long6: { label: 'Before 28-12-2026: 6 proposals, 5 red-line laws', patches: {
+    [GAME]: [['  const BILLS_MAX = 4; // owner 28-12-2026: every act about 4 answers (was 6)', '  const BILLS_MAX = 6;'], ['  const LINES_SHOWN = 4; // owner 28-12-2026: every act about 4 answers', '  const LINES_SHOWN = 5;']] } },
+  bills5: { label: 'Act 2 at 5 proposals', patches: { [GAME]: [['  const BILLS_MAX = 4; // owner 28-12-2026: every act about 4 answers (was 6)', '  const BILLS_MAX = 5;']] } },
   base: { label: 'Today (W_AUTHOR 1, HABIT 0.5)', patches: {} },
   // How close counts as a tie (the result names two when the second is within CLOSE_POINTS of the first, on the shown points).
   close1: { label: 'A tie only within 1 point', patches: { [RULES]: [['export const CLOSE_POINTS = 2,', 'export const CLOSE_POINTS = 1,']] } },
