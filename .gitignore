@@ -32,6 +32,9 @@ web/public/derived.next/
 # Secrets (R2 keys etc.) live only in environment variables, never in the repo
 .env
 .env.*
+# wrangler dev's local Worker secrets
+.dev.vars
+.dev.vars.*
 
 # wrangler dev state
 .wrangler/

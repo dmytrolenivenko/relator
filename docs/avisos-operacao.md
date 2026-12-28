@@ -21,6 +21,7 @@ Related: the plan and its history [`ToDo/plano-seguir-email.md`](ToDo/plano-segu
 | 28-12-2026 | Old database (Western Europe hint, empty) deleted; `relator-avisos` created again with `--jurisdiction eu`, id in `wrangler.jsonc` | Claude |
 | 28-12-2026 | All five Worker secrets set: `TOKEN_SECRET`, `DISPATCH_SECRET`, `TURNSTILE_SECRET`, `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET` | Claude |
 | 28-12-2026 | GitHub repo secret `DISPATCH_SECRET` set | Claude |
+| 28-12-2026 | Fake-live test of the merged release (local Worker runtime, local database, real data of 16→17-12, real Turnstile test widget, real Resend to its test inbox; 5 readers, phone and PC, two days). Found and fixed: a deleted row's id was given to the next sign-up, so an old link could open someone else's page (now `AUTOINCREMENT`) | Claude |
 
 **Left, in order**
 
@@ -89,6 +90,13 @@ npx -y wrangler@4.147.0 d1 execute relator-avisos --remote --command "SELECT sta
 
 **Stop all emails at once** (an emergency): `npx -y wrangler@4.147.0 secret delete RESEND_API_KEY --name relator`. Nothing is
 sent; sign-ups still answer. To restart, set it again from its copy (above).
+
+**Restoring the database from a backup** (Time Travel) brings back older row numbers, so a link made after the restore point could
+one day open a new reader's page. After a restore, set a new `TOKEN_SECRET` (every link stops; readers ask for theirs again in Seguir).
+
+**Test it like live, on this PC**: `npx -y wrangler@4.147.0 dev --local` from the repo root after `ng build`, with test values in a
+`.dev.vars` file (never committed; Turnstile test secret `1x0000000000000000000000000000000AA`); the scripts of the 28-12 run sent
+mail only to `delivered+<name>@resend.dev`, Resend's test inbox.
 
 **Database details** (region, jurisdiction, size): `npx -y wrangler@4.147.0 d1 info relator-avisos`
 
