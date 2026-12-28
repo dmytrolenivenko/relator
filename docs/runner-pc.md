@@ -39,7 +39,7 @@ green while the site kept 17 Dec's data.
 A tray app, one self-contained `RelatorRunner.exe` (build: `dotnet publish tools/runner-app -c Release -o out`). On the home PC:
 
 1. Run `RelatorRunner.exe` from anywhere (Downloads, a USB stick): it copies itself to `%LOCALAPPDATA%\RelatorRunner\` and runs from there.
-2. Paste either a GitHub personal token (`ghp_…` / `github_pat_…`, Administration: write on relator: the app asks GitHub for the
+2. If the PC has `GH_TOKEN` set, steps 2–3 happen by themselves (one admin prompt). Else paste either a GitHub personal token (`ghp_…` / `github_pat_…`, Administration: write on relator: the app asks GitHub for the
    one-hour registration token itself) or that registration token (Settings → Actions → Runners → New self-hosted runner, after `--token`).
 3. Leave **Run as a Windows service** ticked and press **Install**; allow the Windows admin prompt. It downloads GitHub's runner (checked
    against GitHub's SHA-256), installs Git for all users with winget if needed, puts Git Bash on the machine PATH, registers the PC as

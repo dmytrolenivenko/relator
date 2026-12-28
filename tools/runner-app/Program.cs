@@ -141,7 +141,7 @@ sealed class TrayApp : ApplicationContext
             startupItem.Checked = true;
             if (Paths.ServiceName is not null) PollService(); else StartRunner();
         }
-        else { SetState(State.NotInstalled); ShowSetup(); }
+        else { SetState(State.NotInstalled); ShowSetup(auto: true); }
     }
 
     // ── the runner process ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -308,7 +308,7 @@ sealed class TrayApp : ApplicationContext
         f.Show();
     }
 
-    void ShowSetup()
+    void ShowSetup(bool auto = false)
     {
         var f = new Form { Text = "Relator Runner: set up this PC", Width = 640, Height = 360, StartPosition = FormStartPosition.CenterScreen, FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false };
         var info = new Label
@@ -350,6 +350,14 @@ sealed class TrayApp : ApplicationContext
         };
         f.Controls.AddRange(new Control[] { info, link, token, status, asService, go });
         f.Show();
+        // Double-click and ready: a PC with GH_TOKEN (or GITHUB_TOKEN) set installs by itself, as a service; only the Windows admin
+        // prompt is left to click. The token never leaves this PC: it is swapped for a one-hour registration token first.
+        if (auto && (Environment.GetEnvironmentVariable("GH_TOKEN") ?? Environment.GetEnvironmentVariable("GITHUB_TOKEN")) is { Length: > 20 } env)
+        {
+            token.Text = env;
+            token.UseSystemPasswordChar = true;
+            go.PerformClick();
+        }
     }
 
     async Task<bool> TestParliament(bool show)
