@@ -5,7 +5,8 @@
 -- delivery.status: sending (claimed, the email on its way), sent, failed (the fallback run may try again), bounced (the provider said so).
 
 CREATE TABLE subscriber (
-  id              INTEGER PRIMARY KEY,
+  id              INTEGER PRIMARY KEY AUTOINCREMENT,   -- never given twice: the id makes the private link, so a deleted row's
+                                                       -- old link must never open the next row (plain INTEGER PRIMARY KEY reuses the top id)
   email           TEXT    NOT NULL UNIQUE,              -- lower case, trimmed
   status          TEXT    NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'active', 'bounced', 'unsubscribed')),
   frequency       TEXT    NOT NULL DEFAULT 'daily'   CHECK (frequency IN ('daily', 'weekly')),

@@ -259,6 +259,33 @@ test('stopping a request never confirmed changes nothing: it stays pending, so i
   assert.equal((await w.post('/api/follow', { t, receive: true })).status, 409);
 }));
 
+test('a link of a deleted row never opens the next one (an id is never given twice: AUTOINCREMENT)', run(async w => {
+  // The newest row goes («Apagar tudo», or 48 h unconfirmed); the next sign-up must not take its id, or the old link opens it.
+  await w.subscribe({ email: 'primeira@exemplo.pt' });
+  await w.subscribe({ email: 'segunda@exemplo.pt' });
+  const old = w.last().token;
+  await w.post('/api/confirm', { t: old });
+  assert.equal((await w.post('/api/delete', { t: old })).status, 200);
+  await w.subscribe({ email: 'terceira@exemplo.pt' });
+  const fresh = w.last().token;
+  assert.notEqual(fresh, old);
+  assert.equal((await w.post('/api/confirm', { t: old })).status, 404);
+  assert.equal((await w.post('/api/eu', { t: old })).status, 404);
+  assert.equal((await w.post('/api/delete', { t: old })).status, 404);
+  assert.equal(w.db.rows('subscriber').length, 2);
+  // The same person, starting again after «Apagar tudo»: the old link stays dead too.
+  await w.subscribe({ email: 'terceira@exemplo.pt' });
+  await w.post('/api/confirm', { t: fresh });
+  await w.post('/api/delete', { t: fresh });
+  await w.subscribe({ email: 'terceira@exemplo.pt' });
+  assert.equal((await w.post('/api/confirm', { t: fresh })).status, 404);
+  // 48 hours unconfirmed, the newest row: the same.
+  const pend = w.last().token;
+  w.now = DAY0 + 49 * 3600_000;
+  await w.subscribe({ email: 'quarta@exemplo.pt' });
+  assert.equal((await w.post('/api/confirm', { t: pend })).status, 404);
+}));
+
 test('a request never confirmed is gone after 48 hours, with its list and its consent lines', run(async w => {
   await w.subscribe();
   const t = w.last().token;
