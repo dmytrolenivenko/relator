@@ -9,6 +9,7 @@
       @if (p.registerNote) { <span>No registo: {{ p.registerNote.value }}</span> }
       <vp-checked [files]="checkedFiles()" />
     </ng-container>
+    @if (p.inParliament) { <ng-container acts><vp-follow kind="partido" [ref]="p.code" [name]="p.name.value" /></ng-container> }
   </vp-l3-head>
 
 

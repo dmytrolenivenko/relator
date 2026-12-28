@@ -131,7 +131,7 @@ table.sr-only { display: block; }
  * Form fields, one look on every page: white, thin border, small radius, green chevron;
  * hover and focus = green border + ring (the clickable rule). Pages set only width / layout.
  */
-select, input[type="search"], input[type="text"] {
+select, input[type="search"], input[type="text"], input[type="email"] {
   min-height: 44px; min-width: 0; padding: 8px 12px; font: 14px var(--sans); color: var(--ink);
   background-color: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px;
   transition: border-color .15s, box-shadow .15s;
@@ -142,9 +142,9 @@ select {
   background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 8px;
 }
 /* Phones and tablets: 16px, or iOS zooms the whole page in on every tap in a search field. */
-@media (max-width: 560px), (pointer: coarse) { select, input[type="search"], input[type="text"] { font-size: 16px; } }
-select:hover, input[type="search"]:hover, input[type="text"]:hover { border-color: var(--green); }
-select:focus, input[type="search"]:focus, input[type="text"]:focus { outline: none; border-color: var(--green); box-shadow: var(--hover-ring); }
+@media (max-width: 560px), (pointer: coarse) { select, input[type="search"], input[type="text"], input[type="email"] { font-size: 16px; } }
+select:hover, input[type="search"]:hover, input[type="text"]:hover, input[type="email"]:hover { border-color: var(--green); }
+select:focus, input[type="search"]:focus, input[type="text"]:focus, input[type="email"]:focus { outline: none; border-color: var(--green); box-shadow: var(--hover-ring); }
 /* Not usable yet (it depends on another field): grey and faded, no green, no hover ring. */
 select:disabled, input[type="search"]:disabled, input[type="text"]:disabled { opacity: .5; background-color: var(--band); border-color: var(--line); color: var(--muted); cursor: not-allowed; box-shadow: none; }
 /*
@@ -193,7 +193,7 @@ main button.more[aria-expanded="true"]::after { transform: translateY(3px) rotat
 main .more > span { margin-left: 8px; font-weight: 400; color: var(--muted); }
 
 /* Phones: comfortable tap targets without moving the layout (WCAG 2.2: at least 24px, here ~40px). */
-input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--green); flex: none; }
+input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: var(--green); flex: none; }
 /* The "clear" × in search fields: the site's green, a hand cursor and a 28px target instead of the browser's tiny default. */
 input[type="search"]::-webkit-search-cancel-button {
   -webkit-appearance: none; appearance: none;
@@ -824,6 +824,17 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
   background: var(--surface); font: 600 14px var(--sans); color: var(--green); text-decoration: none; cursor: pointer; }
 .od-btn:hover, .od-btn:focus-visible { border-color: var(--green); box-shadow: var(--hover-ring); }
 .od-btn[aria-pressed="true"] { background: var(--green-soft); border-color: var(--green); }
+/* «Seguir» on a page's head (vp-follow, shared/follow-button.component.ts): a pill, on = tinted, the same on every kind (party, law, theme,
+   company or body). The heart is drawn, not typed (no glyph in a label, design.md §7): an outline when not following, filled when following. */
+.follow-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 18px;
+  background: var(--surface); font: 600 13px var(--sans); color: var(--green); cursor: pointer; transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.follow-btn:hover, .follow-btn:focus-visible { border-color: var(--green); box-shadow: var(--hover-ring); }
+.follow-btn[aria-pressed="true"] { background: var(--green-soft); border-color: var(--green); }
+.follow-btn svg { width: 14px; height: 14px; flex: none; }
+.follow-btn[aria-pressed="true"] svg path { fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) { .follow-btn[aria-pressed="true"] svg { animation: follow-pop .28s var(--ease-grow, ease-out); } }
+@keyframes follow-pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+@media (max-width: 560px) { .follow-btn { min-height: 40px; } }
 /* The opened part of every row that opens feels like the Iniciativas one (docs/design.md §3, §7.3): facts as plain label-over-value, linked names as hairline rows, no boxes inside the band. */
 .orow-o > .od > .od-facts { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 16px; border: 0; border-radius: 0; background: none; overflow: visible; }
 .orow-o > .od > .od-facts > div { padding: 0; background: none; box-shadow: none; }

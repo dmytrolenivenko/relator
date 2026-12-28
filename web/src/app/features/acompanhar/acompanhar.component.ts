@@ -55,7 +55,7 @@ const ASK: Record<string, string> = { parlamento: 'Quem decide', financas: 'Quem
       <a class="follow" routerLink="/seguir">
         <vp-icon name="seguir" />
         <b>Seguidos</b>
-        <span>{{ following() ? following() + (following() === 1 ? ' empresa ou organismo' : ' empresas e organismos') : 'O que é novo no que segues' }}</span>
+        <span>{{ following() ? following() + ' a seguir' : 'O que é novo no que segues' }}</span>
       </a>
     </div>
   `,

@@ -21,7 +21,8 @@ export async function serve(dist = DIST) {
   const csp = (fs.readFileSync(path.join(dist, '_headers'), 'utf8').match(/Content-Security-Policy:\s*(.+)/) ?? [])[1];
   if (!csp) throw new Error('no Content-Security-Policy in the build\'s _headers');
   const scriptSrc = (csp.match(/script-src([^;]*)/) ?? [])[1] ?? '';
-  if (scriptSrc.trim() !== "'self'") throw new Error(`CSP script-src is not 'self' only: ${csp}`);
+  // 'self', and Turnstile for the email alerts' form (loaded only when that form opens): nothing else may ever run scripts here.
+  if (scriptSrc.trim() !== "'self' https://challenges.cloudflare.com") throw new Error(`CSP script-src is not 'self' + Turnstile only: ${csp}`);
   const posts = [];
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://x');

@@ -582,8 +582,8 @@ skeleton built from `shared/l3/` (§7.9).
 filter that changes what a page shows is in its address.
 
 **A theme page** (`/tema/:key`) is a landing page (cards only), in this order: the trail ("Temas › Saúde e social"), the
-identity (theme square + name; "Seguir" comes with the theme alerts, as `FollowService` keeps only companies and bodies
-today), the sub-theme tabs (`vp-tabs`, each with its shade square; "Tudo" first; on a
+identity (theme square + name; «Seguir» in the head's actions since 24-12-2026, `vp-follow`, the same pill as on a party, law,
+company or body page), the sub-theme tabs (`vp-tabs`, each with its shade square; "Tudo" first; on a
 phone, pills that slide), the **Agora** band (`.now`: at most three rows by a fixed rule: open consultations by end date,
 then laws approved in the final vote, then what is in committee detail), then three groups (Parlamento · Influência · Finanças,
 the section symbol in its tint as the group label) of three `.hub-card`s each. On a phone the cards sit two to a row and the

@@ -12,7 +12,7 @@ import { AnalyticsService } from '../../core/site/analytics.service';
 import { downloadCsv } from '../../core/util/csv';
 import { BASE_URL } from '../financas/fin-format';
 import { DerivedService } from '../../core/data/derived.service';
-import { FollowService } from '../../core/reader/follow.service';
+import { FollowButtonComponent } from '../../shared/follow-button.component';
 import { ContractRow, Counterpart, Entity, EntityEnding, EntityFunds, EntityShard, FundsTiming, GroundsView, PrrProject, Rule, SideView, TerminatedView } from '../../core/models/derived.models';
 import { noIndex, pageTitle } from '../../core/site/page-title';
 import { entityDescription } from '../../core/site/seo-text';
@@ -64,7 +64,7 @@ interface Tile {
 @Component({
   selector: 'vp-entity',
   standalone: true,
-  imports: [SectionHeadComponent, MoreComponent, RowListComponent, RouterLink, NgTemplateOutlet, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent, SourceChipComponent, SwitchComponent, NotFoundComponent, FlowComponent, InfoComponent],
+  imports: [SectionHeadComponent, MoreComponent, RowListComponent, RouterLink, NgTemplateOutlet, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent, SourceChipComponent, SwitchComponent, NotFoundComponent, FlowComponent, InfoComponent, FollowButtonComponent],
   templateUrl: './entity.component.html',
   styleUrl: './entity.component.css'
 })
@@ -74,7 +74,6 @@ export class EntityComponent {
 
   private readonly derived = inject(DerivedService);
   private readonly analytics = inject(AnalyticsService);
-  private readonly follows = inject(FollowService);
   private readonly feedbackBox = viewChild<ElementRef<HTMLTextAreaElement>>('feedbackBox');
 
   /** undefined while loading; entity null when there is no page for the NIF (or its shard is missing). */
@@ -611,9 +610,6 @@ export class EntityComponent {
     el?.focus();
   }
 
-  /* ---------- Seguir */
-  readonly following = computed(() => { const e = this.entity(); return !!e && this.follows.isFollowing(e.nif); });
-  toggleFollow(): void { const e = this.entity(); if (e) this.follows.toggle(e.nif, e.name); }
 
   constructor() {
     // One count per page loaded (a different NIF in the same component is another page).

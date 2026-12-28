@@ -61,7 +61,7 @@ export const COMMITTEE_THEME: Readonly<Record<string, ThemeKey>> = {
  * The same committees by their official name, for the files that give a name and no code (summary.json, votes.json, the opinions and
  * consultations of influencia.json). Compared without case, accents or spaces at the ends; a renamed committee is grey until added here.
  */
-const COMMITTEE_NAMES: Readonly<Record<string, string>> = {
+export const COMMITTEE_NAMES: Readonly<Record<string, string>> = {
   CS: 'Comissão de Saúde', CTSSI: 'Comissão de Trabalho, Segurança Social e Inclusão',
   CEC: 'Comissão de Educação e Ciência', CCCJD: 'Comissão de Cultura, Comunicação, Juventude e Desporto',
   CECT: 'Comissão de Economia e Coesão Territorial', CIMH: 'Comissão de Infraestruturas, Mobilidade e Habitação', CAPes: 'Comissão de Agricultura e Pescas',

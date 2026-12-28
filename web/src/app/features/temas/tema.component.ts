@@ -1,3 +1,4 @@
+import { FollowButtonComponent } from '../../shared/follow-button.component';
 import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -57,7 +58,7 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
 @Component({
   selector: 'vp-tema',
   standalone: true,
-  imports: [SectionHeadComponent, TabsComponent, RouterLink, IconComponent, MiniVizComponent, RevealDirective, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent],
+  imports: [SectionHeadComponent, TabsComponent, RouterLink, IconComponent, MiniVizComponent, RevealDirective, L3HeadComponent, StatStripComponent, L3PageComponent, L3RelatedComponent, FollowButtonComponent],
   template: `
     @let t = theme();
     <vp-l3-page [style.--th]="t.color">
@@ -71,6 +72,7 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
               <vp-tabs class="subtabs" [tabs]="subTabs()" [active]="sub()?.key ?? ''" label="Subtemas" />
             }
           </ng-container>
+          <ng-container acts><vp-follow kind="tema" [ref]="t.key" [name]="t.label" /></ng-container>
         </vp-l3-head>
         <vp-stat-strip [cells]="facts()" />
       </ng-container>

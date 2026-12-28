@@ -210,6 +210,17 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/follow/follow.component').then(m => m.FollowComponent),
     title: 'Relator.pt · Seguir'
   },
+  // The email alerts (docs/ToDo/plano-seguir-email.md F4): never prerendered, never in the sitemap, noindex, no referrer (_headers).
+  {
+    path: 'confirmar',
+    loadComponent: () => import('./features/follow/confirm.component').then(m => m.ConfirmComponent),
+    title: 'Relator.pt · Confirmar o email'
+  },
+  {
+    path: 'eu/:token',
+    loadComponent: () => import('./features/follow/eu.component').then(m => m.EuComponent),
+    title: 'Relator.pt · A sua página'
+  },
   // Influência: the section's landing page, its three screens (core/site/sections.ts) and the lobbying law's page. Audiências and
   // Audições are two tabs of one screen; /pareceres and /consultas became views of Leis, their addresses kept as redirects.
   {

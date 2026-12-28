@@ -15,6 +15,8 @@ Kept up to date with the code. When a feature, a source or the pipeline changes,
 | How can a reader check every value? | [verificabilidade.md](verificabilidade.md) |
 | How is a trust audit run, and what is still open from the last one? | [auditoria.md](auditoria.md) |
 | How does it look and behave (colours, symbols, lists, phone)? | [design.md](design.md) |
+| What do the email alerts store, who can read it, what would a leak expose? | [avisos-riscos.md](avisos-riscos.md) |
+| How are the email alerts run: where each piece lives, every secret, what is done and what is left? | [avisos-operacao.md](avisos-operacao.md) |
 | How is the animated explainer drawn and moved? | [design-explicador.md](design-explicador.md) |
 | Who are the five playtesters and what result do we expect from each? | [testers.md](testers.md) |
 

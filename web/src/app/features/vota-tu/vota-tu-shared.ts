@@ -9,7 +9,7 @@ import type { ExplicacaoItem } from '../../core/models/explicacoes.models';
 import * as scoring from './scoring';
 import { VIDA, MAX_VIDA, lifeOfLaw, cardsOfTitle, toggleLife, picksOfLife } from './vida';
 import { namesAuthorIn, titleToShow } from './plain-title';
-import { Ans, Answered, Arg, Cad, GameId, RegistoSink, RepRow, Score, has } from './vota-tu-types';
+import { Ans, Answered, Arg, Cad, FollowSink, GameId, RegistoSink, RepRow, Score, has } from './vota-tu-types';
 import { authorUnits, signed } from './percurso-pontos';
 import { familiesOf, similarIndex } from './familias';
 import { tapField } from './field-pick';
@@ -21,7 +21,7 @@ import { explainHtml } from './jargon';
  * goes through esc()), the swipe card, the caderneta kept in this browser, and render/go (supplied by the shell).
  * Created once per mount; each game receives it as `S`.
  */
-export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string) => void = () => { /* no counting */ }, sink?: RegistoSink) {
+export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string) => void = () => { /* no counting */ }, sink?: RegistoSink, follows?: FollowSink) {
   /** The reader's answers go to the voting record (not "não sei"); the party positions travel with them so the seat can be worked out later from the record alone. */
   /* The laws SHOWN in this browser by any game (localStorage since 16-12-2026, owner: «same game or another game, new laws»; it was this tab only; wiped with
      «O meu registo» › Apagar tudo): every game deals them last, so no law comes back until the unseen ones run out, today or next week. */
@@ -701,7 +701,28 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
       const gs = GROUPS_OF(u), g = gs[0], slug = encodeURIComponent(g.toLowerCase());
       return `<li class="eg-r"><span class="eg-p" style="--c:${colorOf(u)}"><i></i>${esc(u)}</span><span class="eg-l"><a data-in href="/partido/${slug}" aria-label="Página do ${esc(g)}">${gs.length > 1 ? esc(g) : 'Página'}</a><a data-in href="/iniciativas?partido=${encodeURIComponent(g)}${q}#lista" aria-label="Propostas do ${esc(g)}${on}"${on ? ` title="${on.slice(3)}"` : ''}>Propostas</a><a data-in href="/partido/${slug}#como-vota" aria-label="Como vota o ${esc(g)}">Votos</a></span></li>`;
     };
-    return `<section class="end-go" aria-labelledby="eg-h"><h3 id="eg-h">Conhece melhor</h3><ul>${ps.map(row).join('')}</ul></section>`;
+    return `<section class="end-go" aria-labelledby="eg-h"><h3 id="eg-h">Conhece melhor</h3><ul>${ps.map(row).join('')}</ul>${followEnd(ps)}</section>`;
+  };
+  /**
+   * «Seguir estes partidos» (plan docs/ToDo/plano-seguir-email.md §9 Q5): the result's closest parties (at most 3 candidacies, AD as its
+   * groups) go to the browser's follow list in one tap; again = stop following them. Never sent anywhere; the email is a separate choice
+   * on /seguir. Nothing without a sink.
+   */
+  const followEnd = (units: readonly string[]): string => {
+    if (!follows) return '';
+    const groups = [...new Set(units.slice(0, 3).flatMap(u => GROUPS_OF(u)))].filter(g => PARTIES.includes(g));
+    if (!groups.length) return '';
+    const on = groups.every(g => follows.has(g));
+    return `<p class="end-follow"><button type="button" class="btn wide" data-act="follow-parties" data-arg="${esc(groups.join(','))}" aria-pressed="${on}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>${groups.length === 1 ? (on ? 'A seguir este partido' : 'Seguir este partido') : on ? 'A seguir estes partidos' : 'Seguir estes partidos'}</button><small>${list(groups)} · ${on ? '<a data-in href="/seguir">Ver as novidades ›</a>' : 'só neste aparelho'}</small></p>`;
+  };
+  /** The tap on «Seguir estes partidos»: follows them all, or stops when all are already followed. Returns what the toast says. */
+  const followAct = (arg: string): string => {
+    const said = (gs: string[]): string => gs.length <= 1 ? gs.join('') : `${gs.slice(0, -1).join(', ')} e ${gs.at(-1)}`;
+    const groups = arg.split(',').filter(g => PARTIES.includes(g));
+    if (!follows || !groups.length) return '';
+    if (groups.every(g => follows.has(g))) { follows.unfollow(groups); return `Deixaste de seguir ${said(groups)}.`; }
+    follows.follow(groups.map(code => ({ code, name: nameOf(code) })));
+    return `A seguir ${said(groups)}. As novidades aparecem em Seguir.`;
   };
   /** «Abstenção vale 0»: the parties that abstained most in what the reader answered, as plain facts (no points). counts = answered cards where the party abstained. */
   const abstLine = (counts: readonly { u: string; n: number }[], of: number): string => { const x = counts.filter(c => c.n >= 3 && c.n / of >= .3).sort((a, b) => b.n - a.n).slice(0, 3); return x.length ? `<p class="note">Abstenção vale 0: ${x.map(c => `<b>${esc(c.u)}</b> absteve-se em ${c.n} das tuas ${of}`).join(' · ')}.</p>` : ''; };
@@ -794,7 +815,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { saveGame, loadGame, liveGame, clearLive, endScreen, goOn, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldNone, fieldAllOn, fieldPicked, fieldReady, fieldPicker, fieldAct, TEMA, STD, temaKey, temaOf, temaHas, temaRank, temaCount, temaDeal, temaPicks, temaNames, temaOn, themeTiles, MAX_TEMA, importaAct, presetTema, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, chip, chips, strip, OLD_BOARDS, SHOW_POINTS, abstLine, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, cardFoot, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, sides, sidesOf, surpriseLine, CAD_KEY, CAD, saveCad, lastTime, report, repRow, repMoves, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { saveGame, loadGame, liveGame, clearLive, endScreen, goOn, followEnd, followAct, endButtons, sig, sigArm, sigWho, SEEN, markSeen, authorOf, pointsWhy, sameSubject, POINTS_RULE, LINES_RULE, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, fieldSel, fieldNone, fieldAllOn, fieldPicked, fieldReady, fieldPicker, fieldAct, TEMA, STD, temaKey, temaOf, temaHas, temaRank, temaCount, temaDeal, temaPicks, temaNames, temaOn, themeTiles, MAX_TEMA, importaAct, presetTema, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, maioriaPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, lifePicker, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, chip, chips, strip, OLD_BOARDS, SHOW_POINTS, abstLine, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, cardFoot, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, sides, sidesOf, surpriseLine, CAD_KEY, CAD, saveCad, lastTime, report, repRow, repMoves, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;
