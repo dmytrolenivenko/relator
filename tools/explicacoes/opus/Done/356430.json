@@ -1,0 +1,29 @@
+{
+ "id": "356430",
+ "tituloSimples": "Recomendar mais apoio aos ex-trabalhadores das minas da Urgeiriça e às suas famílias",
+ "cardText": "Os ex-trabalhadores das minas de urânio e as suas famílias teriam o programa de saúde prolongado, e as zonas residenciais da Urgeiriça um plano público de recuperação ambiental, recomenda a Assembleia ao Governo.",
+ "hoje": "As minas da Urgeiriça, em Nelas, fecharam em 1991. A recuperação ambiental começou em 2001 e a última grande obra acabou em 2021. A Lei n.º 10/2016 deu indemnizações a famílias de mineiros mortos por doença profissional. O Despacho n.º 7431/2021 criou um grupo para estudar a saúde destes trabalhadores.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que cumprisse todas as obrigações para com os ex-trabalhadores e as famílias. Isto inclui o apoio social e de saúde da Resolução n.º 15/2025 da Assembleia e o relatório de progresso do seu ponto 9.",
+  "Recomendaria um plano público para recuperar totalmente as zonas residenciais ligadas às minas e os seus arredores. Teria financiamento, calendário, indicadores, controlo regular e contínuo do ar, da água e dos solos, e resultados públicos.",
+  "Recomendaria prolongar o Programa de Intervenção em Saúde, para continuar os cuidados e a investigação científica.",
+  "Recomendaria um diálogo alargado para construir o memorial às vítimas da radioatividade e o museu mineiro, com a participação de associações, vítimas, famílias e comunidade local."
+ ],
+ "quemSeriaAfetado": "Os ex-trabalhadores das minas de urânio e da antiga Empresa Nacional de Urânio, e os seus familiares. Também quem vive nas zonas afetadas da Urgeiriça.",
+ "porque": "Quem propõe diz que a exploração de urânio deixou marcas profundas na saúde de trabalhadores e comunidades. Refere denúncias de incumprimento e de atrasos injustificados na recuperação das habitações.",
+ "quando": "A proposta não fixa datas. O calendário da recuperação ambiental ficaria definido no plano pedido ao Governo.",
+ "naPratica": "Um ex-mineiro vive com a família numa casa afetada, junto às antigas minas.\nHoje: há denúncias de atrasos na recuperação das habitações.\nSe o Governo seguir a recomendação: haveria um plano público com calendário e financiamento, e o programa de saúde continuaria.\nDiferença: a família poderia consultar o calendário e os resultados. A recomendação não obriga o Governo.",
+ "sha256": "de3d1336d1d188c4f15ebd0420592e643396b89ce267cdea1a9c26f4fda92aa1",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "Text is clear; the numbers 10, 7431, 15 and 9 are kept, and the measures are worded as recommendations.",
+  "lane": "source",
+  "strict": false
+ }
+}

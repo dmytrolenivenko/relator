@@ -1,0 +1,30 @@
+{
+ "id": "356347",
+ "tituloSimples": "Recomendar regras excecionais para a entrada de animais de companhia vindos de zonas de conflito",
+ "cardText": "Os animais de companhia de pessoas vindas de zonas de guerra ou crise humanitária poderiam entrar em Portugal sem cumprir todos os requisitos, em casos justificados, com medidas sanitárias depois da chegada. É uma recomendação ao Governo.",
+ "hoje": "As regras europeias (Regulamento (UE) n.º 576/2013) exigem que cães, gatos e furões tenham identificação eletrónica, vacina válida contra a raiva e documentos sanitários para circular entre países.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo exceções temporárias a estas regras, para animais de pessoas vindas de zonas com conflito armado ou crise humanitária.",
+  "Em situações devidamente justificadas, o animal poderia entrar em Portugal mesmo sem cumprir todos os requisitos sanitários e de documentação.",
+  "Sempre que possível, a entrada poderia ser acompanhada por uma declaração de um veterinário. Esta confirmaria que o animal não tem sinais de doença infeciosa grave.",
+  "Depois da entrada, o animal ficaria sujeito às medidas da autoridade veterinária: identificação eletrónica, vacina contra a raiva, eventuais análises ao sangue e observação ou quarentena, quando necessário.",
+  "A DGAV, a autoridade veterinária, deveria definir regras sanitárias próprias para estes casos."
+ ],
+ "quemSeriaAfetado": "As pessoas vindas de zonas de conflito armado ou crise humanitária com os seus animais de companhia. Também a autoridade veterinária.",
+ "porque": "Quem propõe diz que, numa evacuação rápida, pode ser impossível cumprir todas as exigências. Quer evitar o abandono de animais e manter os cuidados sanitários essenciais, como se fez com a Ucrânia.",
+ "quando": "A proposta não fixa datas nem diz quanto tempo durariam as exceções. Por ser uma recomendação, não obriga o Governo a agir.",
+ "naPratica": "Uma pessoa foge de uma zona de guerra com o seu gato, que não tem a vacina contra a raiva válida.\nHoje: o gato não cumpre as regras europeias para viajar.\nSe o Governo seguir a recomendação: a entrada poderia ser autorizada, se o caso fosse justificado.\nDiferença: a vacina e outras medidas seriam tratadas já em Portugal. A recomendação não obriga o Governo.",
+ "sha256": "ca59e7d7569399575d07dae2528a848be34b561f34378feec1723568b5333d0e",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "Clear recommendation with five points; the EU regulation number is kept once in «hoje» because the check requires those numbers.",
+  "lane": "source",
+  "strict": false
+ }
+}

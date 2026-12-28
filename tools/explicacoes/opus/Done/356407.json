@@ -1,0 +1,30 @@
+{
+ "id": "356407",
+ "tituloSimples": "Recomendar ao Governo que baixe automaticamente o imposto dos combustíveis quando o petróleo sobe muito",
+ "cardText": "O imposto sobre os combustíveis rodoviários desceria automaticamente quando o petróleo subisse muito: 30% entre 100 e 120 dólares por barril e até 40% acima disso. É uma recomendação ao Governo.",
+ "hoje": "O ISP é o imposto sobre os combustíveis e faz parte do preço que se paga na bomba. Segundo quem propõe, as mudanças neste imposto têm sido decididas caso a caso, sem uma regra automática definida antes.",
+ "oQueMudaria": [
+  "O Governo criaria um mecanismo automático e temporário para ajustar o ISP. Seguiria o preço do Brent, o petróleo usado como referência, e valeria só para combustíveis rodoviários.",
+  "O mecanismo arrancaria quando o preço médio semanal passasse os 100 dólares por barril, com uma descida inicial de 30% da taxa do imposto.",
+  "A descida seria de 30% entre 100 e 120 dólares e até 40% acima de 120. A proposta prevê também até 20% entre 90 e 100 dólares, o que não bate certo com o arranque acima dos 100.",
+  "O cálculo usaria dados públicos e a evolução contínua do preço, não só subidas bruscas de uma semana. As descidas do imposto seriam anuladas automaticamente quando o petróleo baixasse dos limites definidos.",
+  "Todos os meses, o Portal das Finanças mostraria o preço do Brent, o câmbio, o nível de ativação, a taxa do imposto e o efeito estimado no preço final."
+ ],
+ "quemSeriaAfetado": "As famílias e as empresas que compram combustíveis rodoviários. O Governo, nas áreas das finanças e da energia, teria de criar o mecanismo se seguisse a recomendação.",
+ "porque": "Quem propõe diz que a subida do petróleo pesa mais nas famílias com menos rendimentos. Diz também que uma regra automática torna os preços mais estáveis e a atuação do Estado mais previsível e transparente.",
+ "quando": "A proposta não indica data de início. O mecanismo terminaria automaticamente quando o Brent ficasse abaixo de 80 dólares por barril durante 30 dias seguidos.",
+ "naPratica": "Uma empresa de transportes cujo combustível inclui 1 000 € de ISP.\nHoje: não há descida automática, seja qual for o preço do petróleo.\nSe o Governo seguir a recomendação: com o petróleo a 85 dólares, nada muda. A 110 dólares, 1 000 € × 30% = 300 € de descida.\nDiferença: a 110 dólares, menos 300 € de imposto. A recomendação não obriga o Governo.",
+ "sha256": "5f460489e164f65c6e049822bdc48600603666e7ea3a78c8a1fbf3131ebfc69b",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "The text itself contains both thresholds (activation above 100 dollars, but a cut of up to 20% between 90 and 100), so the explanation reports both and states the mismatch.",
+  "lane": "source",
+  "strict": false
+ }
+}

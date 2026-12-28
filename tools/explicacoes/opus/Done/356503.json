@@ -1,0 +1,31 @@
+{
+ "id": "356503",
+ "tituloSimples": "Recomendar ao Governo que baixe impostos sobre combustíveis, gás e energias renováveis",
+ "cardText": "Os combustíveis, a bilha do gás e os equipamentos de energia solar, eólica e geotérmica poderiam pagar menos imposto. A recomendação ao Governo inclui também mais transportes públicos, teletrabalho mais simples e exploração de lítio e gás natural.",
+ "hoje": "Os preços dos combustíveis têm subido todas as semanas. Segundo quem propõe, os impostos sobre os combustíveis estavam perto da média da União Europeia quando começou a subida. O poder de compra dos portugueses não está nessa média.",
+ "oQueMudaria": [
+  "O Governo baixaria o ISP, o imposto sobre os combustíveis, o suficiente para anular a dupla tributação com o IVA. O peso dos impostos deveria também ajustar-se ao poder de compra dos portugueses.",
+  "A bilha do gás teria IVA reduzido durante algum tempo. A descida seria direta, com aval europeu, ou feita através de reembolsos posteriores, respeitando as regras europeias do IVA.",
+  "Os transportes públicos teriam mais frequência e mais capacidade.",
+  "O Governo proporia rever as leis do teletrabalho. A decisão que beneficie empregador e trabalhador seria tomada de forma ágil, sem encargos adicionais para as empresas.",
+  "Voltaria o IVA reduzido na compra, entrega, instalação, manutenção e reparação de equipamentos destinados, exclusiva ou principalmente, a energia solar, eólica e geotérmica.",
+  "O Governo procuraria acelerar licenças de energias renováveis, permitir a procura e exploração de recursos naturais, como lítio e gás natural, e criar uma reserva de gás natural português."
+ ],
+ "quemSeriaAfetado": "Quem compra combustíveis, gás em bilha ou equipamentos de energias renováveis. Também quem usa transportes públicos, os trabalhadores e empresas com teletrabalho e o setor da energia.",
+ "porque": "Quem propõe diz que o conflito com o Irão fez subir os combustíveis e outros bens essenciais. Defende que é preciso aliviar as famílias e aumentar a autonomia energética do país.",
+ "quando": "A recomendação não fixa prazos. Quem propõe defende que a descida do IVA nas energias renováveis avance já em 2026.",
+ "naPratica": "Uma família cozinha com gás em bilha.\nHoje: compra a bilha sem esta redução temporária do IVA.\nSe o Governo seguir a recomendação: pagaria menos IVA na compra ou receberia um reembolso depois.\nDiferença: menos imposto na bilha, durante algum tempo. A recomendação não obriga o Governo.",
+ "sha256": "283f0f2660be06e52346c12819732b044072baef70806437d00c2789b1df6ecc",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "The text settles the doubts: the fuel tax cut aims to cancel double taxation, the gas VAT cut is direct or by later refunds, and 2026 appears only in the reasons.",
+  "lane": "source",
+  "strict": false
+ }
+}

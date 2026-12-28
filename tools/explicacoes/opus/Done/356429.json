@@ -1,0 +1,30 @@
+{
+ "id": "356429",
+ "tituloSimples": "Recomendar ao Governo que condene as ameaças dos Estados Unidos contra Cuba",
+ "cardText": "Portugal condenaria as ameaças dos Estados Unidos contra Cuba, pediria o fim do bloqueio económico e promoveria apoio material ao povo cubano, se o Governo seguisse esta recomendação da Assembleia.",
+ "hoje": "Os Estados Unidos impõem há décadas um bloqueio económico, comercial e financeiro a Cuba. Segundo quem propõe, desde o início de 2026 não entra combustível no país. Em outubro, a maioria dos países da Assembleia Geral da ONU voltou a pedir o fim do bloqueio.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que condenasse a escalada de agressão e de ameaças dos Estados Unidos contra Cuba, nas relações internacionais e nas organizações em que Portugal está representado.",
+  "O Governo pediria aos Estados Unidos que respeitassem a independência de Cuba, os direitos do seu povo e o direito internacional. Pediria também que não fizessem qualquer agressão militar nem ações de ingerência.",
+  "O Governo pediria o fim do bloqueio e das outras medidas de pressão impostas a Cuba. Isto incluiria o fim imediato das medidas contra quem fornece combustíveis ao país.",
+  "O Governo pediria que Cuba saísse da lista norte-americana de «Estados patrocinadores do terrorismo».",
+  "O Governo promoveria iniciativas de solidariedade material com o povo cubano, em articulação com as autoridades cubanas. Desenvolveria também as relações económicas e culturais com Cuba."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem a recomendação se dirige. As iniciativas de solidariedade destinam-se ao povo cubano.",
+ "porque": "Quem propõe diz que as medidas dos Estados Unidos violam o direito internacional e pioram a vida dos cubanos. Aponta prejuízos estimados em mais de 7 mil milhões de dólares entre março de 2024 e fevereiro de 2025.",
+ "quando": "A proposta não marca prazos para o Governo agir. Pede apenas que o fim das medidas sobre os combustíveis seja imediato.",
+ "naPratica": "Portugal participa numa reunião internacional em que se fala de Cuba.\nHoje: o Governo decide a posição a defender, sem esta recomendação.\nSe o Governo seguir a recomendação: condena as ameaças e pede o fim do bloqueio.\nDiferença: Portugal passa a defender as posições pedidas pela Assembleia. A recomendação não obriga o Governo.",
+ "sha256": "d5d7a2a2deb7dc2e1b981d919eabc338bf9fb0b6406dc5745fc7a780cfca969c",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "The text is clear: the Assembly recommends that the Government condemn, urge the US and act; the damage figure is now attributed to the proposers.",
+  "lane": "source",
+  "strict": false
+ }
+}

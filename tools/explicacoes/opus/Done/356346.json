@@ -1,0 +1,27 @@
+{
+ "id": "356346",
+ "tituloSimples": "Pôr fim ao decreto de 2025 que mudou as regras das contribuições para a Segurança Social",
+ "cardText": "As mudanças às regras das contribuições para a Segurança Social, feitas por um decreto do Governo de dezembro de 2025, deixariam de valer. A proposta não explica que mudanças são essas.",
+ "hoje": "Um decreto do Governo, publicado a 9 de dezembro de 2025, alterou o código das contribuições para a Segurança Social. Esse código reúne as regras sobre os descontos que financiam a Segurança Social.",
+ "oQueMudaria": [
+  "O decreto de dezembro de 2025 deixaria de valer por decisão da Assembleia da República.",
+  "As alterações que esse decreto fez às regras das contribuições deixariam de se aplicar. A proposta não explica quais são, nem diz que regras valeriam depois."
+ ],
+ "quemSeriaAfetado": "Quem está abrangido pelas regras das contribuições que o decreto alterou. A proposta não diz que grupos são esses.",
+ "porque": "Quem propõe não apresenta razões neste texto. Refere que a proposta surge no âmbito da apreciação do decreto pelo Parlamento.",
+ "quando": "A proposta tem data de 12 de março de 2026, mas não indica o dia em que o decreto deixaria de valer.",
+ "naPratica": "Uma empresa está abrangida por uma das regras das contribuições que o decreto alterou.\nHoje: aplica-se a regra com a alteração feita pelo decreto.\nCom esta proposta: essa alteração deixaria de valer.\nDiferença: a empresa deixaria de seguir a regra tal como o decreto a mudou.",
+ "sha256": "7aab8206a16586e4701d51c9c507b506ac09898752cfc137218136474c9c1bbc",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "Short but complete text that ends a named decree; it does not describe the decree's content or what rules would follow, and the package says so plainly.",
+  "lane": "source",
+  "strict": false
+ }
+}

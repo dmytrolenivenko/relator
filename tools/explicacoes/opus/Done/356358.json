@@ -1,0 +1,30 @@
+{
+ "id": "356358",
+ "tituloSimples": "Criar preços máximos para o gás de garrafa e o gás canalizado",
+ "cardText": "O gás butano e propano, em garrafa ou canalizado, passaria a ter preços máximos, com base na média da Zona Euro antes de impostos. Para as famílias, contaria também o poder de compra.",
+ "hoje": "Quem propõe diz que uma botija de gás doméstico custa mais de 35 € em Portugal e menos de 20 € em Espanha, onde o preço é regulado. Diz também que os clientes de gás propano canalizado não conseguem mudar de fornecedor.",
+ "oQueMudaria": [
+  "O Governo teria de criar preços máximos para o butano e o propano, em garrafa ou canalizados. A referência seria o preço médio na Zona Euro, antes de impostos.",
+  "Os limites abrangeriam o contrato, a parte fixa e variável do consumo, a assistência técnica e outros custos do contrato.",
+  "Ficariam sujeitos aos limites os fornecedores inscritos como «Entidade Exploradora Classe I». Na venda de garrafas, também os postos de venda.",
+  "Para os consumidores domésticos, os preços seriam corrigidos segundo o poder de compra nos países da Zona Euro. A correção caberia à Direção-Geral de Energia e Geologia.",
+  "O Governo aprovaria todos os anos a tabela do ano seguinte, sob proposta do regulador da energia. Seria revogada uma portaria anterior, cujo conteúdo a proposta não explica."
+ ],
+ "quemSeriaAfetado": "Quem usa gás butano ou propano, em garrafa ou canalizado, incluindo famílias e micro, pequenas e médias empresas. Também os fornecedores e os postos de venda de garrafas.",
+ "porque": "Quem propõe diz que a energia é um dos principais problemas das famílias e das empresas mais pequenas. Diz também que os grupos económicos se aproveitam da liberalização dos preços do gás.",
+ "quando": "Começaria a valer no dia seguinte à publicação. A tabela de cada ano seria aprovada até ao final de novembro do ano anterior. A proposta não diz quando sairia a primeira.",
+ "naPratica": "Uma família compra uma botija de gás num posto de venda.\nHoje: paga mais de 35 €, segundo quem propõe.\nCom esta lei: o posto não poderia cobrar acima do preço máximo da tabela desse ano.\nDiferença: passa a haver um limite ao preço. A proposta não diz qual seria o valor.",
+ "sha256": "c8afc32d4700fe4966e50ad9c38ff5db4de10fb1cac9831dd17331751fcf42bc",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "The text is clear; the revoked order is mentioned without its number or year, because the writing rules forbid legal references and the text does not explain its content.",
+  "lane": "source",
+  "strict": false
+ }
+}

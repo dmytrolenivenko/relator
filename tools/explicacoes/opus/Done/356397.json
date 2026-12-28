@@ -1,0 +1,29 @@
+{
+ "id": "356397",
+ "tituloSimples": "Recomendar ao Governo que volte a permitir a venda direta de amêijoa japonesa",
+ "cardText": "Os pescadores voltariam a poder vender amêijoa japonesa e outros bivalves diretamente a operadores licenciados, fora de lota, com contrato comunicado antes às autoridades. É uma recomendação ao Governo.",
+ "hoje": "A amêijoa japonesa é uma espécie invasora presente em estuários como os do Tejo e do Sado. No Tejo, a sua apanha está interditada a jusante da Ponte Vasco da Gama. A montante, é proibido apanhar e vender qualquer bivalve.",
+ "oQueMudaria": [
+  "O Governo voltaria a permitir que os pescadores vendessem bivalves, incluindo a amêijoa japonesa, diretamente a operadores nacionais licenciados. Teria de se certificar de que esta venda é segura e legal.",
+  "Haveria um contrato entre os pescadores e os «estabelecimentos conexos», termo que a proposta não explica. Seria equiparado a contratos já previstos noutra lei, cujas regras a proposta não descreve.",
+  "Os contratos de fornecimento seriam comunicados antes à direção-geral responsável pelos recursos naturais e serviços marítimos, através de um processo rápido e simples.",
+  "A autorização para vender fora de lota a esses operadores seria acrescentada, em formato digital, à licença de pesca. A venda dependeria de um contrato comunicado antes à mesma direção-geral."
+ ],
+ "quemSeriaAfetado": "Os pescadores de bivalves e os operadores nacionais licenciados que lhes compram. Também a direção-geral que receberia os contratos.",
+ "porque": "Quem propõe diz que as proibições impedem os apanhadores legais de trabalhar no Tejo, enquanto a apanha não autorizada continua. Defende a reabertura imediata do estuário, com controlo sanitário, mas esse pedido não consta das quatro recomendações.",
+ "quando": "A proposta não indica datas nem prazos para o Governo aplicar as medidas.",
+ "naPratica": "Um pescador com licença apanha bivalves numa zona onde a apanha é permitida.\nHoje: não tem a venda direta que a proposta quer repor.\nSe o Governo seguir a recomendação: poderia vender diretamente a um operador licenciado, com contrato comunicado antes e autorização na licença.\nDiferença: ganha a possibilidade de vender fora de lota. As zonas proibidas do Tejo não reabririam só por isso. A recomendação não obriga o Governo.",
+ "sha256": "30a25a5ae09e8b5f6b0156e5ce49c5a179a8c971c34409eda3d15249eb6c73b8",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "The four recommendations are clear; the explanation notes that they do not include reopening the Tejo zones and that the rules for the equated contracts are not described.",
+  "lane": "source",
+  "strict": false
+ }
+}

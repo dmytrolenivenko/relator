@@ -1,0 +1,28 @@
+{
+ "id": "356448",
+ "tituloSimples": "Recomendar ao Governo mais benefícios fiscais para empresas que criem creches",
+ "cardText": "As empresas que criem creches para os filhos dos seus trabalhadores poderiam ter mais benefícios fiscais, recomenda a Assembleia ao Governo. A proposta não diz quais seriam nem o seu valor.",
+ "hoje": "O programa Creche Feliz dá vagas gratuitas em creches e já inclui creches privadas. Segundo quem propõe, ganhou mais 16 800 vagas entre março de 2024 e janeiro de 2026, mas ainda não chega a todas as famílias.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo benefícios fiscais, ou seja, um alívio nos impostos, para as empresas que criem creches para os filhos dos trabalhadores.",
+  "O título pede ao Governo que pondere criar estes benefícios. Já o pedido final fala em reforçá-los. A proposta não explica esta diferença.",
+  "A proposta não diz que impostos baixariam, quanto baixariam ou que condições as empresas teriam de cumprir."
+ ],
+ "quemSeriaAfetado": "As empresas que criem creches para os filhos dos seus trabalhadores. Também os trabalhadores dessas empresas com filhos em idade de creche.",
+ "porque": "Quem propõe diz que as empresas podem ajudar a conciliar trabalho e família. Com estas creches, os trabalhadores teriam a certeza de uma vaga e estariam mais perto dos filhos.",
+ "quando": "A proposta não indica datas nem prazos. Dependeria de o Governo decidir seguir a recomendação.",
+ "naPratica": "Uma empresa pondera abrir uma creche para os filhos dos seus trabalhadores.\nHoje: decide sem contar com o alívio nos impostos que esta proposta pede.\nSe o Governo seguir a recomendação: poderia ter mais benefícios fiscais por criar a creche.\nDiferença: mais apoio nos impostos, num valor ainda por definir. A recomendação não obriga o Governo nem as empresas.",
+ "sha256": "673d2fd66d0b016bcbb31d81ee279139c2a7bf444f179ea06401d0ed9b08a42a",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "The title says consider creating benefits while the final request says strengthen them; the explanation reports both wordings and keeps it a recommendation.",
+  "lane": "source",
+  "strict": false
+ }
+}

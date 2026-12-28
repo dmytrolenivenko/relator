@@ -1,0 +1,29 @@
+{
+ "id": "356348",
+ "tituloSimples": "Recomendar ao Governo que ponha em prática o Estatuto do Jovem Empresário Rural",
+ "cardText": "Os jovens empresários rurais passariam a ter informação clara sobre os apoios do seu estatuto, procedimentos simples e mais apoio técnico, se o Governo seguir esta recomendação.",
+ "hoje": "O Estatuto do Jovem Empresário Rural existe desde 2019 (Decreto-Lei n.º 9/2019). Outras regras do mesmo ano (Portaria n.º 143/2019) definem como se obtém esse título e quais são as zonas rurais abrangidas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que pusesse o estatuto em prática, com vários ministérios a trabalhar em conjunto.",
+  "O Governo deveria esclarecer e divulgar os apoios e incentivos para os jovens abrangidos, com regras previsíveis e procedimentos simples.",
+  "Deveria também acompanhar a aplicação do estatuto no terreno e fazer os ajustes que fossem necessários.",
+  "A formação e o apoio técnico deveriam ser reforçados, com parcerias com entidades locais, associações empresariais e instituições de ensino superior."
+ ],
+ "quemSeriaAfetado": "Os jovens empresários rurais abrangidos pelo estatuto. A recomendação dirige-se ao Governo e prevê parcerias com entidades locais, associações empresariais e ensino superior.",
+ "porque": "Quem propõe diz que o estatuto deve trazer benefícios concretos aos jovens empresários rurais. Diz também que o futuro das zonas rurais depende sobretudo de os jovens lá ficarem e conseguirem competir.",
+ "quando": "A proposta não fixa datas nem prazos. Por ser uma recomendação, não obriga o Governo a agir.",
+ "naPratica": "Uma jovem abrangida pelo estatuto tem um pequeno negócio numa zona rural.\nHoje: o estatuto existe, mas quem propõe diz que falta reforçar a sua aplicação prática.\nSe o Governo seguir a recomendação: ela encontraria informação clara sobre os apoios e teria mais apoio técnico.\nDiferença: seria mais fácil saber com que apoios pode contar. A recomendação não obriga o Governo.",
+ "sha256": "e43ee4e29062de72402e9bb7af343fa8255c7ef2ce3c45da0e97453d5f8f22ab",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "Clear recommendation with four points; the two 2019 legal references are kept once in «hoje» because the check requires those numbers.",
+  "lane": "source",
+  "strict": false
+ }
+}

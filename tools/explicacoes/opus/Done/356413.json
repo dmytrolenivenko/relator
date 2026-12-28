@@ -1,0 +1,28 @@
+{
+ "id": "356413",
+ "tituloSimples": "Recomendar ao Governo que reforce a igualdade de género nas Forças Armadas",
+ "cardText": "As mulheres teriam mais incentivo à participação nas Forças Armadas e na Defesa, e o plano para a igualdade 2022-2025 seria revisto e renovado, se o Governo seguisse esta recomendação da Assembleia.",
+ "hoje": "A Defesa Nacional tem um plano para a igualdade, relativo a 2022-2025. O texto, datado de março de 2026, diz que o plano termina «este ano». Segundo quem propõe, a percentagem de mulheres militares subiu de forma sustentada nos últimos 10 anos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reforçasse as políticas de igualdade de género e de não discriminação nas Forças Armadas e em toda a área da Defesa Nacional.",
+  "Recomendaria também que o Governo promovesse a participação das mulheres nas Forças Armadas e em toda a Defesa.",
+  "O Governo iria rever e renovar o plano para a igualdade 2022-2025. Começaria um novo ciclo de planeamento e aprofundaria as medidas que já existem. A proposta não diz que medidas novas seriam criadas."
+ ],
+ "quemSeriaAfetado": "As mulheres e os homens que servem nas Forças Armadas e na Defesa Nacional, e as mulheres que queiram entrar. O Governo é quem recebe a recomendação.",
+ "porque": "Quem propõe diz que a igualdade entre homens e mulheres é uma exigência da Constituição. Reconhece os progressos feitos, mas defende que há muito mais a fazer e que o plano deve ter continuidade.",
+ "quando": "A proposta não marca prazo para o Governo renovar o plano nem para reforçar as políticas de igualdade.",
+ "naPratica": "Uma mulher é militar nas Forças Armadas.\nHoje: as medidas de igualdade na Defesa estão no plano 2022-2025.\nSe o Governo seguir a recomendação: esse plano é revisto e renovado, com medidas mais aprofundadas.\nDiferença: passa a haver um novo ciclo de medidas para a igualdade. A recomendação não obriga o Governo.",
+ "sha256": "9a4c03fc91f4a13703eb68b1909bb7b4e2766e2117b7d25ffa184a041caa5fb8",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "The plan is named 2022-2025 and the text, dated March 2026, says it ends «este ano»; no 2026 end date is stated, so both facts are given without inferring one.",
+  "lane": "source",
+  "strict": false
+ }
+}

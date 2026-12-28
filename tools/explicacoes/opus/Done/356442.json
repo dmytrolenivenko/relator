@@ -1,0 +1,31 @@
+{
+ "id": "356442",
+ "tituloSimples": "Mudar as regras de afastamento de estrangeiros em situação irregular e de asilo",
+ "cardText": "Os estrangeiros com ordem de afastamento poderiam ficar até 180 dias num centro de instalação temporária, prorrogáveis por igual período em certos casos. Alguns prazos para recorrer em processos de asilo seriam de quatro ou oito dias.",
+ "hoje": "A proposta altera as leis dos estrangeiros, do asilo e dos centros de instalação temporária, onde ficam estrangeiros à espera de decisão ou afastamento. A PSP já trata dos processos de afastamento. Segundo quem propõe, Portugal executava cerca de 5 % das decisões de retorno.",
+ "oQueMudaria": [
+  "A permanência num centro para executar o afastamento teria o limite de 180 dias. Poderia ser prorrogada por igual período, por falta de cooperação do estrangeiro ou atrasos nos documentos de outros países. Um juiz reapreciaria a instalação a cada 30 dias.",
+  "A PSP passaria a gerir os centros. Estes poderiam funcionar em regime aberto, com entradas e saídas, se não houvesse risco de fuga nem perigo para a segurança ou para o afastamento. O juiz também poderia determinar caução ou entrega de documentos de viagem.",
+  "Quem visse recusada ou cancelada a residência teria 20 a 30 dias para sair. Após uma decisão de afastamento, seriam 10 a 20 dias. Ambos os prazos seriam prorrogáveis. Quem saísse neste segundo caso, ou com apoio ao regresso voluntário, ficaria impedido de voltar até três anos.",
+  "Quem nasceu em Portugal, ou cá está desde antes dos 10 anos, precisaria de cinco anos de residência para estar protegido da expulsão. Haveria exceções, como certas condenações a cinco ou mais anos de prisão ou suspeita fundada de terrorismo, avaliadas caso a caso.",
+  "Pedir asilo até 48 horas após uma entrada ilegal não travaria o processo de afastamento, mas a execução esperaria pela decisão sobre o pedido. O requerente poderia ficar num centro até 60 dias, ou até 180 dias prorrogáveis se contestasse em tribunal a recusa de admissão do pedido.",
+  "O prazo para contestar decisões de asilo em tribunal seria de oito dias num dos casos e de quatro noutros, incluindo novos pedidos sem novas provas. Requerentes com recursos suficientes teriam de pagar parte ou a totalidade do acolhimento e da saúde não gratuita."
+ ],
+ "quemSeriaAfetado": "Os estrangeiros em situação irregular ou com a residência recusada ou cancelada, e os requerentes de asilo. Também a PSP, a agência pública das migrações e os tribunais.",
+ "porque": "Quem propõe diz que o sistema de retorno é ineficaz e que a lei atual permite atrasos injustificados. Diz querer processos mais rápidos, desencorajar a imigração irregular e combater abusos do asilo, respeitando os direitos fundamentais.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. O funcionamento do regime aberto seria definido depois pelo Governo.",
+ "naPratica": "Uma pessoa com decisão de afastamento está num centro e não coopera na obtenção dos documentos de viagem.\nHoje: o limite de permanência é mais curto, segundo quem propõe. A proposta não indica quantos dias são.\nCom esta lei: 180 + 180 = 360 dias, no máximo.\nDiferença: poderia ficar mais tempo no centro, com reapreciação por um juiz a cada 30 dias.",
+ "sha256": "b90ec282ae121ba9d55eb6cd0b8f5dabeea2c0f6d6992804b78d301861013171",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "Written from the articles; the current detention limit is not in the text, so the package says so, and the appeal deadlines are separated.",
+  "lane": "source",
+  "strict": false
+ }
+}

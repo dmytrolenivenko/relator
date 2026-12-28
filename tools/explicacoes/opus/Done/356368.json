@@ -1,0 +1,29 @@
+{
+ "id": "356368",
+ "tituloSimples": "Cobrar uma única taxa de justiça a trabalhadores que vão juntos a tribunal pelo sindicato",
+ "cardText": "Os trabalhadores que fossem juntos a tribunal num caso laboral, com serviços jurídicos gratuitos do sindicato, passariam a pagar uma única taxa de justiça, em vez de uma por pessoa.",
+ "hoje": "Vários trabalhadores podem juntar-se na mesma ação laboral, representados pelo sindicato. Segundo quem propõe, a taxa de justiça (o valor pago ao tribunal pelo processo) é calculada por cada trabalhador, mesmo quando o motivo da ação é comum.",
+ "oQueMudaria": [
+  "Passaria a ser devida uma única taxa de justiça quando mais do que um trabalhador estivesse na mesma ação laboral, em conjunto.",
+  "A regra só valeria se os trabalhadores fossem representados pelos serviços jurídicos do sindicato e se esses serviços fossem gratuitos para eles.",
+  "O valor dessa taxa única seria o fixado na tabela I-A das regras sobre custas dos tribunais.",
+  "A mudança ficaria escrita na lei do processo civil e nas regras sobre custas dos tribunais."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores que avançam juntos com uma ação laboral, representados gratuitamente pelo sindicato. Também os sindicatos que prestam esses serviços jurídicos.",
+ "porque": "Quem propõe diz que pagar uma taxa por trabalhador é um encargo desproporcionado, que dificulta o recurso aos tribunais e desincentiva as ações coletivas. Diz também que isso contraria o papel que a Constituição reconhece aos sindicatos.",
+ "quando": "Começaria a valer 30 dias após a publicação. Só se aplicaria às ações apresentadas em tribunal depois dessa data.",
+ "naPratica": "Três trabalhadores avançam juntos com uma ação contra a empresa, com os serviços jurídicos gratuitos do sindicato.\nHoje: a taxa de justiça é calculada para cada um, ou seja, três taxas.\nCom esta lei: seria devida uma única taxa pelos três.\nDiferença: menos duas taxas, desde que a ação fosse apresentada depois de a lei começar a valer.",
+ "sha256": "0fa7414a18fe1cfb33addd69bf134eb9fbc83741f802356f42fbf01124e13e31",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "Clear text; every rule, condition and deadline is kept. The numbers flagged as dropped (530, 41/2013, 6, 34/2008) are only article and law numbers, which the writing rules exclude, so the laws are named by subject.",
+  "lane": "source",
+  "strict": false
+ }
+}

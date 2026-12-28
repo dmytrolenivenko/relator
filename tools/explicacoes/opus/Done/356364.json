@@ -1,0 +1,31 @@
+{
+ "id": "356364",
+ "tituloSimples": "Limitar o financiamento de locais de culto e proibir celebrações muçulmanas em espaços públicos",
+ "cardText": "Comunidades religiosas cujo financiamento possa contrariar os valores constitucionais só poderiam construir locais de culto com dinheiro de residentes em Portugal. A proposta visa também proibir celebrações muçulmanas em espaços públicos.",
+ "hoje": "A Lei da Liberdade Religiosa protege a manifestação religiosa, a igualdade e a separação entre Estado e religião. Prevê também a cooperação do Estado com diferentes religiões. A proposta não descreve as regras atuais de financiamento dos locais de culto.",
+ "oQueMudaria": [
+  "A proposta tem como objetivo declarado proibir celebrações muçulmanas em espaços públicos. Mas nenhum artigo explica como a proibição seria aplicada.",
+  "O Estado continuaria sem se pronunciar sobre questões religiosas, desde que estas não contrariassem os valores constitucionais ou a ordem pública. Cooperaria com comunidades religiosas radicadas em Portugal e compatíveis com os valores nacionais.",
+  "As entidades abrangidas só poderiam receber dinheiro de residentes em Portugal para construir locais de culto e outros imóveis religiosos. Isto inclui casas de ministros do culto e espaços educativos, culturais, sociais ou de restauração.",
+  "Seria proibido o financiamento de entidades estrangeiras consideradas contrárias aos valores constitucionais. A proposta não diz quem faria essa avaliação.",
+  "Estas entidades teriam de ter contabilidade organizada, com contabilista certificado.",
+  "Não cumprir seria uma infração muito grave, com multa e perda do estatuto de pessoa coletiva religiosa. O Governo definiria os detalhes."
+ ],
+ "quemSeriaAfetado": "Entidades religiosas que queiram construir locais de culto, sem acordos específicos com o Estado e com financiamento que possa contrariar os valores constitucionais. Também os muçulmanos que celebram em espaços públicos.",
+ "porque": "Quem propõe diz que quer preservar a identidade nacional, a segurança e a soberania do Estado. Diz ainda que o financiamento externo pode servir para ganhar influência política ou ideológica.",
+ "quando": "Começaria a valer no dia seguinte à publicação. O Governo teria 30 dias, após a publicação, para criar as regras de aplicação.",
+ "naPratica": "Uma comunidade religiosa abrangida quer construir um templo. Tem um donativo de um residente em Portugal e outro de alguém que vive no estrangeiro.\nHoje: a proposta não refere nenhum limite à origem do dinheiro.\nCom esta lei: só poderia aceitar o donativo do residente.\nDiferença: a residência de quem dá passaria a contar.",
+ "sha256": "fd0e025b06aad81b70ac815774298bbc0268e23261a432d9e5b0901204c91f1b",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "Can be explained honestly: the ban on Muslim celebrations appears only in the stated purpose, with no operative article, and the package says so; scope, the two funding rules and both dates follow the articles.",
+  "lane": "source",
+  "strict": false
+ }
+}

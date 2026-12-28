@@ -1,0 +1,29 @@
+{
+ "id": "356363",
+ "tituloSimples": "Aumentar para 40 anos o limite da pena de prisão por vários crimes",
+ "cardText": "Quem fosse condenado por vários crimes numa pena única poderia ter até 40 anos de prisão, em vez de 25. O limite da pena de multa subiria de 900 para 1200 dias.",
+ "hoje": "Quem comete vários crimes antes de uma condenação definitiva por qualquer deles recebe uma pena única. Essa pena não pode passar de 25 anos de prisão ou de 900 dias de multa. Em regra, a pena de prisão vai até 20 anos, ou 25 nos casos previstos na lei.",
+ "oQueMudaria": [
+  "A pena única de prisão por vários crimes poderia chegar aos 40 anos, em vez de 25.",
+  "A pena única de multa por vários crimes poderia chegar aos 1200 dias, em vez de 900.",
+  "A pena única continuaria a não poder passar a soma das penas de cada crime. Também não poderia ser inferior à mais alta dessas penas.",
+  "Fora destes casos de vários crimes, o máximo continuaria a ser de 25 anos, nos casos previstos na lei. Nenhum destes limites poderia ser ultrapassado."
+ ],
+ "quemSeriaAfetado": "As pessoas condenadas numa pena única por vários crimes e os tribunais que a fixam. O título fala em crimes «muito graves», mas os artigos não limitam a mudança a esses crimes.",
+ "porque": "Quem propõe diz que o limite de 25 anos impede uma justiça efetiva nos casos mais graves. Defende que o autor de vários homicídios qualificados não deve ter o mesmo limite de pena que o autor de um só.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Duas pessoas são condenadas, cada uma, por vários crimes.\nSe as penas de uma somarem 22 anos: o máximo é de 22 anos, hoje e com esta lei.\nSe as penas da outra somarem 60 anos: hoje, o máximo é de 25 anos; com esta lei, seria de 40.\nDiferença: no segundo caso, o limite sobe 15 anos. O tribunal continuaria a fixar a pena dentro dos limites.",
+ "sha256": "65908351ccc4748762738eaacb023bab2d7af0627452dc1420b92e463eb2f281",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-28",
+  "reason": "The text is clear; article numbers (77, 41) are left out on purpose because the writing rules forbid legal references.",
+  "lane": "source",
+  "strict": false
+ }
+}
