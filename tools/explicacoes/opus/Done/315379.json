@@ -1,0 +1,28 @@
+{
+ "id": "315379",
+ "tituloSimples": "Recomendar ao Governo um plano nacional para os festejos desportivos e o comércio local",
+ "cardText": "O comércio local passaria a ser tido em conta num plano nacional para os festejos desportivos, com zonas seguras definidas com municípios, forças de segurança e comerciantes. É uma recomendação ao Governo.",
+ "hoje": "Em dias de festejos de títulos, as autoridades municipais limitam horários e obrigam a fechar estabelecimentos perto dos recintos desportivos. Segundo quem propõe, isto causa prejuízos e é criticado por associações do setor.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a criar um plano nacional para gerir os festejos desportivos e proteger a atividade comercial ligada a eles. O plano seria feito com municípios, forças de segurança, clubes e comércio.",
+  "O plano prepararia com antecedência os festejos que podem juntar muita gente. Definiria também zonas seguras que respeitem a atividade dos estabelecimentos permanentes ligados aos clubes.",
+  "As medidas de segurança dariam atenção à prevenção, à mediação de conflitos, ao diálogo com adeptos e a campanhas de sensibilização.",
+  "Todos os anos haveria uma avaliação pública do plano e dos seus efeitos sociais, económicos e de segurança."
+ ],
+ "quemSeriaAfetado": "Os estabelecimentos comerciais e de hotelaria locais. Também os municípios, as forças de segurança, os clubes desportivos e as associações de adeptos.",
+ "porque": "Quem propõe diz que as restrições e os encerramentos forçados durante os festejos causam prejuízos injustos. Diz também que penalizam estabelecimentos com ligação histórica aos adeptos e aos clubes.",
+ "quando": "A proposta não fixa um prazo para fazer o plano.",
+ "naPratica": "Um café junto a um estádio, em dia de festejos de um título.\nHoje: pode ter de fechar ou reduzir o horário por ordem das autoridades municipais.\nSe o Governo seguir a recomendação: haveria um plano preparado com antecedência, com zonas seguras que têm em conta o comércio.\nDiferença: a atividade do café passaria a contar no planeamento. A recomendação não obriga o Governo.",
+ "sha256": "c51584c16f4f3d954450c3776f07391300601890bc9280b1d3f70c2b80230b02",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Loaded wording in 'hoje' was stated as fact, the recommendation was not visible in the points, and the example promised predictable rules the package does not support.",
+  "strict": false
+ }
+}

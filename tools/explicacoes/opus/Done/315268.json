@@ -1,0 +1,27 @@
+{
+ "id": "315268",
+ "tituloSimples": "Recomendar ao Governo que ponha a funcionar a plataforma digital do subsídio de mobilidade na Madeira",
+ "cardText": "Os residentes na Madeira poderiam pagar apenas o valor líquido do bilhete de avião, já com o subsídio descontado, através de uma plataforma digital que se recomenda ao Governo pôr a funcionar.",
+ "hoje": "Os passageiros residentes e estudantes na Madeira pagam o valor total do bilhete de avião. Depois pedem o reembolso nos balcões dos correios, com a entrega de muitos documentos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que concluísse com urgência a plataforma digital do subsídio social de mobilidade (o apoio às viagens aéreas) para residentes na Madeira.",
+  "O objetivo seria que o passageiro pagasse apenas o valor líquido na compra do bilhete, já com o subsídio descontado, sem adiantamento nem reembolso posterior.",
+  "Recomendaria também que o Governo acompanhasse a aplicação do novo modelo, ouvindo periodicamente a região, os transportadores e os utentes."
+ ],
+ "quemSeriaAfetado": "Os passageiros residentes e estudantes na Região Autónoma da Madeira. Também os operadores de transporte e o Governo.",
+ "porque": "Quem propõe diz que a plataforma digital e o novo modelo evitam longos tempos de espera pelos reembolsos e adiantamentos avultados.",
+ "quando": "O texto recomenda que seja feito com a maior rapidez possível, sem data fixa.",
+ "naPratica": "Um residente na Madeira quer comprar um bilhete de avião para o continente.\nHoje: paga o valor total do voo e espera meses pelo reembolso nos correios.\nSe o Governo seguir a recomendação: usaria a plataforma digital e pagaria apenas o valor líquido, já com o subsídio descontado.\nDiferença: deixaria de adiantar dinheiro. A recomendação não obriga o Governo.",
+ "sha256": "0e4e3d24388273a47b52935503f934d9e614819853da8919297cc33ae8a0ef3b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Card now opens with the passengers, «valor líquido» is explained, and the items read as recommendations instead of guarantees.",
+  "strict": false
+ }
+}

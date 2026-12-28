@@ -1,0 +1,28 @@
+{
+ "id": "315283",
+ "tituloSimples": "Recomendar a salvaguarda da Quinta dos Ingleses e apoio aos municípios para espaços verdes",
+ "cardText": "A Quinta dos Ingleses, em Cascais, seria salvaguardada, com apoio à classificação como paisagem protegida. Os municípios teriam apoio financeiro para comprar e preservar espaços verdes, recomenda a Assembleia ao Governo.",
+ "hoje": "A Quinta dos Ingleses é um espaço verde de quase 52 hectares na Reserva Ecológica Nacional. A Câmara Municipal de Cascais aprovou o Plano de Pormenor de Carcavelos Sul e assinou o alvará das obras. Estão previstos 850 apartamentos, três hotéis e áreas comerciais.",
+ "oQueMudaria": [
+  "A Assembleia da República reafirmaria o seu compromisso com a salvaguarda da Quinta dos Ingleses.",
+  "Recomendaria ao Governo que promovesse a salvaguarda e valorização da Quinta, com o máximo de espaço para a natureza e os elementos patrimoniais, em cumprimento da Resolução n.º 208/2021.",
+  "Recomendaria que o instituto público da conservação da natureza e das florestas (ICNF) apoiasse, em articulação com o Município de Cascais, a preparação da classificação como paisagem protegida local e a resolução de passivos ambientais.",
+  "Recomendaria a criação de um mecanismo no Fundo Ambiental para apoiar financeiramente os municípios na compra e preservação de espaços verdes de elevado valor ambiental e natural, mesmo que não classificados."
+ ],
+ "quemSeriaAfetado": "Os habitantes de Cascais e da União de Freguesias de Carcavelos e Parede, e os municípios que queiram comprar espaços verdes. Também as espécies protegidas de fauna e flora locais.",
+ "porque": "Quem propõe diz que o projeto urbanístico destruirá o maior pulmão verde da costa entre Lisboa e Cascais, numa zona de Reserva Ecológica Nacional ameaçada por cheias. Diz ainda que ignora impactos ambientais graves e a vontade da população e da Assembleia da República.",
+ "quando": "A proposta não indica uma data para o Governo cumprir as recomendações ou criar o mecanismo de apoio.",
+ "naPratica": "Um município quer comprar um terreno verde privado, de elevado valor natural mas não classificado.\nHoje: não tem no Fundo Ambiental um apoio específico para essa compra.\nSe o Governo seguir a recomendação: haveria um mecanismo de apoio financeiro para estas compras.\nDiferença: o município poderia contar com esse apoio. A recomendação não obriga o Governo.",
+ "sha256": "19eef7503ee412cb2c565cf9b282b26f0afaf811233f30e0038594c7fed21f06",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Long sentences and heavy wording; card opened with the recommendation instead of the effect. Split and simplified, same facts.",
+  "strict": false
+ }
+}

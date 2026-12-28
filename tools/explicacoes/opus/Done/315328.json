@@ -1,0 +1,26 @@
+{
+ "id": "315328",
+ "tituloSimples": "Recomendar ao Governo que estude como evitar o pagamento adiantado do bilhete de avião no subsídio de mobilidade",
+ "cardText": "Quem recebe o Subsídio Social de Mobilidade poderia deixar de pagar o bilhete de avião por inteiro antes do reembolso. A Assembleia recomenda ao Governo que estude formas de o conseguir.",
+ "hoje": "Quem tem direito ao Subsídio Social de Mobilidade (apoio do Estado para viagens de avião) paga o valor total do bilhete na compra. Só depois recebe o reembolso.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que estudasse e procurasse formas de acabar com o pagamento adiantado do bilhete pelos beneficiários.",
+  "A solução teria em conta o cumprimento da legislação europeia e a prevenção de fraudes."
+ ],
+ "quemSeriaAfetado": "Os beneficiários do Subsídio Social de Mobilidade, especialmente os residentes em zonas periféricas.",
+ "porque": "Quem propõe diz que adiantar o valor total do bilhete dificulta o acesso ao subsídio. Lembra que a pobreza é mais elevada nas regiões periféricas.",
+ "quando": "A proposta não indica prazos para o estudo nem para as alterações.",
+ "naPratica": "Um residente numa região periférica compra um bilhete de avião com direito ao subsídio.\nHoje: paga o bilhete por inteiro e espera pelo reembolso.\nSe o Governo seguir a recomendação: seriam estudadas formas de não ter de adiantar esse dinheiro.\nDiferença: o pagamento adiantado poderia acabar, mas a recomendação não obriga o Governo.",
+ "sha256": "cc129ad5ef6c938c76a775734d0b4647c1584459aef419379bb0738883f30aff",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Title used the banned word «ónus» and overstated the aim, and the example did not follow the today/with-the-text shape; reworded.",
+  "strict": false
+ }
+}

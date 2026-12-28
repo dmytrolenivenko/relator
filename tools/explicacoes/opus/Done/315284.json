@@ -1,0 +1,27 @@
+{
+ "id": "315284",
+ "tituloSimples": "Recomendar que o Subsídio Social de Mobilidade seja atribuído de forma automática",
+ "cardText": "Os residentes dos Açores e da Madeira deixariam de adiantar o valor das viagens aéreas para o continente, com a atribuição automática do Subsídio Social de Mobilidade. É uma recomendação ao Governo.",
+ "hoje": "Os residentes da Madeira e dos Açores que viajam de avião para o continente pagam primeiro o valor total da passagem. Depois entregam faturas e documentos para receber o reembolso do Estado, o Subsídio Social de Mobilidade.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que garantisse a atribuição automática do Subsídio Social de Mobilidade.",
+  "O Governo faria este trabalho em articulação com as Assembleias e os Governos Regionais da Madeira e dos Açores.",
+  "Seria criado um mecanismo próprio para que os residentes não tivessem de adiantar o valor das passagens aéreas entre as ilhas e o continente."
+ ],
+ "quemSeriaAfetado": "Os residentes da Madeira e dos Açores que viajam para o continente.",
+ "porque": "Quem propõe diz que o modelo atual cria uma forte pressão financeira. Diz que muitas famílias não visitam parentes, e que estudantes deslocados não regressam a casa, por falta de dinheiro para adiantar a viagem.",
+ "quando": "A proposta não indica uma data para começar a atribuição automática.",
+ "naPratica": "Um residente da Madeira quer comprar uma passagem aérea para o continente.\nHoje: paga o valor total no momento da compra e espera pelo reembolso do Estado.\nSe o Governo seguir a recomendação: haveria um mecanismo para não ter de adiantar esse valor.\nDiferença: deixaria de pagar primeiro e receber depois. A recomendação não obriga o Governo.",
+ "sha256": "d5c2b9c88c5aa6d649a8e30e102f6fb7788385f4992ab0089ebfc42e6517d4b4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "The second item said «Asseguraria», too strong for a recommendation; the subsidy is now explained and the wording is plainer.",
+  "strict": false
+ }
+}

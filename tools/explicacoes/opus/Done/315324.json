@@ -1,0 +1,29 @@
+{
+ "id": "315324",
+ "tituloSimples": "Recomendar ao Governo medidas de apoio ao vinho e aos viticultores do Douro",
+ "cardText": "Os viticultores poderiam ter uma nova linha de apoio financeiro, e haveria mais fiscalização dos rótulos e do vinho importado a granel. É uma recomendação ao Governo, que inclui promover o vinho português e do Douro.",
+ "hoje": "Segundo quem propõe, em 2023 Portugal consumiu cerca de 550 milhões de litros de vinho e exportou quase 320 milhões. A produção nacional foi de cerca de 750 milhões de litros. A diferença levou a importar vinho, com perda de rendimentos para os viticultores e abandono da atividade.",
+ "oQueMudaria": [
+  "O Governo apresentaria um plano para promover e valorizar o vinho português e o da Região Demarcada do Douro.",
+  "Criaria e divulgaria uma nova linha de apoio financeiro para viticultores, reforçando a iniciativa do Governo.",
+  "Reforçaria a fiscalização dos rótulos e a identificação rigorosa da origem do vinho.",
+  "Faria campanhas para incentivar o consumo de Vinho do Porto.",
+  "Fiscalizaria mais as importações de vinho a granel, com o objetivo de proteger a produção nacional."
+ ],
+ "quemSeriaAfetado": "Os viticultores, em particular os da Região Demarcada do Douro, e os consumidores de vinho.",
+ "porque": "Quem propõe diz que os viticultores vivem uma crise profunda, causada pelas importações e pela quebra de rendimentos. Defende que é essencial protegê-los para evitar o abandono da atividade e preservar a região.",
+ "quando": "A proposta não indica uma data para cumprir estas medidas.",
+ "naPratica": "Um pequeno viticultor do Douro perdeu rendimentos.\nHoje: não conta com esta nova linha de apoio.\nSe o Governo seguir a recomendação: haveria uma nova linha de apoio financeiro para viticultores e um plano para promover o vinho do Douro.\nDiferença: passa a existir mais um apoio dirigido a viticultores.\nA recomendação não obriga o Governo.",
+ "sha256": "5a764c24217395c4af69e9a982578e44dc46cba9fafa32e2189b2806742b4ea7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Card now opens with the people affected, claims are attributed to the proposers, and an unsupported line about today's support was removed from the example.",
+  "strict": false
+ }
+}

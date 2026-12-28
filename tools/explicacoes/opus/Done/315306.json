@@ -1,0 +1,25 @@
+{
+ "id": "315306",
+ "tituloSimples": "Recomendar ao Governo que defenda a suspensão imediata do Acordo de Associação UE-Israel",
+ "cardText": "Portugal passaria a defender a suspensão imediata do Acordo de Associação entre a União Europeia e Israel, que enquadra a cooperação política e económica. É uma recomendação ao Governo.",
+ "hoje": "O Acordo de Associação entre a União Europeia e Israel está em vigor desde 2000. Enquadra a cooperação política e económica. Depende do respeito pelos direitos humanos e pelos princípios democráticos, como estabelece o seu artigo 2.º.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que Portugal defendesse formalmente a suspensão imediata do Acordo de Associação entre a União Europeia e Israel."
+ ],
+ "quemSeriaAfetado": "O Governo português, na sua atuação diplomática junto das instituições da União Europeia.",
+ "porque": "Quem propõe diz que Israel comete na Palestina violações graves e sistemáticas do Direito Internacional, dos direitos humanos e do Direito Internacional Humanitário. Considera inadmissível a inação da União Europeia e dos Estados-Membros.",
+ "quando": "O texto pede uma suspensão imediata, sem indicar uma data concreta.",
+ "naPratica": "Portugal participa nas decisões da União Europeia sobre acordos internacionais.\nHoje: decorre uma revisão do acordo, iniciada por vários Estados-Membros, sem suspensão imediata adotada por Portugal.\nSe o Governo seguir a recomendação: Portugal passaria a defender ativamente a suspensão imediata, com base nas violações de direitos humanos que quem propõe aponta.\nDiferença: mudaria a posição oficial do Estado. A recomendação não obriga o Governo nem decide, por si só, o futuro do acordo.",
+ "sha256": "9b0d49f8eb5d83d8117bb992f091bebb84425b1d6839097f8e8a98dd1d2a563d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "The card stated the proposers' reasons as fact and opened with the recommendation; sentences were long and the example was abstract.",
+  "strict": false
+ }
+}

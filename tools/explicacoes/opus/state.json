@@ -1,239 +1,144 @@
 {
  "tries": {
-  "315358": {
+  "315265": {
    "n": 1,
+   "sha256": "dbcf275e37e5a91cf4a191187e5207f91c246fd1804a4b9c9cb7b6fc6e4115e0",
+   "last": "number(s) dropped from the whole package: 002. Keep every number, date and condition"
+  },
+  "315270": {
+   "n": 1,
+   "sha256": "e8b3e474df02625ea5b1ec1cf9f4cc7d0702d9066b3419e7d73191e4831881f9",
+   "last": "number(s) dropped from the whole package: 37, 2. Keep every number, date and condition"
+  },
+  "315310": {
+   "n": 1,
+   "sha256": "7dc6448a71f928e69f5c5e74f12497afcb85ac5786a133ac2065d3a530366ce7",
+   "last": "number(s) dropped from the whole package: 92, 95, 69. Keep every number, date and condition"
+  },
+  "315318": {
+   "n": 1,
+   "sha256": "b1d5c8ff69e8671870d8ce52f19d67befbc718822ce3a2096ab7f93cdd6b2ba1",
+   "last": "number(s) dropped from the whole package: 33. Keep every number, date and condition"
+  },
+  "315320": {
+   "n": 1,
+   "sha256": "6bb46f088ab1bdba2ea86b93278176bc5f8fa819e0fea3ae5e1b34d6f7a83c84",
+   "last": "number(s) dropped from the whole package: 37, 2025, 138, 1. Keep every number, date and condition"
+  },
+  "315326": {
+   "n": 1,
+   "sha256": "8cad09387b19486c08dc76f4f757fb654ff2cd747cdcc342bacda133da71c8ca",
+   "last": "number(s) dropped from the whole package: 2, 138, 2019, 97. Keep every number, date and condition"
+  },
+  "315334": {
+   "n": 1,
+   "sha256": "a26fc8e52807da200e06ddb01e0608b98cdd50b4c4a6ec897b414f2c87345f04",
+   "last": "the answer was not JSON"
+  },
+  "315335": {
+   "n": 1,
+   "sha256": "d7636f7384f51b79c288f8be91446d7b379af62a2a3056ea2751a59b4863d4be",
+   "last": "the answer was not JSON"
+  },
+  "315336": {
+   "n": 1,
+   "sha256": "6e1f87e7bcc4fdb9440fafe616c9e03d12630b3670c187f8754d3ce3e37453fb",
+   "last": "the answer was not JSON"
+  },
+  "315337": {
+   "n": 1,
+   "sha256": "c227f1b5a1a8c7ee248ee09085a664cf681ad378f0f1e4b95a449083def1043c",
+   "last": "the answer was not JSON"
+  },
+  "315338": {
+   "n": 1,
+   "sha256": "7ceee6ca480f3ed08232d76845313a95d744cb7064c6b8e754d817f4ac0f0cb8",
+   "last": "the answer was not JSON"
+  },
+  "315358": {
+   "n": 2,
    "sha256": "06b41cac418ffdd0c6ae037166c2753044e79261d1328aeec2634a61bc66f5fd",
    "last": "number(s) dropped from the whole package: 176, 1. Keep every number, date and condition"
   },
   "315364": {
-   "n": 1,
+   "n": 2,
    "sha256": "e6335ad86b4fcec8e5191d848343ecfc5a8c253a7963a03d1132cf53b38a5ba0",
-   "last": "number(s) dropped from the whole package: 2022, 2523, 41, 2024. Keep every number, date and condition"
-  },
-  "315374": {
-   "n": 1,
-   "sha256": "fcf09ce335e8eaeaa0c9a5514cdb2a376967f91fd56c91ac64b32cb629bae6af",
-   "last": "the answer was not JSON"
-  },
-  "315375": {
-   "n": 1,
-   "sha256": "3780bf688c3cd217c818fc1336f18357d5de21084ce6ab4f9accab6051420f73",
-   "last": "the answer was not JSON"
-  },
-  "315376": {
-   "n": 1,
-   "sha256": "5a3150f6bec134f93b7f2691f545c49985fa0f069333363067fa2d1da8744afd",
-   "last": "the answer was not JSON"
-  },
-  "315377": {
-   "n": 1,
-   "sha256": "168ed7306c57a0c2b550c837c6bc01023f2bff4ceddf21c085c24e54247c0d0b",
-   "last": "the answer was not JSON"
-  },
-  "315379": {
-   "n": 1,
-   "sha256": "c51584c16f4f3d954450c3776f07391300601890bc9280b1d3f70c2b80230b02",
-   "last": "the answer was not JSON"
+   "last": "number(s) dropped from the whole package: 2022, 2523, 41, 2024, 2.0. Keep every number, date and condition"
   },
   "315395": {
-   "n": 1,
+   "n": 2,
    "sha256": "3612eff3b746021d306945f66e5321d760fffaa460714c08f4a85edf09befbb2",
    "last": "number(s) dropped from the whole package: 82. Keep every number, date and condition"
   },
   "315412": {
-   "n": 1,
+   "n": 2,
    "sha256": "8fd0806984a0e69eb57552f75d4a286142fc1e6a813d1e39a835000ba8f66fcf",
-   "last": "new number(s) not in Gemini's package: 1989. You do not have the text: never add a number; number(s) dropped from the whole package: 41, 17, 179, 89, 22. Keep every number, date and condition"
+   "last": "number(s) dropped from the whole package: 41, 2022, 17, 179, 89, 22. Keep every number, date and condition"
   },
   "315417": {
-   "n": 1,
+   "n": 2,
    "sha256": "f97f35fa53652caa5f8ca027e0a6444772d4bae47776b16c8592ec187bffd0d5",
-   "last": "number(s) dropped from the whole package: 70, 1. Keep every number, date and condition"
+   "last": "number(s) dropped from the whole package: 70, 2014, 1. Keep every number, date and condition"
   },
   "315419": {
-   "n": 1,
+   "n": 2,
    "sha256": "df55426037c39a752670c80b63313d99d01781381485c0d42127dca6be9aa350",
-   "last": "number(s) dropped from the whole package: 27. Keep every number, date and condition"
+   "last": "number(s) dropped from the whole package: 27, 2025. Keep every number, date and condition"
   },
   "315421": {
-   "n": 1,
+   "n": 2,
    "sha256": "a016920a30e8c04c431939dd550167be79b4a7b6ab3224459ec1bbd12261b593",
    "last": "number(s) dropped from the whole package: 5, 40, 2025. Keep every number, date and condition"
   },
   "315425": {
-   "n": 1,
+   "n": 2,
    "sha256": "b14debc96506bf75ea1c9068f992a00dbdf30c1772aa2c43897f1240067a3c04",
-   "last": "number(s) dropped from the whole package: 15. Keep every number, date and condition"
+   "last": "number(s) dropped from the whole package: 15, 14. Keep every number, date and condition"
   },
   "315429": {
-   "n": 1,
+   "n": 2,
    "sha256": "0e0010a086a38e476dabf13f41aea8e2b73a830c58d8121b137df31babd21a8c",
    "last": "number(s) dropped from the whole package: 3. Keep every number, date and condition"
   },
   "315431": {
-   "n": 1,
+   "n": 2,
    "sha256": "8259342a4cdcc404e0ba296d0985ee8c2a5231c63ea66e12bf14aabbb5ac5960",
-   "last": "number(s) dropped from the whole package: 4, 90, 18, 48, 45, 31. Keep every number, date and condition"
-  },
-  "315439": {
-   "n": 1,
-   "sha256": "5c61ad8ee1e4cc26855e7e0614ff5b9c65c4d52bf3bc1192eed6d31317525638",
-   "last": "number(s) dropped from the whole package: 12, 211. Keep every number, date and condition"
+   "last": "new number(s) not in Gemini's package: 1990. You do not have the text: never add a number; number(s) dropped from the whole package: 4, 90, 18, 48, 45, 31. Keep every number, date and condition"
   },
   "315457": {
-   "n": 1,
+   "n": 2,
    "sha256": "1402f39570a58162f9fb7463b828544c262a4bfd5e0e3c97f072db6baa46f6d5",
-   "last": "new number(s) not in Gemini's package: 20. You do not have the text: never add a number; number(s) dropped from the whole package: 7. Keep every number, date and condition"
+   "last": "number(s) dropped from the whole package: 7, 2024, 5. Keep every number, date and condition"
   },
   "315465": {
-   "n": 1,
+   "n": 2,
    "sha256": "9bfc311ff14634de5d33e50a67983f166fc5fc6cd77265ba44d8ca43c07b6e83",
    "last": "number(s) dropped from the whole package: 94, 13. Keep every number, date and condition"
   },
   "315467": {
-   "n": 1,
+   "n": 2,
    "sha256": "48470ac167980aefc78656c37e8aaec5db2d56acfd65bf8a456828b3270641f9",
    "last": "number(s) dropped from the whole package: 56. Keep every number, date and condition"
   },
   "315476": {
-   "n": 1,
+   "n": 2,
    "sha256": "f04e91bdb1fe29d5f600b00d053830f4eb5b79982e9d32551f91f912cf21117e",
    "last": "number(s) dropped from the whole package: 119, 239. Keep every number, date and condition"
   },
   "315481": {
-   "n": 1,
+   "n": 2,
    "sha256": "31555f127d83fbd99f05dc874882a134306203afda99f2059b14f1220d445802",
    "last": "number(s) dropped from the whole package: 40. Keep every number, date and condition"
   },
   "315482": {
-   "n": 1,
+   "n": 2,
    "sha256": "5df59bab99b6cf05ce191c5d2b760f1817d0f3f97e282f4960005de7a3ed5fb1",
    "last": "number(s) dropped from the whole package: 20, 30. Keep every number, date and condition"
   },
-  "315485": {
-   "n": 1,
-   "sha256": "a38b52083c198797449d8350516c847a875352a1e5db901d325ef1d1f5456e61",
-   "last": "number(s) dropped from the whole package: 14758. Keep every number, date and condition"
-  },
-  "315489": {
-   "n": 1,
-   "sha256": "1e7560f2345472f313f4560ed72e58308392b26ab002a92804a8a8c613958d53",
-   "last": "number(s) dropped from the whole package: 86. Keep every number, date and condition"
-  },
-  "315491": {
-   "n": 1,
-   "sha256": "5d25354e57ad1e03d4fd92771432680908efa750ed070d5fba19ded074350ca8",
-   "last": "the answer was not JSON"
-  },
-  "315493": {
-   "n": 1,
-   "sha256": "4580c6d229a7b898177a2d9055509f9f6b693ef486e2f21208a44a4946f501bb",
-   "last": "the answer was not JSON"
-  },
-  "315494": {
-   "n": 1,
-   "sha256": "92fa19c5f48b70ee5e2a306b89151ad499594f04ca8346a30b28a4205961f355",
-   "last": "the answer was not JSON"
-  },
-  "315495": {
-   "n": 1,
-   "sha256": "470fb44a682ba26e7b57d68dc5898f424c7e50d145c921abe4074ad0f7bdc43c",
-   "last": "the answer was not JSON"
-  },
-  "315497": {
-   "n": 1,
-   "sha256": "0085ff67599aff6f70314195e8516bb5de0dbd81efb4c626a27bfcdd2ed3b4b3",
-   "last": "the answer was not JSON"
-  },
   "315582": {
-   "n": 1,
+   "n": 2,
    "sha256": "843a19761feefb9b9409f133b8f1f07dd438804badf7d43b6641242bfec9ecff",
-   "last": "number(s) dropped from the whole package: 103, 2023, 7, 81, 2024. Keep every number, date and condition"
-  },
-  "315657": {
-   "n": 2,
-   "sha256": "072a1af50ae3bf6e87f822db6907b43ca674b5ba079dde1d3a98b30a95824f98",
-   "last": "number(s) dropped from the whole package: 30, 2021, 49, 98, 97, 26. Keep every number, date and condition"
-  },
-  "315664": {
-   "n": 2,
-   "sha256": "d3626abc4631d765570e4fc65bcf78f90fba6d5d0079912a3ec53bc342e6409e",
-   "last": "number(s) dropped from the whole package: 22. Keep every number, date and condition"
-  },
-  "315670": {
-   "n": 2,
-   "sha256": "09968077391c6a90d3b84bf25ad3ed34d574d4baee805f410ebb7edfa72f9c90",
-   "last": "number(s) dropped from the whole package: 31. Keep every number, date and condition"
-  },
-  "315696": {
-   "n": 2,
-   "sha256": "a1d6f5712e06bc99940772952ec2787241bd06749a4920569c9dea57e8e1795c",
-   "last": "number(s) dropped from the whole package: 96, 2023, 75, 2024. Keep every number, date and condition"
-  },
-  "315697": {
-   "n": 2,
-   "sha256": "a74fb8054bf3983c8c5c3c571e073bc130a948b2c1630bb2e26d8152a1091f49",
-   "last": "number(s) dropped from the whole package: 75, 2023. Keep every number, date and condition"
-  },
-  "315698": {
-   "n": 2,
-   "sha256": "6d5c8d565e7be34ca97a69d6da76411af3133a7e1ceea6e2e05c8de2f13d3a27",
-   "last": "number(s) dropped from the whole package: 92. Keep every number, date and condition"
-  },
-  "315718": {
-   "n": 2,
-   "sha256": "ec3ffec5562ce93fbd40bb5cc5fd9015eb9a8f79afdfb7dd2148a89afcf82aef",
-   "last": "number(s) dropped from the whole package: 75. Keep every number, date and condition"
-  },
-  "315720": {
-   "n": 2,
-   "sha256": "dc077db78ad07f6f8768b08cb77b402d893e785cd267335275174b5dc8e8669b",
-   "last": "number(s) dropped from the whole package: 15, 2007, 270, 2009, 119, 2018. Keep every number, date and condition"
-  },
-  "315721": {
-   "n": 2,
-   "sha256": "b68865a77449e7d331a740aae8261fccb75726c473133814f600910a4fdf3d1f",
-   "last": "number(s) dropped from the whole package: 50, 2018, 21, 2019. Keep every number, date and condition"
-  },
-  "315735": {
-   "n": 2,
-   "sha256": "7759c4fc6ba696ecabd69e3a908fc94730107cc78b6c453538c1c2d001bd89aa",
-   "last": "number(s) dropped from the whole package: 75. Keep every number, date and condition"
-  },
-  "315791": {
-   "n": 2,
-   "sha256": "12803369dc7945c0e8a0e34aa94760222be1d72cdf2a19412b73b1e70e9b2c88",
-   "last": "number(s) dropped from the whole package: 2022, 2554. Keep every number, date and condition"
-  },
-  "315792": {
-   "n": 2,
-   "sha256": "92ac808c103ebb4402a26ac5dc4f94cbdcc597c0363f4f1b0a31ef2ace252176",
-   "last": "number(s) dropped from the whole package: 30. Keep every number, date and condition"
-  },
-  "315794": {
-   "n": 2,
-   "sha256": "d05114186d075812b69f32c64199a6a6c1605640d8a7521a37420677bbf8c711",
-   "last": "number(s) dropped from the whole package: 21, 2019, 413, 99. Keep every number, date and condition"
-  },
-  "315802": {
-   "n": 2,
-   "sha256": "0514ee97e59308d920d809f24cf8bb89cb495875cc3d9589731cd0830460f888",
-   "last": "number(s) dropped from the whole package: 90. Keep every number, date and condition"
-  },
-  "315804": {
-   "n": 2,
-   "sha256": "2e8969f5223bef9d72f103d737980347b9db03fceb94b683c691bea6091333e5",
-   "last": "number(s) dropped from the whole package: 3. Keep every number, date and condition"
-  },
-  "315832": {
-   "n": 2,
-   "sha256": "da762495a9009ad5c14436e6b08c15ddf848830859a062bace55e7ae0fb82e7c",
-   "last": "number(s) dropped from the whole package: 163. Keep every number, date and condition"
-  },
-  "315837": {
-   "n": 2,
-   "sha256": "b528e3136bfdf1c6c8e795a33bfff47436d5c92f78cdfe63c4ba097853dbc885",
-   "last": "number(s) dropped from the whole package: 163, 8. Keep every number, date and condition"
+   "last": "number(s) dropped from the whole package: 103, 7, 81. Keep every number, date and condition"
   }
  },
  "runs": [
@@ -787,6 +692,22 @@
    "cost": 1.083,
    "tokensIn": 149109,
    "tokensOut": 21982,
+   "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-28T12:56:39.052Z",
+   "event": "workflow_dispatch",
+   "lane": "polish",
+   "ok": 0,
+   "fixed": 44,
+   "todo": 28,
+   "written": 0,
+   "human": 0,
+   "retry": 45,
+   "calls": 20,
+   "cost": 2.815,
+   "tokensIn": 299882,
+   "tokensOut": 95072,
    "stopped": "queue ended"
   }
  ]

@@ -1,0 +1,28 @@
+{
+ "id": "315314",
+ "tituloSimples": "Recomendar que a Quinta dos Ingleses, em Cascais, seja classificada como paisagem protegida",
+ "cardText": "A Quinta dos Ingleses, em Cascais, passaria a paisagem protegida e as obras de construção ficariam interditas de imediato, exceto limpeza e conservação, se o Governo seguisse esta recomendação.",
+ "hoje": "A Quinta dos Ingleses, em Cascais, tem obras em curso para construir um empreendimento com habitações, hotel e centro comercial.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que classificasse com urgência a Quinta dos Ingleses como paisagem protegida, para preservar o património.",
+  "Recomendaria interditar, com efeitos imediatos, a construção e as alterações ao relevo do solo e à vegetação. A limpeza e a conservação ficariam de fora da interdição.",
+  "Recomendaria apoiar um plano de ação local para recuperar a natureza, eliminar espécies invasoras e adaptar a zona às alterações do clima.",
+  "Recomendaria considerar a criação de um polo museológico do Cabo Submarino, com recuperação dos edifícios existentes."
+ ],
+ "quemSeriaAfetado": "A população local, os proprietários dos terrenos e as empresas de construção. O Governo é quem recebe a recomendação.",
+ "porque": "Quem propõe diz que o empreendimento destrói a última área verde junto ao mar em Cascais e agrava os riscos ambientais e climáticos.",
+ "quando": "O texto pede que a classificação seja tratada com urgência e que a interdição tenha efeitos imediatos.",
+ "naPratica": "Uma empresa planeia construir edifícios na Quinta dos Ingleses.\nHoje: pode fazer as obras autorizadas no local.\nSe o Governo seguir a recomendação: as obras e as alterações ao solo ficariam interditas de imediato, exceto limpeza e conservação.\nDiferença: deixaria de poder construir na zona. A recomendação não obriga o Governo.",
+ "sha256": "d60051e7676983861e3dd82b1cece336121c30009c1b29d12eaf46c90cbdb978",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Effect moved to the front of the card, the exception for cleaning and conservation added to it, and technical wording made plain.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315330",
+ "tituloSimples": "Recomendar ao Governo que suspenda as obras na Quinta dos Ingleses e negoceie a sua preservação",
+ "cardText": "As obras e licenças na Quinta dos Ingleses, em Carcavelos, ficariam suspensas até ao fim dos processos judiciais. Haveria uma avaliação ambiental independente e negociações para preservar a mata centenária, recomenda a Assembleia ao Governo.",
+ "hoje": "A Quinta dos Ingleses, em Carcavelos, tem um plano aprovado em 2014. O plano prevê apartamentos, hotéis e zonas comerciais numa grande parte da mata centenária.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que suspendesse de imediato as licenças e obras na Quinta dos Ingleses, até os processos judiciais terminarem.",
+  "Pediria uma avaliação ambiental e urbanística independente, paga por entidades públicas ou académicas e sem dinheiro dos promotores.",
+  "Recomendaria negociações com a câmara e os donos para preservar a área verde, usando expropriação ou troca de terrenos (permuta), com fundos públicos.",
+  "Pediria transparência total e a publicação de contratos, licenças e pareceres sobre este projeto e os projetos vizinhos."
+ ],
+ "quemSeriaAfetado": "Os proprietários privados, os promotores do projeto, a câmara de Cascais e os cidadãos. A recomendação é dirigida ao Governo.",
+ "porque": "Quem propõe diz que a destruição da mata aumenta o risco de cheias e agrava as ilhas de calor (zonas mais quentes das cidades). Diz também que apaga um património histórico e ambiental único.",
+ "quando": "A proposta pede a suspensão imediata das licenças e obras, até ao fim dos processos judiciais. Não define outras datas.",
+ "naPratica": "Um morador de Carcavelos acompanha o projeto previsto para a mata.\nHoje: a urbanização pode avançar com base no plano aprovado em 2014.\nSe o Governo seguir a recomendação: as obras ficariam suspensas até ao fim dos processos judiciais, e haveria uma avaliação independente.\nDiferença: o projeto pararia enquanto se negociasse a preservação da área verde. A recomendação não obriga o Governo.",
+ "sha256": "23cd3650805552fcf828ff59ab1627cd837a381af1431ae8391b9b76abd98a98",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Title was ungrammatical, «avanço do betão» was loaded wording, «exigir» was too strong for a recommendation, and the card omitted the time limit of the suspension.",
+  "strict": false
+ }
+}

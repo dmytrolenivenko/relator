@@ -1,0 +1,26 @@
+{
+ "id": "315316",
+ "tituloSimples": "Recomendar ao Governo que identifique casas vazias e as mobilize para habitação",
+ "cardText": "As casas vazias há mais de 5 anos poderiam ser mobilizadas para bolsas de arrendamento municipais, com regras especiais. O Governo identificaria também prédios em ruínas e terrenos para construção, se seguisse esta recomendação.",
+ "hoje": "Segundo o texto, Portugal tem a pior relação entre rendimentos e preços da habitação na OCDE, a organização que compara economias de vários países. Os Censos de 2021 registaram 723 215 fogos devolutos (casas vazias).",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que identificasse prédios ou frações devolutos (vazios), prédios em ruínas e terrenos para construção.",
+  "Recomendaria também um regime especial para mobilizar casas vazias há mais de 5 anos para uma bolsa de arrendamento municipal."
+ ],
+ "quemSeriaAfetado": "Os proprietários de imóveis devolutos, as câmaras municipais e quem procura casa.",
+ "porque": "Quem propõe diz que a crise da habitação e a falta de oferta pública tornam urgente aproveitar as casas vazias.",
+ "quando": "A proposta não indica prazos para identificar os imóveis nem para criar a bolsa.",
+ "naPratica": "Uma casa está vazia há mais de 5 anos.\nHoje: pode continuar vazia, sem entrar numa bolsa de arrendamento.\nSe o Governo seguir a recomendação: a casa seria identificada e poderia ser mobilizada para a bolsa de arrendamento do município.\nDiferença: passaria a haver regras especiais para usar estas casas. A recomendação não obriga o Governo.",
+ "sha256": "f92c3637b57ec7343f86a361034bf037c005fef725f9433d9f1befd7dd688b62",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Card opened with who recommends instead of the effect, the 'hoje' statistic was unattributed, and the example's 'today' line was confusing.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315304",
+ "tituloSimples": "Recomendar ao Governo o reforço dos cuidados pediátricos no Serviço Nacional de Saúde",
+ "cardText": "Todas as crianças e jovens passariam a ter médico e enfermeiro de família e acesso rápido às urgências pediátricas. As equipas pediátricas teriam incentivos financeiros. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, há dificuldades no acesso a cuidados pediátricos e urgências, com encerramentos noturnos e falhas nas escalas em hospitais como o de Viseu. Em maio de 2025, mais de 1,6 milhões de utentes não tinham médico de família, apesar da prioridade a grávidas e crianças até 12 anos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que todas as crianças e jovens tivessem médico de família e enfermeiro de família.",
+  "Recomendaria também um acesso rápido e seguro às urgências pediátricas dos hospitais em todo o país.",
+  "As equipas pediátricas deveriam ter estabilidade, com incentivos financeiros, como apoio à habitação e progressão na carreira.",
+  "Os hospitais e os centros de saúde deveriam trabalhar mais em conjunto, com consultas de pediatria nos centros de saúde.",
+  "O acesso à saúde pediátrica deveria ser mais igual entre regiões. As comunidades e os profissionais deveriam participar na avaliação."
+ ],
+ "quemSeriaAfetado": "Crianças, jovens e as suas famílias. Também os profissionais do Serviço Nacional de Saúde e as entidades que gerem a saúde.",
+ "porque": "Quem propõe diz que a qualidade e a igualdade dos cuidados pediátricos enfrentam problemas estruturais graves. Aponta as interrupções nas urgências e a falta de médicos de família.",
+ "quando": "O texto não indica prazos para a aplicação destas medidas.",
+ "naPratica": "Uma família tem uma criança sem médico de família.\nHoje: tem dificuldade em conseguir acompanhamento regular e pode ter de fazer longas deslocações até uma urgência pediátrica aberta.\nSe o Governo seguir a recomendação: a criança passaria a ter médico e enfermeiro de família, urgências estáveis e consultas de pediatria no centro de saúde.\nDiferença: passaria a ter acompanhamento atribuído. A recomendação não obriga o Governo.",
+ "sha256": "014e08dc30c524bc0ce37923336e5f21d08159eb78a5924bfb2c368082b1c3fa",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Card opened with the recommendation, list items repeated the same opening, and the example judged the result as an improvement.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315377",
+ "tituloSimples": "Aprovar o regulamento interno da Comissão Permanente da Assembleia da República",
+ "cardText": "A Comissão Permanente da Assembleia da República passaria a ter um regulamento próprio, com regras sobre o seu funcionamento, reuniões públicas e a publicação do relato do que lá se diz.",
+ "hoje": "A Comissão Permanente da Assembleia da República segue o Regimento (as regras de funcionamento do Parlamento) e normas da Constituição.",
+ "oQueMudaria": [
+  "A Comissão Permanente passaria a ter um regulamento próprio sobre a sua composição, mesa, reuniões e funcionamento.",
+  "As reuniões seriam públicas e o seu relato fiel seria publicado no Diário da Assembleia da República.",
+  "O Presidente da Assembleia da República teria competência para convocar reuniões, fixar a ordem do dia, dirigir os trabalhos e julgar as faltas.",
+  "Os secretários verificariam o quórum (o número mínimo de presenças), organizariam as inscrições para falar, tratariam do expediente e contariam os votos.",
+  "Nos casos que o regulamento não prevê, seria aplicado o Regimento da Assembleia da República."
+ ],
+ "quemSeriaAfetado": "Os deputados que integram a Comissão Permanente da Assembleia da República, incluindo o Presidente e os secretários.",
+ "porque": "Quem propõe diz que pretende aprovar o regulamento da comissão com base no Regimento da Assembleia da República e na Constituição.",
+ "quando": "O regulamento começaria a valer imediatamente após ser aprovado pela Comissão Permanente.",
+ "naPratica": "Um deputado da Comissão Permanente quer falar numa reunião.\nHoje: a comissão segue o Regimento da Assembleia da República.\nCom este regulamento: os secretários organizariam a sua inscrição, a reunião seria pública e o relato seria publicado.\nDiferença: estas regras passariam a estar escritas num regulamento próprio da comissão.",
+ "sha256": "168ed7306c57a0c2b550c837c6bc01023f2bff4ceddf21c085c24e54247c0d0b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Written as if already in force, with jargon, a judgment word ('regras claras') and the start date repeated in the points; reworded in the conditional and in plain words.",
+  "strict": false
+ }
+}

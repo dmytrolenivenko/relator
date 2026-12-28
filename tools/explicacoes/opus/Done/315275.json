@@ -1,0 +1,28 @@
+{
+ "id": "315275",
+ "tituloSimples": "Recomendar ao Governo que financie habitação pública e regulamente o Fundo de Emergência",
+ "cardText": "As necessidades de habitação identificadas pelos municípios teriam financiamento garantido, avançaria a linha de 250 milhões de euros para privados e cooperativas e o Fundo de Emergência para a Habitação teria regras, recomenda a Assembleia ao Governo.",
+ "hoje": "A habitação pública é cerca de 2% da oferta total. Segundo o texto, o Plano de Recuperação e Resiliência (PRR) prevê 26 000 habitações no Programa 1.º Direito e 3 500 no Parque Público de Habitação a Custos Acessíveis. Há dificuldades na execução e o Fundo de Emergência para a Habitação não está regulamentado.",
+ "oQueMudaria": [
+  "O Governo seria recomendado a entregar à Assembleia da República um relatório pormenorizado sobre a execução física dos investimentos do PRR em habitação.",
+  "Seria recomendado a formalizar compromissos para responder a mais de 143 000 necessidades identificadas no Programa 1.º Direito e a pelo menos 12 500 habitações para a classe média.",
+  "Avançaria a linha de financiamento de 250 milhões de euros para privados e cooperativas, prevista na Lei 56/2023.",
+  "O Fundo de Emergência para a Habitação passaria a ter regras, para ajudar a pagar os programas de apoio."
+ ],
+ "quemSeriaAfetado": "As famílias sem habitação condigna, a classe média, os municípios, os promotores privados e as cooperativas de habitação.",
+ "porque": "Quem propõe diz que os preços das casas estão desajustados dos rendimentos. Diz também que o Governo não está a assumir uma resposta completa às necessidades identificadas pelas autarquias.",
+ "quando": "A proposta não define prazos para cumprir as recomendações.",
+ "naPratica": "Um município identificou famílias sem habitação digna.\nHoje: segundo quem propõe, o Estado não assegura todo o financiamento necessário.\nSe o Governo seguir a recomendação: formalizaria compromissos para responder a essas necessidades e regulamentaria o Fundo de Emergência para a Habitação.\nDiferença: o município passaria a contar com um compromisso de financiamento. A recomendação não obriga o Governo.",
+ "sha256": "c7f1cde6caf60ad6dcb91e1d5808072ed482a365822a1edf0b907a2d71d0482d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Card and example were hard to follow and «teria de» was too strong for a recommendation; reworded, plan name put in its correct order, all figures kept.",
+  "strict": false
+ }
+}

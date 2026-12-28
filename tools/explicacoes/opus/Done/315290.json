@@ -1,0 +1,29 @@
+{
+ "id": "315290",
+ "tituloSimples": "Recomendar ao Governo que acolha crianças de Gaza que precisem de cuidados médicos urgentes",
+ "cardText": "Crianças da Faixa de Gaza que precisem de cuidados médicos urgentes seriam tratadas no Serviço Nacional de Saúde, com transporte seguro e acolhimento de um familiar, recomenda a Assembleia ao Governo.",
+ "hoje": "O texto não indica como funciona hoje o acolhimento de crianças nestas circunstâncias.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que ativasse mecanismos diplomáticos urgentes para acolher crianças da Faixa de Gaza que precisem de cuidados médicos urgentes.",
+  "O Serviço Nacional de Saúde daria o tratamento adequado e asseguraria o acolhimento de um familiar acompanhante.",
+  "O Estado cooperaria com o Mecanismo de Proteção Civil da União Europeia e com organizações internacionais para o transporte seguro.",
+  "O Governo faria pedidos urgentes ao Alto Comissariado das Nações Unidas para os Refugiados, para autorizar a retirada de crianças órfãs desacompanhadas.",
+  "O Governo informaria regularmente a Assembleia da República sobre os avanços e o número de crianças acolhidas."
+ ],
+ "quemSeriaAfetado": "As crianças da Faixa de Gaza que precisem de cuidados médicos urgentes ou sejam órfãs desacompanhadas, os familiares acompanhantes e os serviços do Estado envolvidos.",
+ "porque": "Quem propõe diz que a situação em Gaza é catastrófica, com dezenas de milhares de crianças mortas ou feridas e privadas de bens essenciais. Diz também que a Constituição consagra a solidariedade internacional e a proteção da infância, que Portugal tem o dever de cumprir.",
+ "quando": "A proposta pede urgência, mas não define datas concretas.",
+ "naPratica": "Uma criança em Gaza precisa de cuidados médicos urgentes e não os tem no local.\nHoje: a proposta não descreve como poderia ser acolhida em Portugal.\nSe o Governo seguir a recomendação: a criança seria transportada em segurança, tratada no Serviço Nacional de Saúde e acolhida com um familiar.\nDiferença: poderia receber tratamento em Portugal, mas a recomendação não obriga o Governo.",
+ "sha256": "c39d038c7e5d1e6ea22566f961d8424a5bf08ef454d14bc15efd4113961217e3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "The example stated that no national programme exists, while «hoje» says the text does not tell; the title and card also narrowed the group to wounded children.",
+  "strict": false
+ }
+}

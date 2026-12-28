@@ -1,0 +1,27 @@
+{
+ "id": "315302",
+ "tituloSimples": "Criar um plano de prevenção da corrupção para cargos executivos de topo",
+ "cardText": "Os titulares de cargos executivos de topo, como ministros, e os membros dos seus gabinetes passariam a estar abrangidos pelas regras gerais de prevenção da corrupção, com um plano próprio, a partir de 1 de janeiro de 2026.",
+ "hoje": "As entidades públicas e privadas com 50 ou mais trabalhadores têm de ter um plano de prevenção de riscos de corrupção. Falta um plano específico para os cargos executivos de topo.",
+ "oQueMudaria": [
+  "As regras gerais de prevenção da corrupção passariam a aplicar-se aos titulares de funções executivas de topo e aos membros dos gabinetes.",
+  "A unidade competente do Mecanismo Nacional Anticorrupção (o organismo público de prevenção da corrupção) ficaria encarregada de elaborar a proposta de plano de prevenção de riscos para estes cargos.",
+  "As conclusões e recomendações relacionadas com este plano teriam de ser tornadas públicas."
+ ],
+ "quemSeriaAfetado": "O Primeiro-Ministro, ministros, secretários de Estado, chefes de gabinete, assessores, adjuntos e técnicos especialistas. Também o Mecanismo Nacional Anticorrupção.",
+ "porque": "Quem propõe diz que é preciso assegurar a transparência e seguir as recomendações internacionais, para proteger a democracia contra a corrupção.",
+ "quando": "Começaria a valer no dia 1 de janeiro de 2026.",
+ "naPratica": "Uma pessoa é assessora de um membro do Governo.\nHoje: não está abrangida por um plano de prevenção da corrupção específico para as suas funções.\nCom esta lei: passaria a estar abrangida pelas regras gerais e por um plano próprio, com proposta elaborada pela unidade competente.\nDiferença: as suas funções passariam a ter um plano específico, com conclusões e recomendações públicas.",
+ "sha256": "71642f0a57d9a4088577968e2baa2967bb7f9b680ccfde6830d149d9ae33dd70",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Grammar error in the card, present tense instead of conditional, and the example overstated the drafting of a proposal and the publication of conclusions.",
+  "strict": false
+ }
+}

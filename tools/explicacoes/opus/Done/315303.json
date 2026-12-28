@@ -1,0 +1,27 @@
+{
+ "id": "315303",
+ "tituloSimples": "Recomendar ao Governo a classificação da Quinta dos Ingleses como Paisagem Protegida",
+ "cardText": "A Quinta dos Ingleses, em Cascais, seria classificada como Paisagem Protegida e requalificada, com proteção da biodiversidade e acesso público ao espaço verde. É uma recomendação ao Governo.",
+ "hoje": "A Quinta dos Ingleses, em Cascais, tem 52 hectares, um pinhal centenário e dezenas de espécies animais e vegetais. Parte da área integra a Reserva Ecológica Nacional. Um plano de pormenor (plano de construção local) aprovado em 2014 prevê edifícios e a redução da mancha verde para 8 hectares.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que classificasse a Quinta dos Ingleses como Paisagem Protegida de âmbito local, cumprindo uma resolução de 2021.",
+  "Recomendaria também a salvaguarda e a valorização ambiental e patrimonial da zona.",
+  "O Governo deveria ainda tomar medidas para restaurar e requalificar todo o espaço, com proteção da biodiversidade e acesso público."
+ ],
+ "quemSeriaAfetado": "A população do concelho de Cascais e os visitantes do espaço verde. Também o Governo e a autarquia, na gestão da área.",
+ "porque": "Quem propõe diz que a área tem um valor natural, histórico e cultural inestimável, como pulmão verde e corredor ecológico. Diz também que o projeto urbanístico trará mais trânsito, pior qualidade do ar e riscos climáticos.",
+ "quando": "O texto não indica prazos para o cumprimento destas recomendações.",
+ "naPratica": "Uma pessoa costuma passear na Quinta dos Ingleses.\nHoje: está prevista a construção de habitações, hotéis e zonas comerciais, que reduziria a mancha verde.\nSe o Governo seguir a recomendação: a área seria classificada como Paisagem Protegida e requalificada como espaço verde de acesso público.\nDiferença: a zona passaria a ter um estatuto de proteção. A recomendação não obriga o Governo a agir.",
+ "sha256": "e50f5a1df978a07be161e299f911ca3d514224fa665b058f8b54488102e0e90e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Card opened with the recommendation, items were repetitive, and the example overstated the effect as protection against all building.",
+  "strict": false
+ }
+}

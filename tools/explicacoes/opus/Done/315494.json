@@ -1,0 +1,27 @@
+{
+ "id": "315494",
+ "tituloSimples": "Proibir menores de 18 anos de assistir a touradas ou participar nelas",
+ "cardText": "Os menores de 18 anos deixariam de poder assistir a touradas e participar em espetáculos tauromáquicos ou escolas de toureio, sem exceções.",
+ "hoje": "As crianças a partir dos 3 anos podem assistir a touradas se forem acompanhadas por adultos. Os menores de 16 anos podem participar em espetáculos se tiverem uma autorização especial.",
+ "oQueMudaria": [
+  "Os menores de 18 anos ficariam proibidos de entrar em qualquer espetáculo tauromáquico (com touros) ou similar, sem exceções.",
+  "A idade mínima para ser artista tauromáquico ou auxiliar passaria a ser de 18 anos. Acabariam as autorizações especiais para menores.",
+  "Os menores de 18 anos também deixariam de poder participar em escolas de toureio."
+ ],
+ "quemSeriaAfetado": "Os menores de 18 anos, que deixariam de poder assistir a touradas ou participar nestas atividades, e os promotores de espetáculos tauromáquicos.",
+ "porque": "Quem propõe diz que a tauromaquia expõe as crianças a uma violência extrema, física e psicológica. Diz também que isso prejudica o seu desenvolvimento e viola os direitos das crianças.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação da lei em Diário da República.",
+ "naPratica": "Um jovem de 16 anos quer assistir a uma tourada.\nHoje: pode entrar se for acompanhado por um adulto.\nCom esta lei: não poderia entrar, mesmo acompanhado, por ter menos de 18 anos.\nDiferença: passa de poder assistir com um adulto a ter de esperar pelos 18 anos.",
+ "sha256": "92fa19c5f48b70ee5e2a306b89151ad499594f04ca8346a30b28a4205961f355",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "The example mixed two rules (attending and taking part) and applied the under-16 permit to a 16-year-old; the start date was repeated as a change; bullfighting schools were only in the card.",
+  "strict": false
+ }
+}

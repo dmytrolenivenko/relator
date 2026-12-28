@@ -1,0 +1,27 @@
+{
+ "id": "315280",
+ "tituloSimples": "Recomendar ao Governo que financie a recuperação urgente de 54 escolas do distrito do Porto",
+ "cardText": "54 escolas públicas do distrito do Porto teriam assegurado o financiamento para a sua recuperação urgente ao longo do ano letivo 2025/2026, recomenda a Assembleia ao Governo.",
+ "hoje": "Os municípios ficaram responsáveis pelas escolas. Um acordo entre o Governo e a Associação Nacional de Municípios Portugueses, o Acordo Setorial de Compromisso, lista centenas de escolas prioritárias, com financiamento a 100%. A sua concretização está atrasada.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que assegurasse o financiamento necessário para recuperar, reabilitar e ampliar escolas do distrito do Porto, ao longo do ano letivo 2025/2026.",
+  "Seriam abrangidas escolas dos 2.º e 3.º ciclos do ensino básico e do ensino secundário cuja propriedade passou para os municípios.",
+  "Dentro destas, contariam as 54 escolas que o acordo identifica como de intervenção prioritária, urgente ou muito urgente."
+ ],
+ "quemSeriaAfetado": "Os alunos, professores e outros trabalhadores das 54 escolas públicas do distrito do Porto, e os municípios da região.",
+ "porque": "Quem propõe diz que a passagem de competências para as autarquias serviu para o Estado se desresponsabilizar e reduzir a despesa pública. Diz também que as escolas estão degradadas, com falta de condições nas salas, pavilhões de educação física e oficinas.",
+ "quando": "Ao longo do ano letivo 2025/2026.",
+ "naPratica": "Uma escola do distrito do Porto está classificada como urgente no acordo.\nHoje: aguarda obras de reabilitação.\nSe o Governo seguir a recomendação: teria assegurado o financiamento para a recuperação ao longo do ano letivo 2025/2026.\nDiferença: passaria a contar com esse financiamento. A recomendação não obriga o Governo.",
+ "sha256": "b7c30f68fb5f91f457168ccd7e0ed449aff8067bc660f14fdf839f9ffc17f369",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Unexplained abbreviation in the card, very long sentences and repetition. Split and simplified, all conditions kept.",
+  "strict": false
+ }
+}

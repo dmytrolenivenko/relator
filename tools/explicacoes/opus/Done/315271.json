@@ -1,0 +1,27 @@
+{
+ "id": "315271",
+ "tituloSimples": "Dar autonomia administrativa e financeira à Procuradoria-Geral da República e ao Conselho Superior do Ministério Público",
+ "cardText": "A Procuradoria-Geral da República e o Conselho Superior do Ministério Público passariam a ter autonomia administrativa e financeira, com orçamento próprio inscrito nos encargos gerais do Estado.",
+ "hoje": "Segundo quem propõe, o dinheiro e os meios do Ministério Público dependem das opções políticas do Governo e do Ministério da Justiça.",
+ "oQueMudaria": [
+  "A Procuradoria-Geral da República e o Conselho Superior do Ministério Público passariam a ter autonomia administrativa e financeira, ou seja, a gerir os seus próprios meios.",
+  "Ambos teriam um orçamento próprio, inscrito nos encargos gerais do Estado (uma parte do Orçamento do Estado).",
+  "As regras detalhadas desta autonomia financeira ficariam para um decreto-lei futuro (uma lei feita pelo Governo)."
+ ],
+ "quemSeriaAfetado": "A Procuradoria-Geral da República, o Conselho Superior do Ministério Público e o Ministério Público em geral. Também o Governo.",
+ "porque": "Quem propõe diz que depender financeiramente do Governo põe em risco a independência da justiça. Diz também que impede o Ministério Público de gerir os seus próprios meios.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação do Orçamento do Estado que se seguir à sua aprovação.",
+ "naPratica": "O Ministério Público precisa de contratar mais funcionários ou de comprar novos equipamentos.\nHoje: depende das verbas atribuídas pelo Governo, através do Ministério da Justiça.\nCom esta lei: a Procuradoria-Geral da República e o Conselho Superior do Ministério Público geririam um orçamento próprio.\nDiferença: passariam a decidir sobre os seus fundos, segundo regras a definir num decreto-lei.",
+ "sha256": "99e3207df725ef3d0b0042095c7f536cdafe2916339fe887da483ef0e83a0662",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Budget jargon explained, legal phrasing removed, the claim about today attributed, and the example tightened; no rule changed.",
+  "strict": false
+ }
+}

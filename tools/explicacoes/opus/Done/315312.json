@@ -1,0 +1,29 @@
+{
+ "id": "315312",
+ "tituloSimples": "Recomendar ao Governo a revisão dos salários e da carreira dos oficiais de justiça",
+ "cardText": "Os oficiais de justiça teriam a tabela salarial revista, progressões regulares, formação digital e melhores condições de trabalho, com um plano para a entrada de novos profissionais, se o Governo seguisse esta recomendação.",
+ "hoje": "Segundo o texto, a falta de oficiais de justiça (os funcionários dos tribunais) tem vindo a agravar-se. Houve mais de 400 aposentações em 2024 e as condições de trabalho são difíceis.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que revisse a tabela salarial dos oficiais de justiça, em diálogo com os sindicatos.",
+  "Recomendaria um plano, para vários anos, de entrada de novos profissionais.",
+  "Recomendaria progressões regulares e promoções às categorias superiores.",
+  "Recomendaria um plano de formação para a transição digital.",
+  "Recomendaria melhorar as condições de trabalho e dar aos tribunais recursos adequados."
+ ],
+ "quemSeriaAfetado": "Os oficiais de justiça, quem venha a entrar na carreira e os tribunais do país.",
+ "porque": "Quem propõe diz que a falta de profissionais e as condições de trabalho difíceis prejudicam a eficácia da justiça.",
+ "quando": "A proposta não indica prazos para aplicar as medidas.",
+ "naPratica": "Um oficial de justiça trabalha num tribunal com falta de pessoal.\nHoje: segundo quem propõe, tem um salário desajustado e poucos meios para trabalhar.\nSe o Governo seguir a recomendação: a tabela salarial seria revista, entrariam novos colegas e haveria formação digital.\nDiferença: poderia ter outro salário e mais apoio no trabalho. A recomendação não obriga o Governo.",
+ "sha256": "30021ef81204eedfb67fc59e0c3ff69319cf54abcd9c2981b6e58d8046f1925e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Card opened with who recommends and left out promotions and training; value verbs, unattributed claims and jargon were reworded.",
+  "strict": false
+ }
+}

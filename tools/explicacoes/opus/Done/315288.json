@@ -1,0 +1,26 @@
+{
+ "id": "315288",
+ "tituloSimples": "Recomendar que os seguros da casa paguem o realojamento de vítimas de violência doméstica",
+ "cardText": "As vítimas de violência doméstica e os seus filhos passariam a ter as despesas de realojamento de emergência cobertas pelos seguros multirriscos habitação, a partir de 2026. É uma recomendação ao Governo.",
+ "hoje": "Os seguros multirriscos habitação (seguros da casa que cobrem vários riscos) cobrem, por exemplo, incêndios ou inundações. Segundo quem propõe, faltam vagas nas casas de acolhimento de emergência para vítimas de violência doméstica e os seus filhos.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que assegurasse uma nova cobertura nos seguros multirriscos habitação, a partir de 2026.",
+  "Essa cobertura pagaria as despesas com o realojamento de emergência das vítimas de violência doméstica e dos seus filhos."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência doméstica e os seus filhos. Também o Governo, a autoridade que supervisiona os seguros, as empresas de seguros e resseguros e as organizações não-governamentais de apoio a vítimas.",
+ "porque": "Quem propõe diz que a dificuldade em arranjar alojamento de emergência é uma barreira para as vítimas saírem de relações violentas. Aponta falta de vagas na rede pública e um financiamento precário.",
+ "quando": "A recomendação é que a cobertura exista a partir de 2026.",
+ "naPratica": "Uma vítima de violência doméstica precisa de sair de casa com os filhos, com urgência.\nHoje: recorre à rede pública de acolhimento, que, segundo quem propõe, tem falta de vagas em vários distritos.\nSe o Governo seguir a recomendação: o seguro multirriscos habitação cobriria o realojamento, com princípios semelhantes aos usados em incêndios ou inundações.\nDiferença: passaria a haver uma cobertura no seguro para esta situação. A recomendação não obriga o Governo.",
+ "sha256": "80e2b758131653570b8e17cd1a4f30da4972fbd1fee23b2f31b4d6e3465e47e7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Plainer wording, neutral attribution, clearer recommendation strength and a tighter example; no rule changed.",
+  "strict": false
+ }
+}

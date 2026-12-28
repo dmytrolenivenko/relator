@@ -1,0 +1,29 @@
+{
+ "id": "315296",
+ "tituloSimples": "Recomendar ao Governo que não reconheça de imediato o Estado da Palestina",
+ "cardText": "Portugal não reconheceria de imediato o Estado da Palestina e defenderia uma solução de dois Estados, através de negociações e mediação internacional, recomenda a Assembleia ao Governo.",
+ "hoje": "Portugal toma posições diplomáticas gerais sobre o Médio Oriente. Defende também o respeito pelos direitos humanos e pelo direito internacional humanitário (as regras que protegem as pessoas em guerra).",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que não reconhecesse de imediato o Estado da Palestina. O reconhecimento deveria resultar de diálogo e mediação internacional.",
+  "O Governo defenderia, nas instâncias internacionais, uma solução de dois Estados, com reconhecimento mútuo e total de Israel e da Palestina.",
+  "Promoveria na União Europeia uma posição coordenada, que valorizasse a mediação e o direito internacional.",
+  "Condenaria todas as formas de terrorismo e reafirmaria o compromisso com os direitos humanos e a segurança internacional.",
+  "Reafirmaria o respeito pelo direito internacional humanitário e pela proporcionalidade, condenando punições coletivas e bloqueios desproporcionados."
+ ],
+ "quemSeriaAfetado": "O Governo, na sua atuação diplomática internacional.",
+ "porque": "Quem propõe diz que o reconhecimento imediato e unilateral é precipitado. Diz também que a paz só pode ser alcançada por negociações diretas entre as partes envolvidas.",
+ "quando": "A proposta não indica prazos para o Governo seguir as recomendações.",
+ "naPratica": "O Governo tem de decidir se reconhece o Estado da Palestina.\nHoje: Portugal define a sua posição nas instâncias internacionais e europeias.\nSe o Governo seguir a recomendação: não avançaria com um reconhecimento imediato e unilateral. A decisão ficaria para um processo de diálogo e mediação.\nDiferença: haveria um pedido formal da Assembleia nesse sentido, mas a recomendação não obriga o Governo.",
+ "sha256": "e7b22f275e638d8e6fd9d5b7119659f62fa6eb2431a2b4947ce67e28cd58c8fb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "The title used value words and hid the main point; the example was heavy and claimed a missing parliamentary restriction that «hoje» does not support.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "315339",
+ "tituloSimples": "Recomendar prioridade às obras da Ponte do Vascão e a reparação das estradas alternativas",
+ "cardText": "As obras da Ponte do Vascão teriam prioridade e as estradas municipais usadas como desvio seriam reparadas, em articulação com os municípios, recomenda a Assembleia ao Governo.",
+ "hoje": "A Ponte do Vascão, que liga Alcoutim a Mértola, está encerrada desde outubro de 2024 para obras de reabilitação. O trânsito é desviado por estradas municipais secundárias.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que desse prioridade à conclusão das obras da Ponte do Vascão, junto da Infraestruturas de Portugal.",
+  "Recomendaria também que o Governo articulasse com os municípios afetados a reparação urgente das estradas municipais usadas como desvio."
+ ],
+ "quemSeriaAfetado": "Os condutores, moradores e empresários dos concelhos de Alcoutim e Mértola, e os municípios afetados pelos desvios.",
+ "porque": "Quem propõe diz que o prolongamento das obras até outubro de 2025 causa danos sociais e económicos locais e prejudica o turismo. Diz ainda que sobrecarrega estradas secundárias em mau estado.",
+ "quando": "A reabertura da ponte está prevista para outubro de 2025, depois de ter sido adiada.",
+ "naPratica": "Um condutor circula entre Mértola e Alcoutim.\nHoje: a ponte está encerrada e tem de usar o desvio por estradas municipais secundárias.\nSe o Governo seguir a recomendação: continuaria a usar o desvio até a ponte reabrir, mas as obras teriam prioridade e as estradas do desvio seriam reparadas.\nDiferença: prioridade à obra e reparação do desvio. A recomendação não obriga o Governo.",
+ "sha256": "c17ea4dce67f8fcba79b6f2b65625dcdff02e8b8df786a87e6c177aed5fe3510",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Repaired a garbled sentence in the example, gave it a today/after structure, and opened the card with the effect.",
+  "strict": false
+ }
+}

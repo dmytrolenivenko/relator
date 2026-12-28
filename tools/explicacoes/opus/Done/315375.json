@@ -1,0 +1,26 @@
+{
+ "id": "315375",
+ "tituloSimples": "Permitir aos advogados, solicitadores e agentes de execução escolher a Segurança Social",
+ "cardText": "Advogados, solicitadores e agentes de execução passariam a poder escolher entre a sua caixa de previdência própria (CPAS) e o sistema público de Segurança Social.",
+ "hoje": "Os advogados, solicitadores e agentes de execução são obrigados a descontar para a Caixa de Previdência dos Advogados e Solicitadores (CPAS). Não podem optar pelo sistema público de Segurança Social.",
+ "oQueMudaria": [
+  "Os advogados, solicitadores e agentes de execução passariam a poder escolher livremente se a sua proteção social é feita pela CPAS ou pela Segurança Social.",
+  "A lei geral da segurança social e o código das contribuições passariam a prever esta opção e a enquadrar os profissionais que escolham o sistema público."
+ ],
+ "quemSeriaAfetado": "Os advogados, solicitadores e agentes de execução, que passariam a poder escolher para que sistema descontam.",
+ "porque": "Quem propõe diz que o modelo atual é injusto e obriga a contribuições mínimas desligadas dos rendimentos reais. Diz também que a mudança respeita a vontade manifestada pelos profissionais em referendos e petições.",
+ "quando": "A lei começaria a valer 90 dias após ser publicada em Diário da República.",
+ "naPratica": "Um advogado em início de atividade, com rendimentos baixos.\nHoje: é obrigado a descontar para a CPAS, com uma contribuição mínima.\nCom esta lei: poderia escolher a Segurança Social e descontar segundo as regras desse sistema.\nDiferença: passaria de ter um único sistema possível a poder escolher entre dois.",
+ "sha256": "3780bf688c3cd217c818fc1336f18357d5de21084ce6ab4f9accab6051420f73",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "The 'porque' sentence wrongly said the current model respects the professionals' wishes; also explained CPAS early, removed the repeated start date and tightened the wording.",
+  "strict": false
+ }
+}

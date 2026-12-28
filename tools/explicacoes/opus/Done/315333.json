@@ -1,0 +1,29 @@
+{
+ "id": "315333",
+ "tituloSimples": "Criar um registo público obrigatório para quem representa interesses junto do Estado",
+ "cardText": "Quem representa interesses junto do Estado teria de se inscrever num registo público, e as reuniões seriam divulgadas. Ex-titulares de cargos políticos e altos cargos públicos ficariam três anos sem o poder fazer junto do seu antigo ministério ou organismo.",
+ "hoje": "Portugal não tem uma lei geral e centralizada sobre a representação de interesses (contactos com órgãos públicos em defesa dos interesses de alguém).",
+ "oQueMudaria": [
+  "Seria criado um Registo de Transparência de Representação de Interesses junto da Assembleia da República, de acesso público e gratuito.",
+  "As entidades públicas teriam de criar o seu próprio registo de transparência ou de usar o da Assembleia da República.",
+  "Os representantes de interesses teriam de se registar antes de participarem em audiências ou consultas públicas.",
+  "As reuniões entre entidades públicas e representantes registados seriam divulgadas na internet de três em três meses.",
+  "Quem teve cargos políticos ou altos cargos públicos não poderia representar interesses junto do seu antigo ministério ou organismo durante três anos."
+ ],
+ "quemSeriaAfetado": "As pessoas e empresas que representam interesses junto do Estado. Também os decisores e funcionários públicos de todos os níveis da administração.",
+ "porque": "Quem propõe diz que a medida reforça a transparência, a integridade e a confiança nas instituições. Diz também que aproxima Portugal das melhores práticas internacionais.",
+ "quando": "A lei começaria a valer a 1 de janeiro de 2026.",
+ "naPratica": "Uma empresa quer reunir-se com um ministério para discutir uma nova norma.\nHoje: contacta o ministério diretamente, sem ter de estar num registo público.\nCom esta lei: teria de se inscrever num registo de transparência antes da audiência.\nDiferença: a inscrição passaria a ser obrigatória e a reunião seria divulgada na internet.",
+ "sha256": "435f1490582d4ad993ba382de9eff6361c734eab50f223de7b63e126f09f7fe7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Typo («Oobrigar»), present tense used for a proposal, and list items not written as effects; reworded with the same facts.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "315298",
+ "tituloSimples": "Tornar eletrónica, como regra geral, a citação das entidades públicas nos tribunais administrativos",
+ "cardText": "As entidades públicas passariam, como regra geral, a ser chamadas aos processos nos tribunais administrativos por via eletrónica. A partir de 1 de setembro de 2026, isso seria automático quando não houvesse despacho liminar (primeira decisão do juiz).",
+ "hoje": "A citação é o ato que chama alguém a um processo em tribunal. Nos tribunais administrativos, só é eletrónica para as entidades públicas identificadas numa portaria (regras aprovadas pelo Governo). Não é a regra geral.",
+ "oQueMudaria": [
+  "A citação das entidades públicas passaria a ser feita por via eletrónica, como regra geral.",
+  "A citação eletrónica seria automática quando não houvesse lugar a despacho liminar (uma primeira decisão do juiz sobre o processo). A forma de o fazer seria a definida em portaria."
+ ],
+ "quemSeriaAfetado": "As entidades públicas chamadas a processos nos tribunais administrativos e os próprios tribunais.",
+ "porque": "Quem propõe diz que a medida pretende tornar a justiça mais rápida, uniformizar as regras de citação e reduzir o tempo das decisões. Diz também que cumpre os objetivos digitais do Plano de Recuperação e Resiliência.",
+ "quando": "A lei começaria a valer no dia 1 de setembro de 2026.",
+ "naPratica": "Um tribunal administrativo precisa de chamar uma entidade pública a um processo.\nHoje: a citação só é eletrónica se a entidade estiver identificada na portaria do Governo.\nCom esta lei: a citação seria eletrónica, como regra geral, e automática quando não houvesse despacho liminar.\nDiferença: a via eletrónica passaria a ser a regra geral para as entidades públicas.",
+ "sha256": "fad5e94f4a77ced0d73153a343c63da96ade9fe6daed41b7c26636534dd2a46e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "The gloss of «despacho liminar» was wrong, the example said «sempre» although the rule is only «regra geral», and the wording was heavy.",
+  "strict": false
+ }
+}

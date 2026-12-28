@@ -1,0 +1,26 @@
+{
+ "id": "315273",
+ "tituloSimples": "Recomendar ao Governo que adote uma definição internacional de antissemitismo",
+ "cardText": "Portugal passaria a ter como oficial a definição de antissemitismo da Aliança Internacional para a Memória do Holocausto e aplicaria a estratégia europeia contra o antissemitismo, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, o antissemitismo (ódio ou discriminação contra judeus) tem vindo a crescer. São referidos ataques de vandalismo à Sinagoga do Porto e ao Centro Cultural Judaico de Lisboa, e episódios de intimidação de cidadãos e deputados que apoiam Israel.",
+ "oQueMudaria": [
+  "O Governo seria recomendado a adotar, oficial e legalmente, a definição de antissemitismo da Aliança Internacional para a Memória do Holocausto (conhecida pela sigla IHRA).",
+  "Seria também recomendado a aplicar em Portugal a Estratégia Europeia para Combater o Antissemitismo e Promover a Vida Judaica, lançada pela Comissão Europeia em 2021."
+ ],
+ "quemSeriaAfetado": "A comunidade judaica em Portugal e a sociedade em geral. Caberia ao Governo aplicar as medidas.",
+ "porque": "Quem propõe diz que é urgente combater o aumento do ódio antissemita. Diz também que uma definição clara e estratégias europeias são um passo crucial para proteger os direitos da comunidade judaica e devolver-lhe confiança.",
+ "quando": "A proposta não indica uma data para aplicar estas medidas.",
+ "naPratica": "Uma pessoa judia é alvo de um incidente de ódio.\nHoje: o Estado não tem adotada formalmente a definição da Aliança Internacional para a Memória do Holocausto.\nSe o Governo seguir a recomendação: essa definição passaria a ser oficial e a estratégia europeia seria aplicada em Portugal.\nDiferença: passaria a haver uma definição oficial de referência. A recomendação não obriga o Governo.",
+ "sha256": "538cffca7ed08a37a75ea3554daa8234d517655769e43742b3bc83c3b0967763",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Unexplained acronym in the title, a wording error («ódio antissemitismo») and a card that did not open with the effect; reworded with the same facts.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315485",
+ "tituloSimples": "Recomendar ao Governo que regule a carreira, as regalias e a formação dos bombeiros",
+ "cardText": "Os bombeiros das associações humanitárias passariam a ter carreira profissional regulamentada, regalias de voluntários revistas e critérios de formação definidos, após a conclusão de um relatório em falta. É uma recomendação ao Governo.",
+ "hoje": "Em dezembro de 2024, foi criado um grupo de trabalho sobre a carreira dos bombeiros profissionais, os benefícios dos voluntários e a formação. Tinha 60 dias para entregar um relatório final. Segundo quem propõe, o relatório nunca foi apresentado e desconhece-se se o grupo reuniu.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que publicasse com urgência a composição do grupo de trabalho (criado pelo Despacho n.º 14758/2024) e lhe desse meios para concluir o relatório.",
+  "Depois de analisar o relatório, o Governo deveria aplicar medidas de valorização dos bombeiros profissionais e voluntários, segundo a recomendação.",
+  "Recomendaria que fosse regulamentada a carreira dos bombeiros profissionais das Associações Humanitárias de Bombeiros.",
+  "Recomendaria que fossem revistos os benefícios e as regalias dos bombeiros voluntários.",
+  "Recomendaria que fossem definidos os requisitos e critérios de formação para todos os bombeiros destas associações."
+ ],
+ "quemSeriaAfetado": "Os bombeiros profissionais e voluntários das Associações Humanitárias de Bombeiros. O Governo receberia estas recomendações.",
+ "porque": "Quem propõe diz que os bombeiros enfrentam riscos graves para a saúde e acidentes de trabalho. Diz também que é urgente valorizá-los para garantir a coesão social e a segurança das populações.",
+ "quando": "A composição do grupo de trabalho deveria ser publicada com urgência. Não há data fixada para a conclusão do relatório nem para as restantes medidas.",
+ "naPratica": "Um bombeiro profissional de uma associação humanitária espera regras sobre a sua carreira.\nHoje: o relatório do grupo criado em dezembro de 2024 não foi apresentado e essas regras não avançaram.\nSe o Governo seguir a recomendação: o relatório seria concluído e a carreira seria depois regulamentada.\nDiferença: passaria a ter regras de carreira definidas. A recomendação não obriga o Governo.",
+ "sha256": "a38b52083c198797449d8350516c847a875352a1e5db901d325ef1d1f5456e61",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "The card was dense and opened with the procedure instead of the effect; the title was vague and several sentences were long.",
+  "strict": false
+ }
+}

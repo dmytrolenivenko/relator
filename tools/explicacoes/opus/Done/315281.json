@@ -1,0 +1,29 @@
+{
+ "id": "315281",
+ "tituloSimples": "Descontar o subsídio de mobilidade na compra do bilhete de avião dos residentes das ilhas",
+ "cardText": "Os residentes e estudantes dos Açores e da Madeira passariam a comprar os bilhetes de avião já com o subsídio descontado, pagando no máximo um valor fixo.",
+ "hoje": "Os residentes nas regiões autónomas pagam o valor total do bilhete de avião no momento da compra. Depois, pedem o reembolso nos correios.",
+ "oQueMudaria": [
+  "Os beneficiários passariam a comprar o bilhete já com o subsídio social de mobilidade (o apoio do Estado a estas viagens) descontado.",
+  "Nas viagens entre a Madeira e o continente, os residentes pagariam no máximo 79 euros e os estudantes 59 euros.",
+  "Nas viagens entre os Açores e o continente, os residentes pagariam no máximo 119 euros e os estudantes 89 euros.",
+  "Nas viagens entre as duas regiões autónomas, os residentes pagariam no máximo 79 euros e os estudantes 59 euros.",
+  "Quem não usasse o bilhete no prazo de um ano teria de devolver o valor do subsídio ao Estado."
+ ],
+ "quemSeriaAfetado": "Os residentes e estudantes das Regiões Autónomas dos Açores e da Madeira, e as companhias aéreas.",
+ "porque": "Quem propõe diz que pagar tudo e esperar pelo reembolso exige um esforço financeiro que muitas famílias não conseguem suportar.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação, mas só teria efeito com o Orçamento do Estado seguinte.",
+ "naPratica": "Um estudante dos Açores compra uma viagem para o continente que custa 300 euros.\nHoje: paga os 300 euros e espera pelo reembolso.\nCom esta lei: pagaria no máximo 89 euros no momento da compra.\nDiferença: deixaria de adiantar o valor total do bilhete.",
+ "sha256": "a22b2c837be6e0c2c02c595f55af85a2d143e1d1890a5acde4e3ef76471d33ff",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Title used a non-neutral verb, the timing used legal wording, and the example did not apply the student cap already given in the package.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315323",
+ "tituloSimples": "Recomendar ao Governo medidas para acelerar despejos e expulsar ocupantes ilegais de imóveis",
+ "cardText": "Quem fosse apanhado a ocupar ilegalmente um imóvel poderia ser expulso de imediato, e os despejos seriam mais rápidos. É uma recomendação ao Governo, que teria ainda de decidir se a segue.",
+ "hoje": "O Código Penal já pune a usurpação de imóveis (ocupá-los ilegalmente) e a entrada em lugar vedado. Quem propõe diz que a lentidão da justiça alimenta a ideia de que não há castigo.",
+ "oQueMudaria": [
+  "O Governo adotaria medidas legislativas urgentes para acelerar os despejos.",
+  "Essas medidas incluiriam a expulsão imediata em flagrante delito, ou seja, quando a pessoa é apanhada no ato.",
+  "Reforçaria os meios da justiça e da administração interna, para respostas mais rápidas.",
+  "Faria campanhas de sensibilização para dissuadir práticas ilegais."
+ ],
+ "quemSeriaAfetado": "Os proprietários de imóveis e quem os ocupa ilegalmente. Também as forças de segurança, o Ministério Público e os tribunais.",
+ "porque": "Quem propõe diz que a defesa da propriedade privada exige uma resposta imediata do Estado contra as ocupações ilegais.",
+ "quando": "A proposta não indica prazos para adotar as medidas.",
+ "naPratica": "Um proprietário descobre que o seu imóvel está a ser ocupado ilegalmente.\nHoje: pode enfrentar um processo demorado até reaver o espaço.\nSe o Governo seguir a recomendação: os ocupantes apanhados em flagrante delito seriam expulsos de imediato, e os despejos seriam mais rápidos.\nDiferença: menos tempo de espera para reaver o imóvel.\nA recomendação não obriga o Governo.",
+ "sha256": "ca5a4e94dd4004c2f072688864e3a2957e1cbe1cd20ad461fe9a2eb70ceb48ac",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Card opened with the Assembly instead of the effect; legal terms are now explained, the claim about slow courts is attributed, and the example states a real difference.",
+  "strict": false
+ }
+}

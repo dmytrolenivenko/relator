@@ -1,0 +1,29 @@
+{
+ "id": "315266",
+ "tituloSimples": "Recomendar ao Governo que não reconheça, por agora, a Palestina como Estado soberano",
+ "cardText": "Portugal não reconheceria a Palestina como Estado soberano até terminar a atual guerra, haver eleições democráticas e um governo representativo sem ligações ao terrorismo, e se negociar a independência com Israel, recomenda-se ao Governo.",
+ "hoje": "Portugal apoia tradicionalmente a solução de dois Estados para o conflito israelo-palestiniano. Tem havido debate sobre o reconhecimento diplomático da Palestina, que alguns países e setores políticos têm defendido ou adotado.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que não reconhecesse a Palestina como Estado soberano até terminar a atual guerra.",
+  "O reconhecimento dependeria também de eleições democráticas e de um governo representativo do povo palestiniano, sem ligações ao terrorismo e com autoridade real.",
+  "Dependeria ainda da negociação com Israel das condições precisas da independência.",
+  "Recomendaria esforços diplomáticos, no espírito dos Acordos de Oslo de 1993 e da Carta da ONU, para facilitar o diálogo entre Israel e os palestinianos.",
+  "Esse diálogo teria como fim uma independência acordada e compatível com os interesses de segurança de Israel."
+ ],
+ "quemSeriaAfetado": "O Governo português e a diplomacia nacional, na sua posição sobre o conflito no Médio Oriente.",
+ "porque": "Quem propõe diz que faltam fronteiras definidas e controlo real de todo o território pela Autoridade Palestiniana, e que há divisões políticas profundas. Considera que o reconhecimento seria apressado, imprudente e motivado pela ideologia.",
+ "quando": "A recomendação aplica-se ao momento presente, até se cumprirem as condições: fim da guerra, eleições e negociação direta com Israel.",
+ "naPratica": "O Governo tem de decidir se reconhece a Palestina como Estado.\nHoje: o Governo debate e avalia a sua posição.\nSe o Governo seguir a recomendação: não avançaria até terminar o conflito atual, haver eleições sem o Hamas e existir um acordo negociado com Israel.\nDiferença: o reconhecimento ficaria à espera dessas condições. A recomendação não altera as leis nem obriga o Governo.",
+ "sha256": "d3ab39f19b039c1d2b606739b7ce518c5ce280e590a594ea60f5bfe78ea817f4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Removed the references to parties and to the proposing party, split long sentences, and turned the example into a clear today/after comparison.",
+  "strict": false
+ }
+}

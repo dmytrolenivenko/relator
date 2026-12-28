@@ -1,0 +1,26 @@
+{
+ "id": "315344",
+ "tituloSimples": "Aprovar urgência e votação simultânea para duas propostas de lei do Governo sobre justiça",
+ "cardText": "Duas propostas de lei do Governo sobre a justiça passariam a ter processo de urgência e seriam votadas em simultâneo no dia 11 de julho de 2025.",
+ "hoje": "A discussão e a votação das propostas de lei seguem os prazos normais, definidos nas regras de funcionamento da Assembleia da República.",
+ "oQueMudaria": [
+  "Duas propostas de lei do Governo passariam a ter processo de urgência. Tratam da distribuição de processos judiciais e dos estatutos dos magistrados e tribunais.",
+  "As propostas seriam votadas em simultâneo na generalidade (as ideias gerais), na especialidade (o detalhe dos artigos) e em votação final global."
+ ],
+ "quemSeriaAfetado": "Os deputados da Assembleia da República e o Governo.",
+ "porque": "Quem propõe diz que houve um pedido de urgência do Ministério dos Assuntos Parlamentares.",
+ "quando": "A votação em plenário estava marcada para o dia 11 de julho de 2025.",
+ "naPratica": "O Parlamento recebe duas propostas de lei do Governo sobre a justiça.\nHoje: seguiriam os prazos normais de debate e votação.\nCom esta deliberação: seriam votadas em simultâneo na reunião plenária de 11 de julho de 2025.\nDiferença: passariam do processo normal para o processo de urgência.",
+ "sha256": "599d505ef527e9bb5a8c3e2168f7d70cd49d353654932a1e89b703af9563d473",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Explained the voting stages in plain words, used the conditional throughout and removed the judgment that the process becomes much faster.",
+  "strict": false
+ }
+}

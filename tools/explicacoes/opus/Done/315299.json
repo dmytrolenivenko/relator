@@ -1,0 +1,28 @@
+{
+ "id": "315299",
+ "tituloSimples": "Recomendar ao Governo mediação e apoios para baixar o custo das licenças de partituras",
+ "cardText": "Bandas filarmónicas, orquestras e escolas de música poderiam pagar menos pelas licenças para copiar partituras, através de um mecanismo de mediação e de apoios financeiros. É uma recomendação ao Governo.",
+ "hoje": "Copiar partituras exige autorização de quem tem os direitos, mesmo no ensino ou em associações. As partituras estão excluídas das exceções para cópia privada. As licenças são dadas pela AD EDIT (Associação de Editores de Partituras e Compositores).",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um mecanismo de mediação entre a AD EDIT, bandas filarmónicas, orquestras, escolas de música, associações culturais, editoras, compositores e o Estado.",
+  "Seriam negociadas condições justas e equilibradas para copiar partituras em contextos educativos, associativos e culturais. Os preços seriam adaptados às finanças das entidades sem fins lucrativos.",
+  "Seriam previstas reduções significativas nas licenças para eventos de acesso livre, iniciativas de fins sociais e atividades de ensino e formação musical.",
+  "As entidades culturais de base comunitária teriam apoio financeiro para o acesso legal a partituras. Haveria programas de incentivo à compra de obras originais e à formação sobre direitos de autor."
+ ],
+ "quemSeriaAfetado": "Bandas filarmónicas, orquestras, escolas de música, associações culturais e outras entidades sem fins lucrativos. Também editoras e compositores.",
+ "porque": "Quem propõe diz que é preciso equilibrar a proteção dos direitos dos autores e a sustentabilidade das atividades culturais de base comunitária. Diz que encargos excessivos com direitos de autor podem agravar as dificuldades financeiras destas atividades.",
+ "quando": "O texto não indica uma data para a criação do mecanismo de mediação ou dos apoios.",
+ "naPratica": "Uma banda filarmónica quer usar cópias de partituras para estudo e ensaios.\nHoje: paga as licenças aos valores definidos pela AD EDIT, sem reduções específicas para entidades sem fins lucrativos.\nSe o Governo seguir a recomendação: participaria numa mediação para negociar preços mais baixos e teria acesso a apoios para comprar obras originais.\nDiferença: poderia pagar menos pelas licenças. A recomendação não obriga o Governo.",
+ "sha256": "4fd07930fcdb509c0804f5dd34a479d88b0218d27d28b18434fb55adff11434d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Long sentences and legal wording; card opened with the recommendation and the title did not say what would change.",
+  "strict": false
+ }
+}

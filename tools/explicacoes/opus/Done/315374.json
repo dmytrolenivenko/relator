@@ -1,0 +1,27 @@
+{
+ "id": "315374",
+ "tituloSimples": "Recomendar ao Governo que negoceie o regresso da Pousada de Elvas à rede nacional",
+ "cardText": "A antiga Pousada de Elvas, hoje encerrada, poderia voltar à rede nacional de pousadas, se o Governo negociasse esse regresso com o Grupo Pestana, que tem a concessão da rede. É uma recomendação.",
+ "hoje": "A Pousada de Elvas foi inaugurada em 1942 como a primeira Pousada de Portugal. Está encerrada e fora da rede de pousadas concessionada ao Grupo Pestana.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que negociasse com o Grupo Pestana o regresso da antiga Pousada de Elvas à rede oficial de pousadas.",
+  "Pediria também que fosse reconhecido o valor histórico e cultural da pousada, com medidas para a preservar.",
+  "A recuperação faria parte de uma estratégia de turismo cultural no interior, ligada à classificação de Elvas como Património Mundial."
+ ],
+ "quemSeriaAfetado": "O Governo, que receberia a recomendação, e o Grupo Pestana, com quem teria de ser negociado o regresso da pousada à rede.",
+ "porque": "Quem propõe diz que a pousada é o berço da rede nacional de pousadas. Diz também que o seu encerramento é uma perda para a economia e a cultura locais.",
+ "quando": "A proposta não fixa prazos.",
+ "naPratica": "Uma pessoa quer ficar alojada na antiga Pousada de Elvas.\nHoje: não pode, porque está encerrada e fora da rede.\nSe o Governo seguir a recomendação: negociaria com o Grupo Pestana o regresso da pousada à rede.\nDiferença: a pousada poderia voltar à rede, se houvesse acordo. A recomendação não obriga o Governo.",
+ "sha256": "fcf09ce335e8eaeaa0c9a5514cdb2a376967f91fd56c91ac64b32cb629bae6af",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "The card opened awkwardly with the Government, the points were bare infinitives and the example had no concrete case; reworded with the same facts.",
+  "strict": false
+ }
+}

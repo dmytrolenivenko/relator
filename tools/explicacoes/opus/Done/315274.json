@@ -1,0 +1,28 @@
+{
+ "id": "315274",
+ "tituloSimples": "Recomendar ao Governo obras de conservação na Igreja de São Sebastião, em Lagos",
+ "cardText": "A Igreja de São Sebastião, em Lagos, que é Monumento Nacional, teria com urgência obras de conservação, requalificação e segurança estrutural, recomenda a Assembleia ao Governo.",
+ "hoje": "A Igreja de São Sebastião, em Lagos, é Monumento Nacional desde 1924. Pertence ao Estado e está entregue à empresa pública ESTAMO. Segundo o texto, tem degradação alarmante, infiltrações e partes em risco de ruína, sem um plano concreto de intervenção.",
+ "oQueMudaria": [
+  "O Governo seria recomendado a tomar medidas imediatas para conservar e requalificar a igreja.",
+  "As obras deveriam respeitar a arquitetura original e o património artístico do edifício.",
+  "Seriam feitos estudos técnicos sobre o estado de conservação e aplicadas medidas preventivas.",
+  "Seria promovido um plano de valorização cultural e turística, em conjunto com as entidades competentes."
+ ],
+ "quemSeriaAfetado": "A população de Lagos, a comunidade da Paróquia de São Sebastião e os visitantes. O Governo seria quem teria a tarefa de agir.",
+ "porque": "Quem propõe diz que o edifício está em degradação alarmante e corre risco de ruína. Diz também que o abandono prolongado viola o dever legal do Estado de cuidar dele, previsto na Concordata (o acordo entre o Estado e a Igreja Católica).",
+ "quando": "A proposta não indica uma data de início. Pede a máxima urgência possível.",
+ "naPratica": "Uma pessoa da paróquia frequenta a igreja.\nHoje: encontra um edifício com infiltrações e partes em risco de ruína, sem plano concreto de obras.\nSe o Governo seguir a recomendação: haveria estudos técnicos e obras urgentes, respeitando a arquitetura original.\nDiferença: a igreja passaria a ter uma intervenção prevista. A recomendação não obriga o Governo.",
+ "sha256": "34ad804de8f999b09c0f76b1a2639d6ddb2cdcc964176341c7758629b474f9a1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Card did not open with the effect, «teria de» was too strong for a recommendation and the example repeated other sections; reworded with the same facts.",
+  "strict": false
+ }
+}

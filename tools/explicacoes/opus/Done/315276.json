@@ -1,0 +1,29 @@
+{
+ "id": "315276",
+ "tituloSimples": "Recomendar ao Governo um programa de alojamento temporário e apoio à renda",
+ "cardText": "Famílias despejadas ou em risco de ficar sem casa poderiam ter alojamento temporário até doze meses, apoio parcial na renda, isenções de impostos na compra de casa e apoio ao emprego, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, a crise da habitação afeta a coesão social e a estabilidade das famílias. Em vários municípios faltam respostas organizadas para despejos súbitos, desalojamentos ou situações em que alguém está a ficar sem abrigo.",
+ "oQueMudaria": [
+  "O Governo seria recomendado a criar o Programa Recomeçar, para apoiar famílias em risco de ficar sem habitação.",
+  "Haveria uma rede nacional de alojamento temporário, em imóveis públicos ou cedidos. A estadia duraria até doze meses, com avaliação continuada da situação social e económica.",
+  "As famílias despejadas com carência económica comprovada teriam apoio para pagar parte da renda. Teriam também isenção de IMT e de imposto do selo na compra de habitação própria.",
+  "Haveria programas de formação profissional e de apoio ao emprego.",
+  "A reabilitação de imóveis devolutos (casas vazias, sem uso) teria incentivos fiscais e procedimentos mais simples."
+ ],
+ "quemSeriaAfetado": "Famílias despejadas ou desalojadas, pessoas em situação de sem-abrigo e pessoas com dificuldades económicas temporárias.",
+ "porque": "Quem propõe diz que a crise da habitação é estrutural. Diz também que a falta de uma estratégia nacional deixa milhares de cidadãos dependentes de respostas avulsas e indignas.",
+ "quando": "O programa seria desenvolvido com caráter prioritário, com metas e prazos de referência a definir.",
+ "naPratica": "Uma família despejada, com carência económica comprovada.\nHoje: depende de respostas avulsas, sem uma estratégia nacional.\nSe o Governo seguir a recomendação: poderia ter alojamento temporário até doze meses, apoio em parte da renda e isenção de IMT e imposto do selo se comprasse casa própria.\nDiferença: passaria a haver um programa nacional a que recorrer. A recomendação não obriga o Governo.",
+ "sha256": "c794117745f6354a93f094f0baff84642de47a75710c99b87a06dcf96e7d938f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Card opened with the recommendation instead of the effect, wording was heavy and the example's difference line did not state the difference; reworded with the same facts.",
+  "strict": false
+ }
+}

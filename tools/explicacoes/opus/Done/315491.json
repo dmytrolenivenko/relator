@@ -1,0 +1,29 @@
+{
+ "id": "315491",
+ "tituloSimples": "Criar uma comissão parlamentar de inquérito aos gastos e negócios dos incêndios rurais",
+ "cardText": "Os gastos públicos, os contratos de meios aéreos, a gestão do Fundo Revita e os negócios ligados aos incêndios rurais desde 2017 seriam investigados por uma comissão parlamentar de inquérito.",
+ "hoje": "Segundo quem propõe, Portugal gasta centenas de milhões de euros por ano na prevenção e no combate aos incêndios rurais. Ainda assim, tem taxas elevadas de área ardida face a outros países da União Europeia.",
+ "oQueMudaria": [
+  "Seria criada uma comissão parlamentar de inquérito para investigar a gestão e os gastos públicos com a prevenção e o combate a incêndios desde 2017.",
+  "A comissão investigaria os contratos públicos de aluguer de meios aéreos e de compra de equipamentos. Procuraria eventuais práticas de cartel (acordos entre empresas para limitar a concorrência) ou corrupção.",
+  "Averiguaria os apoios públicos à madeira queimada e os critérios de compra das chamadas golas antifumo.",
+  "Averiguaria também a gestão das verbas do Fundo Revita na reabilitação de habitações.",
+  "Analisaria as decisões de vários governos sobre o SIRESP, a rede pública de comunicações de emergência: a manutenção, os custos e a eventual extinção."
+ ],
+ "quemSeriaAfetado": "Os deputados que integrassem a comissão, as entidades públicas envolvidas na gestão dos fogos e os fornecedores de meios e serviços ao Estado.",
+ "porque": "Quem propõe diz que é preciso esclarecer o destino dado ao dinheiro público e apurar as causas da ineficácia no combate aos incêndios em Portugal.",
+ "quando": "A comissão seria constituída de imediato após a aprovação da iniciativa. Abrangeria factos ocorridos desde 2017 até ao presente.",
+ "naPratica": "Uma empresa forneceu meios aéreos ou equipamentos ao Estado entre 2017 e 2025.\nHoje: os seus contratos seguem os procedimentos normais de fiscalização.\nCom esta comissão: esses contratos poderiam ser analisados também pelos deputados, para apurar eventuais irregularidades.\nDiferença: à fiscalização normal juntava-se um inquérito no Parlamento.",
+ "sha256": "5d25354e57ad1e03d4fd92771432680908efa750ed070d5fba19ded074350ca8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Suspicions and results were worded too strongly in the example, the background was stated as fact, and some wording was heavy; now plainer and conditional.",
+  "strict": false
+ }
+}

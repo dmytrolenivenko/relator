@@ -1,0 +1,26 @@
+{
+ "id": "315285",
+ "tituloSimples": "Recomendar que a urgência pediátrica de Viseu funcione 24 horas por dia",
+ "cardText": "A urgência pediátrica da Unidade Local de Saúde Viseu Dão-Lafões passaria a funcionar 24 horas por dia, com concursos regulares para contratar pediatras. É uma recomendação ao Governo.",
+ "hoje": "A urgência pediátrica da Unidade Local de Saúde Viseu Dão-Lafões tem tido encerramentos parciais por falta de médicos pediatras.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que garantisse o funcionamento da urgência pediátrica da Unidade Local de Saúde Viseu Dão-Lafões 24 horas por dia.",
+  "Sugeriria também a abertura regular de concursos para contratar médicos pediatras."
+ ],
+ "quemSeriaAfetado": "As crianças e as famílias da região de Viseu Dão-Lafões, que abrange 14 concelhos e cerca de meio milhão de pessoas.",
+ "porque": "Quem propõe diz que a situação atual é insustentável. Defende que a urgência deve atender em permanência, sem fechar à noite ou ao fim de semana.",
+ "quando": "A proposta não define prazos para cumprir a recomendação.",
+ "naPratica": "Uma criança de Viseu precisa de ir à urgência pediátrica durante a noite.\nHoje: pode encontrar o serviço fechado, porque tem havido encerramentos parciais por falta de pediatras.\nSe o Governo seguir a recomendação: encontraria o serviço aberto a qualquer hora.\nDiferença: a urgência passaria a funcionar 24 horas por dia. A recomendação não obriga o Governo.",
+ "sha256": "ff658f1826a13861b963e00144bff5c32fe355e725b5d65ee0c2e6b3443c1656",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "The example lacked the situation today and the difference; card now opens with the effect and the wording is consistent.",
+  "strict": false
+ }
+}

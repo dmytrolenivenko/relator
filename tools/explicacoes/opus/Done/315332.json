@@ -1,0 +1,26 @@
+{
+ "id": "315332",
+ "tituloSimples": "Recomendar ao Governo que conclua a revalorização da carreira de oficial de justiça",
+ "cardText": "Os oficiais de justiça veriam retomada e concluída a negociação para revalorizar a sua carreira, em cumprimento do Acordo Plurianual 2025-2028 de Valorização dos Trabalhadores da Administração Pública. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, a revalorização da carreira ficou por concluir após a queda do anterior Governo. Falta tratar de:\n- cerca de seis anos de tempo de serviço congelado;\n- mais de 1.000 lugares vagos;\n- promoções e progressões;\n- reforma aos 55 anos, em vez dos atuais 66.",
+ "oQueMudaria": [
+  "A Assembleia da República recomendaria ao Governo que retomasse com urgência a negociação com os funcionários de justiça.",
+  "Recomendaria também que tomasse todas as medidas necessárias para concluir a revalorização da carreira, em cumprimento do Acordo Plurianual 2025-2028 de Valorização dos Trabalhadores da Administração Pública."
+ ],
+ "quemSeriaAfetado": "Os oficiais de justiça e os candidatos a esta carreira. A recomendação é dirigida ao Governo.",
+ "porque": "Quem propõe diz que é preciso retomar a negociação para cumprir o acordo. Aponta o tempo de serviço congelado, os lugares vagos e a idade da reforma como problemas por resolver.",
+ "quando": "A proposta pede urgência, mas não indica uma data para retomar ou concluir a negociação.",
+ "naPratica": "Um oficial de justiça espera pela recuperação do tempo de serviço congelado.\nHoje: a negociação está parada e a idade da reforma é de 66 anos.\nSe o Governo seguir a recomendação: a negociação seria retomada para concluir as medidas pendentes.\nDiferença: o processo voltaria a avançar, mas a recomendação não obriga o Governo.",
+ "sha256": "732c575e64630ff9092115c7b3acad66a091422f9f4ce03b768fb68ec2387d34",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "«O Governo teria de» was too strong for a recommendation, and «hoje» was one very long sentence; corrected and split.",
+  "strict": false
+ }
+}

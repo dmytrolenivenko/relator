@@ -1,0 +1,26 @@
+{
+ "id": "315327",
+ "tituloSimples": "Recomendar ao Governo que mantenha a Urgência Pediátrica de Viseu sempre aberta",
+ "cardText": "A Urgência Pediátrica da Unidade Local de Saúde Viseu Dão Lafões funcionaria de forma permanente, com concursos para contratar pediatras, recomenda a Assembleia ao Governo.",
+ "hoje": "A Urgência Pediátrica da Unidade Local de Saúde Viseu Dão Lafões serve 14 concelhos e mais de 250 mil habitantes. Esteve fechada à noite entre março e outubro de 2024.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que tomasse as medidas necessárias para manter esta Urgência Pediátrica a funcionar de forma permanente.",
+  "Recomendaria também a abertura de concursos públicos para contratar médicos pediatras."
+ ],
+ "quemSeriaAfetado": "As crianças e as famílias dos 14 concelhos servidos por esta unidade de saúde. Também os médicos pediatras que concorressem às vagas.",
+ "porque": "Quem propõe diz que o fecho noturno de 2024 causou sofrimento e obrigou a deslocações superiores a 80 quilómetros. Diz também que pôs em risco a saúde das crianças.",
+ "quando": "A proposta não indica prazos para os concursos nem para as outras medidas.",
+ "naPratica": "Uma família da região tem uma criança doente durante a noite.\nHoje: se a urgência estiver fechada à noite, como entre março e outubro de 2024, tem de procurar outro serviço.\nSe o Governo seguir a recomendação: a urgência estaria aberta de dia e de noite.\nDiferença: a família poderia contar com este serviço a qualquer hora. A recomendação não obriga o Governo.",
+ "sha256": "4526acfa629f9718f22bace598ae9dcd99bf67575c28c1864753dd120f68cde3",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "The example was vague and had a grammar slip («Como trata-se»), and the list items did not read as recommendations; reworded with the same facts.",
+  "strict": false
+ }
+}

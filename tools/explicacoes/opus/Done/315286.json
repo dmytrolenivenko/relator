@@ -1,0 +1,29 @@
+{
+ "id": "315286",
+ "tituloSimples": "Recomendar ao Governo que reconheça o Estado da Palestina e apoie a paz",
+ "cardText": "Portugal passaria a reconhecer o Estado da Palestina e a apoiar um cessar-fogo duradouro, a solução de dois estados e o envio de ajuda humanitária para a Faixa de Gaza. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto da proposta, Portugal não reconhece formalmente o Estado da Palestina, e 147 Estados já o fazem. O texto descreve conflitos e bloqueios de ajuda na Faixa de Gaza e na Cisjordânia.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que reconhecesse o Estado da Palestina. A base seria o Plano de Partilha das Nações Unidas de 1947, com uma repartição justa e viável.",
+  "Nenhuma organização considerada terrorista seria aceite como representante do povo palestino.",
+  "Recomendaria que o Governo trabalhasse para um cessar-fogo duradouro, que permitisse a solução de dois estados.",
+  "Recomendaria que o Governo apoiasse o envio de ajuda humanitária à Faixa de Gaza, em respeito pelos direitos humanos.",
+  "Recomendaria que o Governo condenasse os bloqueios à ajuda efetuados por Israel."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem se dirige a recomendação sobre política externa e ajuda humanitária.",
+ "porque": "Quem propõe diz que é preciso proteger o povo palestino e promover a paz no Médio Oriente. Diz também que é preciso combater o agravamento da crise humanitária e dos conflitos na região.",
+ "quando": "A proposta não fixa data nem prazo.",
+ "naPratica": "O Governo define a posição de Portugal sobre a Palestina.\nHoje: segundo o texto da proposta, Portugal não reconhece formalmente o Estado da Palestina.\nSe o Governo seguir a recomendação: Portugal reconheceria esse Estado e apoiaria o cessar-fogo e o envio de ajuda humanitária para a Faixa de Gaza.\nDiferença: a posição oficial passaria a ser de reconhecimento formal. A recomendação não obriga o Governo.",
+ "sha256": "a78e844cbe2a1a6181b3c02f8ff6b2f508b22f68a44253bf2837a329056d25b7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "Long fused items split, reasons kept attributed, and the example now applies the recommendation itself instead of an invented logistics request.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315289",
+ "tituloSimples": "Recomendar a compra de uva excedentária do Douro e medidas para o setor do vinho",
+ "cardText": "A uva excedentária do Douro poderia ser comprada para refeitórios públicos. A Assembleia recomenda também ao Governo um grupo de trabalho sobre rotulagem de vinhos e um plano para as alterações climáticas.",
+ "hoje": "Segundo quem propõe, o setor do vinho vive uma crise financeira, com concorrência desleal e dificuldades em vender vinho e uva. Sofre também o impacto das alterações climáticas.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse um grupo de trabalho para avaliar medidas de transparência na rotulagem e certificação dos vinhos.",
+  "O Governo financiaria, com municípios e freguesias, a compra de uva excedentária na Região Demarcada do Douro, para distribuir em refeitórios públicos.",
+  "O Governo promoveria um estudo e um plano de ação para adaptar o setor do vinho às alterações climáticas."
+ ],
+ "quemSeriaAfetado": "Os produtores de vinho e os trabalhadores do setor, em especial na Região Demarcada do Douro e nas micro e pequenas empresas.",
+ "porque": "Quem propõe diz que os produtores perdem rendimentos devido à concorrência desleal, aos preços baixos e às dificuldades em escoar o produto.",
+ "quando": "A proposta não define prazos para criar o grupo de trabalho nem o programa de financiamento.",
+ "naPratica": "Um produtor do Douro tem uva a mais e não consegue vendê-la.\nHoje: enfrenta dificuldades em escoar essa uva.\nSe o Governo seguir a recomendação: parte da uva poderia ser comprada com financiamento público e distribuída em refeitórios públicos.\nDiferença: poderia ter mais uma forma de escoar a uva, mas a recomendação não obriga o Governo.",
+ "sha256": "dba5e881ca4c6beb3b2a5a615727d7d0cbce5da951f2b7d044b6925d8b0fc82f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-28"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-28",
+  "reason": "The example lacked today's situation and wrongly said «recomendação à Assembleia»; the card omitted that the grape purchase concerns the Douro, and claims were stated as fact.",
+  "strict": false
+ }
+}
