@@ -19,12 +19,19 @@ namespace RelatorRunner;
 static class Program
 {
     [STAThread]
-    static void Main()
+    static int Main(string[] args)
     {
+        // The elevated half of "Run as a Windows service": RelatorRunner.exe --setup-service <token> (started by the tray app with runas).
+        if (args.Length == 2 && args[0] == "--setup-service")
+        {
+            try { Setup.Install(args[1], s => Setup.Log(s), asService: true).GetAwaiter().GetResult(); return 0; }
+            catch (Exception ex) { Setup.Log("FAILED: " + ex.Message); return 1; }
+        }
         using var single = new Mutex(true, @"Local\RelatorRunner", out bool first);
-        if (!first) { MessageBox.Show("Relator Runner is already running (see the tray, next to the clock).", "Relator Runner"); return; }
+        if (!first) { MessageBox.Show("Relator Runner is already running (see the tray, next to the clock).", "Relator Runner"); return 0; }
         ApplicationConfiguration.Initialize();
         Application.Run(new TrayApp());
+        return 0;
     }
 }
 
@@ -36,6 +43,8 @@ static class Paths
     public static readonly string Runner = Path.Combine(Home, "runner");
     public static readonly string Log = Path.Combine(Home, "app.log");
     public static bool Installed => File.Exists(Path.Combine(Runner, ".runner"));
+    /// <summary>The Windows service's name when the runner was set up as a service (the runner writes it to .service), else null.</summary>
+    public static string? ServiceName => File.Exists(Path.Combine(Runner, ".service")) ? File.ReadAllText(Path.Combine(Runner, ".service")).Trim() : null;
     public static string RunnerName => "relator-" + Regex.Replace(Environment.MachineName.ToLowerInvariant(), "[^a-z0-9-]", "-");
 
     public static string? GitBin()
@@ -88,17 +97,30 @@ sealed class TrayApp : ApplicationContext
         menu.Items.Add("Quit", null, (_, _) => Quit());
         startupItem.Click += (_, _) => { Startup.Set(!Startup.IsOn); startupItem.Checked = Startup.IsOn; };
         awakeItem.Click += (_, _) => { Awake.On = !Awake.On; awakeItem.Checked = Awake.On; };
-        stopItem.Click += (_, _) => { if (proc is null) StartRunner(); else StopRunner(); };
+        stopItem.Click += (_, _) =>
+        {
+            if (Paths.ServiceName is { } svc) { Setup.Elevated("sc.exe", $"{(state is State.Stopped or State.Offline ? "start" : "stop")} \"{svc}\""); return; }
+            if (proc is null) StartRunner(); else StopRunner();
+        };
         tray.ContextMenuStrip = menu;
         tray.DoubleClick += (_, _) => ShowStatus();
         tray.Visible = true;
         Awake.On = true;
         awakeItem.Checked = true;
         startupItem.Checked = Startup.IsOn;
-        watchdog.Tick += (_, _) => { if (!stopping && proc is null && Paths.Installed) StartRunner(); };
+        watchdog.Tick += (_, _) =>
+        {
+            if (Paths.ServiceName is not null) PollService();
+            else if (!stopping && proc is null && Paths.Installed) StartRunner();
+        };
         watchdog.Start();
 
-        if (Paths.Installed) { if (!Startup.IsOn) Startup.Set(true); startupItem.Checked = true; StartRunner(); }
+        if (Paths.Installed)
+        {
+            if (!Startup.IsOn) Startup.Set(true);
+            startupItem.Checked = true;
+            if (Paths.ServiceName is not null) PollService(); else StartRunner();
+        }
         else { SetState(State.NotInstalled); ShowSetup(); }
     }
 
@@ -134,6 +156,44 @@ sealed class TrayApp : ApplicationContext
         }
         catch (Exception ex) { OnLine("could not start the runner: " + ex.Message); proc = null; SetState(State.Offline); }
         stopItem.Text = "Stop the runner";
+    }
+
+    // ── service mode: Windows runs the runner (before sign-in, restarted on failure); the tray only watches it ────────────────
+    string? diagFile;
+    long diagPos;
+
+    void PollService()
+    {
+        var name = Paths.ServiceName!;
+        var q = Setup.Capture("sc.exe", $"query \"{name}\"");
+        if (!q.Contains("RUNNING"))
+        {
+            SetState(q.Contains("STOPPED") ? State.Stopped : State.Offline);
+            stopItem.Text = "Start the service (admin)";
+            return;
+        }
+        stopItem.Text = "Stop the service (admin)";
+        if (state is State.Stopped or State.Offline or State.Starting or State.NotInstalled) SetState(State.Idle);
+        try { TailDiag(); } catch { }
+    }
+
+    /// <summary>The runner's own log (_diag/Runner_*.log): the same lines the console would show, read from where it stopped last time.</summary>
+    void TailDiag()
+    {
+        var dir = Path.Combine(Paths.Runner, "_diag");
+        if (!Directory.Exists(dir)) return;
+        var f = new DirectoryInfo(dir).GetFiles("Runner_*.log").OrderBy(x => x.LastWriteTimeUtc).LastOrDefault();
+        if (f is null) return;
+        if (f.FullName != diagFile) { diagFile = f.FullName; diagPos = Math.Max(0, f.Length - 20_000); }
+        using var fs = new FileStream(f.FullName, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        if (fs.Length < diagPos) diagPos = 0;
+        fs.Seek(diagPos, SeekOrigin.Begin);
+        using var sr = new StreamReader(fs);
+        string? l;
+        while ((l = sr.ReadLine()) is not null)
+            if (l.Contains("Listening for Jobs") || l.Contains("Running job:") || l.Contains("completed with result:") || l.Contains("connect error") || l.Contains("Connection lost"))
+                OnLine(Regex.Replace(l, @"^\[[^\]]*\]\s*", ""));
+        diagPos = fs.Length;
     }
 
     int SafeExit() { try { return proc?.ExitCode ?? 0; } catch { return -1; } }
@@ -242,6 +302,9 @@ sealed class TrayApp : ApplicationContext
         link.LinkClicked += (_, _) => Open(link.Text);
         var token = new TextBox { Left = 16, Top = 160, Width = 590, Font = new Font("Consolas", 10), PlaceholderText = "registration token" };
         var status = new Label { Left = 16, Top = 196, Width = 600, Height = 70, Font = new Font("Segoe UI", 9) };
+        var asService = new CheckBox { Left = 16, Top = 236, Width = 600, Checked = true, Font = new Font("Segoe UI", 9),
+            Text = "Run as a Windows service: starts with Windows before anyone signs in (asks for admin once)" };
+        status.Height = 36;
         var go = new Button { Left = 16, Top = 272, Width = 160, Height = 32, Text = "Install" };
         go.Click += async (_, _) =>
         {
@@ -249,17 +312,23 @@ sealed class TrayApp : ApplicationContext
             try
             {
                 StopRunner();
-                await Setup.Install(token.Text.Trim(), s => Ui(() => status.Text = s));
+                if (asService.Checked)
+                {
+                    status.Text = "Installing as a service: allow the Windows prompt, then wait (a minute or two)…";
+                    var code = await Setup.RunElevatedSelf(token.Text.Trim());
+                    if (code != 0) throw new Exception("the service set-up failed: see " + Paths.Log);
+                }
+                else await Setup.Install(token.Text.Trim(), s => Ui(() => status.Text = s));
                 Startup.Set(true); startupItem.Checked = true;
                 stopping = false;
-                StartRunner();
+                if (Paths.ServiceName is not null) PollService(); else StartRunner();
                 var ok = await TestParliament(false);
                 status.Text = "Done. This PC is registered as " + Paths.RunnerName + ". " + (ok ? "parlamento.pt answers this PC: all set." : "But parlamento.pt did NOT answer this PC: see Test parlamento.pt.");
                 go.Text = "Close"; go.Enabled = true; go.Click += (_, _) => f.Close();
             }
             catch (Exception ex) { status.Text = "Failed: " + ex.Message; go.Enabled = true; }
         };
-        f.Controls.AddRange(new Control[] { info, link, token, status, go });
+        f.Controls.AddRange(new Control[] { info, link, token, status, asService, go });
         f.Show();
     }
 
@@ -285,9 +354,11 @@ sealed class TrayApp : ApplicationContext
 
     void Quit()
     {
-        if (MessageBox.Show("Quit? While it is off, the daily Relator data job waits for this PC (another runner may take it).", "Relator Runner", MessageBoxButtons.OKCancel) != DialogResult.OK) return;
+        var svc = Paths.ServiceName is not null;
+        var ask = svc ? "Quit the tray light? The service keeps running and doing the daily job." : "Quit? While it is off, the daily Relator data job waits for this PC (another runner may take it).";
+        if (MessageBox.Show(ask, "Relator Runner", MessageBoxButtons.OKCancel) != DialogResult.OK) return;
         watchdog.Stop();
-        StopRunner();
+        if (!svc) StopRunner();
         Awake.On = false;
         tray.Visible = false;
         ExitThread();
@@ -296,15 +367,50 @@ sealed class TrayApp : ApplicationContext
 
 static class Setup
 {
-    public static async Task Install(string token, Action<string> say)
+    public static void Log(string s) { try { File.AppendAllText(Paths.Log, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}  {s}{Environment.NewLine}"); } catch { } }
+
+    /// <summary>Output of a short command (sc query), or "" when it cannot run.</summary>
+    public static string Capture(string file, string args)
+    {
+        try
+        {
+            var p = Process.Start(new ProcessStartInfo(file, args) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true })!;
+            var o = p.StandardOutput.ReadToEnd();
+            p.WaitForExit(10_000);
+            return o;
+        }
+        catch { return ""; }
+    }
+
+    /// <summary>A command with admin rights (the Windows prompt asks). Fire and forget: sc start/stop.</summary>
+    public static void Elevated(string file, string args)
+    {
+        try { Process.Start(new ProcessStartInfo(file, args) { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden }); } catch { }
+    }
+
+    /// <summary>This app again, with admin rights, doing the service set-up (Main: --setup-service). → its exit code (1 = failed or refused).</summary>
+    public static async Task<int> RunElevatedSelf(string token)
+    {
+        try
+        {
+            var p = Process.Start(new ProcessStartInfo(Environment.ProcessPath!, $"--setup-service {token}") { UseShellExecute = true, Verb = "runas" })!;
+            await p.WaitForExitAsync();
+            return p.ExitCode;
+        }
+        catch (Exception ex) { Log("admin prompt refused or failed: " + ex.Message); return 1; }
+    }
+
+    public static async Task Install(string token, Action<string> say, bool asService = false)
     {
         if (token.Length < 20) throw new Exception("paste the registration token from the GitHub page first.");
 
+        // A service runs as NETWORK SERVICE, which cannot read a Git installed in one user's profile: it needs Git for all users.
+        var userGit = Paths.GitBin() is { } g && g.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), StringComparison.OrdinalIgnoreCase);
         say("Checking Git (the data job runs in Git Bash)…");
-        if (Paths.GitBin() is null)
+        if (Paths.GitBin() is null || (asService && userGit))
         {
-            say("Git is missing: installing it with winget (a Windows prompt may ask to allow it)…");
-            await Run("winget", "install --id Git.Git -e --silent --accept-package-agreements --accept-source-agreements", Paths.Home);
+            say("Installing Git with winget…");
+            await Run("winget", $"install --id Git.Git -e --silent --accept-package-agreements --accept-source-agreements{(asService ? " --scope machine" : "")}", Paths.Home);
             if (Paths.GitBin() is null) throw new Exception("Git could not be installed. Install it from https://git-scm.com and press Install again.");
         }
 
@@ -330,21 +436,41 @@ static class Setup
         say("Unpacking…");
         using (var ms = new MemoryStream(zip)) using (var za = new ZipArchive(ms)) za.ExtractToDirectory(Paths.Runner, overwriteFiles: true);
 
-        say("Registering this PC with GitHub…");
-        await Run(Path.Combine(Paths.Runner, "config.cmd"),
-            $"--unattended --url https://github.com/{Paths.Repo} --token {token} --name {Paths.RunnerName} --labels {Paths.Label} --work _work --replace",
-            Paths.Runner);
-        if (!Paths.Installed) throw new Exception("the runner did not register (an expired token? it lasts one hour). Copy a new one and try again.");
-
         // The jobs' PATH: Git Bash first (the workflow says shell: bash), then Windows' own. Git must not turn LF into CRLF.
+        // Written before registering: a service starts the moment it is registered.
         var git = Paths.GitBin()!;
-        var path = string.Join(';', new[] { git, Path.Combine(Path.GetDirectoryName(git)!, "usr", "bin") }
+        var gitDirs = new[] { git, Path.Combine(Path.GetDirectoryName(git)!, "usr", "bin") };
+        var path = string.Join(';', gitDirs
             .Concat((Environment.GetEnvironmentVariable("Path", EnvironmentVariableTarget.Machine) ?? "").Split(';'))
             .Concat((Environment.GetEnvironmentVariable("Path", EnvironmentVariableTarget.User) ?? "").Split(';'))
             .Where(p => p.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase));
         File.WriteAllText(Path.Combine(Paths.Runner, ".path"), path);
         File.WriteAllText(Path.Combine(Paths.Runner, ".env"), "GIT_CONFIG_COUNT=1\nGIT_CONFIG_KEY_0=core.autocrlf\nGIT_CONFIG_VALUE_0=false\n");
-        say("Registered.");
+
+        if (asService)
+        {
+            // The service finds bash on the machine PATH (its own), so Git Bash goes there; and a PC nobody signs in to must not sleep.
+            var machine = (Environment.GetEnvironmentVariable("Path", EnvironmentVariableTarget.Machine) ?? "").Split(';').Where(p => p.Length > 0).ToList();
+            var add = gitDirs.Where(d => !machine.Contains(d, StringComparer.OrdinalIgnoreCase)).ToList();
+            if (add.Count > 0) Environment.SetEnvironmentVariable("Path", string.Join(';', machine.Concat(add)), EnvironmentVariableTarget.Machine);
+            say("Keeping the PC awake on mains power…");
+            try { await Run("powercfg", "/change standby-timeout-ac 0", Paths.Home); await Run("powercfg", "/change hibernate-timeout-ac 0", Paths.Home); } catch { }
+        }
+
+        say("Registering this PC with GitHub…");
+        await Run(Path.Combine(Paths.Runner, "config.cmd"),
+            $"--unattended --url https://github.com/{Paths.Repo} --token {token} --name {Paths.RunnerName} --labels {Paths.Label} --work _work --replace{(asService ? " --runasservice" : "")}",
+            Paths.Runner);
+        if (!Paths.Installed) throw new Exception("the runner did not register (an expired token? it lasts one hour). Copy a new one and try again.");
+
+        if (asService && Paths.ServiceName is { } svc)
+        {
+            // Windows restarts it if it ever stops by itself (1 minute later, every time), and starts it shortly after boot.
+            try { await Run("sc.exe", $"failure \"{svc}\" reset= 86400 actions= restart/60000/restart/60000/restart/60000", Paths.Home); } catch { }
+            try { await Run("sc.exe", $"config \"{svc}\" start= delayed-auto", Paths.Home); } catch { }
+            say($"Registered and running as the Windows service {svc}.");
+        }
+        else say("Registered.");
     }
 
     static async Task Run(string file, string args, string dir)
