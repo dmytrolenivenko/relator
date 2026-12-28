@@ -38,11 +38,15 @@ green while the site kept 17 Dec's data.
 
 A tray app, one self-contained `RelatorRunner.exe` (build: `dotnet publish tools/runner-app -c Release -o out`). On the home PC:
 
-1. Run `RelatorRunner.exe`. The set-up window opens.
-2. Open the link it shows (GitHub → Settings → Actions → Runners → New self-hosted runner), copy the token after `--token`, paste, **Install**.
-   It downloads GitHub's runner (checked against GitHub's SHA-256), installs Git with winget if missing, registers the PC as
-   `relator-<pc name>` with the label `relator-data`, and tests parlamento.pt.
-3. Done. It starts with Windows (HKCU Run), runs the runner hidden, restarts it if it stops, keeps the PC awake. Tray light:
-   green = waiting, blue = working, red = offline; a balloon when a job fails. Files: `%LOCALAPPDATA%\RelatorRunner\` (runner, app.log).
+1. Run `RelatorRunner.exe` from anywhere (Downloads, a USB stick): it copies itself to `%LOCALAPPDATA%\RelatorRunner\` and runs from there.
+2. Paste either a GitHub personal token (`ghp_…` / `github_pat_…`, Administration: write on relator: the app asks GitHub for the
+   one-hour registration token itself) or that registration token (Settings → Actions → Runners → New self-hosted runner, after `--token`).
+3. Leave **Run as a Windows service** ticked and press **Install**; allow the Windows admin prompt. It downloads GitHub's runner (checked
+   against GitHub's SHA-256), installs Git for all users with winget if needed, puts Git Bash on the machine PATH, registers the PC as
+   `relator-<pc name>` (label `relator-data`) as a service that starts with Windows before anyone signs in, restarts on failure,
+   sets the PC never to sleep on mains power, and tests parlamento.pt.
+4. Done. The tray light (green waiting, blue working, red offline; a balloon when a job fails) starts at sign-in and only watches the
+   service. Files: `%LOCALAPPDATA%\RelatorRunner\` (the app, runner/, app.log).
 
-Several PCs can carry the label: GitHub gives the job to whichever is online.
+Unticked, the runner runs inside the app instead (only while someone is signed in). Several PCs can carry the label: GitHub gives the
+job to whichever is online.

@@ -27,6 +27,26 @@ static class Program
             try { Setup.Install(args[1], s => Setup.Log(s), asService: true).GetAwaiter().GetResult(); return 0; }
             catch (Exception ex) { Setup.Log("FAILED: " + ex.Message); return 1; }
         }
+        // Run from anywhere (Downloads, a USB stick): the app copies itself to its own folder once and runs from there, so the
+        // start-with-Windows entry never points at a file that moves.
+        var home = Path.Combine(Paths.Home, "RelatorRunner.exe");
+        if (!string.Equals(Environment.ProcessPath, home, StringComparison.OrdinalIgnoreCase))
+        {
+            try
+            {
+                Directory.CreateDirectory(Paths.Home);
+                var me = new FileInfo(Environment.ProcessPath!);
+                var there = new FileInfo(home);
+                if (!there.Exists || there.Length != me.Length || there.LastWriteTimeUtc < me.LastWriteTimeUtc)
+                {
+                    foreach (var p in Process.GetProcessesByName("RelatorRunner").Where(p => p.Id != Environment.ProcessId)) { try { p.Kill(); p.WaitForExit(5000); } catch { } }
+                    File.Copy(me.FullName, home, overwrite: true);
+                }
+                Process.Start(new ProcessStartInfo(home) { UseShellExecute = true });
+                return 0;
+            }
+            catch (Exception ex) { MessageBox.Show("Could not copy the app to " + home + ": " + ex.Message + "\r\nIt runs from here instead.", "Relator Runner"); }
+        }
         using var single = new Mutex(true, @"Local\RelatorRunner", out bool first);
         if (!first) { MessageBox.Show("Relator Runner is already running (see the tray, next to the clock).", "Relator Runner"); return 0; }
         ApplicationConfiguration.Initialize();
@@ -295,12 +315,12 @@ sealed class TrayApp : ApplicationContext
         {
             Left = 16, Top = 14, Width = 600, Height = 110, Font = new Font("Segoe UI", 10),
             Text = "This PC will download Parliament's data for Relator every day (parlamento.pt blocks GitHub's servers).\r\n\r\n" +
-                   "1. Open the GitHub page below and copy the token shown after --token (it lasts one hour).\r\n" +
+                   "1. Paste a GitHub personal token (ghp_…, Administration: write on relator), or open the page below and copy the token after --token (lasts 1 hour).\r\n" +
                    "2. Paste it here and press Install. Leave the PC on; the app starts with Windows."
         };
         var link = new LinkLabel { Left = 16, Top = 128, Width = 600, Text = $"https://github.com/{Paths.Repo}/settings/actions/runners/new?arch=x64&os=win" };
         link.LinkClicked += (_, _) => Open(link.Text);
-        var token = new TextBox { Left = 16, Top = 160, Width = 590, Font = new Font("Consolas", 10), PlaceholderText = "registration token" };
+        var token = new TextBox { Left = 16, Top = 160, Width = 590, Font = new Font("Consolas", 10), PlaceholderText = "registration token, or a GitHub personal token (ghp_… / github_pat_…)" };
         var status = new Label { Left = 16, Top = 196, Width = 600, Height = 70, Font = new Font("Segoe UI", 9) };
         var asService = new CheckBox { Left = 16, Top = 236, Width = 600, Checked = true, Font = new Font("Segoe UI", 9),
             Text = "Run as a Windows service: starts with Windows before anyone signs in (asks for admin once)" };
@@ -315,7 +335,7 @@ sealed class TrayApp : ApplicationContext
                 if (asService.Checked)
                 {
                     status.Text = "Installing as a service: allow the Windows prompt, then wait (a minute or two)…";
-                    var code = await Setup.RunElevatedSelf(token.Text.Trim());
+                    var code = await Setup.RunElevatedSelf(await Setup.RegistrationToken(token.Text.Trim(), s => status.Text = s));
                     if (code != 0) throw new Exception("the service set-up failed: see " + Paths.Log);
                 }
                 else await Setup.Install(token.Text.Trim(), s => Ui(() => status.Text = s));
@@ -400,9 +420,28 @@ static class Setup
         catch (Exception ex) { Log("admin prompt refused or failed: " + ex.Message); return 1; }
     }
 
+    /// <summary>
+    /// A GitHub personal token (ghp_…, github_pat_…; needs Administration: write on the repo) is swapped for a one-hour registration
+    /// token through the API, so nobody has to copy one from the runners page. Anything else is taken as a registration token already.
+    /// </summary>
+    public static async Task<string> RegistrationToken(string token, Action<string> say)
+    {
+        if (!Regex.IsMatch(token, "^(ghp_|github_pat_|gho_)")) return token;
+        say("Asking GitHub for a registration token…");
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("RelatorRunner/1.0");
+        http.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+        http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+        var res = await http.PostAsync($"https://api.github.com/repos/{Paths.Repo}/actions/runners/registration-token", null);
+        if (!res.IsSuccessStatusCode) throw new Exception($"GitHub refused the personal token (HTTP {(int)res.StatusCode}): it needs Administration write access to {Paths.Repo}.");
+        using var j = JsonDocument.Parse(await res.Content.ReadAsStringAsync());
+        return j.RootElement.GetProperty("token").GetString()!;
+    }
+
     public static async Task Install(string token, Action<string> say, bool asService = false)
     {
         if (token.Length < 20) throw new Exception("paste the registration token from the GitHub page first.");
+        token = await RegistrationToken(token, say);
 
         // A service runs as NETWORK SERVICE, which cannot read a Git installed in one user's profile: it needs Git for all users.
         var userGit = Paths.GitBin() is { } g && g.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), StringComparison.OrdinalIgnoreCase);
