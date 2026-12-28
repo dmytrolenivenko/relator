@@ -113,6 +113,10 @@ sealed class TrayApp : ApplicationContext
             WorkingDirectory = Paths.Runner, UseShellExecute = false, CreateNoWindow = true,
             RedirectStandardOutput = true, RedirectStandardError = true
         };
+        // The runner finds `bash` (shell: bash) on its OWN PATH, not the jobs' .path file: Git Bash goes first here too
+        // (28 Dec 2026: "bash: command not found" on the first job).
+        if (Paths.GitBin() is { } git)
+            psi.Environment["PATH"] = $"{git};{Path.Combine(Path.GetDirectoryName(git)!, "usr", "bin")};{Environment.GetEnvironmentVariable("PATH")}";
         try
         {
             proc = Process.Start(psi)!;
