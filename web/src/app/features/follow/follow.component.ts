@@ -50,6 +50,7 @@ interface FollowedRow { f: Follow; link: string[]; lines: FollowLine[]; novo: nu
 /** The Parliament kinds, in the order of the page, with their heading. */
 const PARL: readonly { kind: FollowKind; title: string }[] = [
   { kind: 'partido', title: 'Partidos' },
+  { kind: 'deputado', title: 'Deputados' },
   { kind: 'iniciativa', title: 'Leis e iniciativas' },
   { kind: 'tema', title: 'Temas' }
 ];
@@ -427,7 +428,7 @@ export class FollowComponent {
   });
 }
 
-/** Where a followed party, law or theme opens. */
+/** Where a followed party, deputy, law or theme opens. */
 function linkOf(f: Follow): string[] {
-  return f.kind === 'partido' ? ['/partido', f.ref.toLowerCase()] : f.kind === 'iniciativa' ? ['/iniciativa', f.ref] : f.kind === 'tema' ? ['/tema', f.ref] : ['/entidade', f.ref];
+  return f.kind === 'partido' ? ['/partido', f.ref.toLowerCase()] : f.kind === 'deputado' ? ['/deputado', f.ref] : f.kind === 'iniciativa' ? ['/iniciativa', f.ref] : f.kind === 'tema' ? ['/tema', f.ref] : ['/entidade', f.ref];
 }

@@ -6,10 +6,10 @@
  */
 import { THEMES, ThemeKey, committeeThemeByName } from '../site/themes';
 
-export type FollowKind = 'partido' | 'iniciativa' | 'tema' | 'entidade';
+export type FollowKind = 'partido' | 'deputado' | 'iniciativa' | 'tema' | 'entidade';
 export interface Follow {
   kind: FollowKind;
-  /** partido: the group's code (PS) · iniciativa: its id · tema: the theme key · entidade: the NIF. */
+  /** partido: the group's code (PS) · deputado: the official id · iniciativa: its id · tema: the theme key · entidade: the NIF. */
   ref: string;
   /** The name shown in the list, kept from the page where Seguir was clicked. */
   name: string;
@@ -20,10 +20,11 @@ export interface Follow {
 /** The most a list keeps (the server list will hold the same, plan §5). */
 export const FOLLOW_MAX = 200;
 /** The kinds in the order /seguir shows them. */
-export const FOLLOW_KINDS: readonly FollowKind[] = ['partido', 'iniciativa', 'tema', 'entidade'];
+export const FOLLOW_KINDS: readonly FollowKind[] = ['partido', 'deputado', 'iniciativa', 'tema', 'entidade'];
 
 const REF: Record<FollowKind, (r: string) => boolean> = {
   partido: r => /^[A-Z][A-Za-z-]{0,11}$/.test(r),
+  deputado: r => /^\d{1,9}$/.test(r),
   iniciativa: r => /^\d{1,9}$/.test(r),
   tema: r => THEMES.some(t => t.key === r),
   entidade: r => /^\d{9}$/.test(r)
@@ -59,6 +60,8 @@ export interface EventItem {
   groups: string[]; by: string;
   /** The competent committee's official name, or null. */
   com: string | null;
+  /** New initiatives only: the ids of the deputies who signed it (older day files have none). */
+  deps?: string[];
   stage: { label: string; i: number; n: number; end: string | null; date: string | null } | null;
   votes: EventVote[];
   /** The sentence after the title. */
@@ -68,7 +71,7 @@ export interface EventParty { n: number; votes: [string, string, string][]; t: s
 export interface EventDay {
   format: number; day: string; generatedAt: string; legislature: string; order: string[]; rule: string;
   basis: { today: { file: string; generatedAt: string | null; source: string | null; sha256: string | null; url: string | null }; before: { rev: string; generatedAt: string | null } };
-  items: EventItem[]; parties: Record<string, EventParty>; unreadable: unknown[];
+  items: EventItem[]; parties: Record<string, EventParty>; deputies?: Record<string, string>; unreadable: unknown[];
 }
 export interface EventIndex { format: number; generatedAt: string; keepDays: number; days: { day: string; at: string; n: number }[] }
 
@@ -85,6 +88,9 @@ export interface FollowLine {
   url: string | null;
 }
 
+/** The fixed words after the title for a followed deputy on /seguir (the email puts the name first: worker/digest.mjs). */
+export const DEP_SIGNED = 'assinou esta iniciativa nova';
+
 /** A follow's key in the map linesFor returns. */
 export const followKey = (f: { kind: FollowKind; ref: string }): string => `${f.kind}:${f.ref}`;
 
@@ -95,13 +101,14 @@ export const themeOfItem = (it: EventItem): ThemeKey | null => committeeThemeByN
  * Every line of these days for each follow (companies and bodies have none: their news are their contracts, /seguir reads them as
  * before). Newest day first. `seen` = the last visit (ISO); a day file generated after it is "novo"; '' = nothing is new.
  *   partido   its line of the day (one vote: «PS votou contra: <title>»; more: «PS em 4 votações: …»), and every new initiative it signed
+ *   deputado  every new initiative the deputy signed («<title>: assinou esta iniciativa nova»)
  *   iniciativa every change of that initiative, without its title (the row is the law)
  *   tema       every new initiative and every vote of an initiative of its committees, with the title
  */
 export function linesFor(days: readonly EventDay[], follows: readonly Follow[], seen: string): Map<string, FollowLine[]> {
   const out = new Map<string, FollowLine[]>();
   const want = (k: FollowKind) => new Set(follows.filter(f => f.kind === k).map(f => f.ref));
-  const party = want('partido'), ini = want('iniciativa'), theme = want('tema');
+  const party = want('partido'), dep = want('deputado'), ini = want('iniciativa'), theme = want('tema');
   const push = (key: string, l: FollowLine) => { const a = out.get(key) ?? []; a.push(l); out.set(key, a); };
   for (const d of [...days].sort((a, b) => a.day < b.day ? 1 : a.day > b.day ? -1 : 0)) {
     const novo = !!seen && d.generatedAt > seen;
@@ -115,6 +122,7 @@ export function linesFor(days: readonly EventDay[], follows: readonly Follow[], 
     for (const it of d.items) {
       if (ini.has(it.ini)) push(`iniciativa:${it.ini}`, line(it.t, it));
       if (it.k === 'nova') for (const g of it.groups) if (party.has(g)) push(`partido:${g}`, line(`${it.title}: ${it.t}`, it));
+      if (it.k === 'nova') for (const id of it.deps ?? []) if (dep.has(id)) push(`deputado:${id}`, line(`${it.title}: ${DEP_SIGNED}`, it));
       const th = themeOfItem(it);
       if (th && theme.has(th) && (it.k === 'nova' || it.votes.length)) push(`tema:${th}`, line(`${it.title}: ${it.t}`, it));
     }

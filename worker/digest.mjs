@@ -35,9 +35,9 @@ const THEME_BY = new Map(Object.entries(COMMITTEES).map(([n, t]) => [fold(n), t]
 export const themeOfCommittee = name => (name ? THEME_BY.get(fold(name)) ?? null : null);
 
 // «iniciativa», not «lei»: most of what is followed is a bill or a resolution, not yet (or never) a law.
-const ROLE = { partido: 'partido que segues', iniciativa: 'iniciativa que segues', tema: 'tema que segues', entidade: 'que segues' };
+const ROLE = { partido: 'partido que segues', deputado: 'deputado que segues', iniciativa: 'iniciativa que segues', tema: 'tema que segues', entidade: 'que segues' };
 /** Lower = stronger (the subject is the strongest line). */
-const PRIO = { fim: 0, fase: 1, voto: 2, partido: 3, nova: 4, tema: 5, entidade: 6 };
+const PRIO = { fim: 0, fase: 1, voto: 2, partido: 3, deputado: 3, nova: 4, tema: 5, entidade: 6 };
 const ITEM_ORDER = { fim: 0, fase: 1, voto: 2, nova: 3 };
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -60,7 +60,7 @@ export function euros(x) {
  */
 export function digestLines({ days, follows, entities = {}, sinceDay = '' }) {
   const want = k => new Set(follows.filter(f => f.kind === k).map(f => f.ref));
-  const party = want('partido'), ini = want('iniciativa'), theme = want('tema');
+  const party = want('partido'), dep = want('deputado'), ini = want('iniciativa'), theme = want('tema');
   const sorted = [...days].sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0));
   const titles = new Map();
   for (const d of sorted) for (const it of d.items) titles.set(it.ini, it);
@@ -83,6 +83,17 @@ export function digestLines({ days, follows, entities = {}, sinceDay = '' }) {
       const one = signed.length === 1 ? signed[0] : null;
       out.push({ kind: 'partido', ref: p, label: p, role: ROLE.partido, text: one ? `nova iniciativa: ${one.title}` : `assinou ${plural(signed.length, 'iniciativa nova', 'iniciativas novas')}`, url: one ? `${SITE}/iniciativa/${one.ini}` : `${SITE}/partido/${p.toLowerCase()}`, prio: PRIO.nova });
     }
+  }
+
+  // A deputy: the new initiatives they signed (day files name them: `deputies`, the official name). Reads like a party's line:
+  // «Rui Tavares assinou uma iniciativa nova: <title>».
+  for (const id of dep) {
+    const signed = [];
+    let name = null;
+    for (const d of sorted) for (const it of d.items) if (it.k === 'nova' && (it.deps ?? []).includes(id)) { signed.push(it); name = d.deputies?.[id] ?? name; }
+    if (!signed.length) continue;
+    const one = signed.length === 1 ? signed[0] : null;
+    out.push({ kind: 'deputado', ref: id, label: name ?? 'Deputado', role: ROLE.deputado, text: one ? `assinou uma iniciativa nova: ${one.title}` : `assinou ${plural(signed.length, 'iniciativa nova', 'iniciativas novas')}`, url: one ? `${SITE}/iniciativa/${one.ini}` : `${SITE}/deputado/${id}`, prio: PRIO.deputado });
   }
 
   for (const i of ini) {

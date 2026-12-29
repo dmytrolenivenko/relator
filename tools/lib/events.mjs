@@ -16,7 +16,9 @@
  * Every new plenary vote is listed on its item, and summed per party (`parties`): one line per party, a burst of 30 votes
  * stays one line («PS em 30 votações: 22 a favor, 6 contra, 2 abstenções»).
  *
- * No person is in it: initiatives, parties and votes only. Every text comes from `itemText` / `partyText` below, the one
+ * People in it: only deputies, as public officials, by the official file's id and name: a new initiative lists the deputies who
+ * signed it (`deps`, ids from activity.json's signers) and the day file names them (`deputies`, from activity.json's deputyNames),
+ * so «Seguir» can follow a deputy (plano-cofre-tres-partes.md step 1b). Nothing else about a person. Every text comes from `itemText` / `partyText` below, the one
  * place the words are written (the page, the email and RSS read them). Nothing is invented: titles, phase names and results
  * are the file's words; the rest is a fixed template.
  *
@@ -133,6 +135,8 @@ export function diffEvents(prev, today, { seen = new Set() } = {}) {
     const item = {
       k, ini: id, ref: refOf(a), title: a.title ?? '', url: a.url ?? null,
       groups: a.authors?.groups ?? [], by: authorsText(a.authors),
+      // The deputies who signed a new initiative (ids), for followers of a deputy; empty on any other change.
+      deps: k === 'nova' ? (a.authors?.signers ?? []).map(String) : [],
       com: a.themeId ? committees.get(String(a.themeId)) ?? null : null,
       stage: st ? { label: st.label, i: st.i, n: st.n, end: st.end ?? null, date: st.date ?? null } : null,
       votes: votes.map(v => ({ id: v.id, fase: v.fase, date: v.date, result: v.result, pos: v.pos, unanime: v.unanime }))
@@ -163,6 +167,13 @@ export function partiesOf(items, order) {
   });
   for (const [p, row] of Object.entries(parties)) row.t = partyText(p, row);
   return parties;
+}
+
+/** id → official name of every deputy in the items' `deps` (activity.json's deputyNames); an id with no name is left out. */
+export function deputiesOf(items, names = {}) {
+  const out = {};
+  for (const it of items) for (const id of it.deps ?? []) if (names[id]) out[id] = names[id];
+  return out;
 }
 
 /** The 90-day index: the days with a file, newest first, after adding `day`. Files older than the window are returned in `drop`. */

@@ -22,12 +22,12 @@ test('the saved link: a well-formed token only', () => {
 
 test('the server list joins the browser\'s: nothing here is lost, the rest is named, unknown kinds wait on the server', () => {
   const local = [{ kind: 'partido', ref: 'PS', name: 'Partido Socialista' }, { kind: 'tema', ref: 'social', name: 'Saúde e social' }];
-  const server = [{ kind: 'tema', ref: 'social' }, { kind: 'iniciativa', ref: '377292', at: '2026-12-20T00:00:00Z' }, { kind: 'deputado', ref: '123' }, { kind: 'entidade', ref: '501234567' }];
+  const server = [{ kind: 'tema', ref: 'social' }, { kind: 'iniciativa', ref: '377292', at: '2026-12-20T00:00:00Z' }, { kind: 'deputado', ref: '123' }, { kind: 'entidade', ref: '501234567' }, { kind: 'outro', ref: '1' }];
   const names = (k, r) => k === 'iniciativa' ? 'Lei das rendas' : null;
   const joined = R.joinServer(local, server, names);
-  assert.deepEqual(joined.map(f => `${f.kind}:${f.ref}:${f.name}`), ['partido:PS:Partido Socialista', 'tema:social:Saúde e social', 'iniciativa:377292:Lei das rendas', 'entidade:501234567:501234567']);
+  assert.deepEqual(joined.map(f => `${f.kind}:${f.ref}:${f.name}`), ['partido:PS:Partido Socialista', 'tema:social:Saúde e social', 'iniciativa:377292:Lei das rendas', 'deputado:123:123', 'entidade:501234567:501234567']);
   assert.equal(joined[2].at, '2026-12-20T00:00:00Z');
-  assert.deepEqual(R.missingHere(local, server), [server[1], server[3]]);
+  assert.deepEqual(R.missingHere(local, server), [server[1], server[2], server[3]]);
   assert.deepEqual([...R.onlyHere(local, server)], ['partido:PS']);
   assert.deepEqual(R.toServer(local), [{ kind: 'partido', ref: 'PS' }, { kind: 'tema', ref: 'social' }]);
   const many = Array.from({ length: 199 }, (_, i) => ({ kind: 'iniciativa', ref: String(i), name: 'x' }));

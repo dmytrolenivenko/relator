@@ -18,9 +18,9 @@ test('follow: only well-formed follows, each once, at most FOLLOW_MAX', () => {
   const list = R.readFollows({ follows: [
     { kind: 'partido', ref: 'PS', name: 'Partido Socialista', at: '2026-12-24T10:00:00Z' }, { kind: 'partido', ref: 'PS', name: 'twice' },
     { kind: 'partido', ref: 'ps; drop', name: 'x' }, { kind: 'iniciativa', ref: '377352', name: 'Orçamento' }, { kind: 'tema', ref: 'social', name: 'Saúde e social' },
-    { kind: 'tema', ref: 'nope', name: 'x' }, { kind: 'deputado', ref: '1', name: 'not yet' }, null, 'x'
+    { kind: 'tema', ref: 'nope', name: 'x' }, { kind: 'deputado', ref: '1517', name: 'Um Deputado' }, { kind: 'deputado', ref: 'abc', name: 'x' }, null, 'x'
   ] });
-  assert.deepEqual(list.map(f => `${f.kind}:${f.ref}`), ['partido:PS', 'iniciativa:377352', 'tema:social']);
+  assert.deepEqual(list.map(f => `${f.kind}:${f.ref}`), ['partido:PS', 'iniciativa:377352', 'tema:social', 'deputado:1517']);
   assert.equal(list[0].at, '2026-12-24T10:00:00Z');
   const many = R.readFollows({ follows: Array.from({ length: 250 }, (_, i) => ({ kind: 'iniciativa', ref: String(i + 1), name: 'x' })) });
   assert.equal(many.length, R.FOLLOW_MAX);
@@ -63,4 +63,15 @@ test('follow: the days a page loads are the index\'s last 30 days', () => {
   const index = { days: [{ day: '2026-12-20' }, { day: '2026-11-20' }, { day: '2026-11-25' }, { day: '2026-12-01' }] };
   assert.deepEqual(R.daysToLoad(index, '2026-12-24'), ['2026-12-20', '2026-12-01', '2026-11-25']);
   assert.deepEqual(R.daysToLoad(null, '2026-12-24'), []);
+});
+
+// Owner, 29-12-2026 (plano-cofre-tres-partes.md 1b): a followed deputy sees every new initiative they signed, and nothing else.
+test('follow: a deputy gets the new initiatives they signed, by id', () => {
+  const d = [{ day: '2026-12-20', generatedAt: '2026-12-20T05:30:00Z', parties: {}, deputies: { 1517: 'Um Deputado' }, items: [
+    item({ ini: '4', k: 'nova', title: 'Título 4', deps: ['1517', '22'] }),
+    item({ ini: '5', k: 'nova', title: 'Título 5', deps: ['22'] }),
+    item({ ini: '6', k: 'voto', title: 'Título 6', deps: [] })
+  ] }, { day: '2026-12-01', generatedAt: '2026-12-01T05:30:00Z', parties: {}, items: [item({ ini: '7', k: 'nova', title: 'Título 7' })] }];
+  const m = R.linesFor(d, [{ kind: 'deputado', ref: '1517', name: 'Um Deputado' }], '2026-12-10T00:00:00Z');
+  assert.deepEqual(m.get('deputado:1517').map(l => [l.day, l.novo, l.text, l.ini]), [['2026-12-20', true, `Título 4: ${R.DEP_SIGNED}`, '4']]);
 });

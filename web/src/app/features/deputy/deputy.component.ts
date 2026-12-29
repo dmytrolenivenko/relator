@@ -1,3 +1,4 @@
+import { FollowButtonComponent } from '../../shared/follow-button.component';
 import { SectionHeadComponent } from '../../shared/ui/section-head.component';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
@@ -55,7 +56,7 @@ const ORGAN_SECTIONS = [
 @Component({
   selector: 'vp-deputy',
   standalone: true,
-  imports: [SectionHeadComponent, MoreComponent, TabsComponent, L3HeadComponent, StatStripComponent, RouterLink, SourceChipComponent, TermComponent, ActivityListComponent, CheckedTagComponent, FlagTextComponent, EndsComponent, PickComponent],
+  imports: [FollowButtonComponent, SectionHeadComponent, MoreComponent, TabsComponent, L3HeadComponent, StatStripComponent, RouterLink, SourceChipComponent, TermComponent, ActivityListComponent, CheckedTagComponent, FlagTextComponent, EndsComponent, PickComponent],
   // Phones: a tap outside the list menu, or Escape, closes it.
   templateUrl: './deputy.component.html',
   styleUrl: './deputy.component.css'

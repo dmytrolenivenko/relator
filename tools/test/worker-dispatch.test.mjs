@@ -333,3 +333,14 @@ test('tools/dispatch.mjs loops the batches with the secret; without it, it does 
     assert.match(bad.out, /::warning::.*401/);
   } finally { server.close(); }
 }));
+
+// Owner, 29-12-2026 (plano-cofre-tres-partes.md 1b): the email names a followed deputy by the day file's official name.
+test('digest: a followed deputy, one new initiative or several, named from the day file', () => {
+  const sign = (ini, deps) => ({ ...item('nova', ini), deps });
+  const day = (d, items) => ({ ...dayFile(d, items), deputies: { 1517: 'Um Deputado' } });
+  const one = digestLines({ days: [day(TUE, [sign('4', ['1517']), sign('5', ['22'])])], follows: [{ kind: 'deputado', ref: '1517' }] });
+  assert.deepEqual(one.map(l => [l.kind, l.label, l.text, l.url]), [['deputado', 'Um Deputado', 'assinou uma iniciativa nova: Lei 4', 'https://relator.pt/iniciativa/4']]);
+  const two = digestLines({ days: [day(TUE, [sign('4', ['1517'])]), day(MON, [sign('8', ['1517'])])], follows: [{ kind: 'deputado', ref: '1517' }] });
+  assert.deepEqual(two.map(l => [l.text, l.url]), [['assinou 2 iniciativas novas', 'https://relator.pt/deputado/1517']]);
+  assert.deepEqual(digestLines({ days: [dayFile(TUE, [item('voto', '9')])], follows: [{ kind: 'deputado', ref: '1517' }] }), []);
+});
