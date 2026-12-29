@@ -1,0 +1,26 @@
+{
+ "id": "315136",
+ "tituloSimples": "Incluir os médicos internos na carreira especial médica",
+ "cardText": "Os médicos internos, que estão a fazer a formação especializada no Serviço Nacional de Saúde, passariam a integrar a carreira especial médica desde o início da formação.",
+ "hoje": "Os médicos que estão a fazer a formação especializada no Serviço Nacional de Saúde (o internato médico) ficam de fora da carreira especial médica.",
+ "oQueMudaria": [
+  "O internato médico passaria a fazer parte da carreira especial médica.",
+  "Os médicos receberiam o grau de interno logo à entrada na formação geral, dentro do internato."
+ ],
+ "quemSeriaAfetado": "Os médicos internos do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que esta exclusão e as condições difíceis levam os jovens médicos a sair para o setor privado. Defende que é preciso valorizar a profissão e fixar profissionais no Serviço Nacional de Saúde.",
+ "quando": "Começaria a valer no dia seguinte à publicação, mas só teria efeito com a entrada em vigor do Orçamento do Estado seguinte.",
+ "naPratica": "Um médico começa o internato no Serviço Nacional de Saúde.\nHoje: fica fora da carreira especial médica durante a formação.\nCom esta lei: teria o grau de interno e faria parte da carreira desde a entrada na formação geral.\nDiferença: o tempo de formação passaria a ser feito dentro da carreira.",
+ "sha256": "04d767eb32cde7a720125291658ede29866d0a583067023ca0e15d84acafdbac",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Clear content, but the changes were not in the conditional, one item repeated «quando», and terms such as «internos» needed plain words.",
+  "strict": false
+ }
+}

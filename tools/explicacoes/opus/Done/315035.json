@@ -1,0 +1,25 @@
+{
+ "id": "315035",
+ "tituloSimples": "Recomendar ao Governo o aumento do salário mínimo nacional para mil euros",
+ "cardText": "O salário mínimo nacional subiria de 870 euros para 1 000 euros a partir de 1 de julho de 2025, recomenda a Assembleia ao Governo.",
+ "hoje": "O salário mínimo nacional é de 870 euros por mês desde 1 de janeiro de 2025.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que aumentasse o salário mínimo nacional para 1 000 euros a partir de 1 de julho de 2025."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores que recebem o salário mínimo nacional e as empresas que o pagam.",
+ "porque": "Quem propõe diz que a subida para 870 euros não chegou para recuperar o poder de compra e fazer face ao custo de vida.",
+ "quando": "O aumento recomendado teria efeitos a partir de 1 de julho de 2025.",
+ "naPratica": "Um trabalhador recebe o salário mínimo nacional.\nHoje: o valor é de 870 euros por mês.\nSe o Governo seguir a recomendação: o valor passaria para 1 000 euros por mês a partir de 1 de julho de 2025.\nDiferença: o salário mensal seria mais alto. A recomendação não obriga o Governo.",
+ "sha256": "3ef1d8f8417d42e5f671e377d3b5b5d59dae2f9fa5aac76a75fca69fff8b4e46",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with an awkward 'Recomendar-se-ia'; it now opens with the effect, and the wording is plainer.",
+  "strict": false
+ }
+}

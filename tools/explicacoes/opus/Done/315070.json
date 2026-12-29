@@ -1,0 +1,29 @@
+{
+ "id": "315070",
+ "tituloSimples": "Dispensar a fotocópia do documento de identificação no voto postal dos emigrantes",
+ "cardText": "Os portugueses no estrangeiro deixariam de ter de enviar fotocópia do documento de identificação ao votar por correio nas legislativas. Poderiam também escolher pela internet entre o voto presencial e o postal.",
+ "hoje": "Nas eleições legislativas, há um elevado número de votos nulos de eleitores no estrangeiro. A principal causa apontada em estudos é a exigência de enviar uma fotocópia do documento de identificação.",
+ "oQueMudaria": [
+  "Os eleitores no estrangeiro poderiam escolher entre voto presencial e postal numa plataforma eletrónica, com validação por Chave Móvel Digital ou cartão de cidadão.",
+  "Deixaria de ser exigida a fotocópia do documento de identificação ao devolver o boletim de voto.",
+  "Os boletins de voto postal passariam a ser enviados pelas secções ou postos consulares, após articulação com o Ministério da Administração Interna e os correios locais.",
+  "As campanhas de esclarecimento da Comissão Nacional de Eleições passariam a incluir expressamente os emigrantes. Os postos consulares fariam campanhas por correio ou por via eletrónica.",
+  "Se a eleição fosse anulada nos círculos da Europa ou de fora da Europa, a votação presencial seria repetida no sexto fim de semana depois da decisão."
+ ],
+ "quemSeriaAfetado": "Os portugueses que vivem no estrangeiro, as comissões recenseadoras (que tratam da inscrição dos eleitores), os postos consulares e a Comissão Nacional de Eleições.",
+ "porque": "Quem propõe diz que a lei atual não consegue evitar a anulação de centenas de milhares de votos de emigrantes e que a exigência da fotocópia é um entrave burocrático desnecessário.",
+ "quando": "A lei começaria a valer 90 dias depois de ser publicada.",
+ "naPratica": "Um português que vive fora do país quer votar por correio nas eleições legislativas.\nHoje: tem de enviar uma fotocópia do documento de identificação, sob risco de o voto ser anulado.\nCom esta lei: enviaria o boletim sem essa fotocópia e poderia escolher o tipo de voto pela internet.\nDiferença: a falta da fotocópia deixaria de ser motivo para anular o voto.",
+ "sha256": "359008d1eb48bea00dd33a81296db1bee207775c8949200003fe257cd452b56c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "The card wrongly suggested online voting; the body only allows choosing the voting method online. Also neutral title and plainer wording.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315201",
+ "tituloSimples": "Recomendar ao Governo que reconheça as profissões de desgaste rápido",
+ "cardText": "Os trabalhadores de profissões de desgaste rápido teriam essas profissões reconhecidas e medidas mais favoráveis, como a reforma mais cedo sem penalizações. É uma recomendação ao Governo, que também entregaria ao Parlamento o relatório final sobre o tema.",
+ "hoje": "Um grupo de trabalho estuda as profissões de desgaste rápido desde janeiro de 2023. Apresentou um relatório preliminar em janeiro de 2025, mas as conclusões finais não foram formalmente divulgadas ao Parlamento.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que reconhecesse as profissões de desgaste rápido. O reconhecimento traria medidas mais favoráveis, como baixar a idade legal da reforma sem penalizações.",
+  "Recomendaria também garantir o suporte das despesas com doenças profissionais (causadas pelo trabalho) e a recolocação dos trabalhadores com essas doenças, seja qual for a incapacidade.",
+  "Pediria ainda a revisão da Tabela Nacional de Incapacidades e regras para as doenças psíquicas.",
+  "O Governo entregaria à comissão parlamentar competente o relatório final e as conclusões do grupo de trabalho, com a lista das profissões e as audições feitas.",
+  "Esse relatório final seria apresentado e discutido numa sessão pública."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores de profissões penosas e de desgaste rápido, como na metalurgia, na química e no fabrico de material elétrico e eletrónico. Também o Governo, o Parlamento e as entidades que gerem a segurança social.",
+ "porque": "Quem propõe diz que os ritmos de trabalho aceleraram e que o trabalho por turnos e noturno afeta a saúde. Refere petições com mais de 13.000 assinaturas a pedir este reconhecimento e melhores reformas.",
+ "quando": "A proposta não fixa datas para aplicar as medidas recomendadas.",
+ "naPratica": "Um trabalhador da metalurgia faz trabalho penoso, por turnos e à noite.\nHoje: a sua profissão não está reconhecida como de desgaste rápido para se reformar mais cedo sem penalizações.\nSe o Governo seguir a recomendação: as profissões de desgaste rápido seriam reconhecidas, com medidas como uma idade de reforma mais baixa.\nDiferença: poderia vir a reformar-se mais cedo, mas a recomendação não obriga o Governo.",
+ "sha256": "676cd84a477c350ab3ef06e25e9af66c579ff72a83b1fe72f8ba05319f884545",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with who recommends, «hoje» was ungrammatical, some items read as certain rather than recommended, and the example was long and abstract.",
+  "strict": false
+ }
+}

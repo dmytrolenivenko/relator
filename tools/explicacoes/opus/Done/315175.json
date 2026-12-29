@@ -1,0 +1,30 @@
+{
+ "id": "315175",
+ "tituloSimples": "Recomendar ao Governo a fusão das agências públicas do ambiente e das florestas",
+ "cardText": "Os pedidos ambientais e florestais passariam para um portal digital único, com prazos vinculativos e penalizações a gestores públicos por atrasos. Recomenda-se ao Governo que inicie também a fusão das agências do ambiente e das florestas.",
+ "hoje": "A Agência Portuguesa do Ambiente (APA) e o Instituto da Conservação da Natureza e das Florestas (ICNF) tratam da gestão ambiental e florestal. Segundo o texto, são criticados por demora e burocracia.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que iniciasse a fusão da APA e do ICNF, para evitar tarefas sobrepostas.",
+  "Recomendaria transferir departamentos da APA e do ICNF para a Agência para o Clima, criada pelo Decreto-Lei n.º 122/2024.",
+  "Recomendaria um portal único para os processos ambientais e florestais, num modelo digital com prazos de resposta vinculativos (de cumprimento obrigatório).",
+  "Recomendaria usar inteligência artificial e big data (análise de grandes volumes de dados) para avaliar riscos.",
+  "Recomendaria medir o desempenho, fazer avaliações externas, penalizar gestores por atrasos e criar um mecanismo para recolher opiniões.",
+  "Recomendaria rever as entidades que intervêm no planeamento e na gestão ambiental e agrícola, para reduzir a dispersão de competências."
+ ],
+ "quemSeriaAfetado": "A APA, o ICNF e a Agência para o Clima. Também cidadãos, empresas, agricultores, produtores florestais, pescadores e investidores.",
+ "porque": "Quem propõe diz que a APA e o ICNF se tornaram sinónimo de atraso e burocracia. Diz que processos intermináveis e opacos bloqueiam projetos de investimento e de energias renováveis.",
+ "quando": "A proposta foi apresentada em 27 de junho de 2025 e não define prazo para o Governo aplicar as recomendações.",
+ "naPratica": "Uma empresa pede licença para um projeto de energias renováveis.\nHoje: segundo quem propõe, o processo passa por várias entidades, com demoras e pareceres imprevisíveis.\nSe o Governo seguir a recomendação: o pedido seria feito num portal único, com prazos de resposta vinculativos.\nA recomendação não obriga o Governo.",
+ "sha256": "9db71c1c0e358c8825a5f20239c3698fbf05173ffe00b426f20e54db9c13a108",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Title and card used unexplained abbreviations, one item packed several measures together, and criticism was stated as fact in the example.",
+  "strict": false
+ }
+}

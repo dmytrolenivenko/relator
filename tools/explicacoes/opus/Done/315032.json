@@ -1,0 +1,25 @@
+{
+ "id": "315032",
+ "tituloSimples": "Autorizar a deslocação do Presidente da República a Roma",
+ "cardText": "O Presidente da República ficaria autorizado pela Assembleia a deslocar-se a Roma nos dias 17 e 18 de maio, para participar nas cerimónias de entronização do Papa.",
+ "hoje": "O Presidente da República precisa da autorização da Assembleia da República para se ausentar do país.",
+ "oQueMudaria": [
+  "A Assembleia da República autorizaria o Presidente da República a deslocar-se a Roma nos dias 17 e 18 de maio."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a autorização permite ao Presidente da República participar nas cerimónias de entronização do Papa.",
+ "quando": "A viagem decorreria nos dias 17 e 18 de maio.",
+ "naPratica": "O Presidente da República pretende viajar a Roma para as cerimónias de entronização do Papa.\nHoje: precisa de autorização do parlamento para sair do país.\nCom esta decisão: o parlamento autoriza a viagem.\nDiferença: pode deslocar-se a Roma nos dias 17 e 18 de maio.",
+ "sha256": "34f4d9211a1eecf8a7d037bc4c53dd22bf8a337b14ee3cb2c6363ec177a4d543",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Replaced the formal term 'assentimento' with plain words, added the reason for the trip to the card and tidied the example.",
+  "strict": false
+ }
+}

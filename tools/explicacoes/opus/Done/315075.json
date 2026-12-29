@@ -1,0 +1,27 @@
+{
+ "id": "315075",
+ "tituloSimples": "Recomendar ao Governo que suspenda de imediato o reagrupamento familiar de imigrantes",
+ "cardText": "Os pedidos de imigrantes com residência legal para trazer a família ficariam suspensos até haver decisão sobre os processos pendentes e se verificar a capacidade de integração. Recomendação ao Governo, com exceção para beneficiários de proteção internacional.",
+ "hoje": "Os imigrantes com residência legal em Portugal podem pedir o reagrupamento familiar, ou seja, trazer os familiares para o país. Há processos pendentes e a agência pública das migrações (AIMA) continua a aceitar novos pedidos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que suspendesse de imediato os pedidos de reagrupamento familiar feitos por imigrantes com residência legal.",
+  "A suspensão duraria até haver decisão final sobre todos os pedidos de legalização pendentes na Estrutura de Missão, que trata desses processos, e se verificar a capacidade de integração.",
+  "A suspensão não abrangeria quem pede o reagrupamento e beneficia de proteção internacional."
+ ],
+ "quemSeriaAfetado": "Os imigrantes com residência legal em Portugal que queiram trazer a família. Também o Governo e os serviços públicos que tratam dos pedidos.",
+ "porque": "Quem propõe diz que a chegada de familiares sobrecarrega a Segurança Social, o Serviço Nacional de Saúde e as escolas públicas. Acrescenta que faltam funcionários e recursos ao Estado.",
+ "quando": "A recomendação pede uma suspensão imediata após a aprovação. Duraria até estarem decididos os processos pendentes e verificada a capacidade de integração.",
+ "naPratica": "Um imigrante com residência legal em Portugal quer trazer a família para o país.\nHoje: pode fazer o pedido de reagrupamento familiar.\nSe o Governo seguir a recomendação: o pedido ficaria suspenso, exceto se ele beneficiasse de proteção internacional.\nDiferença: teria de esperar pelo fim da suspensão para trazer a família por esta via.\nA recomendação não obriga o Governo.",
+ "sha256": "bd52161a28929db6d0001ba201577830a544ebf694890b9acc03d20da6284feb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Recommendation strength made consistent, abbreviations explained, sentences shortened and a line added that the recommendation is not binding.",
+  "strict": false
+ }
+}

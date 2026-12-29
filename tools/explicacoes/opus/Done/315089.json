@@ -1,0 +1,29 @@
+{
+ "id": "315089",
+ "tituloSimples": "Recomendar ao Governo um plano contra a violência doméstica e no namoro",
+ "cardText": "As vítimas de violência doméstica e no namoro teriam mais apoio, com mais recursos nos serviços públicos, educação e campanhas de dissuasão. É uma recomendação ao Governo para um plano de ação e investimento.",
+ "hoje": "O texto indica que houve avanços nos últimos anos, mas que continua a haver registos de violência doméstica e no namoro. Aponta falhas na prevenção e na resposta dos serviços públicos à violência física, psicológica e financeira.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo um plano de ação e investimento para prevenir e combater a violência doméstica e no namoro. O plano deveria dar dinheiro e pessoal a serviços como forças de segurança, saúde e segurança social.",
+  "As escolas e universidades deveriam promover a educação sexual e relacional, adaptada à idade.",
+  "Deveria haver campanhas de prevenção que incluam a violência invisível e campanhas de dissuasão dirigidas aos agressores.",
+  "Deveria haver um plano articulado com apoios para as vítimas saírem do ciclo de violência. Incluiria estudos universitários e autonomia para a comissão nacional de acompanhamento.",
+  "No prazo de seis meses, deveria existir uma base de dados pública com materiais de prevenção. No mesmo prazo, deveriam ser divulgadas as taxas de reincidência (agressores que repetem o crime), com um plano para as erradicar."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência doméstica e no namoro, em particular as mulheres, e os agressores. Também os serviços públicos (saúde, segurança social, forças de segurança, tribunais), as escolas e as universidades.",
+ "porque": "Quem propõe diz que é urgente erradicar a violência doméstica e garantir a autonomia económica e social das mulheres. Defende mais meios nos serviços públicos e campanhas contra todas as formas de violência, incluindo a psicológica e a financeira.",
+ "quando": "A base de dados de materiais de prevenção e as taxas de reincidência deveriam ser apresentadas no prazo de seis meses.",
+ "naPratica": "Uma vítima de violência psicológica procura apoio nos serviços públicos.\nHoje: os apoios especializados podem ser limitados e as campanhas centram-se sobretudo na violência física visível.\nSe o Governo seguir a recomendação: os serviços teriam mais recursos, e haveria campanhas sobre a violência invisível e um plano de apoio à saída do ciclo de violência.\nA recomendação não obriga o Governo.",
+ "sha256": "feec7dedf91af74e7c8ea164f31c6fc39ef206db7ac2a63fda8e434e271ad8c1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Split long sentences, used plainer words, made the recommendation wording consistent and shortened the example.",
+  "strict": false
+ }
+}

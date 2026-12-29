@@ -1,0 +1,26 @@
+{
+ "id": "315171",
+ "tituloSimples": "Criar uma comissão parlamentar de inquérito à gestão e à tutela do INEM",
+ "cardText": "A gestão do Instituto Nacional de Emergência Médica e a sua supervisão política seriam investigadas por uma comissão parlamentar de inquérito, durante 90 dias no máximo, para apurar responsabilidades políticas, técnicas e financeiras.",
+ "hoje": "O Instituto Nacional de Emergência Médica (INEM) assegura o socorro antes da chegada ao hospital e o transporte médico urgente. Depende do Ministério da Saúde.",
+ "oQueMudaria": [
+  "Seria criada uma comissão parlamentar de inquérito, com duração máxima de 90 dias. Investigaria a gestão do INEM e a sua tutela (a supervisão política).",
+  "A comissão apuraria responsabilidades políticas, técnicas e financeiras sobre a greve de outubro e novembro de 2024 e sobre o concurso público dos helicópteros de emergência médica."
+ ],
+ "quemSeriaAfetado": "Os deputados, os responsáveis políticos da área da saúde e os órgãos de gestão do INEM.",
+ "porque": "Quem propõe diz que é preciso esclarecer falhas graves de atendimento e problemas de gestão e financiamento que afetaram o socorro de emergência.",
+ "quando": "A comissão começaria de imediato, após a aprovação do pedido de inquérito, e duraria no máximo 90 dias.",
+ "naPratica": "Uma pessoa quer saber quem foi responsável pelo que aconteceu no INEM durante a greve de outubro e novembro de 2024.\nHoje: a análise é feita por inspeções do Governo e relatórios internos.\nCom esta proposta: o Parlamento faria o seu próprio inquérito, com audições obrigatórias e prazos fixos.\nDiferença: passaria a haver também uma investigação parlamentar.",
+ "sha256": "44c9e42c70d1ea10b8025e784daf21279a464e85e39fd6694e994b57e097a6f1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "'Tutela' was unexplained, the example had no concrete case, and some wording was stiff.",
+  "strict": false
+ }
+}

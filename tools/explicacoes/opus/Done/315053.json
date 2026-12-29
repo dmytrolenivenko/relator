@@ -1,0 +1,29 @@
+{
+ "id": "315053",
+ "tituloSimples": "Incluir regras do clima na lei que orienta o Orçamento do Estado",
+ "cardText": "O Orçamento do Estado e a Conta Geral do Estado passariam a ter de incluir informação sobre o clima, e os subsídios aos combustíveis fósseis acabariam de forma progressiva até 2030.",
+ "hoje": "A Lei de Enquadramento Orçamental define as regras das contas públicas. As exigências da Lei de Bases do Clima ainda não constam por completo dessa lei.",
+ "oQueMudaria": [
+  "O Orçamento do Estado passaria a incluir previsões de emissões de gases de efeito de estufa, uma verba para o clima e estimativas de cumprimento das metas climáticas.",
+  "A Conta Geral do Estado passaria a detalhar as medidas climáticas executadas, o dinheiro gasto e a redução de gases obtida.",
+  "Os subsídios aos combustíveis fósseis teriam de ser eliminados de forma progressiva até 2030.",
+  "O Parlamento passaria a pedir ao Conselho para a Ação Climática um parecer (uma opinião escrita) sobre o Orçamento do Estado.",
+  "O Conselho para a Ação Climática passaria a colaborar com o Conselho de Finanças Públicas em matérias de orçamento."
+ ],
+ "quemSeriaAfetado": "O Governo, o Parlamento, o Conselho para a Ação Climática e o Conselho de Finanças Públicas.",
+ "porque": "Quem propõe diz que é preciso passar as regras financeiras da Lei de Bases do Clima para a Lei de Enquadramento Orçamental, para evitar que fiquem por cumprir.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação. Os subsídios aos combustíveis fósseis acabariam progressivamente até 2030.",
+ "naPratica": "O Governo prepara a proposta de Orçamento do Estado.\nHoje: apresenta as despesas e receitas habituais, sem uma verba própria que junte o que é para o clima.\nCom esta lei: teria de incluir também previsões de gases de efeito de estufa e uma verba para o clima.\nDiferença: a informação sobre o clima passaria a ser obrigatória no orçamento.",
+ "sha256": "79e46329c992a120c7a5b68e42f3dc876b1391b52ec9585d55da245e57c1d1ec",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Replaced budget jargon with plain words, made the conditional consistent and explained the terms on first use.",
+  "strict": false
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "315096",
+ "tituloSimples": "Aprovar a distribuição de lugares dos deputados no plenário",
+ "cardText": "Os deputados passariam a sentar-se nas reuniões plenárias segundo um mapa de lugares aprovado para a XVII Legislatura (o mandato do Parlamento a que o mapa se aplica).",
+ "hoje": "Os lugares dos deputados na Sala das Sessões são definidos para a legislatura (o período de mandato do Parlamento).",
+ "oQueMudaria": [
+  "Seria aprovado o mapa, em anexo, que define onde se sentam os deputados na Sala das Sessões durante as reuniões plenárias da XVII Legislatura."
+ ],
+ "quemSeriaAfetado": "Os deputados dos vários grupos parlamentares e os representantes únicos na Assembleia da República.",
+ "porque": "Quem propõe diz que a decisão resulta de debates realizados em reunião da Conferência de Líderes.",
+ "quando": "A decisão foi tomada a 17 de junho de 2025 e aplica-se à XVII Legislatura.",
+ "naPratica": null,
+ "sha256": "ecc28d245c5b5b064a1ba2c1843174f44442fee27bc9a2275df647e465256b1f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "The example claimed seats are set today by general agreement, which nothing else in the package supports; as a purely internal rule it needs no example. Wording made plainer.",
+  "strict": false
+ }
+}

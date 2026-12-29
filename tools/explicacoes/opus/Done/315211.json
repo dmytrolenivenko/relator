@@ -1,0 +1,28 @@
+{
+ "id": "315211",
+ "tituloSimples": "Recomendar ao Governo regras próprias de trabalho e de reforma para a indústria",
+ "cardText": "Os trabalhadores da indústria expostos a condições penosas teriam regras próprias de trabalho e reforma sem penalizações, com bonificação. Os empregadores contribuiriam mais para a Segurança Social, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, os trabalhadores da fabricação na indústria enfrentam ritmos intensos, horários desregulados e trabalho por turnos. Estão também muito expostos a condições penosas e ao risco de acidentes e doenças profissionais.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que iniciasse procedimentos para definir regras de trabalho que reduzam as condições penosas na indústria.",
+  "Recomendaria um regime de reforma específico, sem penalizações e com uma bonificação mínima de 2,2% por cada dois anos de serviço efetivo.",
+  "Recomendaria definir uma contribuição maior dos empregadores para a Segurança Social.",
+  "Recomendaria integrar estas medidas num processo mais amplo para profissões penosas ou de risco. Esse processo incluiria avaliar profissões, rever o regime dos acidentes de trabalho e o acesso antecipado à reforma."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores da fabricação na indústria (material elétrico, automóvel, farmacêutica, metalúrgica, química, celulose e papel, entre outros) e os seus empregadores.",
+ "porque": "Quem propõe diz que os avanços tecnológicos não libertaram os trabalhadores dos ritmos intensos. Diz também que as funções na indústria os expõem a níveis extremos de penosidade, com impacto na saúde.",
+ "quando": "A recomendação pede que os procedimentos comecem durante o ano de 2025.",
+ "naPratica": "Um trabalhador de uma fábrica está muito exposto a condições penosas.\nHoje: segue as regras gerais de trabalho e reforma-se sem bonificação ligada ao desgaste da atividade.\nSe o Governo seguir a recomendação: teria reforma sem penalizações, com bonificação mínima de 2,2% por cada dois anos de serviço efetivo.\nDiferença: passaria a ter regras próprias de trabalho e de reforma. A recomendação não obriga o Governo.",
+ "sha256": "eb114b38587b0ccbca5bc3a353935c755250f49ff2f8bc469fd5f39ac9f72b7b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Typo («celcuse»), jargon («penosidade», «mitigador», «entidades empregadoras») and measures worded as decided rather than recommended.",
+  "strict": false
+ }
+}

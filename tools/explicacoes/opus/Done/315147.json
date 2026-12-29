@@ -1,0 +1,30 @@
+{
+ "id": "315147",
+ "tituloSimples": "Recomendar ao Governo medidas sobre energia solar, baterias e redes elétricas locais",
+ "cardText": "As famílias sem capacidade financeira poderiam ter vales para instalar painéis solares, e os painéis poderiam funcionar durante falhas de eletricidade. São recomendações ao Governo, que incluem também baterias virtuais para partilhar energia.",
+ "hoje": "Segundo quem propõe, o sistema energético é centralizado e pouco adaptado a redes inteligentes. A venda da energia solar que sobra está isenta de IRS até mil euros por ano. Há barreiras burocráticas e técnicas: os painéis não podem funcionar isolados quando a rede falha.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo regras para os painéis de autoconsumo (energia produzida para uso próprio) funcionarem isolados durante falhas de eletricidade, com segurança e conformidade.",
+  "Recomendaria «baterias virtuais», inspiradas em Espanha, para partilhar energia excedente entre casas do mesmo titular, familiares ou comunidades vulneráveis.",
+  "Recomendaria simplificar e digitalizar o registo e a venda da energia excedente, com uma plataforma pública entre microprodutores e comercializadores.",
+  "Recomendaria um programa nacional de incentivo a micro-redes (redes elétricas locais), com financiamento para produção descentralizada, armazenamento e cooperativas.",
+  "Recomendaria reforçar a rede com inversores adequados, condensadores síncronos e sistemas de isolamento automático. Haveria ainda uma Autoridade Nacional de Segurança Energética na entidade reguladora.",
+  "Recomendaria vales solares ou apoio direto ao investimento inicial de famílias sem capacidade financeira, linhas de crédito e pré-aprovação de apoios do Fundo Ambiental."
+ ],
+ "quemSeriaAfetado": "As famílias e outros cidadãos, os microprodutores de energia, as cooperativas e as entidades do setor elétrico.",
+ "porque": "Quem propõe diz que é preciso depender menos de combustíveis fósseis e descentralizar a produção. Diz também que os apagões recentes mostram que o sistema tem de resistir melhor a falhas.",
+ "quando": "Não há prazos para o Governo aplicar as medidas recomendadas.",
+ "naPratica": "Uma família sem capacidade financeira quer instalar painéis solares.\nHoje: tem dificuldade em pagar o investimento inicial.\nSe o Governo seguir a recomendação: poderia ter um vale solar ou apoio direto para esse investimento.\nDiferença: passa a poder contar com um programa público de apoio. A recomendação não obriga o Governo.",
+ "sha256": "4a48e75c77883f85f0ca0eda16215b18459b429ddc1f01d6a9a52d0a03bb1e63",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Technical terms explained or simplified, credit lines and pre-approved support moved into the changes, card now opens with the people affected, recommendation strength made explicit.",
+  "strict": false
+ }
+}

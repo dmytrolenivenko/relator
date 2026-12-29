@@ -1,0 +1,27 @@
+{
+ "id": "315153",
+ "tituloSimples": "Recomendar a divulgação de mais dados sobre autores e vítimas de crimes",
+ "cardText": "Os dados oficiais sobre crimes passariam a incluir género, idade, nacionalidade, tipo de autorização de residência e país de proveniência dos autores e das vítimas. É uma recomendação ao Governo.",
+ "hoje": "O Portal Online de Estatísticas da Justiça permite filtrar crimes por tipo e localização. O Relatório Anual de Segurança Interna (RASI) apresenta análises geográficas limitadas. Não detalham o perfil das pessoas envolvidas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que divulgasse mais dados sobre os autores e as vítimas de crimes, no RASI e no Portal Online de Estatísticas da Justiça.",
+  "Esses dados seriam o género, a idade, a nacionalidade, o tipo de autorização de residência e o país de proveniência.",
+  "Recomendaria também que fosse adaptado o método de recolha de dados das Forças e Serviços de Segurança, para permitir tratar essa informação."
+ ],
+ "quemSeriaAfetado": "As Forças e Serviços de Segurança, a Direção-Geral da Política de Justiça, o Secretário-Geral do Sistema de Segurança Interna e o público em geral.",
+ "porque": "Quem propõe diz que a informação atual é insuficiente. Defende que dados mais detalhados combatem a desinformação, os preconceitos e os estigmas, e permitem basear as políticas públicas em factos.",
+ "quando": "A proposta não indica prazos para divulgar os novos dados nem para adaptar os sistemas.",
+ "naPratica": "Um cidadão consulta o Relatório Anual de Segurança Interna para ver os dados da criminalidade.\nHoje: não encontra o perfil detalhado das pessoas envolvidas nos crimes.\nSe o Governo seguir a recomendação: encontraria o género, a idade, a nacionalidade, o tipo de autorização de residência e o país de proveniência.\nDiferença: passaria a conhecer esse perfil, de autores e de vítimas. A recomendação não obriga o Governo.",
+ "sha256": "bfdac7e4fe6cf8694e1590c7a3dafe97497beba3e79b6c4c074e476be8101228",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Title singled out nationality although the data cover several traits of offenders and victims; RASI was unexplained in the card and the example gave no real difference.",
+  "strict": false
+ }
+}

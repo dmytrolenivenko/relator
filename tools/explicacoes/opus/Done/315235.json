@@ -1,0 +1,26 @@
+{
+ "id": "315235",
+ "tituloSimples": "Recomendar que se possa escolher receber a descida do IRS no reembolso",
+ "cardText": "Os contribuintes poderiam escolher receber a descida do IRS de 2025 no reembolso de 2026, em vez de a sentirem nos salários mensais, se o Governo seguir esta recomendação.",
+ "hoje": "A descida do IRS reflete-se habitualmente nas tabelas de retenção na fonte (o imposto descontado todos os meses no salário). Isso pode diminuir ou anular o reembolso do ano seguinte.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que deixasse os contribuintes escolher como recebem a descida do IRS ligada às alterações das tabelas de retenção para 2025.",
+  "Quem quisesse poderia recebê-la no reembolso a pagar em 2026, em vez de a receber ao longo do ano no salário."
+ ],
+ "quemSeriaAfetado": "Os contribuintes com rendimentos do trabalho por conta de outrem abrangidos pela descida do IRS.",
+ "porque": "Quem propõe diz que a descida do imposto nas tabelas mensais reduz o reembolso final. Diz também que isso surpreende os contribuintes e lhes deixa menos dinheiro disponível quando entregam a declaração.",
+ "quando": "A opção seria para os rendimentos de 2025 e teria reflexo no reembolso de 2026.",
+ "naPratica": "Um trabalhador tem direito à descida do IRS de 2025.\nHoje: recebe-a no salário mensal e o reembolso do ano seguinte pode ser menor ou nulo.\nSe o Governo seguir a recomendação: poderia escolher receber esse valor no reembolso de 2026.\nDiferença: passaria a poder escolher quando recebe. A recomendação não obriga o Governo.",
+ "sha256": "ea0a59fd99b22e904b3de7b878c39ba5bd2cc6cace70298b6158e55c7e1eec3c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Conditional restored in the timing, vague second point merged into the first, and jargon explained.",
+  "strict": false
+ }
+}

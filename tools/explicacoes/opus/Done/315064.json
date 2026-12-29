@@ -1,0 +1,27 @@
+{
+ "id": "315064",
+ "tituloSimples": "Recomendar a construção de um novo hospital para a Póvoa de Varzim e Vila do Conde",
+ "cardText": "A Póvoa de Varzim e Vila do Conde teriam um novo hospital no Serviço Nacional de Saúde, com calendário apresentado no prazo máximo de seis meses, recomenda a Assembleia ao Governo.",
+ "hoje": "As atuais instalações de saúde da Póvoa de Varzim e Vila do Conde servem mais de 145 mil pessoas. Segundo quem propõe, têm problemas estruturais graves e não oferecem condições adequadas a utentes e profissionais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que tome medidas para a construção urgente de um novo hospital para a Póvoa de Varzim e Vila do Conde.",
+  "Recomendaria que o novo hospital fique integrado no Serviço Nacional de Saúde.",
+  "Recomendaria que o calendário do processo seja apresentado no prazo máximo de seis meses."
+ ],
+ "quemSeriaAfetado": "As mais de 145 mil pessoas servidas na Póvoa de Varzim e em Vila do Conde, número que aumenta na época balnear, e os profissionais de saúde.",
+ "porque": "Quem propõe diz que as atuais instalações têm problemas estruturais graves. Diz também que o novo hospital, já previsto em 2021 com verba no orçamento, não pode ser mais adiado.",
+ "quando": "O calendário deveria ser apresentado no prazo máximo de seis meses. É uma recomendação, que não obriga o Governo.",
+ "naPratica": "Um morador da Póvoa de Varzim ou de Vila do Conde precisa de cuidados hospitalares.\nHoje: recorre às instalações atuais, que têm problemas estruturais graves, segundo quem propõe.\nSe o Governo seguir a recomendação: haveria um calendário em seis meses, no máximo, para um novo hospital público.\nDiferença: a obra passaria a ter datas previstas. A recomendação não obriga o Governo.",
+ "sha256": "ffe1bc421acbd0cb6cc1d470ea6f580ee1b4a20e59bb4d05f43ad2d4d9b7fe2a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "«Garantiria» and «Fixaria» overstated a recommendation; the points are now worded as recommendations, claims are attributed and the example no longer promises a built hospital.",
+  "strict": false
+ }
+}

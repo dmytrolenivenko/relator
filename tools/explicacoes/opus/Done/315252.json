@@ -1,0 +1,29 @@
+{
+ "id": "315252",
+ "tituloSimples": "Criar regras para o trabalho com calor e outras condições meteorológicas extremas",
+ "cardText": "O trabalho ao ar livre seria proibido ou limitado com avisos meteorológicos laranja ou vermelhos, salvo em socorro, segurança pública e proteção civil. Os empregadores teriam de criar planos de prevenção, sem perda de salário.",
+ "hoje": "O Código do Trabalho e as regras de segurança não têm normas específicas para o trabalho em condições meteorológicas extremas. Aplicam-se princípios gerais e referências mínimas sobre a temperatura em locais fechados.",
+ "oQueMudaria": [
+  "Passaria a ser obrigatório definir medidas de proteção e adaptação para tarefas sujeitas a condições meteorológicas extremas.",
+  "As atividades no exterior seriam proibidas ou condicionadas em condições que justifiquem avisos laranja ou vermelhos do instituto de meteorologia.",
+  "Ficariam fora da proibição as atividades de proteção civil, segurança pública e socorro a pessoas e bens.",
+  "As trabalhadoras grávidas ou a amamentar ficariam proibidas de trabalhar no exterior com avisos laranja ou vermelhos.",
+  "Os empregadores teriam de criar planos de prevenção e adaptação. Incluiriam água potável, sombra, vestuário adequado e mudança de horários ou tarefas, sem perda de salário."
+ ],
+ "quemSeriaAfetado": "Quem trabalha ao ar livre, com uma regra própria para trabalhadoras grávidas ou a amamentar. Também os seus empregadores.",
+ "porque": "Quem propõe diz que as alterações climáticas aumentam os fenómenos extremos e os riscos para a saúde dos trabalhadores. Por isso, defende que a lei deve ser atualizada com urgência.",
+ "quando": "A lei começaria a valer no dia seguinte à sua publicação.",
+ "naPratica": "Um trabalhador da construção civil está ao ar livre num dia de forte onda de calor.\nHoje: a lei não prevê obrigações específicas para o calor extremo no exterior.\nCom esta lei: com aviso laranja ou vermelho, esse trabalho seria proibido ou condicionado. O plano da empresa poderia mudar o horário ou as tarefas, sem perda de salário.\nDiferença: os avisos meteorológicos passariam a ter efeito obrigatório no trabalho.",
+ "sha256": "244d1b76ca6029dff277748a521ab0966915efa9b817f67c87adb32dc4c49992",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Fixed the typo «Otar», and the card, which stated a flat ban where the body says «proibir ou condicionar» and left out the exceptions; plainer wording.",
+  "strict": false
+ }
+}

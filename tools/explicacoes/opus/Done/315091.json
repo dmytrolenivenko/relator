@@ -1,0 +1,25 @@
+{
+ "id": "315091",
+ "tituloSimples": "Recomendar que o Estado pague aos fornecedores em 30 dias, em média",
+ "cardText": "Os fornecedores do Estado passariam a receber o pagamento das faturas num prazo médio de 30 dias. A Assembleia recomenda ao Governo que acelere o cumprimento desse objetivo.",
+ "hoje": "Segundo dados da Conta Geral do Estado de 2024, as entidades públicas pagavam em média a 88 dias em 2007 e a 37 dias em 2024. Na saúde, o prazo desceu de 96 dias em 2023 para 77 dias em 2024.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que acelerasse o objetivo de reduzir para 30 dias o prazo médio de pagamento das faturas aos fornecedores do Estado."
+ ],
+ "quemSeriaAfetado": "As empresas e outros fornecedores que vendem bens ou prestam serviços ao Estado, e as entidades públicas que lhes pagam.",
+ "porque": "Quem propõe diz que os atrasos prejudicam a tesouraria das empresas e aumentam os seus custos financeiros, o que pode encarecer os preços para o Estado. Diz também que pagar mais depressa melhora a competitividade e o ambiente de negócios.",
+ "quando": "Não há uma data concreta para cumprir a recomendação. O texto refere apenas que a meta já constava de um programa eleitoral com horizonte até 2028.",
+ "naPratica": "Uma empresa vende material de escritório ao Estado e espera pelo pagamento da fatura.\nHoje: as entidades públicas pagam, em média, a 37 dias.\nSe o Governo seguir a recomendação e a meta for atingida: pagariam, em média, a 30 dias.\nDiferença: o prazo médio seria mais curto, mas cada fatura poderia demorar mais ou menos. A recomendação não obriga o Governo.",
+ "sha256": "1f9cc79be54a50738474eef4829f01c67b9a3214a2ee6843e97a9eca1c206031",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card and title reworded to state the effect clearly, and the example no longer promises that a given company would be paid sooner or avoid credit.",
+  "strict": false
+ }
+}

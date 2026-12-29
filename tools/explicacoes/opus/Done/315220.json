@@ -1,0 +1,27 @@
+{
+ "id": "315220",
+ "tituloSimples": "Recomendar ao Governo que reveja as regras da educação inclusiva",
+ "cardText": "As regras da educação inclusiva seriam revistas, os profissionais teriam mais formação específica e as famílias participariam melhor nas decisões escolares, recomenda a Assembleia ao Governo.",
+ "hoje": "As regras da educação inclusiva, que definem o apoio aos alunos, constam de um decreto-lei de 2018. Quem propõe aponta falta de profissionais especializados, pouca formação, baixa cobertura do território e escassez de recursos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que revisse e atualizasse as regras da educação inclusiva.",
+  "Recomendaria também que reforçasse a formação específica dos professores, técnicos e assistentes operacionais que acompanham alunos com necessidades de saúde especiais.",
+  "Recomendaria ainda que melhorasse a participação dos pais e encarregados de educação nas decisões sobre o percurso escolar dos alunos."
+ ],
+ "quemSeriaAfetado": "Os alunos com necessidades de saúde especiais e as suas famílias. Também os professores, técnicos e assistentes operacionais que os acompanham.",
+ "porque": "Quem propõe diz que há falta de meios, apoio insuficiente às famílias e excesso de burocracia. Defende que a inclusão deve ser um direito e não um privilégio.",
+ "quando": "É uma recomendação ao Governo e não define prazos.",
+ "naPratica": "Uma família tem um filho com necessidades de saúde especiais na escola.\nHoje: segundo quem propõe, faltam profissionais especializados e o apoio às famílias é insuficiente.\nSe o Governo seguir a recomendação: quem acompanha o aluno teria mais formação específica e os pais participariam melhor nas decisões escolares.\nA recomendação não obriga o Governo.",
+ "sha256": "a21100f6c3b2678956f2f5a6b99cee395cb2d017ea20f8a2e04f8825190d688d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with the Assembly, problems in 'hoje' were stated as fact, the items were not conditional and the example lacked the today/after comparison.",
+  "strict": false
+ }
+}

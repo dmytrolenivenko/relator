@@ -1,0 +1,28 @@
+{
+ "id": "315256",
+ "tituloSimples": "Fixar o número de deputados de cada partido na Comissão Permanente do Parlamento",
+ "cardText": "A Comissão Permanente do Parlamento passaria a ter 46 deputados de dez forças políticas, além do presidente e dos vice-presidentes. Cada força política teria um número fixo de lugares, entre 1 e 16.",
+ "hoje": "A Assembleia da República tem uma Comissão Permanente. Este grupo de deputados assegura o funcionamento do Parlamento quando este está dissolvido ou no fim da legislatura.",
+ "oQueMudaria": [
+  "A Comissão Permanente passaria a ter 46 deputados, além do presidente e dos vice-presidentes da Assembleia.",
+  "Os lugares seriam repartidos por dez forças políticas.",
+  "Um partido ficaria com 16 deputados, dois partidos com 11 cada um e outro com 2.",
+  "Os restantes partidos ficariam com 1 deputado cada um."
+ ],
+ "quemSeriaAfetado": "Os partidos com lugar na Comissão Permanente e os deputados que escolherem para a integrar.",
+ "porque": "Quem propõe diz que esta composição serve para assegurar a representação proporcional dos partidos na comissão.",
+ "quando": "A partir da aprovação da resolução, datada de 3 de julho de 2025.",
+ "naPratica": "Um partido ao qual a lista atribui 11 lugares na Comissão Permanente.\nHoje: o número de lugares depende de uma nova repartição.\nCom esta resolução: o partido teria 11 deputados na comissão, num total de 46.\nDiferença: o número de lugares de cada partido ficaria definido por esta lista.",
+ "sha256": "bcc504065b12289e94c168974b3d5fa3b46deb801d89a2d98466ef502ef4ed7d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Removed party names, used the conditional, and corrected the example, which confused seats on the committee with seats in Parliament.",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "315335",
+ "tituloSimples": "Recomendar ao Governo o reconhecimento imediato do Estado da Palestina",
+ "cardText": "Portugal reconheceria de imediato o Estado da Palestina, elevaria a Missão da Palestina em Lisboa a Embaixada e promoveria uma posição comum na União Europeia, recomenda a Assembleia ao Governo.",
+ "hoje": "Vários países reconhecem a Palestina. Portugal tem condicionado esse passo a uma posição comum da União Europeia, que ainda não existe.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reconhecesse de imediato o Estado da Palestina, com base nas fronteiras de 1967 e nas resoluções da ONU.",
+  "Recomendaria que a Missão Diplomática da Palestina em Lisboa passasse a Embaixada, mantendo a Autoridade Palestiniana como representante legítima.",
+  "Pediria ao Governo que mobilizasse os parceiros da União Europeia para adotarem uma posição comum de reconhecimento.",
+  "Recomendaria o uso da diplomacia portuguesa em fóruns internacionais para apoiar um acordo de paz duradouro e a reconstrução das instituições palestinianas."
+ ],
+ "quemSeriaAfetado": "O Governo português, que receberia a recomendação, e a Missão Diplomática da Palestina em Lisboa, que poderia passar a Embaixada.",
+ "porque": "Quem propõe diz que a situação humanitária grave em Gaza e os obstáculos à solução de dois Estados tornam urgente o reconhecimento imediato.",
+ "quando": "A proposta não define prazos para o Governo seguir estas recomendações.",
+ "naPratica": "A Missão da Palestina em Lisboa.\nHoje: tem prerrogativas próximas das de uma Embaixada, mas sem esse estatuto formal completo.\nSe o Governo seguir a recomendação: passaria a ter o estatuto oficial de Embaixada.\nDiferença: muda o estatuto diplomático formal em Portugal. A recomendação não obriga o Governo.",
+ "sha256": "d7636f7384f51b79c288f8be91446d7b379af62a2a3056ea2751a59b4863d4be",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with who recommends, the points were not in the conditional, and the example lacked the standard recommendation wording.",
+  "strict": false
+ }
+}

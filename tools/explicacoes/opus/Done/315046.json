@@ -1,0 +1,28 @@
+{
+ "id": "315046",
+ "tituloSimples": "Criar um grupo de trabalho parlamentar sobre as regras de denúncia dos crimes sexuais",
+ "cardText": "As regras de denúncia dos crimes sexuais seriam debatidas num grupo de trabalho parlamentar. O grupo avaliaria recomendações internacionais, incluindo a de o processo por violação poder avançar sem queixa da vítima.",
+ "hoje": "Nos crimes contra a liberdade sexual, o processo depende habitualmente de queixa da vítima para avançar. No crime de violação, há um prazo limite para denunciar.",
+ "oQueMudaria": [
+  "Seria criado um grupo de trabalho na Comissão de Assuntos Constitucionais, com representantes de todos os partidos parlamentares.",
+  "O grupo avaliaria as recomendações do relatório dos peritos da Convenção de Istambul, o acordo internacional sobre a violência contra as mulheres.",
+  "Uma das recomendações é acabar com o prazo de denúncia no crime de violação. Outra é dar-lhe natureza pública, ou seja, o processo poder avançar sem queixa da vítima.",
+  "O grupo ouviria entidades externas e personalidades de reconhecido mérito, para melhorar as leis penais sobre a violência contra as mulheres."
+ ],
+ "quemSeriaAfetado": "Os deputados da comissão parlamentar e as entidades ouvidas. De forma indireta, as vítimas de crimes sexuais e o sistema de justiça.",
+ "porque": "Quem propõe diz que é preciso cumprir plenamente a Convenção de Istambul. Defende um debate alargado sobre as recomendações internacionais, por haver falhas na proteção das vítimas.",
+ "quando": "Começaria a valer com a aprovação. Não há prazo fixado para o fim dos trabalhos.",
+ "naPratica": "Uma vítima de violação pondera fazer uma denúncia.\nHoje: o processo depende habitualmente da sua queixa e há um prazo limite para denunciar.\nCom este grupo de trabalho: os deputados debateriam se o processo deve avançar sem queixa e se o prazo deve acabar.\nDiferença: haveria um debate no Parlamento, mas as regras atuais não mudariam só por isso.",
+ "sha256": "0ef4f5a6d50c8392ade17926100d8e857e007d88e633e69a5d6dc5ffbb8e9b99",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Contained a typo, left 'natureza pública' unexplained, and the card did not open with the effect.",
+  "strict": false
+ }
+}

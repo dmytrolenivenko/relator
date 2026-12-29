@@ -1,0 +1,29 @@
+{
+ "id": "315072",
+ "tituloSimples": "Reduzir os círculos eleitorais e criar um círculo da emigração e outro de compensação",
+ "cardText": "Os eleitores passariam a votar em 10 círculos eleitorais, em vez de 22. Haveria um círculo único da emigração e um círculo nacional de compensação, que somaria os votos de todo o país para atribuir deputados.",
+ "hoje": "O território eleitoral divide-se em 22 círculos (as zonas que elegem deputados). Segundo quem propõe, muitos votos não elegem ninguém, devido à dimensão dos círculos e ao método que converte votos em deputados.",
+ "oQueMudaria": [
+  "O território eleitoral passaria a ter 10 círculos: Lisboa e Vale do Tejo, Grande Porto, Alentejo, Algarve, Centro, Norte, Açores, Madeira, Emigração e um círculo nacional de compensação.",
+  "Os eleitores que vivem fora do território nacional ficariam num círculo único da emigração, com sede em Lisboa.",
+  "O círculo nacional de compensação somaria os votos a nível nacional. Os lugares seriam atribuídos pelo método de Hondt (a regra que converte votos em deputados), descontando os já ganhos nos outros círculos.",
+  "O círculo da emigração teria cinco deputados e o círculo nacional de compensação teria outros cinco.",
+  "Os círculos do território nacional elegeriam, no total, 220 deputados."
+ ],
+ "quemSeriaAfetado": "Os eleitores em geral, incluindo os que vivem no estrangeiro, e os partidos que concorrem às eleições legislativas.",
+ "porque": "Quem propõe diz que o sistema atual desperdiça centenas de milhares de votos, cria desigualdades na conversão de votos em deputados e afasta os cidadãos da participação política.",
+ "quando": "A lei começaria a valer no dia 1 de janeiro de 2026.",
+ "naPratica": "Uma pessoa vota num partido que não elege deputados no seu círculo.\nHoje: esse voto não ajuda a eleger nenhum deputado.\nCom esta lei: o voto contaria também no círculo nacional de compensação, somado aos votos do partido em todo o país.\nDiferença: o voto passaria a contar para a atribuição dos lugares de compensação.",
+ "sha256": "d702d8572eb70e604f12594d82867f515c529d5fd910ed752c7fc7258d86f060",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Explained the Hondt method, attributed the 'wasted votes' claim, removed legal wording and tightened the example.",
+  "strict": false
+ }
+}

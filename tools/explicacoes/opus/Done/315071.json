@@ -1,0 +1,29 @@
+{
+ "id": "315071",
+ "tituloSimples": "Permitir o voto por correio nas eleições presidenciais a quem vive no estrangeiro",
+ "cardText": "Os portugueses que vivem no estrangeiro passariam a poder votar por correio nas eleições presidenciais. Teriam de escolher essa opção até 60 dias antes da eleição.",
+ "hoje": "Os portugueses que vivem no estrangeiro só podem votar presencialmente nas eleições para a Presidência da República.",
+ "oQueMudaria": [
+  "Os eleitores no estrangeiro passariam a poder escolher entre votar presencialmente ou por correio nas eleições presidenciais.",
+  "A escolha do voto por correio teria de ser feita até 60 dias antes da eleição, presencialmente num consulado ou pela internet, com autenticação eletrónica.",
+  "Quem não escolhesse o voto por correio até esse prazo teria de votar presencialmente.",
+  "O envio dos boletins de voto pelo Estado seria gratuito e feito pelo correio mais rápido.",
+  "Seriam criadas assembleias de apuramento intermédio nos consulados, para recolher e contar os votos por correio."
+ ],
+ "quemSeriaAfetado": "Os portugueses que vivem no estrangeiro e estão inscritos no recenseamento eleitoral, e os serviços consulares do Estado.",
+ "porque": "Quem propõe diz que a obrigação de votar presencialmente leva a uma participação eleitoral muito baixa dos portugueses no estrangeiro.",
+ "quando": "A lei começaria a valer 30 dias depois de ser publicada.",
+ "naPratica": "Uma portuguesa que vive no estrangeiro quer votar nas eleições presidenciais.\nHoje: tem de ir a uma mesa de voto.\nCom esta lei: poderia escolher o voto por correio até 60 dias antes da eleição, e o Estado enviava-lhe o boletim gratuitamente.\nDiferença: passaria a ter uma alternativa à deslocação para votar.",
+ "sha256": "ff31a3ca1ccbf65e7f29e5b617650a35cad35559e43cd163411188b43b3d24f6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Plainer wording; the example said returning the ballot is free, while the rule only says the State's sending is free.",
+  "strict": false
+ }
+}

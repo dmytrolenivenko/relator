@@ -1,0 +1,28 @@
+{
+ "id": "315200",
+ "tituloSimples": "Recomendar ao Governo medidas para a natureza e a floresta da Serra da Lousã",
+ "cardText": "A Serra da Lousã teria o seu plano de gestão aplicado, mais fiscalização e herbívoros reintroduzidos. A recomendação ao Governo pede também que avalie acabar com os cortes rasos em áreas classificadas, salvo razões fitossanitárias comprovadas.",
+ "hoje": "A Serra da Lousã faz parte da Rede Natura 2000, uma rede de áreas protegidas. Enfrenta ameaças como espécies exóticas, incêndios e cortes rasos (o corte de todas as árvores de uma área). O seu plano de gestão está por executar.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que aplicasse rapidamente o Plano de Gestão da Serra da Lousã, para proteger habitats e espécies.",
+  "Pediria pessoal, meios técnicos e dinheiro adequados para a fiscalização feita pelo Instituto de Conservação da Natureza e das Florestas e pela GNR.",
+  "Pediria um programa para gerir a vegetação que pode arder nas faixas primárias e para modelar a paisagem, com a reintrodução de herbívoros selvagens e semi-selvagens.",
+  "Pediria que se avaliasse o fim definitivo dos cortes rasos em áreas classificadas, exceto por razões fitossanitárias comprovadas (ligadas à saúde das plantas)."
+ ],
+ "quemSeriaAfetado": "Os habitantes da Serra da Lousã, as autoridades de fiscalização, o Instituto de Conservação da Natureza e das Florestas e o Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que a falta de ordenamento florestal, de fiscalização e de planeamento torna os ecossistemas mais vulneráveis e aumenta o risco de incêndios.",
+ "quando": "A proposta pede que o plano seja aplicado o mais rapidamente possível, sem fixar uma data.",
+ "naPratica": "Um proprietário florestal tem árvores numa área classificada da Serra da Lousã.\nHoje: pode fazer cortes rasos, com condições.\nSe o Governo seguir a recomendação: seria avaliado o fim desses cortes, salvo por razões fitossanitárias comprovadas, e a fiscalização teria mais meios.\nDiferença: os cortes rasos poderiam vir a acabar, mas a recomendação não obriga o Governo.",
+ "sha256": "6c3cd7165cf79d561eb472ea07f1c7a498ff9eed412a90d551641e7689b56f81",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Technical terms were unexplained, the card omitted the exception to the clear-cutting ban, and the example wrongly suggested the owner would face an assessment.",
+  "strict": false
+ }
+}

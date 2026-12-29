@@ -1,0 +1,6 @@
+{
+ "id": "315216",
+ "sha256": "c8e5662a77bfc1ac11c5c669bdb825375c435e842788220dcfe9ba8e464b10d5",
+ "reason": "The package lists new rates but not the current ones, so a reader cannot tell whether tax would go down or by how much. The income limits of the brackets taxed from 15,70% to 44,60% are also missing, and only the official text can supply them.",
+ "on": "2026-12-29"
+}

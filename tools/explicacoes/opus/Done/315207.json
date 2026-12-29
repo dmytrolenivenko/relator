@@ -1,0 +1,29 @@
+{
+ "id": "315207",
+ "tituloSimples": "Recomendar ao Governo mais apoio domiciliário e mais respostas para idosos",
+ "cardText": "Os idosos passariam a ter mais apoio em casa e mais respostas criadas com os setores social e privado. Os lares teriam auditorias regulares. É uma recomendação ao Governo.",
+ "hoje": "Portugal tem uma população muito envelhecida. Os lares cobrem apenas uma pequena parte das necessidades. Muitas pessoas ficam internadas por razões sociais, devido à falta de vagas.",
+ "oQueMudaria": [
+  "O Governo reforçaria o apoio domiciliário (ajuda prestada em casa) para idosos.",
+  "Continuaria a valorizar os cuidadores informais.",
+  "Continuaria a apostar na habitação colaborativa de idosos.",
+  "Promoveria certificações e auditorias regulares aos lares de idosos.",
+  "Faria novas parcerias com os setores social e privado para aumentar o apoio e os cuidados aos idosos."
+ ],
+ "quemSeriaAfetado": "As pessoas com mais de 65 anos, os cuidadores informais e os lares de idosos.",
+ "porque": "Quem propõe diz que a falta de vagas em lares e os custos elevados facilitam o abandono. Diz também que a sociedade não pode ignorar essa realidade.",
+ "quando": "A proposta não indica datas nem prazos para cumprir as recomendações.",
+ "naPratica": "Um idoso precisa de um lar ou de ajuda em casa.\nHoje: pode ter dificuldade em encontrar vaga ou apoio domiciliário adequado.\nSe o Governo seguir a recomendação: haveria mais apoio em casa, mais parcerias para criar respostas e auditorias regulares aos lares.\nÉ uma recomendação: não obriga o Governo.",
+ "sha256": "e887a58ecf622d0f35b44743436f327412200459c853331455b8a2a5a9ec262f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with the Assembly instead of the effect, and the example mixed today with the recommendation; reworded in plainer words with no new facts.",
+  "strict": false
+ }
+}

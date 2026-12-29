@@ -1,0 +1,27 @@
+{
+ "id": "315156",
+ "tituloSimples": "Recomendar ao Governo que junho seja o Mês do Antigo Combatente",
+ "cardText": "O mês de junho passaria a ser oficialmente o Mês do Antigo Combatente e do Veterano das Forças Armadas Portuguesas, com cerimónias, exposições e debates. É uma recomendação ao Governo.",
+ "hoje": "O Estado assinala o Dia do Combatente a 9 de abril. Não existe um mês oficialmente dedicado aos antigos combatentes e veteranos.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reconhecesse oficialmente junho como o Mês do Antigo Combatente e do Veterano das Forças Armadas Portuguesas. É o mês em que se comemora, no dia 10, o Dia de Portugal.",
+  "Recomendaria que esse mês tivesse iniciativas para enaltecer as Forças Armadas e os veteranos e para os integrar na memória coletiva.",
+  "Essas iniciativas incluiriam cerimónias solenes, exposições históricas, conferências e debates públicos."
+ ],
+ "quemSeriaAfetado": "Os antigos combatentes e veteranos das Forças Armadas Portuguesas. A recomendação dirige-se ao Governo.",
+ "porque": "Quem propõe diz que os antigos combatentes são guardiões da memória coletiva e que o Estado tem falhado em honrá-los. Diz ainda que é fundamental contrariar tentativas de menorizar o seu papel e preservar o orgulho nacional.",
+ "quando": "A proposta não fixa uma data de início nem um prazo.",
+ "naPratica": "Um antigo combatente costuma participar em atividades comemorativas.\nHoje: o Estado assinala o Dia do Combatente a 9 de abril.\nSe o Governo seguir a recomendação: em junho haveria também cerimónias, exposições, conferências e debates dedicados aos veteranos.\nDiferença: além de um dia, passaria a haver um mês dedicado aos antigos combatentes. A recomendação não obriga o Governo.",
+ "sha256": "fba4810fdd826f9577dd90e35d54a34bb9a0c18b869b5a23348596d87ddcfb95",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card now opens with the effect, sentences are shorter, and the loaded or formal wording in the example ('celebração nacional', 'cingir') is gone.",
+  "strict": false
+ }
+}

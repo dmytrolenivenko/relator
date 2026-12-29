@@ -1,0 +1,26 @@
+{
+ "id": "315215",
+ "tituloSimples": "Recomendar ao Governo que atualize a lei da educação inclusiva",
+ "cardText": "Os pais e encarregados de educação de alunos com necessidades educativas participariam melhor nas decisões sobre o percurso escolar, e a lei da educação inclusiva seria atualizada, recomenda a Assembleia ao Governo.",
+ "hoje": "As regras da educação inclusiva constam do Decreto-Lei n.º 54/2018, de 6 de julho. Está em curso uma avaliação externa dessa lei, entregue a um instituto do ISCTE, o Instituto para as Políticas Públicas e Sociais. A Direção-Geral da Educação tem também um processo de revisão a decorrer.\nSegundo o texto, no ano letivo de 2024/2025 houve pelo menos 172.279 novos alunos migrantes.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que atualizasse a lei da educação inclusiva.",
+  "Recomendaria também que melhorasse a inclusão dos pais e encarregados de educação de alunos com necessidades educativas nas decisões e na escolha do percurso escolar dos seus educandos."
+ ],
+ "quemSeriaAfetado": "Os alunos, os seus pais e encarregados de educação, o pessoal docente e não docente e as escolas. O Governo seria o destinatário da recomendação.",
+ "porque": "Quem propõe diz que é preciso definir diretrizes claras, um plano de acompanhamento e monitorização, e responsabilizar as entidades envolvidas. Diz também que isto segue os objetivos do Governo de garantir educação inclusiva para todos e integrar os novos alunos migrantes.",
+ "quando": "É uma recomendação ao Governo e não indica prazos.",
+ "naPratica": "Uma mãe quer participar na escolha do percurso escolar do filho, que tem necessidades educativas.\nHoje: a participação segue a lei atual e os procedimentos da escola.\nSe o Governo seguir a recomendação: a lei seria atualizada e a participação dos pais nessas decisões seria melhorada.\nA recomendação não obriga o Governo.",
+ "sha256": "2d8628c502dfef9de8e88f37364114947d638389ff407823f0c8f8884a505938",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with the recommendation instead of the effect, 'hoje' was heavy, and the example promised new rules that the recommendation does not state.",
+  "strict": false
+ }
+}

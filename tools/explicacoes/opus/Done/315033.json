@@ -1,0 +1,29 @@
+{
+ "id": "315033",
+ "tituloSimples": "Prolongar o funcionamento normal do parlamento até 25 de julho de 2025",
+ "cardText": "O parlamento funcionaria normalmente até 25 de julho de 2025, em vez de parar a 15 de junho. Os plenários poderiam realizar-se até 18 de julho e as comissões teriam limites a partir desse dia.",
+ "hoje": "O período normal de funcionamento do parlamento vai de 15 de setembro a 15 de junho.",
+ "oQueMudaria": [
+  "O período normal de funcionamento do parlamento passaria a ir até 25 de julho de 2025.",
+  "As reuniões plenárias (com todos os deputados) poderiam realizar-se até 18 de julho de 2025.",
+  "As comissões parlamentares (grupos de deputados que tratam de cada tema) funcionariam normalmente até 17 de julho de 2025.",
+  "Entre 18 e 25 de julho de 2025, as comissões só poderiam reunir-se para redações finais, iniciativas europeias urgentes ou o Estatuto dos Deputados. Poderiam tratar de outros assuntos com o acordo de todos os partidos.",
+  "Os trabalhos em comissão recomeçariam a 9 de setembro de 2025."
+ ],
+ "quemSeriaAfetado": "Os deputados, o plenário e as comissões do parlamento.",
+ "porque": "Quem propõe diz que é preciso ajustar o calendário, porque a nova legislatura começa perto do fim do período normal de funcionamento.",
+ "quando": "O prolongamento iria até 25 de julho de 2025. As comissões recomeçariam a 9 de setembro de 2025.",
+ "naPratica": "Uma comissão parlamentar quer reunir-se a 20 de julho de 2025 para debater uma proposta geral.\nHoje: essa data fica fora do período normal de funcionamento.\nCom esta decisão: a reunião só poderia acontecer com o acordo de todos os partidos.\nDiferença: a data passa a estar dentro do período normal, mas com limites aos assuntos a tratar.",
+ "sha256": "a1fcf1dd6aeb5680dea970e6d1322aa91243423ec66a5f7944e7b59fb707cbc0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card was vague about the specific rules; jargon explained, repetition cut and the example completed with the difference.",
+  "strict": false
+ }
+}

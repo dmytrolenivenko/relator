@@ -1,0 +1,27 @@
+{
+ "id": "315121",
+ "tituloSimples": "Recomendar ao Governo que prolongue e reabra linhas de comboio no Porto",
+ "cardText": "A linha de Leixões seria prolongada até ao final do ano, e a linha do Tâmega e o ramal da Alfândega reabririam até ao fim da legislatura. É uma recomendação ao Governo.",
+ "hoje": "Quem propõe diz que o distrito do Porto sofre as consequências do fecho de linhas de comboio. Diz também que opções do passado reduziram a oferta de transporte público.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que prolongasse a linha de Leixões até Matosinhos, até ao final do ano. A linha ligaria também a Ermesinde e passaria a parar em Rio Tinto.",
+  "A linha do Tâmega seria modernizada e reaberta até ao fim da legislatura.",
+  "O ramal da Alfândega seria modernizado e reaberto até ao fim da legislatura."
+ ],
+ "quemSeriaAfetado": "A população do distrito do Porto e quem anda de comboio.",
+ "porque": "Quem propõe diz que reforçar o comboio é essencial para aproximar os territórios, desenvolver a economia e criar emprego. Diz ainda que promove o transporte público e o ambiente.",
+ "quando": "A linha de Leixões teria de prazo o final do ano. A linha do Tâmega e o ramal da Alfândega teriam o fim da legislatura.",
+ "naPratica": "Uma pessoa vive em Rio Tinto e quer usar a linha de Leixões.\nHoje: a linha não tem paragem em Rio Tinto.\nSe o Governo seguir a recomendação: o comboio dessa linha passaria a parar em Rio Tinto e a ir até Matosinhos.\nDiferença: passaria a ter esta ligação de comboio. A recomendação não obriga o Governo.",
+ "sha256": "bc2637f5dfa28ec60fd277563ba050385e2a357f7c177aba351cce895a0e6712",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with the recommendation and said «este ano», which is unclear to a reader; the background was stated as fact and the wording was heavy.",
+  "strict": false
+ }
+}

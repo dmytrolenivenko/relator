@@ -1,0 +1,29 @@
+{
+ "id": "315080",
+ "tituloSimples": "Proibir o transporte de animais de companhia no porão dos aviões, salvo em emergências",
+ "cardText": "Os animais de companhia deixariam de poder viajar no porão dos aviões, exceto em emergências. As companhias aéreas teriam de oferecer alternativas para o transporte seguro na cabine.",
+ "hoje": "As companhias aéreas aplicam regras próprias. Muitas vezes exigem que os animais acima de um certo peso viajem no porão de carga.",
+ "oQueMudaria": [
+  "Passaria a ser proibido transportar animais de companhia no porão dos aviões, salvo em situações de emergência.",
+  "As companhias aéreas teriam de oferecer alternativas para o transporte seguro dos animais na cabine.",
+  "Se o transporte no porão fosse absolutamente necessário, teria de haver sistemas de supervisão contínua e de intervenção rápida.",
+  "Os aeroportos teriam de disponibilizar áreas de bem-estar animal, com instalações adequadas e pessoal treinado.",
+  "O Governo teria no máximo 90 dias para definir as regras de aplicação da lei."
+ ],
+ "quemSeriaAfetado": "As pessoas que viajam de avião com animais de companhia, as companhias aéreas e os gestores dos aeroportos.",
+ "porque": "Quem propõe diz que o porão expõe os animais a condições extremas de temperatura e pressão, que causam stress, ferimentos ou morte. Diz também que os animais são membros da família.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação. O Governo teria no máximo 90 dias para definir as regras de aplicação.",
+ "naPratica": "Uma pessoa quer viajar de avião com o seu cão de grande porte.\nHoje: muitas vezes, a companhia aérea exige que o cão vá no porão de carga.\nCom esta lei: o cão não poderia ir no porão, exceto em emergências, e a companhia teria de oferecer uma alternativa na cabine.\nDiferença: a viagem do cão passaria, em regra, do porão para a cabine.",
+ "sha256": "c6a9bd52b44f3a082d254c8c4da169a686cd3343d33de9cb39c671760f46344f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "The example overstated the effect («em segurança», always in the hold today), and the changes were not written in the conditional.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315054",
+ "tituloSimples": "Recomendar o fim progressivo, até 2030, dos subsídios a combustíveis fósseis",
+ "cardText": "Os subsídios aos combustíveis fósseis acabariam de forma progressiva até 2030 e o dinheiro iria para passes sociais gratuitos, transportes públicos e mobilidade suave, recomenda a Assembleia ao Governo.",
+ "hoje": "A Lei de Bases do Clima já fixa o compromisso de eliminar progressivamente, até 2030, os subsídios a combustíveis fósseis. Isto abrange os apoios diretos e os dados através de benefícios fiscais.",
+ "oQueMudaria": [
+  "A Assembleia da República reafirmaria o compromisso, previsto na Lei de Bases do Clima, de eliminar estes subsídios até 2030, de forma progressiva e socialmente justa.",
+  "A Assembleia recomendaria ao Governo que aprovasse um plano de ação para essa eliminação, articulado com o Plano Nacional Energia e Clima 2030.",
+  "Recomendaria também que o dinheiro desses subsídios fosse para passes sociais gratuitos, para melhorar e alargar os transportes públicos e para a mobilidade suave (como andar a pé ou de bicicleta)."
+ ],
+ "quemSeriaAfetado": "Os setores ligados aos combustíveis fósseis e os utilizadores de transportes públicos.",
+ "porque": "Quem propõe diz que compromissos internacionais e europeus exigem esta eliminação. Diz também que ela serve para a indústria pagar os danos ambientais e para desincentivar novos consumos.",
+ "quando": "A eliminação seria progressiva, até 2030.",
+ "naPratica": "Uma pessoa que paga passe para usar os transportes públicos.\nHoje: o compromisso de acabar com os subsídios aos combustíveis fósseis até 2030 já está na lei.\nSe o Governo seguir a recomendação: haveria um plano para os eliminar e o dinheiro iria para passes sociais gratuitos e melhores transportes.\nDiferença: o dinheiro desses subsídios passaria a ter este destino. A recomendação não obriga o Governo.",
+ "sha256": "40c3945b9000d14da3205cf067f05c28078e33610250ca38bc325f86d6b7bd09",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card now opens with the effect and ties 2030 to the elimination, not the plan; wording is plainer and the example clearer.",
+  "strict": false
+ }
+}

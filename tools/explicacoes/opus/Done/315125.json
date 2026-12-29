@@ -1,0 +1,27 @@
+{
+ "id": "315125",
+ "tituloSimples": "Recomendar ao Governo uma bolsa de formação anual para médicos internos",
+ "cardText": "Os médicos internos do Serviço Nacional de Saúde poderiam ter uma bolsa anual para participar em cursos, congressos e outras atividades de desenvolvimento profissional, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo quem propõe, os médicos internos (médicos ainda em formação) são cerca de um terço da força de trabalho médica. Diz também que enfrentam uma enorme pressão de trabalho, sem tempo adequado para a formação.",
+ "oQueMudaria": [
+  "A Assembleia da República recomendaria ao Governo que criasse uma bolsa de formação anual, específica para médicos internos.",
+  "A bolsa financiaria a participação em cursos, congressos e outras atividades de desenvolvimento profissional.",
+  "A medida seria desenvolvida em articulação com os sindicatos e com a Direção Executiva do Serviço Nacional de Saúde."
+ ],
+ "quemSeriaAfetado": "Os médicos internos do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que a medida serve para valorizar os médicos internos, ajudar a fixar profissionais no Serviço Nacional de Saúde e compensar a falta de tempo para a formação.",
+ "quando": "Não há data de início indicada.",
+ "naPratica": "Um médico interno de um hospital público quer participar num congresso.\nHoje: não tem uma bolsa anual específica para essa formação.\nSe o Governo seguir a recomendação: poderia contar com essa bolsa para financiar a participação.\nDiferença: passaria a haver um apoio anual próprio para a formação. A recomendação não obriga o Governo.",
+ "sha256": "985f8f6972d5004aab27b0695f0c8c524b29f2fe12c5d2289e171d3b568625a4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Changes are now in the conditional, claims about today are attributed, and the example no longer states funding details unsupported elsewhere in the package.",
+  "strict": false
+ }
+}

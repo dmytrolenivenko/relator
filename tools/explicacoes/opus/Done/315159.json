@@ -1,0 +1,27 @@
+{
+ "id": "315159",
+ "tituloSimples": "Recomendar dados mais detalhados sobre violência doméstica no relatório anual de segurança",
+ "cardText": "O relatório anual de segurança passaria a mostrar mais dados sobre violência doméstica e contra as mulheres: número de acusados, penas de prisão suspensas e casos em que o crime mudou para outro. É uma recomendação ao Governo.",
+ "hoje": "O Relatório Anual de Segurança Interna compara as suspensões provisórias do processo (o caso fica suspenso antes de julgamento) com o número de inquéritos abertos. O resultado é uma percentagem reduzida face ao total de queixas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que os dados sobre suspensões provisórias do processo incluíssem também o número de acusados. Aplica-se aos crimes de violência doméstica e de violência contra as mulheres.",
+  "Recomendaria que o relatório indicasse em quantos casos destes crimes a pena de prisão ficou suspensa, ou seja, não foi logo cumprida na prisão.",
+  "Recomendaria que o relatório indicasse em quantos casos o crime foi alterado para um crime diferente durante o processo."
+ ],
+ "quemSeriaAfetado": "As autoridades que elaboram o relatório e os cidadãos que consultam dados sobre violência doméstica.",
+ "porque": "Quem propõe diz que a forma atual de apresentar os dados dá a ideia de que a suspensão provisória é pouco usada, o que não espelha a realidade. Pede mais transparência e detalhe sobre a atuação da justiça.",
+ "quando": "A proposta não fixa uma data para mudar o relatório.",
+ "naPratica": "Uma pessoa consulta o relatório para saber como terminam os processos de violência doméstica.\nHoje: vê as suspensões provisórias comparadas com os inquéritos abertos.\nSe o Governo seguir a recomendação: veria também o número de acusados, as penas de prisão suspensas e os casos em que o crime mudou.\nDiferença: teria dados mais detalhados sobre o desfecho dos casos. A recomendação não obriga o Governo.",
+ "sha256": "fd743196c4d29539f19170aba4aa696f271df6f011573244f0f528eeadf9dd8b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "The card opened with the Assembly, legal terms were unexplained and the example had its lines in the wrong order; reworded in plain language with the same content.",
+  "strict": false
+ }
+}

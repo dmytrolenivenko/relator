@@ -1,0 +1,28 @@
+{
+ "id": "315221",
+ "tituloSimples": "Recomendar ao Governo medidas urgentes para a habitação no distrito do Porto",
+ "cardText": "Quatro edifícios do Porto seriam disponibilizados para arrendamento acessível ao longo de 2026, os bairros públicos degradados seriam reabilitados e as cooperativas de habitação teriam apoio, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo o texto, cerca de 10 mil famílias esperam por habitação social no distrito do Porto e há dezenas de milhares de casas vazias. Os bairros do IHRU (Instituto da Habitação e da Reabilitação Urbana) têm graves problemas de degradação.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que avançasse com a intervenção em quatro edifícios do Porto, que o Ministério da Defesa libertou em 2021. Ficariam disponíveis para arrendamento ao longo de 2026.",
+  "Recomendaria que acertasse com a Câmara Municipal do Porto os meios necessários para construir casas de renda controlada no antigo quartel de Monte Pedral.",
+  "Recomendaria que reabilitasse as casas públicas do distrito, identificando as carências nos bairros do IHRU e planeando as obras.",
+  "Recomendaria um levantamento de terrenos públicos no distrito para cooperativas de habitação a preços reduzidos. Seria garantido o carácter não lucrativo e o controlo pelos associados."
+ ],
+ "quemSeriaAfetado": "As famílias que procuram casa a preços acessíveis no distrito do Porto, os moradores de bairros públicos degradados e as cooperativas de habitação.",
+ "porque": "Quem propõe diz que a especulação imobiliária, a falta de investimento público e o aumento das rendas tornam impossível comprar ou arrendar casa a preços acessíveis. Diz que isso empurra famílias para as periferias.",
+ "quando": "Os quatro edifícios ficariam disponíveis ao longo de 2026. Para as outras medidas não há uma data geral.",
+ "naPratica": "Uma família procura casa a preço acessível no Porto.\nHoje: os quatro edifícios libertados pela Defesa ainda não estão disponíveis para arrendar.\nSe o Governo seguir a recomendação: esses edifícios seriam disponibilizados para arrendamento ao longo de 2026.\nDiferença: haveria mais casas a que a família se poderia candidatar. A recomendação não obriga o Governo.",
+ "sha256": "99ae022f445e1f2464b590421dd3147df05d93bced53f994e4841f78bc1eb068",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card said «até 2026» while the body says «ao longo de 2026»; aligned, recommendation strength made clear, and jargon and an unsupported claim in the example removed.",
+  "strict": false
+ }
+}

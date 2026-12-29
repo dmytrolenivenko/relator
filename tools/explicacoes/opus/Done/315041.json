@@ -1,0 +1,25 @@
+{
+ "id": "315041",
+ "tituloSimples": "Recomendar ao Governo o reconhecimento imediato do Estado da Palestina",
+ "cardText": "Portugal passaria a reconhecer de imediato o Estado da Palestina, com as fronteiras anteriores à Guerra dos Seis Dias de 1967, se o Governo seguir esta recomendação.",
+ "hoje": "Segundo a proposta, à data em que foi escrita, Portugal não reconhecia a Palestina como Estado independente de forma isolada. Fazia depender essa decisão da coordenação com a União Europeia ou com terceiros.",
+ "oQueMudaria": [
+  "Recomenda ao Governo que reconheça de imediato o Estado da Palestina, com as fronteiras anteriores à Guerra dos Seis Dias de 1967."
+ ],
+ "quemSeriaAfetado": "O Governo português, que teria de decidir se segue a recomendação. Indiretamente, o Estado da Palestina e a sua população.",
+ "porque": "Quem propõe diz que o despojamento do povo palestiniano, os crimes de guerra e a inação internacional tornam urgente o reconhecimento. Diz que este serviria para garantir a autodeterminação e pôr fim à ocupação.",
+ "quando": "A proposta pede um reconhecimento imediato, sem indicar uma data.",
+ "naPratica": "O Governo decide a posição diplomática de Portugal sobre a Palestina.\nHoje, segundo a proposta: Portugal não reconhece o Estado da Palestina de forma isolada.\nSe o Governo seguir a recomendação: reconheceria de imediato esse Estado, com as fronteiras anteriores à guerra de 1967.\nDiferença: Portugal deixaria de fazer depender a decisão de outros, mas a recomendação não obriga o Governo.",
+ "sha256": "f23d9cd7945d6cb6f9bff2d14acad863c17114f056a80174cb63146fe5e8252d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card reworded to open with the effect; 'hoje' tied to the time of the proposal and attributed, because Portugal's position described there may be out of date and should be checked before publishing.",
+  "strict": false
+ }
+}

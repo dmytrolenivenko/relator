@@ -1,0 +1,26 @@
+{
+ "id": "315214",
+ "tituloSimples": "Recomendar ao Governo que regulamente a profissão de psicomotricista",
+ "cardText": "A profissão de psicomotricista passaria a ter regras próprias, definidas em articulação com as organizações representativas dos trabalhadores, se o Governo seguir esta recomendação.",
+ "hoje": "A profissão de psicomotricista não está regulamentada. Segundo quem propõe, há formação superior na área desde 2002 e cerca de 2500 profissionais em Portugal. A profissão já consta da Classificação Portuguesa de Profissões e obriga a registo na Entidade Reguladora da Saúde.",
+ "oQueMudaria": [
+  "A Assembleia da República recomendaria ao Governo que regulamentasse a profissão de psicomotricista.",
+  "Recomendaria também que o fizesse em articulação com as organizações representativas dos trabalhadores."
+ ],
+ "quemSeriaAfetado": "Os psicomotricistas dos setores público, privado, social e cooperativo, e os utentes que recorrem aos seus serviços.",
+ "porque": "Quem propõe diz que a regulamentação é uma salvaguarda para profissionais e utentes, porque evita abusos e garante a qualidade dos cuidados de saúde.",
+ "quando": "A proposta não dá ao Governo um prazo para cumprir a recomendação.",
+ "naPratica": "Um psicomotricista trabalha numa clínica privada.\nHoje: a sua profissão não está regulamentada.\nSe o Governo seguir a recomendação: a profissão passaria a ter regras próprias, definidas em articulação com as organizações representativas dos trabalhadores.\nDiferença: passa de profissão sem regulamentação a profissão regulamentada. A recomendação não obriga o Governo.",
+ "sha256": "42a06ba294efc84d64b6bd7575425cf49c71e9dc18ec8d62988c7370a742c97a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "«Teria de» was too strong for a recommendation; card did not open with the effect; long sentence in «hoje» and references to «o texto» removed.",
+  "strict": false
+ }
+}

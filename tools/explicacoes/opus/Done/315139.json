@@ -1,0 +1,28 @@
+{
+ "id": "315139",
+ "tituloSimples": "Recomendar ao Governo a construção rápida do Hospital Central do Algarve, com gestão pública",
+ "cardText": "O Hospital Central do Algarve seria construído rapidamente e teria gestão pública, e as unidades atuais da região receberiam mais meios e profissionais. É uma recomendação ao Governo.",
+ "hoje": "O Centro Hospitalar Universitário do Algarve presta cuidados a cerca de 467.500 pessoas, um número que triplica no verão. Segundo quem propõe, as instalações e os profissionais são insuficientes.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que desencadeasse ações para a rápida construção do hospital, previsto para o Parque das Cidades, entre Loulé e Faro.",
+  "A gestão do novo hospital deveria ser pública, sem parcerias público-privadas (contratos em que o Estado entrega a gestão a empresas privadas).",
+  "O Governo deveria assegurar os meios necessários ao funcionamento das unidades atuais do Centro Hospitalar Universitário do Algarve.",
+  "Deveria também contratar mais profissionais em falta e comprar novos equipamentos, substituindo os obsoletos."
+ ],
+ "quemSeriaAfetado": "A população dos dezasseis concelhos do Algarve e os profissionais de saúde da região.",
+ "porque": "Quem propõe diz que a região tem há muito dificuldades graves no acesso à saúde. Acrescenta que a população espera por este hospital, prometido desde 2003.",
+ "quando": "A proposta não indica prazos para a construção.",
+ "naPratica": "Um utente no Algarve precisa de cuidados hospitalares.\nHoje: recorre às unidades existentes do Centro Hospitalar Universitário do Algarve.\nSe o Governo seguir a recomendação: essas unidades teriam mais profissionais e equipamentos novos, e avançaria a construção de um novo hospital com gestão pública.\nDiferença: haveria mais meios nas unidades atuais e, depois da obra, mais um hospital. A recomendação não obriga o Governo.",
+ "sha256": "737800884ee45aa915697bb675ba58384f6cc97e4c304a46f4c2996e4c140d41",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card did not open with the effect, one 'hoje' sentence mixed facts and judgment, and the example said 'sobrelotada', which nothing else in the package supports.",
+  "strict": false
+ }
+}

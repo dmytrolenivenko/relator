@@ -1,0 +1,29 @@
+{
+ "id": "315255",
+ "tituloSimples": "Recomendar a proibição de voos noturnos e a desativação do aeroporto de Lisboa",
+ "cardText": "Os voos noturnos no aeroporto de Lisboa seriam proibidos e a sua expansão seria cancelada. A construção de um novo aeroporto, para desativar o atual, seria acelerada, recomenda o Parlamento ao Governo.",
+ "hoje": "As regras atuais permitem voos noturnos no Aeroporto Humberto Delgado, em Lisboa, dentro de certos limites. Segundo dados citados por quem propõe, esses limites são frequentemente ultrapassados.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que anulasse a regra que permite o tráfego aéreo entre as 00:00 e as 06:00.",
+  "O período de restrição passaria a ser das 22:00 às 06:00 para descolagens e das 23:00 às 07:00 para aterragens.",
+  "A decisão de aumentar a capacidade do aeroporto atual seria anulada de imediato.",
+  "O plano para desativar o aeroporto atual e construir um novo seria acelerado, cumprindo a avaliação de impacto ambiental.",
+  "Seriam criadas alternativas de comboio para substituir os voos de curta duração em Portugal e na ligação a Espanha."
+ ],
+ "quemSeriaAfetado": "Os habitantes de Lisboa e das zonas vizinhas expostos ao ruído e à poluição. Também as companhias aéreas e a entidade que gere o aeroporto.",
+ "porque": "Quem propõe diz que os voos noturnos e a proximidade do aeroporto prejudicam a saúde pública, o ambiente e a qualidade de vida da população.",
+ "quando": "A proposta não indica datas para aplicar as medidas. É uma recomendação ao Governo.",
+ "naPratica": "Uma pessoa mora perto do aeroporto de Lisboa e ouve aviões à noite.\nHoje: os aviões podem voar durante a noite, dentro dos limites e das exceções em vigor.\nSe o Governo seguir a recomendação: deixaria de haver descolagens entre as 22:00 e as 06:00 e aterragens entre as 23:00 e as 07:00.\nDiferença: o tráfego noturno pararia nesses horários. A recomendação não obriga o Governo.",
+ "sha256": "e29ce8481fb2aafee4f35e8d01547a5030be0bfacfb73f286a0237534635eb48",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card omitted closing the current airport and the rail alternatives; long sentences, value words and a merged time range in the example were tidied.",
+  "strict": false
+ }
+}

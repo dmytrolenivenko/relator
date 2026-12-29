@@ -1,0 +1,29 @@
+{
+ "id": "315199",
+ "tituloSimples": "Recomendar ao Governo o reforço da Língua Gestual Portuguesa nas escolas",
+ "cardText": "A Língua Gestual Portuguesa passaria a ser aprendida em todas as escolas e reconhecida como meio oficial de comunicação do Estado. A recomendação ao Governo pede também mais escolas bilingues e formação para o seu pessoal.",
+ "hoje": "Segundo quem propõe, a Língua Gestual Portuguesa é pouco conhecida pela população. As escolas bilingues são insuficientes e muitos profissionais têm pouca formação nesta língua.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que garantisse formação adequada em Língua Gestual Portuguesa a todo o pessoal, docente e não docente, das escolas de referência para a educação bilingue.",
+  "Pediria mais horas de ensino da Língua Gestual Portuguesa nessas escolas.",
+  "Pediria que a Língua Gestual Portuguesa fosse aprendida em todas as escolas.",
+  "Pediria mais escolas de referência para a educação bilingue, com uma distribuição adequada pelo território.",
+  "Pediria que a Língua Gestual Portuguesa fosse reconhecida como meio oficial de comunicação e expressão do Estado Português."
+ ],
+ "quemSeriaAfetado": "Os alunos surdos, as outras crianças e jovens, o pessoal das escolas e a comunidade surda em geral.",
+ "porque": "Quem propõe diz que o desconhecimento da Língua Gestual Portuguesa e a falta de recursos nas escolas contribuem para a exclusão diária da comunidade surda.",
+ "quando": "A proposta não indica prazos para aplicar estas medidas.",
+ "naPratica": "Um aluno surdo frequenta uma escola bilingue.\nHoje: pode encontrar funcionários sem formação em Língua Gestual Portuguesa e ter poucas horas de ensino desta língua.\nSe o Governo seguir a recomendação: todo o pessoal da escola teria formação e o aluno teria mais horas.\nDiferença: mais ensino e mais pessoas formadas na escola, mas a recomendação não obriga o Governo.",
+ "sha256": "cc139b9a6a9fcfb3a901ad23e2b024e924dda1038e4c8bb3909b2a92d2fa4567",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with who recommends and left out teaching in all schools and official recognition; the items did not read as recommendations and the example was out of order.",
+  "strict": false
+ }
+}

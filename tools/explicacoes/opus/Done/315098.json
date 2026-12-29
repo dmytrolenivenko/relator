@@ -1,0 +1,29 @@
+{
+ "id": "315098",
+ "tituloSimples": "Reduzir o horário de trabalho para sete horas diárias e trinta e cinco semanais",
+ "cardText": "Os trabalhadores do setor privado passariam a ter um horário normal máximo de sete horas por dia e trinta e cinco horas por semana, sem perda de salário.",
+ "hoje": "O horário normal de trabalho tem um limite máximo de oito horas por dia e quarenta horas por semana.",
+ "oQueMudaria": [
+  "O horário normal de trabalho passaria a ter um máximo de sete horas por dia e trinta e cinco horas por semana. O mesmo limite valeria para os trabalhadores menores.",
+  "Um acordo de adaptabilidade (horário que pode variar) poderia prever o aumento do horário normal diário até uma hora e do semanal até quarenta horas.",
+  "As empresas com atividade industrial teriam de assegurar que o horário normal não ultrapassa trinta e cinco horas semanais, em média, no período de referência (o período usado para calcular a média).",
+  "A redução do horário não poderia levar a perda de salário nem a condições de trabalho desfavoráveis.",
+  "Os representantes dos trabalhadores deveriam participar na adaptação dos horários."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores do setor privado abrangidos pelo Código do Trabalho e os seus empregadores.",
+ "porque": "Quem propõe diz que a medida ajuda a conciliar a vida profissional e pessoal e melhora a saúde e o bem-estar. Diz também que aproxima o setor privado da função pública.",
+ "quando": "Começaria a valer no primeiro dia do ano civil seguinte ao da publicação da lei.",
+ "naPratica": "Um trabalhador tem um horário completo de quarenta horas semanais.\nHoje: trabalha oito horas por dia.\nCom esta lei: trabalharia sete horas por dia, num total de trinta e cinco horas semanais.\nDiferença: menos cinco horas de trabalho por semana, sem perda de salário.",
+ "sha256": "b0c7cec52d900b6aa19a52e3a5338100a1d05a933e9a6a2871346997b74b24f8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Changes were stated as already in force; now conditional, with the flexible-hours scheme explained and separate rules split.",
+  "strict": false
+ }
+}

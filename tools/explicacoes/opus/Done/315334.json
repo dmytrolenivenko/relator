@@ -1,0 +1,26 @@
+{
+ "id": "315334",
+ "tituloSimples": "Recomendar ao Governo que a urgência pediátrica de Viseu funcione 24 horas por dia",
+ "cardText": "A Urgência Pediátrica da Unidade Local de Saúde Viseu Dão Lafões passaria a funcionar 24 horas por dia, com medidas urgentes para contratar médicos, recomenda a Assembleia ao Governo.",
+ "hoje": "A Urgência Pediátrica de Viseu Dão Lafões fecha todos os dias entre as 20h e as 9h. Durante a noite, só atende doentes encaminhados pelo INEM (a emergência médica). As outras famílias têm de fazer mais de 90 quilómetros até Coimbra.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que tomasse medidas urgentes para contratar médicos em permanência.",
+  "Recomendaria também que garantisse o funcionamento da Urgência Pediátrica 24 horas por dia."
+ ],
+ "quemSeriaAfetado": "As crianças e famílias da região de Viseu Dão Lafões e os profissionais de saúde da urgência. O Governo receberia a recomendação.",
+ "porque": "Quem propõe diz que a saída de profissionais para o setor privado e a falta de medidas de apoio levaram ao fecho noturno. Diz também que isso prejudica o acesso à saúde de mais de 250 mil utentes.",
+ "quando": "A proposta não indica uma data limite para cumprir a recomendação.",
+ "naPratica": "Uma família de Viseu tem uma criança que precisa de atendimento urgente durante a noite.\nHoje: se não for encaminhada pelo INEM, tem de ir até Coimbra.\nSe o Governo seguir a recomendação: poderia ir à urgência pediátrica local a qualquer hora.\nDiferença: deixa de ter de ir a outra cidade. A recomendação não obriga o Governo.",
+ "sha256": "a26fc8e52807da200e06ddb01e0608b98cdd50b4c4a6ec897b414f2c87345f04",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "«Fora deste horário» contradicted the night closure it described, the example had no «Hoje» line, and the title and card were heavy.",
+  "strict": false
+ }
+}

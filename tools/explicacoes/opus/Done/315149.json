@@ -1,0 +1,27 @@
+{
+ "id": "315149",
+ "tituloSimples": "Autorizar as viagens oficiais do Presidente da República a Cabo Verde e a São Tomé e Príncipe",
+ "cardText": "O Presidente da República ficaria autorizado a viajar para a Praia, de 4 a 6 de julho, e para São Tomé, de 11 a 13 de julho, para as comemorações dos 50 anos da independência.",
+ "hoje": "O Presidente da República precisa da autorização do Parlamento para sair do país em visitas oficiais.",
+ "oQueMudaria": [
+  "O Presidente da República ficaria autorizado a ir à Praia, em Cabo Verde, de 4 a 6 de julho.",
+  "Ficaria também autorizado a ir a São Tomé, em São Tomé e Príncipe, de 11 a 13 de julho.",
+  "As duas viagens seriam feitas a convite dos presidentes desses países."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que as visitas servem para participar nas comemorações dos 50 anos da independência de cada país.",
+ "quando": "As viagens estão previstas para 4 a 6 de julho e para 11 a 13 de julho.",
+ "naPratica": "O Presidente da República é convidado para as comemorações em Cabo Verde e em São Tomé e Príncipe.\nHoje: precisa da autorização do Parlamento para viajar.\nCom esta autorização: poderia fazer as duas viagens nas datas indicadas.\nDiferença: passa a ter a aprovação do Parlamento para estas duas deslocações.",
+ "sha256": "47ef4ac5e04df7d542f4726beddcae897d0762d77b14884c7d1813e41bdc46e1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Removed the banned words «homólogos» and «respetivos», used plainer wording and cut repetition; all dates kept.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315044",
+ "tituloSimples": "Recomendar ao Governo mudanças no atendimento do SNS a vítimas de violência sexual",
+ "cardText": "As vítimas de violência sexual teriam salas de espera próprias nas unidades de saúde, kits de recolha de provas em todos os hospitais e mais centros de crise, se o Governo seguir esta recomendação.",
+ "hoje": "Quem propõe aponta falhas no apoio do Serviço Nacional de Saúde (SNS) às vítimas de violência sexual. Faltam kits de recolha de provas em hospitais e há apenas dois centros de crise no país.",
+ "oQueMudaria": [
+  "Recomenda ao Governo que avance com o projeto-piloto, previsto no Orçamento do Estado, de kits de emergência. Estes kits teriam roupa e bens de higiene, para entregar às vítimas após os exames forenses (de recolha de provas).",
+  "Recomenda um programa com um inquérito à qualidade do atendimento no SNS e a distribuição de kits de recolha de provas por todos os hospitais e entidades.",
+  "Recomenda um calendário para criar salas de espera próprias para estas vítimas em todas as unidades de saúde.",
+  "Recomenda mais centros de crise, com pelo menos um em cada capital de distrito até 2029, e uma campanha nacional de divulgação.",
+  "Recomenda formação sobre violência sexual para os profissionais de saúde, em conjunto com associações e ordens profissionais."
+ ],
+ "quemSeriaAfetado": "As vítimas de violência sexual e os profissionais de saúde do SNS.",
+ "porque": "Quem propõe diz que o número de violações tem aumentado e que o SNS tem graves insuficiências no acolhimento destas vítimas.",
+ "quando": "A recomendação não define uma data de início. Aponta 2029 como limite para haver centros de crise em todas as capitais de distrito.",
+ "naPratica": "Uma vítima de violência sexual vai a um hospital público fazer exames forenses.\nHoje: pode enfrentar demoras, falta de kits de recolha de provas e salas de espera gerais.\nSe o Governo seguir a recomendação: o hospital teria kits de recolha de provas, sala de espera própria e kits com roupa e bens de higiene.\nDiferença: haveria meios próprios para estes casos, mas a recomendação não obriga o Governo.",
+ "sha256": "6c7b82e2ee23c13ea68f7f618f5ffb51648d2aba7d241f432ac671898f5cd9de",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with the Assembly instead of the effect, recommended measures read as certain, and the criticism in 'hoje' was not attributed.",
+  "strict": false
+ }
+}

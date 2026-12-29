@@ -1,0 +1,29 @@
+{
+ "id": "315245",
+ "tituloSimples": "Isentar de portagens troços da A19 e do IC36",
+ "cardText": "Todos os veículos deixariam de pagar portagem nos troços da A19 (São Jorge a Leiria Sul) e do IC36 (Marinha Grande Sul a Leiria Sul), em viagens feitas integralmente dentro deles. O Estado compensaria as concessionárias.",
+ "hoje": "Há portagens na A19 e no IC36. Segundo quem propõe, isso leva a uma fraca utilização da via. A maioria dos condutores usa o IC2, que passa em frente ao Mosteiro da Batalha, património mundial, e contribui para o degradar. A Estrada Nacional 242 tem graves congestionamentos nas deslocações diárias.",
+ "oQueMudaria": [
+  "Deixaria de se pagar portagem na A19, entre o Nó de São Jorge e o Nó de Leiria Sul.",
+  "Deixaria de se pagar portagem no IC36, entre o Nó de Marinha Grande Sul (A8) e o Nó de Leiria Sul, incluindo a ligação com a A1.",
+  "A isenção valeria para todos os veículos, ligeiros ou pesados, qualquer que fosse a utilização.",
+  "A isenção valeria só para viagens feitas integralmente dentro dos troços definidos.",
+  "O Estado compensaria financeiramente as concessionárias ou subconcessionárias (as empresas que exploram as vias), como previsto nos contratos."
+ ],
+ "quemSeriaAfetado": "Os condutores de veículos ligeiros e pesados que circulem nestes troços, as empresas que exploram as vias e o Estado, que pagaria as compensações.",
+ "porque": "Quem propõe diz que as portagens desviam o trânsito para estradas locais congestionadas, prejudicam a economia e degradam o Mosteiro da Batalha. Defende a medida em nome da justiça territorial.",
+ "quando": "Começaria a valer após a publicação do Orçamento do Estado posterior à aprovação da lei.",
+ "naPratica": "Um condutor de um ligeiro viaja no IC36 entre o Nó de Marinha Grande Sul (A8) e o Nó de Leiria Sul.\nHoje: paga a portagem desse trajeto.\nCom esta lei: não pagaria, desde que a viagem fosse feita integralmente dentro dos troços abrangidos.\nDiferença: deixa de pagar portagem nesse trajeto, e o Estado compensa a concessionária.",
+ "sha256": "d3e92706efb66315b15ccde31a513a41e3f020c35cbb48ff1ab093d3db15da71",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Turned infinitive items into plain conditional sentences, attributed the claims about traffic, and put the full-journey condition in the card.",
+  "strict": false
+ }
+}

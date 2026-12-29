@@ -1,0 +1,26 @@
+{
+ "id": "315181",
+ "tituloSimples": "Recomendar ao Governo que regulamente a profissão de psicomotricista",
+ "cardText": "A profissão de psicomotricista passaria a ter regras próprias, feitas em colaboração com a associação do setor, para dar segurança jurídica a profissionais, utentes e instituições. É uma recomendação ao Governo.",
+ "hoje": "A profissão não está regulamentada. Segundo quem propõe, há 2 500 profissionais em Portugal, no Serviço Nacional de Saúde, no setor social e no privado. O único controlo é o da Associação Portuguesa de Psicomotricidade, para os seus associados.",
+ "oQueMudaria": [
+  "O Governo faria regras para a profissão de psicomotricista, se seguisse a recomendação.",
+  "Essas regras seriam preparadas em colaboração com a Associação Portuguesa de Psicomotricidade e outras partes interessadas."
+ ],
+ "quemSeriaAfetado": "Os psicomotricistas, os utentes (incluindo quem recebe apoios como o subsídio de educação especial) e as instituições que prestam cuidados de saúde.",
+ "porque": "Quem propõe diz que a falta de regras prejudica os profissionais e os utentes, que não conseguem comprovar as qualificações. Diz que também dificulta a contratação pelas instituições.",
+ "quando": "A proposta não indica prazos.",
+ "naPratica": "Um hospital quer contratar um psicomotricista para apoiar doentes.\nHoje: a administração usa os seus próprios critérios, porque a profissão não tem regras específicas.\nSe o Governo seguir a recomendação: seriam criadas regras para a profissão, em colaboração com a associação do setor.\nDiferença: o hospital passaria a ter regras comuns para se orientar. A recomendação não obriga o Governo.",
+ "sha256": "2000d98b3e4f21a6dcac374eaec611c7d1edb6fe49c1dd0303fc1ae09e613996",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Split an overlong sentence, reworded an odd phrase in the example and restored the conditional.",
+  "strict": false
+ }
+}

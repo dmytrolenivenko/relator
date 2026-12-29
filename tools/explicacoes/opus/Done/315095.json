@@ -1,0 +1,26 @@
+{
+ "id": "315095",
+ "tituloSimples": "Revogar a lei que criou o conceito de violência obstétrica",
+ "cardText": "O conceito de violência obstétrica deixaria de estar na lei. Acabariam também as penalizações para hospitais e os inquéritos disciplinares a profissionais de saúde que essa lei prevê.",
+ "hoje": "Uma lei de 2025 criou o conceito de «violência obstétrica». Prevê penalizações no financiamento dos hospitais. Prevê também inquéritos disciplinares a profissionais de saúde que façam episiotomias (cortes feitos durante o parto) alegadamente injustificadas.",
+ "oQueMudaria": [
+  "A lei que introduziu o conceito de violência obstétrica (Lei n.º 33/2025, de 31 de março) seria revogada por completo.",
+  "Deixariam de existir as penalizações para hospitais e os inquéritos disciplinares previstos nessa lei."
+ ],
+ "quemSeriaAfetado": "As grávidas e as mulheres em trabalho de parto, os profissionais de saúde, como médicos e enfermeiros, e os hospitais.",
+ "porque": "Quem propõe diz que a lei foi feita sem diálogo com as ordens profissionais e a sociedade civil e que tem conceitos desajustados e mal definidos. Diz também que cria estigma sobre os profissionais de saúde e pode ser um obstáculo à natalidade.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Uma mulher é sujeita a uma episiotomia alegadamente injustificada num hospital.\nHoje: a lei prevê um inquérito disciplinar ao profissional e uma penalização no financiamento do hospital.\nCom esta lei: essas consequências específicas deixariam de estar previstas.\nDiferença: o conceito de violência obstétrica e as penalizações ligadas a ele sairiam da lei.",
+ "sha256": "4082b3411cfa07f5fe856796d11b769613203295ea1e8ab446b4d7d4eb3cb2b8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Put in the conditional and plain words, repeated law number cut to one mention, example aligned with the penalties described in 'hoje'.",
+  "strict": false
+ }
+}

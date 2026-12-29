@@ -1,0 +1,29 @@
+{
+ "id": "315097",
+ "tituloSimples": "Recomendar ao Governo a criação do programa de semana de quatro dias de trabalho",
+ "cardText": "Empresas privadas e serviços públicos poderiam ter, em 2025, um programa de semana de quatro dias de trabalho, sem perda de salário e com apoio técnico oficial. É uma recomendação ao Governo.",
+ "hoje": "O setor privado testou a ideia num projeto-piloto de seis meses, com 41 empresas e mais de 1 000 trabalhadores. A Administração Pública fez um estudo com mais de 14 mil trabalhadores. Segundo quem propõe, ambos tiveram resultados positivos na conciliação e na redução do stress.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que criasse o programa «Semana de quatro dias de trabalho» no setor privado durante 2025.",
+  "Recomendaria que o Instituto do Emprego e da Formação Profissional coordenasse esse programa e desse apoio técnico e administrativo às empresas aderentes.",
+  "Recomendaria um programa equivalente na Administração Pública durante 2025, coordenado pela Direção-Geral da Administração e do Emprego Público.",
+  "Nos dois programas, a recomendação é que o horário de trabalho seja reduzido sem diminuição do salário.",
+  "Recomendaria que se avaliasse o impacto na conciliação, na produtividade, nas faltas ao trabalho, na saúde mental e nas emissões de gases com efeito de estufa."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores e os empregadores do setor privado e dos serviços da Administração Pública abrangidos pelos programas.",
+ "porque": "Quem propõe diz que a medida moderniza as relações de trabalho e melhora a eficiência e a sustentabilidade dos serviços públicos. Diz também que aumenta o bem-estar e a conciliação entre trabalho, vida pessoal e família.",
+ "quando": "Os programas seriam criados durante o ano de 2025.",
+ "naPratica": "Uma empresa com horário de 5 dias por semana quer experimentar a semana de quatro dias.\nHoje: os seus trabalhadores mantêm os 5 dias.\nSe o Governo seguir a recomendação: a empresa poderia aderir ao programa, com apoio técnico e sem baixar salários.\nDiferença: passaria a haver um programa oficial de apoio. A recomendação não obriga o Governo.",
+ "sha256": "7b081caaa27493214f3af0d42d1d81f1c64bea0538797002b9200b76dfc854e8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Some items read as orders although the text only recommends; strength corrected, results attributed and wording simplified.",
+  "strict": false
+ }
+}

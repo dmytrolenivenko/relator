@@ -1,0 +1,28 @@
+{
+ "id": "315241",
+ "tituloSimples": "Recomendar ao Governo medidas para aproximar o ensino superior e profissional do mercado de trabalho",
+ "cardText": "Os estudantes do ensino superior e profissional teriam mais estágios e parcerias com empresas, cursos técnicos reformulados e registos regionais das necessidades do mercado de trabalho. É uma recomendação ao Governo.",
+ "hoje": "As universidades e os politécnicos são obrigados por lei a acompanhar e comunicar dados sobre a entrada dos diplomados no mercado de trabalho. Também têm de publicar relatórios anuais de empregabilidade.",
+ "oQueMudaria": [
+  "Seria recomendado ao Governo reforçar os protocolos de estágio, as parcerias de formação e os projetos conjuntos entre ensino superior, ensino profissional e empresas.",
+  "Seriam criados registos de competências e necessidades do mercado, em articulação com as comissões de coordenação e desenvolvimento regional e as associações empresariais.",
+  "Seria estimulada a reformulação dos currículos dos cursos técnicos e tecnológicos, com participação das empresas.",
+  "Seriam promovidas campanhas contra o estigma associado ao ensino profissional."
+ ],
+ "quemSeriaAfetado": "Os estudantes, os jovens diplomados, as escolas profissionais, os politécnicos, as universidades e as empresas.",
+ "porque": "Quem propõe diz que a formação está cada vez mais desligada do mercado de trabalho. Diz que isso gera desemprego jovem e leva diplomados a sair para o estrangeiro.",
+ "quando": "Não há datas nem prazos para aplicar as medidas recomendadas.",
+ "naPratica": "Um jovem acaba um curso superior técnico e tem dificuldade em encontrar emprego na sua área.\nHoje: a instituição publica relatórios anuais de empregabilidade, mas não é obrigada a ajustar o curso às empresas locais.\nSe o Governo seguir a recomendação: haveria mais estágios, registos regionais de competências e empresas a participar nos currículos.\nDiferença: mais ligação entre o curso e as vagas existentes. A recomendação não obriga o Governo.",
+ "sha256": "989c2b10628f23b4e9f66158cb5119a03da9c40f8b8eebecaf5d3f023c0261cb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Corrected «criariam-se», removed jargon and the claim of effect in the card, and added that the recommendation is not binding.",
+  "strict": false
+ }
+}

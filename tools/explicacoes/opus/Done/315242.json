@@ -1,0 +1,27 @@
+{
+ "id": "315242",
+ "tituloSimples": "Recomendar ao Governo que reconheça a soberania de Marrocos sobre o Saara Ocidental",
+ "cardText": "Portugal reconheceria de imediato a soberania de Marrocos sobre o Saara Ocidental, cessaria contactos com a República Árabe Saaraui Democrática e exortaria a Frente Polisário a depor as armas. É uma recomendação ao Governo.",
+ "hoje": "Portugal não reconhece a soberania de Marrocos sobre o Saara Ocidental. Apoia a autodeterminação e um referendo, exigido pela Frente Polisário, mas também a proposta de autonomia sob soberania marroquina, de 2007. Mantém contacto com a autoproclamada República Árabe Saaraui Democrática, que tem um representante formal em Lisboa.",
+ "oQueMudaria": [
+  "Seria recomendado ao Governo que reconhecesse de imediato a soberania de Marrocos sobre o território do Saara Ocidental.",
+  "Seria recomendado que cessasse toda a forma de contacto com a autoproclamada República Árabe Saaraui Democrática (Frente Polisário).",
+  "Seria recomendado que exortasse a Frente Polisário a depor as armas e a participar com Marrocos num processo negocial pacífico."
+ ],
+ "quemSeriaAfetado": "O Governo português, que receberia a recomendação de mudar a política externa, e as suas relações com Marrocos e com a Frente Polisário.",
+ "porque": "Quem propõe diz que a posição atual de Portugal é ambígua e ultrapassada e que prejudica a amizade com Marrocos. Diz também que afasta o país de um consenso crescente na Europa e no Ocidente.",
+ "quando": "O reconhecimento é pedido de imediato, após a aprovação da resolução. Não há prazo fixado para o Governo cumprir.",
+ "naPratica": "Um representante da República Árabe Saaraui Democrática em Lisboa mantém contactos com o Estado português.\nHoje: esses contactos existem e Portugal não reconhece a soberania de Marrocos sobre o território.\nSe o Governo seguir a recomendação: Portugal reconheceria essa soberania e cessaria os contactos.\nDiferença: o representante deixaria de ter contacto com o Estado português. A recomendação não obriga o Governo.",
+ "sha256": "39c0058f2d84edd7f4f03bb5b094d828e1ed652303f9b665230c7130996c59a7",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Judgment words were stated as fact («ambígua», «alinha-se totalmente com a tese marroquina»); now attributed or neutral, with a clearer card opening.",
+  "strict": false
+ }
+}

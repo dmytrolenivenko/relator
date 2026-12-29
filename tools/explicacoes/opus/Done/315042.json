@@ -1,0 +1,29 @@
+{
+ "id": "315042",
+ "tituloSimples": "Recomendar ao Governo apoios e um projeto-piloto para a semana de 4 dias",
+ "cardText": "As empresas privadas e o setor social teriam um apoio permanente para passar à semana de 4 dias, e a Administração Pública começaria um projeto-piloto em 2025, se o Governo seguir esta recomendação.",
+ "hoje": "O período normal de trabalho está fixado em 40 horas semanais desde 1996. Em 2023, um projeto-piloto testou a semana de 4 dias no setor privado, com menos horas e sem corte de salário. Abrangeu 41 empresas e mais de mil trabalhadores. A Administração Pública ficou de fora.",
+ "oQueMudaria": [
+  "Recomenda ao Governo que crie, no terceiro trimestre de 2025, um mecanismo e uma linha permanente de apoio no instituto do emprego (IEFP).",
+  "Esse apoio seria para empresas privadas e setor social que queiram passar à semana de 4 dias, com menos horas e sem corte de salário.",
+  "Recomenda que comece, durante 2025, um projeto-piloto da semana de 4 dias na Administração Pública e nas empresas do Estado.",
+  "A direção-geral da administração e do emprego público (DGAEP) ficaria encarregada de aplicar, gerir e avaliar este projeto-piloto.",
+  "A avaliação analisaria novas formas de organizar o tempo e a qualidade de vida dos trabalhadores. Mediria também os efeitos na produtividade, nos custos, no ambiente, na qualidade dos serviços e nas faltas ao trabalho."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores e as entidades do setor privado, do setor social, da Administração Pública e das empresas do Estado.",
+ "porque": "Quem propõe diz que trabalhar menos tempo, sem perder salário, melhora a saúde mental e o bem-estar e reduz a exaustão. Diz também que ajuda a conciliar trabalho e família.",
+ "quando": "O apoio às empresas privadas e ao setor social seria criado no terceiro trimestre de 2025. O projeto-piloto no setor público começaria durante 2025.",
+ "naPratica": "Um serviço público quer testar a semana de 4 dias com os seus funcionários.\nHoje: a Administração Pública ficou fora do projeto-piloto.\nSe o Governo seguir a recomendação: haveria um projeto-piloto no Estado, com avaliação dos efeitos na produtividade e na qualidade de vida.\nDiferença: a semana de 4 dias passaria a ser testada no setor público, mas a recomendação não obriga o Governo.",
+ "sha256": "1e624c7a1c79e8c292cfdcf12dffd599d157c4b29082ea52dff75ea81fe8b96d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Unexplained abbreviations (IEFP, DGAEP), long sentences and a card that opened with the recommendation instead of the effect.",
+  "strict": false
+ }
+}

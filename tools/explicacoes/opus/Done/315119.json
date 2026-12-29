@@ -1,0 +1,28 @@
+{
+ "id": "315119",
+ "tituloSimples": "Recomendar ao Governo a construção do Hospital Central do Algarve e do Centro Oncológico",
+ "cardText": "O Algarve teria um novo hospital central e um centro de tratamento do cancro, a funcionar no mais curto prazo possível. É uma recomendação ao Governo, que pede medidas urgentes para os construir.",
+ "hoje": "Quem propõe diz que os hospitais do Algarve têm dificuldades de resposta, agravadas pelo aumento da população e pelo turismo. Cerca de 1.500 doentes com cancro são diagnosticados por ano na região. Muitos vão a Lisboa ou a Sevilha para exames e tratamentos. As duas obras estão inscritas como prioridade no Orçamento do Estado para 2025.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo medidas urgentes para construir o Novo Hospital Central do Algarve e o Centro Oncológico de Referência do Sul. Deveriam começar a funcionar no mais curto prazo possível.",
+  "O Governo asseguraria o dinheiro no orçamento e o calendário dos procedimentos administrativos e dos concursos. Fá-lo-ia em articulação com as autarquias e entidades regionais.",
+  "O hospital e o centro fariam parte da rede de ensino e investigação em saúde, com a Universidade do Algarve e outras instituições.",
+  "Teriam os profissionais, os equipamentos e a tecnologia necessários para prestar cuidados especializados e de excelência."
+ ],
+ "quemSeriaAfetado": "Quem vive no Algarve ou visita a região, incluindo os doentes com cancro, e os profissionais de saúde.",
+ "porque": "Quem propõe diz que a falta destas unidades cria desigualdades no acesso a cuidados especializados e obriga os doentes a deslocações longas. Diz também que compromete a capacidade de resposta do Serviço Nacional de Saúde.",
+ "quando": "A proposta pede o mais curto prazo possível, mas não indica datas para concluir as obras ou abrir as unidades.",
+ "naPratica": "Uma pessoa com cancro vive no Algarve e precisa de tratamentos especializados.\nHoje: pode ter de ir a Lisboa ou a Sevilha para exames e tratamentos.\nSe o Governo seguir a recomendação: poderia ser tratada no Algarve, depois de o centro oncológico abrir.\nDiferença: poderia evitar deslocações longas. A recomendação não obriga o Governo.",
+ "sha256": "5474bba1d6c840461401908fb9caa41373857c1e1347d4cde836e9cdf95e9d06",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with the recommendation, one item was too long, and judgment words and official wording could be made plain without losing content.",
+  "strict": false
+ }
+}

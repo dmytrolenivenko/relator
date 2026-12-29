@@ -1,0 +1,26 @@
+{
+ "id": "315087",
+ "tituloSimples": "Recomendar ao Governo a suspensão imediata do transporte de animais vivos para Israel e Líbano",
+ "cardText": "O transporte de animais vivos para Israel e Líbano ficaria suspenso, de forma imediata e temporária, até haver segurança garantida para os animais e trabalhadores. É uma recomendação ao Governo.",
+ "hoje": "A União Europeia continua a exportar bovinos e ovinos para Israel e Líbano. Os animais desembarcam no porto de Haifa e passam cerca de oito dias em centros de quarentena. Depois seguem para explorações de engorda.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que suspendesse, de forma imediata e temporária, todas as exportações de animais vivos para Israel e Líbano.",
+  "A suspensão deveria manter-se até haver uma situação de segurança garantida para os trabalhadores e para os animais."
+ ],
+ "quemSeriaAfetado": "Os exportadores e operadores que transportam animais vivos para aqueles países, e o Governo, que receberia a recomendação.",
+ "porque": "Quem propõe diz que o conflito armado em Israel e no Líbano expõe os animais a risco extremo de ferimentos e morte, violando regras europeias de bem-estar animal. Cita um estudo segundo o qual exportar carne é 2,5 vezes mais barato e menos poluente do que exportar animais vivos.",
+ "quando": "A suspensão recomendada seria imediata e duraria até a segurança na região estar garantida.",
+ "naPratica": "Uma empresa envia animais vivos de Portugal para uma exploração de engorda em Israel.\nHoje: pode fazê-lo, e os animais passam pela região de Haifa, onde quem propõe aponta risco de ataques.\nSe o Governo seguir a recomendação: esse envio ficaria suspenso até haver segurança garantida.\nA recomendação não obriga o Governo.",
+ "sha256": "37852280aa3fbf05e90ee6b80940de84565f98bf37b49f91f9481641d4d48261",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Split long sentences, put the points in the conditional and attributed the risk claim in the example to the proposers.",
+  "strict": false
+ }
+}

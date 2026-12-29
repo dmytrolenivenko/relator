@@ -1,0 +1,29 @@
+{
+ "id": "315138",
+ "tituloSimples": "Recomendar ao Governo que negoceie salários e contrate mais farmacêuticos para o SNS",
+ "cardText": "Os farmacêuticos do Serviço Nacional de Saúde teriam os salários renegociados e todo o tempo de serviço contado para progredir. Recomenda-se também integrar os precários e aumentar o número de farmacêuticos em pelo menos 20%.",
+ "hoje": "Segundo o texto, a tabela salarial dos farmacêuticos do Serviço Nacional de Saúde (SNS) não é revista há mais de vinte anos. Na passagem para a carreira mais recente, mais de 87% ficaram na categoria base, sem contagem do tempo de serviço para progredir. Quase não há vagas para subir.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que negociasse com os sindicatos a atualização dos salários, para repor o poder de compra perdido desde a última revisão.",
+  "Recomendaria integrar no SNS os farmacêuticos que estão em situação precária.",
+  "Recomendaria contar todo o tempo de serviço para a progressão, tanto no Contrato Individual de Trabalho como no Contrato de Trabalho em Funções Públicas.",
+  "Recomendaria abrir vagas suficientes para que todos os farmacêuticos que cumpram as condições possam progredir.",
+  "Recomendaria abrir concursos para aumentar em pelo menos 20% o número de farmacêuticos a trabalhar no SNS."
+ ],
+ "quemSeriaAfetado": "Os farmacêuticos do Serviço Nacional de Saúde, incluindo os que estão em situação precária e viessem a ser integrados.",
+ "porque": "Quem propõe diz que os farmacêuticos do SNS têm funções vitais na gestão de medicamentos e nos cuidados de saúde. Diz também que perderam poder de compra, têm a carreira parada e salários pouco valorizados face aos outros profissionais de saúde.",
+ "quando": "Não há data de início, porque se trata de uma recomendação ao Governo.",
+ "naPratica": "Um farmacêutico com vários anos de serviço no SNS está na categoria base.\nHoje: o tempo de serviço anterior não conta para progredir e quase não há vagas para subir.\nSe o Governo seguir a recomendação: todo o tempo contaria e abririam vagas para quem cumpra as condições. O salário seria negociado com os sindicatos.\nA recomendação não obriga o Governo.",
+ "sha256": "fe263b7cc677e0de1cf4488c0657707748c8058b96bbeae57f049f7153820b7d",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Content is clear, but the title and example used value words («valorização», «perspetivas reais»), the card did not open with the people affected, and some sentences were too long.",
+  "strict": false
+ }
+}

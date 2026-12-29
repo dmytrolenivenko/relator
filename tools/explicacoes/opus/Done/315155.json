@@ -1,0 +1,27 @@
+{
+ "id": "315155",
+ "tituloSimples": "Recomendar medidas para aumentar a representatividade das mulheres na diplomacia",
+ "cardText": "A carreira diplomática passaria a ter cursos de preparação com bolsas, possibilidade de regime híbrido e mais formação em igualdade de género, para promover o acesso das mulheres. É uma recomendação ao Governo.",
+ "hoje": "Em 2024, as mulheres eram 32,3% dos diplomatas em Portugal. Ocupavam 22,9% dos 83 lugares de chefia de missão ou equiparados. Existem também estágios não remunerados no setor.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que promovesse cursos de preparação para a carreira diplomática, abertos a todos. Os candidatos com menos recursos económicos teriam bolsas.",
+  "Recomendaria medidas para conciliar a vida pessoal e profissional, incluindo a possibilidade de trabalho em regime híbrido.",
+  "Recomendaria mais formação de diplomatas e chefias em igualdade de género e numa cultura de trabalho inclusiva. O acesso de mulheres a cargos de liderança seria estimulado."
+ ],
+ "quemSeriaAfetado": "Os candidatos à carreira diplomática, os atuais diplomatas do Ministério dos Negócios Estrangeiros e os trabalhadores em cargos de chefia.",
+ "porque": "Quem propõe diz que a diplomacia é dominada por vozes masculinas, com poucas mulheres nos concursos de acesso e nas chefias. Diz também que os estágios não remunerados limitam a diversidade.",
+ "quando": "A proposta não fixa datas nem prazos para os cursos, as bolsas ou as medidas de conciliação.",
+ "naPratica": "Uma pessoa com poucos recursos económicos quer concorrer à carreira diplomática.\nHoje: enfrenta barreiras financeiras, como possíveis custos de preparação e estágios não remunerados.\nSe o Governo seguir a recomendação: teria cursos de preparação abertos a todos e bolsas para candidatos com menos recursos.\nDiferença: passaria a ter apoio para se preparar. A recomendação não obriga o Governo.",
+ "sha256": "aea6981c39a58061cfe84feb6af107d8fd3215f0ee3034126c48823315022432",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Awkward passive («O Governo seria recomendado a») and over-long sentences reworded; card now opens with the effect; no content changed.",
+  "strict": false
+ }
+}

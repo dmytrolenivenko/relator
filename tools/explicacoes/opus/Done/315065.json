@@ -1,0 +1,28 @@
+{
+ "id": "315065",
+ "tituloSimples": "Recomendar ao Governo um plano de reforço da saúde pública no Tâmega e Sousa",
+ "cardText": "Os hospitais e centros de saúde públicos do Tâmega e Sousa teriam um plano para reforçar profissionais, reabrir serviços encerrados e melhorar equipamentos, recomenda a Assembleia ao Governo.",
+ "hoje": "A Unidade Local de Saúde do Tâmega e Sousa, que serve cerca de 520 mil pessoas, faz parte do Serviço Nacional de Saúde. Segundo quem propõe, há serviços encerrados, listas de espera e falta de respostas públicas adequadas.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que contrate e fixe profissionais de saúde, para que todos os serviços funcionem.",
+  "Recomendaria que planeie, até ao final de 2026, a reabertura de unidades e serviços encerrados ao longo dos anos, com meios adequados.",
+  "Recomendaria um plano para dar aos centros de saúde e hospitais os equipamentos necessários à prática clínica e a exames.",
+  "Recomendaria o reforço da resposta em reabilitação física na região."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde que vivem nos concelhos servidos por esta unidade e os profissionais de saúde.",
+ "porque": "Quem propõe diz que a população enfrenta encerramentos de serviços e dificuldades graves de acesso a cuidados de saúde e exames.",
+ "quando": "A reabertura de unidades e serviços encerrados deveria ser planeada até ao final de 2026.",
+ "naPratica": "Um utente do Tâmega e Sousa precisa de um exame ou de reabilitação física.\nHoje: segundo quem propõe, tem dificuldade em obter resposta no serviço público e depende de privados.\nSe o Governo seguir a recomendação: haveria um plano para mais equipamentos e reforço da reabilitação no serviço público.\nDiferença: poderia ter mais resposta pública. A recomendação não obriga o Governo.",
+ "sha256": "6c4015f8869e02c13f5a18955e646407f0a4f113d072135af54ec87d8ea8e5f9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Title and points now read as a recommendation, the card opens with the effect, claims about the current situation are attributed, and jargon is replaced.",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "315193",
+ "tituloSimples": "Recomendar mais fiscalização ambiental e acesso livre às praias na Península de Tróia",
+ "cardText": "As praias e dunas da Península de Tróia teriam acesso público e livre, com mais fiscalização ambiental, planos de ordenamento revistos e relatórios ambientais divulgados. É uma recomendação ao Governo.",
+ "hoje": "A Península de Tróia faz parte da Reserva Natural do Estuário do Sado e tem habitats da Rede Natura 2000 (áreas naturais protegidas). Quem propõe diz que há pressão urbanística e turística, ligada a planos antigos, e falta de transparência nos processos.",
+ "oQueMudaria": [
+  "O Governo promoveria, junto do município, a revisão dos planos de ordenamento, como os planos diretores municipais e os da orla costeira. Os planos passariam a refletir a sensibilidade ecológica e o domínio público.",
+  "Seria criado um plano próprio para conservar, acompanhar e valorizar Tróia, com metas claras e financiamento.",
+  "Seriam divulgados ao público os relatórios ambientais sobre as dragagens no Sado e os empreendimentos turísticos em curso.",
+  "O acesso às praias e dunas seria público, livre e universal, sem obstáculos físicos ou legais. Seriam combatidas as práticas abusivas.",
+  "A agência pública do ambiente, o instituto da conservação da natureza e as autarquias teriam mais meios de fiscalização ambiental e urbanística."
+ ],
+ "quemSeriaAfetado": "As pessoas que vão à Península de Tróia e os investidores turísticos. Também o Governo, o município de Grândola, a agência pública do ambiente e o instituto da conservação da natureza e das florestas.",
+ "porque": "Quem propõe diz que Tróia sofre pressões urbanísticas desproporcionadas, tem planos desatualizados e falta de transparência. Diz também que o acesso livre às praias e dunas é dificultado e pede soberania territorial e cumprimento da lei.",
+ "quando": "A proposta não fixa prazos para aplicar as medidas recomendadas.",
+ "naPratica": "Uma pessoa quer ir a uma praia de Tróia e encontra o caminho bloqueado por uma construção privada.\nHoje: a remoção do obstáculo depende da atuação das autoridades, com os meios que já têm.\nSe o Governo seguir a recomendação: haveria mais meios de fiscalização para manter o acesso livre.\nDiferença: mais fiscalização do acesso à praia. A recomendação não obriga o Governo.",
+ "sha256": "1b5146afe0d32b7689755924505df55054904f8e29b2a0d9865ce98de0cf1878",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with who recommends, value words were stated as fact, abbreviations and planning terms were heavy, and the example was long and used judgment wording.",
+  "strict": false
+ }
+}

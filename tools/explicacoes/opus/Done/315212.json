@@ -1,0 +1,28 @@
+{
+ "id": "315212",
+ "tituloSimples": "Recomendar ao Governo que limite os empreendimentos turísticos no litoral de Grândola",
+ "cardText": "O crescimento de empreendimentos turísticos no litoral de Grândola seria limitado, com mais fiscalização ambiental e das construções ilegais. Acabaria também o regime dos projetos com potencial interesse nacional, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a pressão dos empreendimentos turísticos no litoral de Grândola tem aumentado, com efeitos na habitação. A Câmara Municipal suspendeu parte do Plano Diretor Municipal (PDM, as regras de uso do solo no concelho) em 2022. Em dezembro de 2024 aprovou uma alteração.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo medidas para controlar e limitar o crescimento de empreendimentos turísticos na faixa litoral de Grândola.",
+  "Recomendaria reforçar a fiscalização e a monitorização ambiental dos projetos turísticos, em particular nas Áreas de Desenvolvimento Turístico.",
+  "Recomendaria mais fiscalização da ocupação ilegal do solo e das construções irregulares, com sanções rigorosas e demolição.",
+  "Recomendaria acabar com o regime dos projetos com potencial interesse nacional e reverter essa classificação nos empreendimentos aprovados."
+ ],
+ "quemSeriaAfetado": "A população do concelho de Grândola e os promotores de empreendimentos turísticos. Também as entidades públicas que fiscalizam o ambiente e o território.",
+ "porque": "Quem propõe diz que os empreendimentos turísticos aumentaram a especulação imobiliária, reduziram as casas disponíveis e encareceram a habitação. Diz também que contrariam o PDM e afetam o ambiente.",
+ "quando": "A proposta não indica uma data para aplicar as medidas.",
+ "naPratica": "Um projeto turístico no litoral de Grândola está classificado como de potencial interesse nacional.\nHoje: segue regras especiais, que podem sobrepor-se às regras locais de uso do solo.\nSe o Governo seguir a recomendação: esse regime acabaria e a classificação do projeto seria revertida. O crescimento turístico seria limitado em articulação com a autarquia.\nDiferença: o projeto deixaria de ter regras especiais. A recomendação não obriga o Governo.",
+ "sha256": "20f18582ab8aa9186be930da03f6e69bdb3ccacc5a1ce50b496d7177502c8296",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Sentences were too long and heavy, the measures read as decided instead of recommended, and the example was hard to follow.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "315236",
+ "tituloSimples": "Recomendar o estudo do alargamento da dedução dos juros da casa no IRS",
+ "cardText": "Quem fez um crédito à habitação depois de 2011 poderia vir a abater os juros ao IRS: a Assembleia recomenda ao Governo que estude essa possibilidade no Orçamento do Estado para 2026.",
+ "hoje": "Só os contratos de crédito à habitação celebrados até 31 de dezembro de 2011 permitem abater juros ao IRS.",
+ "oQueMudaria": [
+  "O Governo estudaria a possibilidade de alargar esse desconto no IRS aos contratos celebrados depois de 31 de dezembro de 2011.",
+  "A recomendação pede um estudo. Não altera, por si, as regras do IRS."
+ ],
+ "quemSeriaAfetado": "Os contribuintes com crédito à habitação celebrado após 31 de dezembro de 2011, em particular jovens e famílias afetadas pela subida dos juros.",
+ "porque": "Quem propõe diz que excluir os contratos posteriores a 2011 é uma desigualdade injusta. Diz que penaliza quem comprou casa mais recentemente ou teve de renegociar o crédito após a subida dos juros.",
+ "quando": "O estudo seria feito durante a preparação do Orçamento do Estado para 2026.",
+ "naPratica": "Uma família tem um crédito à habitação contratado em 2015.\nHoje: não pode abater os juros ao IRS.\nSe o Governo seguir a recomendação: seria estudada a possibilidade de os abater.\nDiferença: o desconto passaria a ser estudado, mas não ficaria garantido. A recomendação não obriga o Governo.",
+ "sha256": "f7412913b157c12f408f5a1176e604738f9051a34b9a6c74362756a557cf4682",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Corrected awkward card grammar and «proibido» (the deduction is unavailable, not banned); the example now shows today, the recommendation and the difference.",
+  "strict": false
+ }
+}

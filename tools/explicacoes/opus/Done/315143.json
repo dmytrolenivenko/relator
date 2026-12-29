@@ -1,0 +1,27 @@
+{
+ "id": "315143",
+ "tituloSimples": "Recomendar ao Governo a atualização do plano de vacinação dos adultos",
+ "cardText": "O Plano Nacional de Vacinação passaria a incluir mais vacinas para adultos, com base na ciência, e haveria mais sensibilização desta população. É uma recomendação ao Governo.",
+ "hoje": "O Plano Nacional de Vacinação inclui vacinas como a da gripe e a da covid-19. Não dá resposta a doenças como o herpes zoster (zona), a doença pneumocócica e o vírus sincicial respiratório. A vacina do HPV é dada apenas a crianças e jovens.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que promovesse, junto da Direção-Geral da Saúde, a revisão do plano, para incluir mais vacinas para adultos.",
+  "A decisão sobre as novas vacinas teria por base a evidência científica e as recomendações técnicas.",
+  "O Governo deveria também reforçar a sensibilização para a vacinação dirigida aos adultos."
+ ],
+ "quemSeriaAfetado": "Os adultos em geral e os serviços públicos de saúde envolvidos na vacinação.",
+ "porque": "Quem propõe diz que um estudo estima gastos superiores a 245 milhões de euros com doenças de adultos que a vacinação pode prevenir. Defende que vacinar reduz custos e melhora a saúde pública.",
+ "quando": "A proposta não indica uma data para a revisão do plano.",
+ "naPratica": "Um adulto quer vacinar-se contra o herpes zoster.\nHoje: essa vacina não faz parte do Plano Nacional de Vacinação.\nSe o Governo seguir a recomendação: o plano seria revisto para incluir mais vacinas para adultos, com base em recomendações técnicas.\nDiferença: esta vacina poderia vir a entrar no plano, mas isso não é certo. A recomendação não obriga o Governo.",
+ "sha256": "249774f7b546565afa870e5fce7b29161641d3572dde8ef4471fcb11f0f5f950",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with who recommends instead of the effect; long 'hoje' sentence split, jargon and the unsupported claim of free vaccines removed from the example.",
+  "strict": false
+ }
+}

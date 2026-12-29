@@ -1,0 +1,27 @@
+{
+ "id": "315198",
+ "tituloSimples": "Recomendar ao Governo um novo programa de apoio a equipamentos sociais",
+ "cardText": "As instituições sociais teriam um novo programa de apoio para desenvolver, consolidar e reabilitar equipamentos sociais, a quarta geração do PARES. É uma recomendação ao Governo, que aponta para candidaturas em 2026 e obras em 2027.",
+ "hoje": "O financiamento anterior, feito através do Plano de Recuperação e Resiliência, termina no final de 2026.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que criasse a quarta geração do PARES, o Programa de Alargamento da Rede de Equipamentos Sociais.",
+  "O programa apoiaria o desenvolvimento, a consolidação e a reabilitação da rede por Instituições Particulares de Solidariedade Social ou entidades equiparadas.",
+  "Apoiaria também respostas sociais inovadoras para a infância, as pessoas com deficiência e a população sénior."
+ ],
+ "quemSeriaAfetado": "As Instituições Particulares de Solidariedade Social e entidades equiparadas, as crianças, as pessoas com deficiência, os idosos e o Governo.",
+ "porque": "Quem propõe diz que é urgente manter o apoio aos equipamentos sociais depois de acabar o financiamento do Plano de Recuperação e Resiliência.",
+ "quando": "A proposta aponta para o início da preparação do programa com candidaturas em 2026 e obras em 2027.",
+ "naPratica": "Uma instituição social quer apoio para reabilitar o seu espaço.\nHoje: depende de programas anteriores, e o financiamento do plano de recuperação termina no final de 2026.\nSe o Governo seguir a recomendação: poderia candidatar-se em 2026 e fazer obras em 2027.\nDiferença: haveria um novo programa a que concorrer, mas a recomendação não obriga o Governo a criá-lo.",
+ "sha256": "ebbd6385778d7cf236d113162d4050dca5cc6fa0876ac144a0813ec1d53fb876",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "PARES was unexplained in the title and card, the card opened with the recommendation instead of the effect, and the wording could be plainer.",
+  "strict": false
+ }
+}

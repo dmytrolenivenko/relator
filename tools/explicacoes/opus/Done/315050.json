@@ -1,0 +1,26 @@
+{
+ "id": "315050",
+ "tituloSimples": "Recomendar ao Governo que regulamente com urgência o Fundo de Emergência para a Habitação",
+ "cardText": "O Fundo de Emergência para a Habitação passaria a ter regras de funcionamento em 30 dias e financiaria programas como o 1.º Direito e a Bolsa Nacional de Alojamento Urgente e Temporário, recomenda-se ao Governo.",
+ "hoje": "O Fundo de Emergência para a Habitação foi incluído no Orçamento do Estado para 2024, mas ainda não tem regras que o ponham a funcionar. O texto refere uma estimativa de mais de 100 milhões de euros anuais.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que aprovasse, no prazo de 30 dias, as regras do Fundo de Emergência para a Habitação.",
+  "Recomendaria que essas regras previssem o financiamento de dois programas: o 1.º Direito - Programa de Apoio ao Acesso à Habitação e a Bolsa Nacional de Alojamento Urgente e Temporário."
+ ],
+ "quemSeriaAfetado": "As pessoas em situação de grave carência de habitação ou em risco de perder a casa. O Governo, a quem caberia aprovar as regras.",
+ "porque": "Quem propõe diz que as regras são urgentes porque os problemas de acesso à habitação se agravaram e é preciso pôr o fundo a funcionar.",
+ "quando": "A recomendação aponta um prazo de 30 dias para o Governo aprovar as regras.",
+ "naPratica": "Uma pessoa está em risco de perder a casa e não tem alternativa de alojamento.\nHoje: o fundo existe no papel, mas não funciona por falta de regras.\nSe o Governo seguir a recomendação: o fundo teria regras em 30 dias e poderia financiar alojamento temporário e rendas.\nDiferença: passaria a haver regras para usar o fundo. A recomendação não obriga o Governo.",
+ "sha256": "85de4d57879f080c2d3ebdcb9e68fb2b817cff16f77695b724ad624ae1a9490f",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "The regulation content was worded as an obligation although this is a recommendation, the 100 million estimate was badly attached, and the example's difference line was unclear.",
+  "strict": false
+ }
+}

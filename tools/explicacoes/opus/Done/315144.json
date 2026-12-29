@@ -1,0 +1,26 @@
+{
+ "id": "315144",
+ "tituloSimples": "Recomendar ao Governo a construção do novo Hospital Central do Algarve",
+ "cardText": "O Algarve teria um novo Hospital Central, construído com a articulação de meios públicos, sociais e privados. É uma recomendação ao Governo, sem prazo para a obra.",
+ "hoje": "Segundo quem propõe, cerca de 100 mil utentes do Algarve não têm médico de família e falta à região um hospital moderno. A construção de um novo hospital é debatida há mais de 20 anos.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que concretizasse a construção do novo Hospital Central do Algarve.",
+  "A construção seguiria os termos já definidos pelo Governo, articulando meios dos setores público, social e privado."
+ ],
+ "quemSeriaAfetado": "Os utentes do Serviço Nacional de Saúde no Algarve e os profissionais de saúde.",
+ "porque": "Quem propõe diz que adiar a construção causa graves prejuízos no acesso à saúde. Diz também que a região precisa de cuidados médicos mais especializados e de fixar profissionais.",
+ "quando": "Não há data nem prazo para o início ou a conclusão da obra.",
+ "naPratica": "Um utente do Algarve precisa de cuidados hospitalares especializados.\nHoje: a região não tem um hospital central moderno, segundo quem propõe.\nSe o Governo seguir a recomendação: a construção do novo hospital avançaria, com meios públicos, sociais e privados.\nDiferença: o utente passaria a ter um novo hospital central na região, depois de construído. A recomendação não obriga o Governo.",
+ "sha256": "5979457b0713ac33287f7e35ad10146e50638c967d8643bb410ce3a2b7cfba9b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Loaded wording in «hoje» attributed or simplified, jargon removed, card now opens with the effect, long sentences split.",
+  "strict": false
+ }
+}

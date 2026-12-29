@@ -1,0 +1,26 @@
+{
+ "id": "315238",
+ "tituloSimples": "Recomendar ao Governo que aplique as regras europeias sobre criptoativos",
+ "cardText": "As empresas de criptoativos passariam a ter em Portugal uma entidade designada para as supervisionar e condições para cumprir as regras europeias, recomenda a Assembleia ao Governo, com urgência.",
+ "hoje": "O Banco de Portugal registava e supervisionava os prestadores de serviços de criptoativos até 30 de dezembro de 2024. Segundo quem propõe, falta passar para as regras nacionais o regulamento europeu destes mercados, conhecido por MiCA.",
+ "oQueMudaria": [
+  "O Governo criaria, com urgência, as condições necessárias para cumprir em Portugal o regulamento europeu dos mercados de criptoativos.",
+  "Seria designada a entidade nacional responsável por supervisionar estas atividades."
+ ],
+ "quemSeriaAfetado": "As empresas de criptoativos e os investidores do setor financeiro. Também a entidade que viesse a ser designada para a supervisão.",
+ "porque": "Quem propõe diz que a falta destas regras nacionais deixa Portugal em desvantagem face a outros países. Diz também que afasta investimento e emprego qualificado.",
+ "quando": "A recomendação pede urgência, mas não fixa uma data.",
+ "naPratica": "Uma empresa de criptoativos quer estabelecer-se em Portugal segundo as regras europeias.\nHoje: o país ainda não designou a autoridade que aplica essas regras.\nSe o Governo seguir a recomendação: haveria regras nacionais e uma entidade supervisora designada.\nDiferença: a empresa saberia que entidade a supervisiona. A recomendação não obriga o Governo.",
+ "sha256": "6b4a95a4772ad4873331b13956d8bbf906b028e45c0f7377a50ff9ab296c44b4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card now opens with the effect; MiCA and «transposto» explained, claims attributed, and the example ends with a clear difference.",
+  "strict": false
+ }
+}

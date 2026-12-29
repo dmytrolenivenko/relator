@@ -1,0 +1,30 @@
+{
+ "id": "315177",
+ "tituloSimples": "Recomendar ao Governo que finalize o cadastro rural e incentive a junção de terrenos",
+ "cardText": "Os herdeiros poderiam ter crédito para comprar as partes dos outros donos de um terreno rural, e a venda de terrenos até 5 hectares ficaria sem taxas administrativas. É uma recomendação ao Governo, que inclui finalizar o cadastro.",
+ "hoje": "Segundo o texto, dois terços das propriedades florestais têm uma dimensão média inferior a três hectares. Estima-se também que até um quinto do território nacional não tenha dono ou tenha dono desconhecido.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo medidas urgentes para finalizar o cadastro (o registo dos terrenos) da propriedade rural.",
+  "Recomendaria reduzir o tempo máximo para a partilha de heranças de terrenos rurais.",
+  "Recomendaria uma linha de crédito com juro bonificado (mais baixo) para herdeiros que quisessem comprar a totalidade de um terreno aos restantes donos.",
+  "Recomendaria um procedimento digital para pedir informação sobre quem é o dono de um terreno rural.",
+  "Recomendaria regras para que o dono de um terreno rústico pudesse, por vontade própria, abdicar dele a favor do Estado.",
+  "Recomendaria incentivar o emparcelamento (reunião de pequenos terrenos), sem taxas administrativas nem emolumentos (custos de registos e atos oficiais) na venda de terrenos até 5 hectares."
+ ],
+ "quemSeriaAfetado": "Donos de terrenos rurais, herdeiros e cidadãos que procurem saber a quem pertence uma propriedade florestal.",
+ "porque": "Quem propõe diz que a divisão da propriedade rural e o abandono de terrenos aumentam o risco de incêndio. Diz também que a floresta não pode continuar entre o abandono e a burocracia.",
+ "quando": "A proposta não indica prazos concretos para aplicar as medidas.",
+ "naPratica": "Uma pessoa quer vender um terreno rústico de 4 hectares, que o comprador vai juntar a outro.\nHoje: a venda paga taxas administrativas e emolumentos.\nSe o Governo seguir a recomendação: a venda deixaria de pagar esses custos, porque o terreno não passa dos 5 hectares.\nA recomendação não obriga o Governo.",
+ "sha256": "10ef805b7e38e51e84a51f30d89fd30437ebcf9ed30bb2315ffc6fec17c598be",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Items read as if the text itself created the measures; it only recommends them. Technical terms also needed plain words.",
+  "strict": false
+ }
+}

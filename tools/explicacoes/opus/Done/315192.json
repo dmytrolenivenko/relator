@@ -1,0 +1,26 @@
+{
+ "id": "315192",
+ "tituloSimples": "Recomendar ao Governo que crie regras para a profissão de psicomotricidade",
+ "cardText": "Os profissionais de psicomotricidade passariam a ter regras oficiais para exercer a profissão, com o objetivo de dar segurança e qualidade aos serviços prestados aos utentes. É uma recomendação ao Governo.",
+ "hoje": "A profissão de psicomotricidade ainda não está regulamentada, ou seja, não tem regras oficiais próprias. Segundo quem propõe, há mais de 2500 profissionais a exercer em Portugal.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a regulamentar a profissão de psicomotricidade, tendo em conta a sua relevância na saúde.",
+  "A proposta não diz que regras concretas seriam criadas."
+ ],
+ "quemSeriaAfetado": "Os profissionais de psicomotricidade e os utentes do Serviço Nacional de Saúde. Também o Governo, a quem a recomendação é dirigida.",
+ "porque": "Quem propõe diz que a falta de regras prejudica a segurança e a qualidade dos serviços. Refere também queixas sobre falsos prestadores.",
+ "quando": "A proposta não fixa um prazo para criar estas regras.",
+ "naPratica": "Uma pessoa procura um profissional de psicomotricidade.\nHoje: a profissão não tem regulamentação oficial.\nSe o Governo seguir a recomendação: a profissão passaria a ter regras oficiais.\nDiferença: o profissional passaria a trabalhar numa atividade regulamentada. A recomendação não obriga o Governo.",
+ "sha256": "289c8018d47a9b7f06e92a9498a62d810922e8fa78182b3b2d88fb93f16ebb93",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with the recommendation instead of the effect, a purpose was stated as fact, and the example was vague and slightly loaded.",
+  "strict": false
+ }
+}

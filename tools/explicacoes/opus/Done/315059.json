@@ -1,0 +1,29 @@
+{
+ "id": "315059",
+ "tituloSimples": "Reduzir o limite máximo do horário semanal de trabalho para 35 horas",
+ "cardText": "Todos os trabalhadores passariam a ter um horário normal de, no máximo, sete horas por dia e 35 horas por semana, sem redução de salário.",
+ "hoje": "O período normal de trabalho pode ir até às 40 horas semanais no setor privado.",
+ "oQueMudaria": [
+  "O horário normal de trabalho não poderia passar das sete horas por dia e das 35 horas por semana, para todos os trabalhadores.",
+  "Na atividade industrial, o horário normal passaria a ser de 35 horas semanais, em média, no período de referência (o período usado para calcular a média).",
+  "A duração média do trabalho semanal, incluindo o trabalho suplementar (horas extra), não poderia ser superior a 42 horas.",
+  "Ultrapassar o limite máximo de trabalho semanal passaria a ser uma infração muito grave, punida com multa.",
+  "A redução do tempo de trabalho não poderia resultar em diminuição do salário ou em condições de trabalho desfavoráveis."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores dos setores privado e público que ainda trabalham mais de 35 horas por semana e os seus empregadores.",
+ "porque": "Quem propõe diz que os avanços científicos e tecnológicos devem traduzir-se em melhores condições de vida e de trabalho e na criação de mais postos de trabalho.",
+ "quando": "A lei começaria a valer no início do ano civil seguinte ao da sua publicação. Entre a publicação e essa data teriam de passar, no mínimo, seis meses.",
+ "naPratica": "Um trabalhador de uma empresa privada tem um horário de 40 horas semanais.\nHoje: cumpre 40 horas por semana.\nCom esta lei: passaria a cumprir, no máximo, 35 horas por semana, sem corte no salário.\nDiferença: menos cinco horas de trabalho por semana, com o mesmo salário.",
+ "sha256": "ad5c48df1b9c6e7f21ba302d5e2ced58453717f5397746c6024e23aad0260bc1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card now uses the conditional and opens with the people affected; replaced legal terms and made the example neutral.",
+  "strict": false
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "315094",
+ "tituloSimples": "Recomendar a revisão da disciplina de Cidadania e a retirada de um guia escolar",
+ "cardText": "A disciplina de Cidadania e Desenvolvimento seria revista com a maior rapidez possível e o guia «O Direito a Ser nas Escolas» seria retirado de imediato, recomenda a Assembleia ao Governo.",
+ "hoje": "A disciplina de Cidadania e Desenvolvimento é obrigatória nas escolas. A sua revisão já é um objetivo do Programa do Governo. Iniciativas semelhantes, apresentadas na legislatura anterior, caducaram.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que revisse, com a maior rapidez possível, o conteúdo da disciplina, para a libertar do que quem propõe chama «amarras e agendas ideológicas».",
+  "Recomendaria também a retirada imediata do guia «O Direito a Ser nas Escolas».",
+  "Recomendaria ainda o fim imediato das iniciativas justificadas com esse guia."
+ ],
+ "quemSeriaAfetado": "O Governo, a quem a recomendação se dirige, e as escolas que dão a disciplina ou usam o guia.",
+ "porque": "Quem propõe diz que a educação deve respeitar os direitos e as convicções dos pais, sem impor agendas ideológicas ou conteúdos inadequados. Diz também que o guia não tem base legal, depois de decisões do Tribunal Constitucional.",
+ "quando": "A retirada do guia seria imediata. Para a revisão da disciplina não há um prazo concreto, apenas o pedido de que seja o mais rápida possível.",
+ "naPratica": "Uma escola planeia atividades com base no guia «O Direito a Ser nas Escolas».\nHoje: pode usar o guia e fazer essas atividades.\nSe o Governo seguir a recomendação: o guia seria retirado e as atividades justificadas com ele terminariam.\nDiferença: a escola deixaria de contar com este guia. A recomendação não obriga o Governo.",
+ "sha256": "56e518b1de33da6ad27826ecf7b051cf8d82a44a2ead709b342419ca977752b0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card now opens with the effect, ideological wording is attributed to the proposers, schools added as affected as the example already shows, sentences shortened.",
+  "strict": false
+ }
+}

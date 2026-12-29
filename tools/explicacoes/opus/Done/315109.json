@@ -1,0 +1,25 @@
+{
+ "id": "315109",
+ "tituloSimples": "Recomendar ao Governo que lance o concurso para construir o Hospital Central do Algarve",
+ "cardText": "O concurso para a construção do Hospital Central do Algarve seria lançado, se o Governo seguir esta recomendação. O Governo não fica obrigado a fazê-lo.",
+ "hoje": "Quem propõe diz que todos os Governos desde 2003 reconheceram a construção do Hospital Central do Algarve como prioridade. A obra ainda não avançou.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que lançasse o concurso para a construção do Hospital Central do Algarve."
+ ],
+ "quemSeriaAfetado": "Os habitantes do Algarve e os profissionais de saúde da região.",
+ "porque": "Quem propõe diz que a falta deste hospital prejudica a saúde pública e a fixação de médicos especialistas. Diz também que prejudica a igualdade no acesso aos cuidados de saúde na região.",
+ "quando": "A proposta não indica prazos.",
+ "naPratica": "Uma pessoa que vive no Algarve espera pela construção do hospital central.\nHoje: a construção ainda não avançou.\nSe o Governo seguir a recomendação: seria lançado o concurso para construir o hospital.\nDiferença: o processo passaria à fase de concurso. A recomendação não obriga o Governo.",
+ "sha256": "f70ecd54124881648689d34821ee1c580dfaa7253a4f21a5e9774ece8676a647",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Opened the card with the hospital, simplified the reasons and rebuilt the example with a case, today, the change and the difference.",
+  "strict": false
+ }
+}

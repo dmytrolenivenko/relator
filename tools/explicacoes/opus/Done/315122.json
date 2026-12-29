@@ -1,0 +1,28 @@
+{
+ "id": "315122",
+ "tituloSimples": "Recomendar ao Governo que garanta dinheiro e prazos para três vias no Porto",
+ "cardText": "Três vias no interior do distrito do Porto teriam financiamento e calendário garantidos: a ligação à ponte de Ermida, uma nova ponte sobre o Tâmega e a estrada IC35. É uma recomendação ao Governo.",
+ "hoje": "Quem propõe diz que o Vale do Sousa e o Baixo Tâmega têm vias por concluir, falta de ligações e estradas em mau estado. No Marco de Canaveses, há filas de 20 a 30 minutos para 200 metros, em horas de ponta. A estrada IC35, entre Penafiel e Castelo de Paiva, tem apenas 1 km construído, mais de 20 anos após ser anunciada.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que garantisse o financiamento e o calendário de três vias no interior do distrito do Porto. Isto incluiria estudos, projetos e obra.",
+  "Em Baião, a primeira via ligaria a estrada EN108 à ponte de Ermida. Depois seria construída a ligação entre Lodão e Ingilde.",
+  "No Marco de Canaveses, seria construída uma nova ponte sobre o rio Tâmega.",
+  "A estrada IC35 seria concluída entre Penafiel e Castelo de Paiva."
+ ],
+ "quemSeriaAfetado": "A população e as empresas de Amarante, Penafiel, Baião, Marco de Canaveses, Lousada, Felgueiras e Paços de Ferreira. A conclusão do IC35 abrangeria também a ligação a Castelo de Paiva.",
+ "porque": "Quem propõe diz que a falta de ligações e os atrasos nas obras prejudicam o direito à mobilidade e o acesso à saúde e à educação. Diz ainda que afetam em particular os idosos isolados.",
+ "quando": "A proposta não indica prazos para o Governo cumprir a recomendação.",
+ "naPratica": "Uma pessoa precisa de atravessar o Marco de Canaveses de carro em hora de ponta.\nHoje: pode apanhar filas de 20 a 30 minutos para fazer 200 metros.\nSe o Governo seguir a recomendação: haveria financiamento e calendário para uma nova ponte sobre o rio Tâmega.\nDiferença: passaria a haver outra ponte para atravessar o rio, depois de construída. A recomendação não obriga o Governo.",
+ "sha256": "76e0178d782ad22d698aa02ce705551b3cfa7fdf08606d85a217d9ce08c4fb30",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with the recommendation and used a judgment word; long sentences and road codes needed plain wording; Castelo de Paiva was missing from those affected although the IC35 item covers it.",
+  "strict": false
+ }
+}

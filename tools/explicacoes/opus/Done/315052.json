@@ -1,0 +1,25 @@
+{
+ "id": "315052",
+ "tituloSimples": "Aprovar a deslocação do Presidente da República à Alemanha",
+ "cardText": "O Presidente da República ficaria autorizado a deslocar-se à Alemanha nos dias 7 e 8 de junho de 2025 para estar com as comunidades portuguesas e assistir a um jogo da seleção.",
+ "hoje": "O Presidente da República precisa da autorização do parlamento para se ausentar do país.",
+ "oQueMudaria": [
+  "A Assembleia da República daria autorização para o Presidente da República se deslocar à Alemanha nos dias 7 e 8 de junho de 2025."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem serve para estar com as comunidades portuguesas no âmbito do 10 de junho e assistir a um jogo de futebol da seleção nacional.",
+ "quando": "A viagem decorreria nos dias 7 e 8 de junho de 2025.",
+ "naPratica": "O Presidente da República pretende viajar para a Alemanha em junho de 2025.\nHoje: precisa de assentimento parlamentar.\nCom esta decisão: a viagem fica autorizada para os dias 7 e 8 de junho.",
+ "sha256": "3153a782f5264670a940f810e466b1217d541747fb9aad90a68fa5f51febf823",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "ok",
+  "on": "2026-12-29",
+  "reason": "Short, clear and neutral; dates, purpose and the need for authorisation are all stated consistently.",
+  "strict": false
+ }
+}

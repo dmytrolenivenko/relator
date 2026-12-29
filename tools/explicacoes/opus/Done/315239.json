@@ -1,0 +1,28 @@
+{
+ "id": "315239",
+ "tituloSimples": "Recomendar que o fundo de reserva das pensões possa investir mais em ações",
+ "cardText": "O fundo de reserva da Segurança Social poderia ter até 40% do seu dinheiro em ações e investimentos semelhantes, negociados em mercados regulamentados, recomenda a Assembleia ao Governo.",
+ "hoje": "O Fundo de Estabilização Financeira da Segurança Social, a «almofada das pensões», tem limites para cada tipo de investimento. Quem propõe considera a estratégia atual pouco ambiciosa e muito focada em preservar o capital.",
+ "oQueMudaria": [
+  "O Governo reveria as regras do fundo para permitir um máximo de 40% em ações e investimentos semelhantes, negociáveis em mercados regulamentados da União Europeia ou da OCDE (organização de cooperação económica entre países).",
+  "Esse limite incluiria títulos e unidades de participação em fundos, obrigações convertíveis em ações, direitos análogos e «warrants» (direitos de compra ou venda de ativos), contados pelo valor nocional (o valor de referência do contrato).",
+  "Os limites dos restantes investimentos seriam revistos para dar espaço ao aumento das ações.",
+  "As regras passariam a aceitar as maiores subidas e descidas de valor que resultam de investir mais em ações (artigo 5.º, n.º 1, do regulamento aprovado pela Portaria n.º 1273/2004, de 7 de outubro)."
+ ],
+ "quemSeriaAfetado": "Os beneficiários do regime geral da Segurança Social, o fundo e os seus gestores. O Governo teria a seu cargo a revisão das regras.",
+ "porque": "Quem propõe diz que a política atual evita demasiado o risco e que os limites legais impedem o fundo de render todo o seu potencial. Defende que se sigam exemplos internacionais de sucesso.",
+ "quando": "A proposta não indica uma data nem um prazo para o Governo cumprir a recomendação.",
+ "naPratica": "Os gestores do fundo decidem onde investir o dinheiro.\nHoje: seguem limites que permitem menos investimento em ações.\nSe o Governo seguir a recomendação: poderiam investir até 40% em ações e instrumentos semelhantes.\nDiferença: o fundo poderia ter mais ações, com maiores variações de valor. A recomendação não obriga o Governo.",
+ "sha256": "b6b55aedd389a8f3c455ac2815c14bb7eaa9e627b7d5a3ebeb59d21a303c5810",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Jargon simplified and value words attributed to the proposers; the regulation reference is kept once so no number is dropped. The package does not give today's maximum share.",
+  "strict": false
+ }
+}

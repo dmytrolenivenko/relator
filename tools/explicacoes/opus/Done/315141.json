@@ -1,0 +1,28 @@
+{
+ "id": "315141",
+ "tituloSimples": "Recomendar ao Governo que lance já o concurso para o novo Hospital Central do Algarve",
+ "cardText": "O concurso internacional para construir o novo Hospital Central do Algarve seria lançado de imediato, com a obra concluída no prazo mais curto possível e recursos para funcionar. É uma recomendação ao Governo.",
+ "hoje": "O novo hospital está planeado para ter 742 camas, das quais 619 de internamento. O Ministério da Saúde já aprovou o plano funcional e a dimensão. Os procedimentos preparatórios estão concluídos, mas o concurso internacional para a construção continua sem data.",
+ "oQueMudaria": [
+  "O Parlamento reconheceria a importância e a urgência do novo hospital para melhorar o acesso e a qualidade dos cuidados de saúde na região.",
+  "Recomendaria ao Governo que tomasse, com a máxima brevidade, todas as medidas necessárias para lançar de imediato o concurso internacional.",
+  "O Governo deveria assegurar a conclusão da obra no prazo mais curto possível, com os profissionais e os materiais necessários ao pleno funcionamento do hospital.",
+  "O Governo deveria manter o Parlamento regularmente informado sobre o andamento do processo."
+ ],
+ "quemSeriaAfetado": "Os residentes no Algarve e os milhões de turistas que visitam a região todos os anos. A recomendação dirige-se ao Governo.",
+ "porque": "Quem propõe diz que a população espera por este hospital há mais de vinte anos. Acrescenta que o turismo triplica a população no verão e sobrecarrega os serviços existentes.",
+ "quando": "A proposta não fixa datas. Pede o lançamento imediato do concurso e a conclusão da obra no prazo mais curto possível.",
+ "naPratica": "Um habitante do Algarve precisa de cuidados hospitalares.\nHoje: recorre aos serviços existentes, porque o concurso para o novo hospital ainda não foi lançado.\nSe o Governo seguir a recomendação: o concurso avançaria de imediato, para construir um hospital planeado com 742 camas.\nDiferença: o processo de construção avançaria, mas o hospital só serviria os doentes depois da obra. A recomendação não obriga o Governo.",
+ "sha256": "f3eceb065bbdd75c0de232b47d971a44f1b06f602839444e981a69642669c57e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Judgment words in title and card, sentences far over 25 words, and reasons stated as fact; reworded in neutral, shorter sentences.",
+  "strict": false
+ }
+}

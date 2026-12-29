@@ -1,0 +1,28 @@
+{
+ "id": "315337",
+ "tituloSimples": "Recomendar ao Governo o uso de instrumentos financeiros europeus para comprar armamento",
+ "cardText": "As Forças Armadas poderiam receber fragatas e sistemas de defesa antiaérea comprados com instrumentos financeiros europeus, como o SAFE, fora da Lei de Programação Militar. É uma recomendação ao Governo.",
+ "hoje": "A compra de grandes sistemas de armas depende da Lei de Programação Militar, que planeia o investimento nas Forças Armadas. O investimento total previsto é de 5 570 milhões de euros e depende do Orçamento do Estado e de receitas próprias.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que usasse o plano europeu ReArm Europe/Readiness 2030, em especial o seu instrumento financeiro SAFE, para comprar grandes sistemas de armas, como fragatas e defesa antiaérea.",
+  "Recomendaria que essas compras fossem feitas fora da Lei de Programação Militar.",
+  "Recomendaria que se assegurassem o interesse nacional e a flexibilidade estratégica. Poderiam ser usados outros mecanismos financeiros complementares, qualquer que fosse a origem geográfica dos equipamentos.",
+  "Recomendaria que se garantisse a execução rápida dos processos com outros Estados-Membros da União Europeia."
+ ],
+ "quemSeriaAfetado": "As Forças Armadas, que receberiam os equipamentos, e o Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que a modernização militar é um imperativo e que a Lei de Programação Militar tem limitações financeiras para suportar estes equipamentos.",
+ "quando": "A proposta não fixa uma data de início.",
+ "naPratica": "As Forças Armadas precisam de uma nova fragata.\nHoje: a compra é planeada dentro da Lei de Programação Militar.\nSe o Governo seguir a recomendação: a compra seria feita fora dessa lei, com instrumentos financeiros europeus como o SAFE.\nDiferença: mudaria a forma de pagar e de planear a compra. A recomendação não obriga o Governo.",
+ "sha256": "c227f1b5a1a8c7ee248ee09085a664cf681ad378f0f1e4b95a449083def1043c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Explained the military programming law and SAFE in plain words, repaired the example's structure and split long sentences.",
+  "strict": false
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "315203",
+ "tituloSimples": "Recomendar ao Governo que amplie a Reserva Natural do Estuário do Sado",
+ "cardText": "A Reserva Natural do Estuário do Sado seria ampliada para dar maior proteção à natureza da Península de Tróia, perante projetos imobiliários e turísticos. É uma recomendação ao Governo.",
+ "hoje": "Segundo quem propõe, a Península de Tróia é uma das zonas mais bem preservadas do litoral ibérico. Enfrenta, porém, ameaças de projetos imobiliários e turísticos.",
+ "oQueMudaria": [
+  "O Governo ampliaria a Reserva Natural do Estuário do Sado, para dar maior proteção ao património natural da Península de Tróia."
+ ],
+ "quemSeriaAfetado": "A população e os ecossistemas do litoral alentejano.",
+ "porque": "Quem propõe diz que projetos imobiliários e turísticos previstos para a região ameaçam o seu equilíbrio ecológico.",
+ "quando": "A proposta não indica prazos.",
+ "naPratica": "Uma zona natural da Península de Tróia tem hotéis e aldeamentos turísticos planeados.\nHoje: esses projetos podem ser desenvolvidos.\nSe o Governo seguir a recomendação: a reserva natural seria ampliada, com o objetivo de proteger mais a natureza da península.\nÉ uma recomendação: não obriga o Governo a alterar os limites da reserva.",
+ "sha256": "0dd6aee0b54048574ca8523981ec7f1c0a7031f7f4d012d7465172a1f65dd524",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with the Assembly, and the example presented stopping the tourism projects as a certain effect; reworded to the stated aim of greater protection.",
+  "strict": false
+ }
+}

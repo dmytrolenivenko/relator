@@ -1,0 +1,25 @@
+{
+ "id": "315227",
+ "tituloSimples": "Recomendar ao Governo que prolongue o IVA de 6% nos equipamentos de energia renovável",
+ "cardText": "Os equipamentos de energia renovável e eficiência energética voltariam a pagar 6% de IVA, em vez de 23%, até, pelo menos, ao final de 2025, se o Governo seguir esta recomendação.",
+ "hoje": "O IVA de 6% na compra, instalação, manutenção e reparação de equipamentos de energia solar, eólica, geotérmica e outras renováveis acabou em 30 de junho de 2025. Passou a aplicar-se a taxa normal de 23%.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que apresentasse, com caráter de urgência, uma proposta de lei para prolongar o IVA de 6% nestes equipamentos até, pelo menos, ao final de 2025."
+ ],
+ "quemSeriaAfetado": "As famílias e empresas que compram ou mantêm equipamentos de produção de energia renovável e de climatização eficiente.",
+ "porque": "Quem propõe diz que a subida do IVA prejudica a transição energética e agrava a pobreza energética. Refere que 20,8 % da população do país não consegue manter a casa adequadamente quente.",
+ "quando": "A recomendação teria efeito a partir da sua apresentação. A taxa de 6% iria até, pelo menos, ao final de 2025.",
+ "naPratica": "Uma família quer comprar painéis solares.\nHoje: paga 23% de IVA.\nSe o Governo seguir a recomendação e a lei for alterada: pagaria 6% de IVA até, pelo menos, ao final de 2025.\nDiferença: pagaria menos imposto na compra. A recomendação não obriga o Governo.",
+ "sha256": "e3b122995a4914a163d57b1d39745f076be71c74c9b603dd433d989cc0de3c88",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card now opens with the effect and keeps «pelo menos»; wording simplified and the timing made readable.",
+  "strict": false
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "315069",
+ "tituloSimples": "Baixar o IVA da comida para animais de companhia para a taxa reduzida",
+ "cardText": "A comida para animais de companhia, seca ou húmida, passaria a pagar a taxa reduzida de IVA, em vez da taxa normal de 23%. A mudança dependeria da publicação do Orçamento do Estado seguinte.",
+ "hoje": "A comida para animais de companhia paga a taxa normal de IVA, de 23%.",
+ "oQueMudaria": [
+  "A comida para animais de companhia, seca ou húmida, passaria a pagar a taxa reduzida de IVA."
+ ],
+ "quemSeriaAfetado": "As pessoas e famílias que têm animais de companhia e compram comida para eles.",
+ "porque": "Quem propõe diz que a medida ajuda a travar o abandono de cães e gatos, apoia famílias de baixo e médio rendimento e promove o bem-estar animal e a saúde pública. Diz também que acompanha práticas de outros países.",
+ "quando": "A lei começaria a valer após a publicação do Orçamento do Estado seguinte à sua aprovação.",
+ "naPratica": "Uma pessoa compra ração para o seu cão num supermercado.\nHoje: a ração paga a taxa normal de IVA, de 23%.\nCom esta lei: a ração pagaria a taxa reduzida de IVA.\nDiferença: o IVA cobrado sobre a mesma ração seria menor.",
+ "sha256": "16be79f7ab4fa2aa6599b58a4944b3569ef3e1ea152585d6c12d50665f43a032",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Put into the conditional, removed the repeated start date and replaced the price prediction with the tax effect.",
+  "strict": false
+ }
+}

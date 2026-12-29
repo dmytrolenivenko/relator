@@ -1,0 +1,27 @@
+{
+ "id": "315082",
+ "tituloSimples": "Recomendar mais participação de escolas e autarquias nas comemorações da Batalha de São Mamede",
+ "cardText": "Escolas, autarquias, academias e sociedade civil teriam uma participação reforçada na preparação das comemorações dos 900 anos da Batalha de São Mamede, recomenda a Assembleia ao Governo.",
+ "hoje": "O Governo determinou, na Resolução do Conselho de Ministros n.º 44/2026, a comemoração dos 900 anos da Batalha de São Mamede a partir de 24 de junho de 2026. Criou também um Comissariado Nacional, com 11 comissários.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reforçasse a participação da sociedade civil, das academias, das autarquias e das escolas na preparação antecipada das comemorações.",
+  "O Comissariado Nacional poderia integrar outras entidades relevantes da sociedade civil para dinamizar as comemorações.",
+  "Entre os exemplos dados estão a Academia das Ciências de Lisboa, o Conselho Nacional de Educação, a Associação Nacional de Municípios Portugueses, a Associação Nacional de Freguesias e a Sociedade Martins Sarmento."
+ ],
+ "quemSeriaAfetado": "As escolas, autarquias, academias e entidades da sociedade civil. Também o Governo e o Comissariado Nacional para as Comemorações.",
+ "porque": "Quem propõe diz que a Batalha de São Mamede é um marco fundador da nacionalidade e que as comemorações devem ter uma mobilização cívica verdadeiramente nacional.",
+ "quando": "A proposta não indica um prazo para cumprir a recomendação. As comemorações estão previstas a partir de 24 de junho de 2026.",
+ "naPratica": "Uma escola quer participar nas comemorações dos 900 anos da Batalha de São Mamede.\nHoje: a organização cabe ao Comissariado criado pelo Governo.\nSe o Governo seguir a recomendação: a participação das escolas na preparação seria reforçada.\nDiferença: a escola teria mais espaço para participar, mas a recomendação não obriga o Governo.",
+ "sha256": "b3fda5bc43077be30a63c97a2e91fea93a06ae5c9a839fcc7a8a2dcb66316050",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "The card did not open with who would be affected, and several sentences were long and formal; facts and strength are unchanged.",
+  "strict": false
+ }
+}

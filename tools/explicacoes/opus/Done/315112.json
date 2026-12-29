@@ -1,0 +1,27 @@
+{
+ "id": "315112",
+ "tituloSimples": "Recomendar ao Governo a construção do Hospital Central do Algarve com gestão pública",
+ "cardText": "O Hospital Central do Algarve seria construído com mais rapidez, e a construção e a gestão seriam totalmente públicas. É uma recomendação ao Governo, que não fica obrigado a segui-la.",
+ "hoje": "O Algarve não tem um hospital central. Desde 2002 houve sucessivos anúncios e projetos. O anterior Governo previa uma parceria público-privada (um contrato entre o Estado e empresas privadas) para o construir e gerir.",
+ "oQueMudaria": [
+  "A Assembleia consideraria urgente a construção do Hospital Central do Algarve.",
+  "A Assembleia recomendaria ao Governo que avançasse rapidamente com os passos necessários para construir e gerir o hospital.",
+  "A construção e a gestão seriam totalmente públicas, e o hospital teria os equipamentos e os profissionais necessários."
+ ],
+ "quemSeriaAfetado": "A população do Algarve, os turistas que visitam a região na época balnear e os profissionais de saúde do SNS.",
+ "porque": "Quem propõe diz que o hospital é urgente para reforçar a resposta do SNS. Diz também que daria a uma vasta população acesso a cuidados de saúde de qualidade e a tempo.",
+ "quando": "A proposta considera o processo urgente, mas não indica prazos para o início ou o fim da obra.",
+ "naPratica": "Uma pessoa no Algarve precisa de cuidados hospitalares especializados.\nHoje: recorre aos hospitais que já existem na região, com capacidade limitada face às necessidades locais e turísticas.\nSe o Governo seguir a recomendação: avançaria a construção de um hospital central, com gestão totalmente pública.\nDiferença: a região passaria a ter um hospital central público. A recomendação não obriga o Governo.",
+ "sha256": "32ad824f5892c62bf9122fce12a07ee122cdca1225938cc3d10181dfd0e1a7cf",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Replaced heavy or judgmental wording with plain words, split long sentences and made the example easier to picture.",
+  "strict": false
+ }
+}

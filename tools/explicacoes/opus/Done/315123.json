@@ -1,0 +1,29 @@
+{
+ "id": "315123",
+ "tituloSimples": "Recomendar ao Governo prazos e financiamento para as linhas do Metro do Porto",
+ "cardText": "Várias linhas do Metro do Porto teriam prazos e financiamento assegurados, a linha da Trofa seria toda em metro convencional e os afetados por atrasos seriam compensados, se o Governo seguir esta recomendação.",
+ "hoje": "O Metro do Porto tem 70 quilómetros, 6 linhas, 85 estações e 120 veículos, e chega a 7 concelhos. Registou quase 90 milhões de validações em 2024. Tem vários projetos em curso ou anunciados.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que assegurasse condições para concluir as linhas Rubi e Rosa nos prazos previstos.",
+  "Recomendaria também uma compensação justa para os afetados pelos atrasos, nomeadamente os comerciantes.",
+  "O projeto da linha da Trofa seria corrigido, para que toda a extensão fosse feita em metro convencional.",
+  "Seria garantido o financiamento necessário para as linhas Maia II e São Mamede.",
+  "Seriam planeadas, projetadas e financiadas novas linhas, incluindo Campo Alegre, Casa da Música ao Polo da Asprela/Hospital São João, e Fânzeres à futura linha de Gondomar (Dragão-Souto)."
+ ],
+ "quemSeriaAfetado": "As populações da Área Metropolitana do Porto, os utentes do metro e os comerciantes afetados por atrasos nas obras. Também o Governo, a quem se dirige a recomendação.",
+ "porque": "Quem propõe diz que o sucesso do Metro do Porto e do passe social exige um novo ciclo de investimentos. Defende também a correção de insuficiências e atrasos nas infraestruturas de mobilidade da região.",
+ "quando": "Não há um prazo global. São referidos prazos já anunciados: o fim de 2025 para a Linha Rosa e o fim de 2026 para a Linha Rubi.",
+ "naPratica": "Um comerciante tem a loja junto a obras atrasadas do metro.\nHoje: enfrenta os atrasos sem compensação garantida.\nSe o Governo seguir a recomendação: seria compensado, e as linhas Rubi e Rosa teriam condições para cumprir os prazos. Haveria ainda financiamento para novas linhas na próxima década.\nA recomendação não obriga o Governo.",
+ "sha256": "f3b9260a329fd78ba73bc2be44de0fb8dd54cc3aa003b5268143fcc2bad0f7a1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Changes are now worded as recommendations in the conditional, dense items are split, and the card opens with what would change.",
+  "strict": false
+ }
+}

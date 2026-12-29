@@ -1,0 +1,27 @@
+{
+ "id": "315336",
+ "tituloSimples": "Recomendar ao Governo mais combate à vespa-do-galho-do-castanheiro e apoios aos produtores",
+ "cardText": "Os agricultores afetados pela vespa-do-galho-do-castanheiro teriam apoios financeiros mais simples e rápidos, e seria reforçado o controlo biológico da praga. É uma recomendação ao Governo.",
+ "hoje": "A vespa-do-galho-do-castanheiro reduz a produção de castanha no Norte e no Centro, como em Trás-os-Montes e nas Beiras. O combate inclui campanhas de organismos públicos (INIAV e DGAV) e a introdução de um inseto parasita da vespa. Quem propõe aponta atrasos nos apoios: uma candidatura de um milhão de euros em Bragança e um subsídio de 60 mil euros na Madeira, por perdas superiores a 80% em 2023.",
+ "oQueMudaria": [
+  "Recomendaria reforçar o combate à praga com programas de controlo biológico financiados e alargados. Incluiriam multiplicar e espalhar o parasita da vespa (Torymus sinensis).",
+  "Recomendaria criar linhas de apoio financeiro para os prejuízos nas explorações, com critérios claros, candidaturas simplificadas e prazos rápidos.",
+  "Recomendaria integrar estas medidas numa gestão de longo prazo da saúde das plantas, articulada entre o Estado, as autarquias e as associações de produtores."
+ ],
+ "quemSeriaAfetado": "Os produtores de castanha e os agricultores afetados pela praga. O Estado, as autarquias e as associações de produtores articulariam as medidas.",
+ "porque": "Quem propõe diz que a praga é altamente destrutiva e compromete os soutos (plantações de castanheiros) e o rendimento local. Considera urgente combater a inércia administrativa e a lentidão nos apoios aos agricultores.",
+ "quando": "A proposta não fixa prazos para o Governo concretizar as medidas.",
+ "naPratica": "Um produtor perde parte da colheita de castanha por causa da vespa.\nHoje: pode ficar à espera de resposta a uma candidatura ou de um subsídio anunciado.\nSe o Governo seguir a recomendação: teria linhas de apoio com candidatura simplificada e prazos rápidos, e um combate biológico reforçado.\nDiferença: o pedido de ajuda seria mais simples e rápido. A recomendação não obriga o Governo.",
+ "sha256": "6e1f87e7bcc4fdb9440fafe616c9e03d12630b3670c187f8754d3ce3e37453fb",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Split the overloaded 'hoje', explained technical terms, attributed the criticism of delays and opened the card with those affected.",
+  "strict": false
+ }
+}

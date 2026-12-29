@@ -1,0 +1,27 @@
+{
+ "id": "315076",
+ "tituloSimples": "Baixar o IVA das telecomunicações para a taxa reduzida de 6%",
+ "cardText": "Os serviços de telecomunicações, como telemóvel, internet e televisão por cabo, passariam a pagar 6% de IVA em vez de 23%. As empresas teriam de refletir a descida nos preços finais.",
+ "hoje": "As famílias e as empresas pagam 23% de IVA nos serviços de telecomunicações. Estes incluem comunicações móveis e fixas, transmissão de dados e televisão por cabo ou satélite.",
+ "oQueMudaria": [
+  "As comunicações móveis e fixas, a transmissão de dados e a televisão por cabo ou satélite passariam a pagar a taxa reduzida de IVA, de 6%.",
+  "As empresas de telecomunicações seriam obrigadas a refletir esta descida nos preços finais cobrados aos consumidores.",
+  "A ANACOM (Autoridade Nacional de Comunicações) ficaria responsável por fiscalizar se as empresas aplicam a descida nos preços."
+ ],
+ "quemSeriaAfetado": "As famílias e as empresas que usam serviços de telecomunicações. Também as operadoras do setor e a ANACOM, que as fiscalizaria.",
+ "porque": "Quem propõe diz que estes serviços são dos mais caros da Europa, porque poucas operadoras dominam o mercado e cobram preços elevados. Considera a descida do IVA uma medida imediata e justa, que trata estes serviços como bens essenciais.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à publicação da lei.",
+ "naPratica": "Uma família paga 50 € por mês por um pacote de telecomunicações.\nHoje: esse valor inclui IVA a 23%.\nCom esta lei: o IVA passaria a 6% e a operadora teria de refletir a descida no preço final.\nDiferença: a fatura ficaria mais baixa, desde que a operadora cumprisse essa obrigação, fiscalizada pela ANACOM.",
+ "sha256": "330150d33cb98ef407fecc242e724efdb927a25cd0398a631ea90a56d2290833",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Removed repetition, simplified the wording, attributed the reasons clearly and gave the example the standard today/with this law/difference shape.",
+  "strict": false
+ }
+}

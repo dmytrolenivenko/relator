@@ -1,0 +1,28 @@
+{
+ "id": "315061",
+ "tituloSimples": "Manter os contratos coletivos de trabalho em vigor até serem substituídos",
+ "cardText": "Os contratos coletivos de trabalho passariam a valer até serem substituídos por outros. Deixariam de poder caducar (perder a validade) por decisão unilateral dos empregadores.",
+ "hoje": "O Código do Trabalho permite que os contratos coletivos caduquem (percam a validade) por decisão unilateral dos empregadores ou das associações patronais. Quando o prazo de vigência termina, os trabalhadores podem ficar sem a proteção dessas regras.",
+ "oQueMudaria": [
+  "O contrato coletivo passaria a valer até ser substituído por outro instrumento de regulamentação coletiva (regras de trabalho comuns a um grupo de trabalhadores).",
+  "O contrato coletivo só poderia caducar com a entrada em vigor de um novo que o substituísse.",
+  "A revogação de um contrato coletivo não prejudicaria os direitos já garantidos. As suas regras continuariam a aplicar-se aos contratos individuais celebrados antes, salvo acordo em contrário.",
+  "Seriam eliminadas várias normas ligadas a este processo: sobre caducidade, denúncia (comunicação para pôr fim ao contrato), arbitragem obrigatória e competências do Conselho Económico e Social."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores abrangidos por contratos coletivos de trabalho, as empresas e as associações patronais.",
+ "porque": "Quem propõe diz que a contratação coletiva foi desvalorizada. Diz também que a caducidade automática é usada como pressão para cortar direitos e salários aos trabalhadores.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Uma empresa e um sindicato têm um contrato coletivo que chegou ao fim do prazo.\nHoje: se a associação patronal recusar negociar, o contrato pode caducar e os trabalhadores podem perder as condições acordadas.\nCom esta lei: o contrato continuaria a valer até ser substituído por um novo.\nDiferença: a recusa de negociar deixaria de poder levar ao fim do contrato.",
+ "sha256": "62b15fb7825398a75ce973b288bdbc676b1ca6c34571d051f4f4b611bce673dd",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Explained 'caducidade', replaced jargon, split long sentences and made the example more neutral; no rule changed.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "315105",
+ "tituloSimples": "Recomendar ao Governo uma comparticipação especial para tratar a Epidermólise Bolhosa",
+ "cardText": "Os doentes com Epidermólise Bolhosa, uma doença genética rara, poderiam ter uma comparticipação especial nos medicamentos, materiais e dispositivos médicos do tratamento, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a Epidermólise Bolhosa, uma doença genética rara, afeta cerca de 200 doentes em Portugal. Os custos com medicamentos e materiais podem chegar aos 500 euros semanais, valor que considera insuportável para as famílias.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que criasse uma comparticipação especial (o Estado paga uma parte do preço) para o tratamento da Epidermólise Bolhosa.",
+  "Essa comparticipação abrangeria os medicamentos, os materiais e os dispositivos médicos usados no tratamento. A proposta não diz que parte do preço seria paga."
+ ],
+ "quemSeriaAfetado": "Os doentes com Epidermólise Bolhosa e os seus cuidadores ou familiares.",
+ "porque": "Quem propõe diz que a doença é devastadora, causa sofrimento contínuo, tem custos elevados e compromete muito a qualidade de vida. Considera a medida essencial para garantir uma vida digna aos doentes.",
+ "quando": "Não há data nem prazo para aplicar a medida.",
+ "naPratica": "Uma pessoa com Epidermólise Bolhosa precisa todas as semanas de pensos não aderentes e medicação.\nHoje: segundo quem propõe, os custos podem chegar aos 500 euros semanais.\nSe o Governo seguir a recomendação: teria uma comparticipação especial nos medicamentos, materiais e dispositivos médicos.\nDiferença: pagaria uma parte menor desses custos. A recomendação não obriga o Governo.",
+ "sha256": "bdd5f922e3ea455feceb38fd723d4909138ff45599977030ae0f40896a8fd3bc",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Shortened the title, explained the disease and the subsidy, attributed judgments, and removed an example claim that the rest of the package does not support.",
+  "strict": false
+ }
+}

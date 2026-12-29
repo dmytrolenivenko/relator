@@ -1,0 +1,27 @@
+{
+ "id": "315101",
+ "tituloSimples": "Recomendar ao Governo mais medidas contra o bullying e o ciberbullying nas escolas",
+ "cardText": "Os alunos poderiam ter formas mais fáceis de denunciar bullying, mais campanhas de sensibilização e mais psicólogos nas escolas, com acompanhamento prioritário para quem tem necessidades educativas especiais, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, a Associação Portuguesa de Apoio à Vítima indicou que as situações se mantiveram ou aumentaram. Em 2023, um jornal noticiou que quase 70% dos jovens em Portugal foram vítimas de violência na escola. Muitas vítimas não denunciam, por medo ou vergonha, e muitas escolas escondem ou desvalorizam o problema.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reforçasse os meios para facilitar a denúncia de bullying e ciberbullying (agressões repetidas pela internet).",
+  "Recomendaria campanhas para alunos, professores e famílias sobre criminalidade escolar, ciberbullying e partilha de imagens sem consentimento. Teriam especial foco nos alunos com necessidades educativas especiais.",
+  "Recomendaria mais psicólogos por aluno nas escolas, com acompanhamento prioritário dos alunos com necessidades educativas especiais."
+ ],
+ "quemSeriaAfetado": "Os alunos, em especial os que têm necessidades educativas especiais, e também os professores, as famílias e as escolas.",
+ "porque": "Quem propõe diz que o bullying, o ciberbullying e a violência digital são frequentes, devastadores e incompatíveis com a aprendizagem. Diz que afetam ainda mais os alunos com deficiência.",
+ "quando": "Não há data de início, por se tratar de uma recomendação ao Governo.",
+ "naPratica": "Um aluno com necessidades educativas especiais é vítima de ciberbullying na escola.\nHoje: pode ter dificuldade em denunciar e não ter acompanhamento psicológico prioritário.\nSe o Governo seguir a recomendação: teria formas mais fáceis de denunciar e prioridade no apoio de psicólogos.\nDiferença: passaria a ter prioridade nesse apoio. A recomendação não obriga o Governo.",
+ "sha256": "c974316df51bb2128e562c55612fc91ca7f7c3fe7af379209fd253eee539ecd0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Clearer wording; the card wrongly extended the priority for special-needs pupils to every measure, now tied to psychological support.",
+  "strict": false
+ }
+}

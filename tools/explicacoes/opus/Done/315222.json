@@ -1,0 +1,26 @@
+{
+ "id": "315222",
+ "tituloSimples": "Aplicar de forma permanente o IVA de 6% aos equipamentos de energias renováveis",
+ "cardText": "Os equipamentos de energias renováveis passariam a pagar 6% de IVA de forma permanente, em vez de 23%, a partir de 1 de janeiro de 2026. A taxa abrangeria compra, instalação, manutenção e reparação.",
+ "hoje": "O IVA de 6% nos equipamentos de energia renovável deixa de valer em 30 de junho de 2025. Depois aplica-se a taxa normal de 23%. Este prazo vem de uma regra temporária do Orçamento do Estado para 2022.",
+ "oQueMudaria": [
+  "Acabaria o prazo que fazia terminar o IVA de 6% em 30 de junho de 2025. A taxa reduzida ficaria sem data de fim.",
+  "A taxa de 6% abrangeria a compra, entrega, instalação, manutenção e reparação destes equipamentos."
+ ],
+ "quemSeriaAfetado": "As pessoas e empresas que comprem, mantenham ou reparem equipamentos para aproveitar energia solar, eólica, geotérmica e outras alternativas.",
+ "porque": "Quem propõe diz que o aumento do IVA para 23% é um retrocesso fiscal. Diz que prejudica a transição energética e dificulta o combate à crise climática e à pobreza energética.",
+ "quando": "A lei começaria a valer em 1 de janeiro de 2026.",
+ "naPratica": "Uma família decide comprar e instalar painéis solares em casa.\nHoje: a partir de 1 de julho de 2025, paga 23% de IVA na compra e na instalação.\nCom esta lei: a partir de 1 de janeiro de 2026, pagaria 6%.\nDiferença: pagaria menos imposto na compra e na instalação, e também na manutenção e reparação.",
+ "sha256": "7189def2630005ef405a00bef9a84e6a3f448a19c5d22525bcad9cec16892c70",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "«Manter» clashed with the rate ending on 30 June 2025 and the law starting in 2026; wording aligned, card opens with the effect, legal terms simplified.",
+  "strict": false
+ }
+}

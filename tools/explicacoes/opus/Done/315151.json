@@ -1,0 +1,27 @@
+{
+ "id": "315151",
+ "tituloSimples": "Recomendar que os residentes nas ilhas paguem apenas uma tarifa fixa nos voos",
+ "cardText": "Os residentes na Madeira e nos Açores pagariam apenas uma tarifa fixa ao comprar viagens aéreas para o continente. O Estado pagaria o resto diretamente às companhias, segundo esta recomendação ao Governo.",
+ "hoje": "Quem mora na Madeira ou nos Açores paga o valor total da passagem aérea no momento da compra. Só recebe o reembolso depois de realizar a viagem.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que revisse com urgência o modelo de subsídio das viagens aéreas entre o continente e as regiões autónomas.",
+  "No novo sistema, o residente nas ilhas pagaria apenas o valor fixo da viagem no ato da compra.",
+  "O Estado pagaria automaticamente o resto do bilhete, diretamente às companhias aéreas."
+ ],
+ "quemSeriaAfetado": "Os residentes na Madeira e nos Açores, bem como o Governo e as companhias aéreas.",
+ "porque": "Quem propõe diz que o modelo atual exige um esforço financeiro desproporcionado e penaliza os residentes nas ilhas, devido aos preços elevados por trajeto. Considera-o uma barreira ao direito à mobilidade e à continuidade territorial.",
+ "quando": "A proposta não indica uma data de início, mas pede que a revisão seja feita com urgência.",
+ "naPratica": "Um residente na Madeira quer viajar para o continente e o bilhete custa mais de 300 euros.\nHoje: paga o valor total na compra e só recebe o reembolso depois da viagem.\nSe o Governo seguir a recomendação: pagaria apenas a tarifa fixa no ato da compra.\nDiferença: deixaria de adiantar o valor total. A recomendação não obriga o Governo nem altera a lei por si só.",
+ "sha256": "c3f88bf43ece3f70b30f5b73f1723f7f0771f6b8d769551693d0de72c003ac8b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Bureaucratic wording («montante remanescente», «comparticipação direta») put in plain words, card opens with the residents, and the example now states the difference.",
+  "strict": false
+ }
+}

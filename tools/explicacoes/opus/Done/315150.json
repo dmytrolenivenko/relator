@@ -1,0 +1,27 @@
+{
+ "id": "315150",
+ "tituloSimples": "Recomendar ao Governo a reabilitação urgente da Estrada Nacional 268 em Sagres",
+ "cardText": "A Estrada Nacional 268, no acesso a Sagres, seria reabilitada com urgência em cerca de 1,5 quilómetros, com novo pavimento e obras nas bermas e valetas. É uma recomendação ao Governo.",
+ "hoje": "A Estrada Nacional 268 é o principal acesso à vila e à Fortaleza de Sagres. Segundo quem propõe, está degradada há quase uma década, sem bermas e valetas funcionais. Houve impasses no contrato com uma subconcessionária (empresa que tinha a estrada a seu cargo).",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo a reabilitação integral e urgente da estrada no acesso a Sagres. O troço tem cerca de 1,5 quilómetros, até à principal rotunda da localidade.",
+  "As obras incluiriam pavimento novo em toda a via e a regularização de bermas e valetas. Melhorariam também a circulação e a segurança de condutores e peões.",
+  "O Parlamento recomendaria que as obras fossem rápidas e eficazes, independentemente dos processos em tribunal entre o Estado e a anterior subconcessionária."
+ ],
+ "quemSeriaAfetado": "Os condutores, os peões, os residentes e os visitantes da região e da Fortaleza de Sagres.",
+ "porque": "Quem propõe diz que a via é a única ligação à vila e tem enorme valor estratégico para o turismo. Diz também que a degradação compromete a segurança de condutores e peões.",
+ "quando": "A recomendação pede urgência, mas não fixa um prazo para a conclusão das obras.",
+ "naPratica": "Uma pessoa vai de carro à vila de Sagres pela Estrada Nacional 268.\nHoje: circula numa via com pavimento degradado, sem bermas e valetas funcionais.\nSe o Governo seguir a recomendação: teria pavimento novo e bermas e valetas arranjadas em cerca de 1,5 quilómetros, até à rotunda principal.\nDiferença: passa de uma via degradada a uma via reabilitada. A recomendação não obriga o Governo.",
+ "sha256": "0d8eea3c4d51bd6969e37547a6e80cb9f63406cbe0c63a12189b7f195ccb85c4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "«Teriam de ser concretizadas» was too strong for a recommendation; card now opens with the road, sentences shortened, repetition cut.",
+  "strict": false
+ }
+}

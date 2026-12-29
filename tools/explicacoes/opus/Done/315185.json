@@ -1,0 +1,26 @@
+{
+ "id": "315185",
+ "tituloSimples": "Recomendar ao Governo que crie uma Rede Pública de Lares",
+ "cardText": "As pessoas idosas e as suas famílias passariam a ter uma Rede Pública de Lares, com opções acessíveis e pensada segundo as necessidades de cada zona e da população. É uma recomendação ao Governo.",
+ "hoje": "Quem propõe diz que não existem lares públicos em Portugal. A resposta depende do setor privado e social, com listas de espera longas e preços elevados face às pensões.",
+ "oQueMudaria": [
+  "O Governo criaria uma Rede Pública de Lares, para haver opções acessíveis.",
+  "O acompanhamento das pessoas idosas teria em conta as necessidades geográficas e sociais da população."
+ ],
+ "quemSeriaAfetado": "As pessoas idosas e as suas famílias. Também o Governo, a quem a recomendação é dirigida.",
+ "porque": "Quem propõe diz que a oferta privada é insuficiente e cara. Defende que o Estado deve cumprir a sua função social no envelhecimento.",
+ "quando": "A proposta não indica uma data para criar a rede pública.",
+ "naPratica": "Uma família procura vaga num lar para um idoso com uma pensão baixa.\nHoje: encontra listas de espera longas e preços elevados face à pensão.\nSe o Governo seguir a recomendação: poderia também procurar vaga num lar público.\nDiferença: teria mais uma opção, pensada para ser acessível. A recomendação não obriga o Governo.",
+ "sha256": "eda3a13a838c187beaf16b433c90bd21e0407bd86f38ae6be48157a2f6b3c1b8",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with the recommendation, contested claims about today were stated as fact, and the example's note wrongly suggested a later obligation ('de imediato').",
+  "strict": false
+ }
+}

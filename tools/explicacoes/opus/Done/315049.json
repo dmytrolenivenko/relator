@@ -1,0 +1,28 @@
+{
+ "id": "315049",
+ "tituloSimples": "Recomendar ao Governo que reconheça com urgência a independência da Palestina",
+ "cardText": "Portugal reconheceria com urgência a independência da Palestina, com a Autoridade Palestiniana como interlocutora e sem aceitar grupos terroristas como representantes do povo palestiniano. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, 147 países já reconhecem a Palestina. O Governo português ainda não o fez, apesar de resoluções anteriores da Assembleia da República.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que reconhecesse de forma expressa, por ato diplomático, a independência e a soberania do Estado da Palestina.",
+  "Recomendaria que nenhum grupo terrorista fosse aceite como representante do povo palestiniano e que a Autoridade Palestiniana se mantivesse como interlocutora.",
+  "Recomendaria esforços diplomáticos para que mais países reconhecessem a Palestina, na União Europeia e nas Nações Unidas.",
+  "Recomendaria esforços diplomáticos, com outros países e a nível internacional, para um acordo de paz na região."
+ ],
+ "quemSeriaAfetado": "O Governo português e a diplomacia nacional, a quem a recomendação se dirige. Também a Autoridade Palestiniana, como interlocutora.",
+ "porque": "Quem propõe diz que o reconhecimento é um passo essencial para a solução de dois Estados e para a paz na região. Diz também que responde à crise humanitária e ao sofrimento em Gaza.",
+ "quando": "O texto pede urgência, mas não fixa um prazo.",
+ "naPratica": "O Estado português nas suas relações com a Palestina.\nHoje: Portugal não reconhece oficialmente a independência da Palestina.\nSe o Governo seguir a recomendação: Portugal reconheceria o Estado da Palestina por ato diplomático e manteria a Autoridade Palestiniana como interlocutora.\nDiferença: passaria a haver um reconhecimento oficial. A recomendação não obriga o Governo.",
+ "sha256": "79e625dd1c0d69c3cd456cb1827d927bfe7f8777d82f7fbf9326915b3713f83b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with who recommends and left unclear what terrorist groups are excluded from; the list was in noun phrases and the example was vague.",
+  "strict": false
+ }
+}

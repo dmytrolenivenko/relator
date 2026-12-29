@@ -1,0 +1,26 @@
+{
+ "id": "315110",
+ "tituloSimples": "Recomendar ao Governo que o Estado volte a comparticipar as vacinas antialérgicas",
+ "cardText": "As pessoas com alergias voltariam a ter apoio do Estado para pagar vacinas antialérgicas prescritas por um médico especialista. É uma recomendação ao Governo, que não fica obrigado a segui-la.",
+ "hoje": "O Estado deixou de comparticipar estas vacinas (pagar uma parte do preço) em 2011. O custo médio anual por doente situa-se entre 200 € e 400 €, por um período de 3 a 5 anos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que o Estado voltasse a comparticipar as vacinas antialérgicas, um tratamento chamado imunoterapia específica com alergénios.",
+  "O apoio seria para vacinas prescritas por um médico especialista em Imunoalergologia (a especialidade que trata as alergias)."
+ ],
+ "quemSeriaAfetado": "As pessoas com doenças alérgicas que precisem de vacinas antialérgicas prescritas por um médico especialista em Imunoalergologia.",
+ "porque": "Quem propõe diz que a falta de comparticipação limita o acesso ao tratamento, porque a maioria dos doentes não consegue suportar o custo.",
+ "quando": "A proposta não indica um prazo para o regresso da comparticipação.",
+ "naPratica": "Uma pessoa com alergias tem vacinas antialérgicas prescritas por um imunoalergologista.\nHoje: paga as vacinas sem comparticipação do Estado.\nSe o Governo seguir a recomendação: o Estado voltaria a pagar uma parte do preço.\nDiferença: a pessoa passaria a ter apoio do Estado neste tratamento. A recomendação não obriga o Governo.",
+ "sha256": "e80718d886235102ae5210560d69b5c907c17fac7f3605fc2aed0519fe10c2a9",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Explained the technical terms, opened the card with the people affected and added the missing 'today' and 'difference' lines to the example.",
+  "strict": false
+ }
+}

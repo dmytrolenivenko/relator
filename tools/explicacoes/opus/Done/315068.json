@@ -1,0 +1,25 @@
+{
+ "id": "315068",
+ "tituloSimples": "Baixar o IVA dos serviços veterinários para a taxa intermédia",
+ "cardText": "Os serviços médico-veterinários passariam a pagar a taxa intermédia de IVA, em vez da taxa máxima atual de 23%. A mudança chegaria com a publicação do Orçamento do Estado seguinte à aprovação da lei.",
+ "hoje": "Os serviços médico-veterinários pagam 23% de IVA, o imposto sobre o consumo. Já os serviços prestados a animais para fins pecuários (criação de gado) pagam a taxa de 6%.",
+ "oQueMudaria": [
+  "Os serviços médico-veterinários passariam a fazer parte da lista de bens e serviços que pagam a taxa intermédia de IVA."
+ ],
+ "quemSeriaAfetado": "Os donos de animais de companhia que recorrem a cuidados veterinários e os profissionais da área.",
+ "porque": "Quem propõe diz que a medida torna os impostos mais coerentes, valoriza o trabalho dos médicos-veterinários e apoia quem cuida de animais. Diz também que combate o abandono ligado ao peso destas despesas.",
+ "quando": "A lei começaria a valer com a publicação do Orçamento do Estado seguinte à sua aprovação.",
+ "naPratica": "Uma família leva o cão a uma consulta no veterinário.\nHoje: a consulta paga a taxa máxima de IVA, de 23%.\nCom esta lei: a consulta pagaria a taxa intermédia de IVA.\nDiferença: o IVA cobrado sobre a mesma consulta seria menor.",
+ "sha256": "aa4ac2159ae2e463fc735fba83aafabb0056e967c874eecde22d6404b9385350",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Removed tax jargon and legal references, used the conditional and simplified the example.",
+  "strict": false
+ }
+}

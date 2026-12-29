@@ -1,0 +1,27 @@
+{
+ "id": "315183",
+ "tituloSimples": "Recomendar ao Governo um grupo de trabalho sobre as profissões de desgaste rápido",
+ "cardText": "As profissões de desgaste rápido poderiam vir a ter critérios definidos para receber essa qualificação. Um grupo de trabalho trataria de os definir e de identificar exemplos de profissões, recomenda a Assembleia ao Governo.",
+ "hoje": "As regras sobre profissões de desgaste rápido estão dispersas. Permitem antecipar a reforma em setores como o bailado, as minas ou os portos.",
+ "oQueMudaria": [
+  "O Governo criaria um grupo de trabalho para alterar as regras destas profissões.",
+  "Seriam definidos critérios para uma profissão ser considerada de desgaste rápido.",
+  "Seriam também identificados exemplos dessas profissões."
+ ],
+ "quemSeriaAfetado": "Os profissionais que pedem a qualificação de desgaste rápido e o Governo, que criaria o grupo de trabalho.",
+ "porque": "Quem propõe diz que é preciso evitar avaliações caso a caso e garantir justiça e tratamento igual às várias profissões que pedem esta qualificação.",
+ "quando": "A proposta não indica prazos.",
+ "naPratica": "Um grupo profissional quer que a sua atividade seja reconhecida como de desgaste rápido.\nHoje: os pedidos surgem de forma dispersa, sem critérios uniformes.\nSe o Governo seguir a recomendação: um grupo de trabalho definiria critérios para avaliar estes pedidos.\nDiferença: passaria a haver critérios comuns, em vez de avaliações caso a caso. A recomendação não obriga o Governo a alterar a lei.",
+ "sha256": "d9dad1dc61695f116395dd9084abc6e7cdab103454de4d15d3127159233aa377",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with who recommends; reworded to start with the effect, with plainer wording throughout.",
+  "strict": false
+ }
+}

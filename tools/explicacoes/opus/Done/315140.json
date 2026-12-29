@@ -1,0 +1,28 @@
+{
+ "id": "315140",
+ "tituloSimples": "Recomendar ao Governo que reveja a posição na carreira dos professores mais antigos",
+ "cardText": "Os professores que já estavam nos quadros antes de 1 de janeiro de 2011 teriam todo o tempo de serviço reconhecido na carreira, com revisão imediata dos critérios. É uma recomendação ao Governo.",
+ "hoje": "Cerca de 56 000 professores são afetados por ultrapassagens na carreira: colegas que entraram mais tarde ficaram à sua frente. A situação resulta de alterações às regras, como os decretos de 2007 e 2009 e a portaria de 2018.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que revisse de imediato os critérios que definem a posição dos professores na carreira.",
+  "Essa revisão deveria reconhecer todo o tempo de serviço dos professores que já pertenciam aos quadros antes de 1 de janeiro de 2011.",
+  "A partir do início do ano letivo de 2025/2026, o Governo deveria aplicar políticas públicas para valorizar a carreira e motivar os professores.",
+  "O Governo deveria promover um diálogo transparente com os representantes dos professores e os sindicatos, para encontrar soluções de consenso."
+ ],
+ "quemSeriaAfetado": "Os professores do pré-escolar e dos ensinos básico e secundário, em especial os que entraram nos quadros antes de 2011.",
+ "porque": "Quem propõe diz que as reformas passadas geraram injustiças, perda de tempo de serviço e ultrapassagens por colegas mais recentes. Defende que isso contribuiu para a falta de professores.",
+ "quando": "A revisão dos critérios teria efeitos imediatos. As políticas de valorização começariam no ano letivo de 2025/2026.",
+ "naPratica": "Uma professora entrou nos quadros antes de 1 de janeiro de 2011 e foi ultrapassada por colegas mais recentes.\nHoje: mantém a posição na carreira que resultou das reformas passadas.\nSe o Governo seguir a recomendação: a sua posição seria revista, contando todo o tempo de serviço.\nDiferença: a ultrapassagem seria corrigida. A recomendação não obriga o Governo.",
+ "sha256": "73cbc7f868878593e52701f14a4b1970e4380507f9025c9c26d24bcbd2efcf81",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "'Ultrapassagens' and 'reposicionamento' were unexplained, the card did not open with the people affected, and one word used the old spelling.",
+  "strict": false
+ }
+}

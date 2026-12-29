@@ -1,0 +1,25 @@
+{
+ "id": "315081",
+ "tituloSimples": "Autorizar a deslocação do Presidente da República a Moçambique",
+ "cardText": "O Presidente da República ficaria autorizado a deslocar-se a Moçambique entre 23 e 26 de junho de 2025, para participar nas comemorações dos 50 anos da Independência.",
+ "hoje": "O Presidente da República precisa da autorização do parlamento para se ausentar do território nacional.",
+ "oQueMudaria": [
+  "A Assembleia da República autorizaria o Presidente da República a deslocar-se a Moçambique entre 23 e 26 de junho de 2025."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a deslocação responde a um convite do Presidente moçambicano para as comemorações dos 50 anos da Independência.",
+ "quando": "A viagem seria entre 23 e 26 de junho de 2025.",
+ "naPratica": "O Presidente da República é convidado para ir a Moçambique.\nHoje: precisa da autorização do parlamento para sair do país.\nCom esta decisão: ficaria autorizado a viajar entre 23 e 26 de junho de 2025.\nDiferença: passaria a ter a autorização necessária para esta viagem.",
+ "sha256": "df228e4f2192b7a299e61c6417d1cb24985e59ebda9f52e1f7067ea8efa48e78",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Corrected a broken verb («realizamento-se»), replaced «assentimento» and «homólogo» with plain words, and added the missing difference line.",
+  "strict": false
+ }
+}

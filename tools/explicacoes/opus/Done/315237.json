@@ -1,0 +1,27 @@
+{
+ "id": "315237",
+ "tituloSimples": "Recomendar ao Governo a criação de um centro industrial e tecnológico de defesa na Guarda",
+ "cardText": "O distrito da Guarda passaria a ter um centro de empresas de tecnologia e indústria de defesa, com o Instituto Politécnico da Guarda como centro de investigação, recomenda a Assembleia ao Governo, como prioridade.",
+ "hoje": "O distrito da Guarda perdeu cerca de 18.000 pessoas entre 2011 e 2021. O Porto Seco da Guarda foi criado para servir de polo logístico.",
+ "oQueMudaria": [
+  "O Governo assumiria como prioridade criar, no distrito da Guarda, um centro de empresas de tecnologia e indústria de defesa.",
+  "O Instituto Politécnico da Guarda seria o centro de investigação e desenvolvimento desse polo.",
+  "As conclusões dos estudos necessários seriam apresentadas publicamente no prazo de seis meses."
+ ],
+ "quemSeriaAfetado": "A população do distrito da Guarda, as empresas da região e o ensino, incluindo o Instituto Politécnico da Guarda.",
+ "porque": "Quem propõe diz que é preciso produzir mais material militar e cumprir as metas da OTAN (a aliança militar também conhecida por NATO). Quer também combater o despovoamento do interior.",
+ "quando": "Os estudos seriam apresentados no prazo de seis meses. O centro seria para concretizar a partir de 2026.",
+ "naPratica": "Uma empresa da Guarda quer desenvolver tecnologia militar.\nHoje: não existe na região este centro dedicado à defesa.\nSe o Governo seguir a recomendação: poderia haver um centro de empresas do setor, com investigação no Instituto Politécnico.\nDiferença: a região teria um polo próprio para esta área. A recomendação não obriga o Governo.",
+ "sha256": "b149e44b0c5633fe06b358615b579310a2a8b4c5b61769658c26c4a29c997547",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card now opens with the effect and the text is tightened; the six-month deadline and the 2026 start are kept, with less repetition.",
+  "strict": false
+ }
+}

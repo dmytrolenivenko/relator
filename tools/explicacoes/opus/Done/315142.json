@@ -1,0 +1,27 @@
+{
+ "id": "315142",
+ "tituloSimples": "Recomendar ao Governo um estudo sobre um apoio especial para doentes de Epidermólise Bolhosa",
+ "cardText": "Os doentes com Epidermólise Bolhosa poderiam vir a ter um regime especial de comparticipação. O Parlamento recomenda ao Governo que estude essa possibilidade e divulgue os resultados no prazo máximo de 180 dias.",
+ "hoje": "A Epidermólise Bolhosa é uma doença genética rara e sem cura, que deixa a pele extremamente frágil. Exige cuidados diários com pensos, ligaduras e medicação. A comparticipação destes produtos (a parte paga pelo Estado) depende de um regime especial com regras específicas.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo um estudo de viabilidade técnica e financeira para criar um regime de comparticipação especial para estes doentes.",
+  "O estudo deveria avaliar os custos com medicação e dispositivos médicos, o impacto no Serviço Nacional de Saúde, as condições de financiamento e o acesso aos produtos.",
+  "Os resultados deveriam ser divulgados no prazo máximo de 180 dias."
+ ],
+ "quemSeriaAfetado": "Os doentes com Epidermólise Bolhosa e as suas famílias, bem como o Governo e os serviços de saúde.",
+ "porque": "Quem propõe diz que a doença exige todos os dias uma grande variedade de produtos e medicamentos. Acrescenta que isso tem um enorme impacto na economia familiar e na qualidade de vida.",
+ "quando": "O estudo deveria ter os resultados divulgados no prazo máximo de 180 dias.",
+ "naPratica": "Uma família compra pensos e medicação para um doente com Epidermólise Bolhosa.\nHoje: paga estes produtos sem um regime de comparticipação próprio para a doença.\nSe o Governo seguir a recomendação: seria feito um estudo sobre a criação desse regime.\nDiferença: o preço dos produtos não mudaria de imediato. O estudo poderia abrir caminho a um apoio, mas a recomendação não obriga o Governo.",
+ "sha256": "ef10bb1a9da97c5e8b0c5128cc04ce74c79c7327e8e57ab1880c408b74911b1c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card did not open with the effect, 'teria de' was too strong for a recommendation, and 'comparticipação' was not explained.",
+  "strict": false
+ }
+}

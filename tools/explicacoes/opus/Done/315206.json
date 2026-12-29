@@ -1,0 +1,29 @@
+{
+ "id": "315206",
+ "tituloSimples": "Recomendar ao Governo um programa para replantar e recuperar zonas protegidas",
+ "cardText": "As zonas protegidas com árvores cortadas teriam um programa nacional de replantação e recuperação, com dinheiro do Estado e da União Europeia. A fiscalização dos cortes ilegais seria reforçada, recomenda-se ao Governo.",
+ "hoje": "Segundo quem propõe, arderam mais de 150 mil hectares em incêndios rurais em 2024. Na Serra da Lousã, houve cortes rasos (abate de todas as árvores) em mais de 130 hectares da Rede Natura 2000, em poucos meses. Aponta destruição de habitats e falta de fiscalização.",
+ "oQueMudaria": [
+  "O Governo criaria um Programa Nacional de Replantação e Regeneração Ecológica. A prioridade seria a Rede Ecológica Nacional e a Rede Natura 2000, que abrangem áreas com proteção ambiental.",
+  "O programa teria metas claras, prazos públicos e acompanhamento técnico independente. Daria preferência a espécies autóctones (próprias da região) e a modelos regionais de gestão da floresta.",
+  "O financiamento seria estável, com verbas do Orçamento do Estado e de fundos europeus, incluindo o plano da Política Agrícola Comum.",
+  "A fiscalização seria reforçada para prevenir e punir cortes rasos não autorizados em zonas protegidas. As sanções seriam proporcionais e dissuasoras.",
+  "Autarquias, comunidades rurais, proprietários e sociedade civil participariam no planeamento e no acompanhamento da recuperação."
+ ],
+ "quemSeriaAfetado": "As comunidades rurais, as autarquias, os proprietários florestais, o Estado e os ecossistemas das zonas protegidas.",
+ "porque": "Quem propõe diz que a simplificação da floresta, os grandes cortes rasos e os incêndios degradaram os solos e a água. Considera urgente recuperar a natureza para garantir a segurança e a soberania do país.",
+ "quando": "A proposta não indica datas nem prazos para começar.",
+ "naPratica": "Uma zona da Rede Natura 2000 sofreu um grande corte raso.\nHoje: a recuperação depende de iniciativas dispersas e há falhas de fiscalização.\nSe o Governo seguir a recomendação: haveria um programa nacional com metas, financiamento e sanções reforçadas para cortes ilegais.\nÉ uma recomendação: não obriga o Governo.",
+ "sha256": "ba26a8798b02e4e6a5b0d14ad31c9a9dd3299e28b05c77a4bbd3caa2b5ae1198",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Long sentences and unexplained terms (corte raso, autóctones, PAC); card opened with the recommendation. Split and simplified, all figures kept.",
+  "strict": false
+ }
+}

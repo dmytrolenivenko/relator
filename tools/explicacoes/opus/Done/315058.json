@@ -1,0 +1,29 @@
+{
+ "id": "315058",
+ "tituloSimples": "Recomendar ao Governo a reativação do Programa Trabalhos e Competências Verdes",
+ "cardText": "Jovens à procura do primeiro emprego e trabalhadores de entidades afetadas pela seca poderiam ser abrangidos pelo Programa Trabalhos e Competências Verdes, se o Governo seguir a recomendação de o reativar e alargar.",
+ "hoje": "O programa era gerido sob a égide do Instituto do Emprego e Formação Profissional. Servia para prevenir o desemprego, manter postos de trabalho em locais afetados pelos custos da energia e apoiar a reconversão para a economia verde. Terminou a 31 de dezembro de 2024.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que avaliasse o programa e apresentasse os resultados à Assembleia da República. A avaliação incluiria a adequação da formação, a satisfação dos formandos e o impacto na carreira.",
+  "Recomendaria reativar o programa, com especial incidência nas regiões com mais emprego em instalações que emitem grande volume de gases com efeito de estufa.",
+  "Recomendaria alargá-lo a trabalhadores de entidades afetadas pela seca ou falta de água e a jovens à procura do primeiro emprego.",
+  "O alargamento incluiria setores com necessidade de reconversão, como transportes, água, saneamento, gestão de resíduos e despoluição.",
+  "Recomendaria estudar a criação de bolsas ou licenças para trabalhadores que queiram desenvolver competências verdes."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores e empregadores dos setores abrangidos e os jovens à procura do primeiro emprego. A recomendação dirige-se ao Governo.",
+ "porque": "Quem propõe diz que a transição climática exige requalificar 150 mil trabalhadores e criar 42 mil novos postos. Diz também que o anterior Governo não prorrogou o programa, apesar de haver financiamento assegurado pelo Plano de Recuperação e Resiliência.",
+ "quando": "Não há data de início prevista. É uma recomendação, que não obriga o Governo.",
+ "naPratica": "Um jovem à procura do primeiro emprego quer formação para trabalhar na economia verde.\nHoje: o programa terminou a 31 de dezembro de 2024 e não está ativo.\nSe o Governo seguir a recomendação: o programa seria reativado e alargado a jovens nesta situação.\nDiferença: o jovem poderia vir a ser abrangido, mas a recomendação não obriga o Governo.",
+ "sha256": "4dfc2e1ac441cf8e00e369d8587a23ffff8a009eef7e28e8bc3724b04f2f7c22",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Too long and repetitive; tightened to fit the cap, split long sentences and kept the recommendation wording.",
+  "strict": false
+ }
+}

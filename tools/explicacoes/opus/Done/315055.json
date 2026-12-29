@@ -1,0 +1,28 @@
+{
+ "id": "315055",
+ "tituloSimples": "Recomendar ao Governo a aprovação de um orçamento de carbono para 2026-2030",
+ "cardText": "As emissões de gases em Portugal teriam em 2030 um limite de 34,4 Mt CO2eq, com metas por subsetor e dados provisórios todos os anos até março, recomenda a Assembleia ao Governo.",
+ "hoje": "O orçamento de carbono (os limites às emissões de gases) para 2026-2030 está previsto na Lei de Bases do Clima. Esteve em consulta pública entre dezembro de 2024 e janeiro de 2025, mas o anterior Governo não aprovou a versão final. Os inventários anuais de emissões saem com cerca de dois anos de atraso.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que aprovasse o orçamento de carbono para 2026-2030, previsto na Lei de Bases do Clima.",
+  "As emissões em 2030 ficariam, no máximo, em 34,4 Mt CO2eq (milhões de toneladas de dióxido de carbono equivalente). O objetivo é alinhar o orçamento com a meta de 1,5 °C do Acordo de Paris.",
+  "O orçamento seria dividido por subsetores. Teriam valores separados a produção de eletricidade, a indústria, o transporte rodoviário, o transporte marítimo, a aviação e a ferrovia.",
+  "Seria criado um Sistema de Monitorização Rápida: todos os anos, até março, sairia um inventário provisório das emissões do ano anterior."
+ ],
+ "quemSeriaAfetado": "O Governo, que receberia a recomendação de adotar estas medidas no orçamento de carbono.",
+ "porque": "Quem propõe diz que a versão em consulta pública previa 38,6 Mt CO2eq em 2030, acima da meta do Acordo de Paris. Diz também que dividir por setores dá mais transparência e que dados mais rápidos permitem detetar desvios a tempo.",
+ "quando": "Não há data marcada para o Governo aprovar o orçamento. O inventário provisório sairia todos os anos até março.",
+ "naPratica": "Uma associação quer acompanhar as emissões de gases em Portugal.\nHoje: os dados chegam com cerca de dois anos de atraso.\nSe o Governo seguir a recomendação: até março de cada ano, teria dados provisórios do ano anterior e um orçamento dividido por subsetores.\nDiferença: informação mais cedo e mais detalhada. A recomendação não obriga o Governo.",
+ "sha256": "1ff7c14333aa3456cac8ee3ebdc562b4d7913173fa844db42ebef60debd37093",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Corrected the slip 'todos os mares' (the inventory is annual), explained carbon budget and the unit, split long sentences and used plainer words.",
+  "strict": false
+ }
+}

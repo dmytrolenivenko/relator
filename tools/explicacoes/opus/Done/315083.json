@@ -1,0 +1,27 @@
+{
+ "id": "315083",
+ "tituloSimples": "Recomendar ao Governo que atualize os apoios financeiros ao ensino privado e cooperativo",
+ "cardText": "As escolas privadas e cooperativas com contratos de associação, cooperação e patrocínio e as escolas profissionais privadas teriam apoios financeiros atualizados, com critérios de atualização anual automática, recomenda a Assembleia ao Governo.",
+ "hoje": "Nos contratos de associação, o apoio por turma e por ano é de 88.244,48 € para as turmas em início de ciclo. No ensino artístico especializado (contratos de patrocínio), o apoio por aluno não é atualizado desde 2015. Segundo o texto, os colégios de educação especial (contratos de cooperação) continuam subfinanciados. O ensino profissional privado recebe comparticipação pública em Lisboa e no Algarve; nas restantes regiões depende de fundos comunitários.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que atualizasse o apoio financeiro por turma e por ano nos contratos de associação, cooperação e patrocínio.",
+  "Recomendaria também a atualização do apoio às escolas profissionais privadas que integram a rede pública.",
+  "Nessa revisão, recomendaria critérios de atualização anual automática. O objetivo seria que os apoios acompanhassem o aumento dos custos das escolas que integram a rede pública por contrato."
+ ],
+ "quemSeriaAfetado": "As escolas privadas e cooperativas com contratos de associação, cooperação e patrocínio, as escolas profissionais privadas e os seus alunos.",
+ "porque": "Quem propõe diz que estas escolas prestam um serviço público, mas que os apoios não acompanham o aumento da despesa. Refere que, desde 2015, o Índice de Preços no Consumidor (que mede a subida dos preços) aumentou cerca de 20,5% e o Salário Mínimo Nacional passou de 505 € para 870 €.",
+ "quando": "A proposta não indica datas nem prazos.",
+ "naPratica": "Uma escola privada tem um contrato de associação e uma turma em início de ciclo.\nHoje: recebe 88.244,48 € por ano por essa turma.\nSe o Governo seguir a recomendação: o valor seria atualizado e passaria a haver critérios de atualização anual automática.\nDiferença: o apoio acompanharia o aumento dos custos. A proposta não diz qual seria o novo valor, e a recomendação não obriga o Governo.",
+ "sha256": "a1f7e6695c4356d6bb002447804e4463bb8cc51b5b9a753c900593bee8d90104",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "The card opened with the Assembly, sentences were too long, and wording such as «indexados» and «no âmbito da respetiva» was not plain.",
+  "strict": false
+ }
+}

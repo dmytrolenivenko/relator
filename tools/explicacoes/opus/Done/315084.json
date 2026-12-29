@@ -1,0 +1,25 @@
+{
+ "id": "315084",
+ "tituloSimples": "Recomendar ao Governo que reforce o encerramento de empresas e lojas de fachada",
+ "cardText": "As empresas e lojas de fachada usadas para a imigração ilegal seriam alvo de medidas reforçadas de encerramento, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, há redes que usam empresas e lojas com pouca atividade para simular contratos de trabalho com imigrantes. Esses espaços servem de plataforma para a imigração ilegal e o tráfico de seres humanos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que tomasse as medidas necessárias para reforçar o encerramento das chamadas empresas e lojas de fachada."
+ ],
+ "quemSeriaAfetado": "As pessoas e redes ligadas à exploração de lojas de fachada. A recomendação é dirigida ao Governo.",
+ "porque": "Quem propõe diz que estas lojas servem redes criminosas para simular contratos de trabalho, facilitar a imigração ilegal e alojar pessoas nos estabelecimentos. Diz também que o Estado deve promover a legalidade e a segurança.",
+ "quando": "A proposta não indica data de início nem prazo.",
+ "naPratica": "Uma loja com pouca atividade é usada para simular contratos de trabalho com imigrantes.\nHoje: segundo o texto, há redes que usam lojas como esta.\nSe o Governo seguir a recomendação: seriam reforçadas as medidas para encerrar este tipo de loja.\nDiferença: mais medidas de encerramento, mas a recomendação não obriga o Governo.",
+ "sha256": "bf3131b5bb38edfebe7786b4e0a529fe1bd3cb6f6b621bd0f3b515ad4efe96c0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "The card did not open with what would change, and the example used an odd case and an unsupported claim about isolated investigations.",
+  "strict": false
+ }
+}

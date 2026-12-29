@@ -1,0 +1,30 @@
+{
+ "id": "315204",
+ "tituloSimples": "Recomendar ao Governo mais apoios a idosos e a quem cuida deles",
+ "cardText": "Os idosos teriam mais vagas em lares públicos e mais apoio em casa. Os cuidadores informais teriam menos restrições no acesso ao subsídio e os profissionais teriam contratos de trabalho, recomenda-se ao Governo.",
+ "hoje": "Segundo quem propõe, menos de 13% dos idosos têm acesso a cuidados formais e 80% dos cuidados são informais e sem compensação. As pensões são, em média, baixas e as listas de espera para lares são longas. Os profissionais de cuidados têm trabalho precário.",
+ "oQueMudaria": [
+  "Haveria mais vagas em lares públicos para idosos.",
+  "Equipas locais adaptariam as casas das pessoas mais velhas, com isolamento térmico, banheiras rebaixadas e escadas acessíveis.",
+  "O apoio domiciliário teria mais trabalhadores, mais apoio em saúde e emocional e mais horários ao fim de semana. A Segurança Social também prestaria este serviço diretamente.",
+  "Os cuidadores informais teriam menos burocracia, tempo de cuidado contado para a carreira contributiva e vagas para descanso. O subsídio incluiria pensionistas e deixaria de depender dos rendimentos.",
+  "O Governo investiria em habitação colaborativa («co-housing»), já prevista na lei de bases da habitação, e em respostas comunitárias nas aldeias.",
+  "Os idosos participariam na gestão dos equipamentos que lhes são dirigidos. Os profissionais de cuidados em situação precária passariam a ter contratos de trabalho."
+ ],
+ "quemSeriaAfetado": "As pessoas idosas, os cuidadores informais e os profissionais do setor dos cuidados.",
+ "porque": "Quem propõe diz que o envelhecimento da população exige respostas públicas eficazes contra a pobreza e o isolamento. Quer também garantir direitos sociais e dignificar o trabalho de quem cuida.",
+ "quando": "A proposta não indica uma data de início.",
+ "naPratica": "Um pensionista cuida em casa de um familiar idoso dependente.\nHoje: está excluído do subsídio de apoio ao cuidador e o apoio domiciliário é limitado.\nSe o Governo seguir a recomendação: deixaria de estar excluído por ser pensionista e haveria mais apoio em casa.\nÉ uma recomendação: não obriga o Governo.",
+ "sha256": "3671d6ad53cc1c4a23a2bb3883e43481864c1f945a5a96067972bdc73b116dba",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Dense items and jargon (condição de recursos, co-housing, provisão pública); card did not open with the people affected. Simplified with all measures and figures kept.",
+  "strict": false
+ }
+}

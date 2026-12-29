@@ -1,0 +1,29 @@
+{
+ "id": "315051",
+ "tituloSimples": "Criar uma comissão parlamentar de inquérito ao apagão de 28 de abril",
+ "cardText": "O apagão de 28 de abril seria investigado por uma comissão parlamentar de inquérito, criada de forma imediata e obrigatória. Teria no máximo 180 dias para apurar as causas e a resposta das entidades públicas.",
+ "hoje": "Em 28 de abril, um apagão atingiu Portugal, Espanha e partes de França. Em Portugal, 6,2 milhões de consumidores ficaram sem eletricidade e pararam transportes, telecomunicações e pagamentos. A ERSE, o regulador da energia, classificou o caso como excecional e não imputável aos operadores de rede.",
+ "oQueMudaria": [
+  "Seria criada, de forma imediata e obrigatória, uma comissão parlamentar de inquérito. Iria apurar como o país se prepara e planeia a resposta a crises e emergências de larga escala.",
+  "O inquérito duraria no máximo 180 dias.",
+  "A comissão apuraria as causas e os efeitos do apagão, ouvindo especialistas, entidades da energia e autarcas.",
+  "Avaliaria a atuação das entidades públicas nesse dia, a comunicação com a população e as falhas da Proteção Civil e do SIRESP (a rede de comunicações de emergência).",
+  "Avaliaria se os órgãos de soberania estão preparados para continuar a funcionar numa crise. Identificaria também medidas para reforçar a resistência da rede energética e a preparação dos cidadãos, individual e coletiva."
+ ],
+ "quemSeriaAfetado": "As entidades públicas, os operadores de energia, a proteção civil e os órgãos de soberania, cuja atuação ou preparação seria analisada. Também a população em geral.",
+ "porque": "Quem propõe diz que o apagão expôs fragilidades na rede elétrica, falhas na informação aos cidadãos e problemas no SIRESP. Diz também que o Estado e a sociedade não estavam preparados para uma crise desta dimensão.",
+ "quando": "A comissão seria criada de imediato e funcionaria no máximo 180 dias.",
+ "naPratica": "Uma pessoa ficou sem eletricidade e sem comunicações no apagão de 28 de abril.\nHoje: conhece a informação divulgada pelas entidades e pelos operadores.\nCom esta comissão: os deputados ouviriam especialistas, entidades da energia e autarcas para apurar o que aconteceu.\nDiferença: o apagão passaria a ter um inquérito parlamentar próprio, com o prazo máximo de 180 dias.",
+ "sha256": "4557b8904039fb9389265d83f87b530155275e91a3a49df635ddae326a742026",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card stated the inquiry as already certain, abbreviations were unexplained, and the example used a loaded 'today' line and 'mandatory hearings' not supported by the other sections.",
+  "strict": false
+ }
+}

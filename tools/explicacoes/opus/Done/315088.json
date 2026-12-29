@@ -1,0 +1,29 @@
+{
+ "id": "315088",
+ "tituloSimples": "Recomendar ao Governo que defenda o bem-estar animal no transporte na União Europeia",
+ "cardText": "Os animais vivos transportados na União Europeia não deveriam ter viagens com tempos máximos mais longos e deveriam ter limites de temperatura e espaço mínimo. É a posição que se recomenda ao Governo defender.",
+ "hoje": "A principal regra da União Europeia nesta matéria é o Regulamento (CE) n.º 1/2005, em vigor há duas décadas. Regula a proteção dos animais durante o transporte, para evitar sofrimento desnecessário. Está em curso a sua revisão.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo uma posição clara contra qualquer proposta que aumente os tempos máximos de transporte ou seja contrária ao bem-estar dos animais.",
+  "O Governo deveria defender a manutenção e o reforço da proteção térmica: ventilação e monitorização contínua nos veículos e limites de temperatura por espécie.",
+  "O Governo deveria apoiar áreas mínimas por animal, com base científica, e rejeitar a eliminação ou flexibilização dessas regras.",
+  "O Governo deveria promover a passagem gradual do transporte de animais vivos para o de carcaças e produtos transformados.",
+  "Em Portugal, o Governo deveria promover o diálogo com a sociedade civil e as organizações de bem-estar animal, garantindo a coerência com os compromissos internacionais."
+ ],
+ "quemSeriaAfetado": "O Governo, que receberia recomendações sobre a sua atuação nas negociações europeias.",
+ "porque": "Quem propõe diz que o regulamento atual está desajustado face aos avanços científicos. Diz também que a revisão em curso inclui propostas preocupantes, como viagens longas sucessivas e a remoção de regras de temperatura e espaço.",
+ "quando": "O texto não indica uma data de início. Trata-se de uma recomendação ao Governo sobre uma discussão europeia em curso.",
+ "naPratica": "Uma organização de defesa dos animais quer que Portugal rejeite tempos de transporte mais longos na União Europeia.\nHoje: o Governo participa nas negociações europeias sem uma recomendação específica da Assembleia sobre estes pontos.\nSe o Governo seguir a recomendação: defenderia a recusa de tempos máximos mais longos, a proteção térmica e áreas mínimas por animal.\nA recomendação não obriga o Governo.",
+ "sha256": "c8675bb0f2de6acefea59ba501bff111d58d5296f77f254e5102e0e9c4643a14",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "The card and example overstated the body (refusing longer maximum times, not all long journeys); wording also simplified.",
+  "strict": false
+ }
+}

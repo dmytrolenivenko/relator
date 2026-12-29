@@ -1,0 +1,27 @@
+{
+ "id": "315148",
+ "tituloSimples": "Recomendar ao Governo a conclusão das obras junto ao Santuário de Nossa Senhora de Aires",
+ "cardText": "As imediações do Santuário de Nossa Senhora de Aires, em Viana do Alentejo, seriam avaliadas com urgência e haveria um calendário para concluir as obras. É uma recomendação ao Governo.",
+ "hoje": "O Santuário de Nossa Senhora de Aires fica em Viana do Alentejo. Segundo quem propõe, as áreas à volta estão em evidente degradação. Já houve uma requalificação parcial com fundos comunitários (dinheiro europeu).",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo uma avaliação urgente e detalhada das imediações do santuário. A avaliação identificaria as obras pendentes, as dificuldades nas obras e as responsabilidades administrativas.",
+  "O Parlamento recomendaria também que o Governo promovesse a cooperação entre as entidades envolvidas, para definir um calendário de conclusão das obras.",
+  "Essas entidades seriam a Comissão de Coordenação e Desenvolvimento Regional do Alentejo, a Câmara Municipal de Viana do Alentejo, as autoridades da Igreja e outras."
+ ],
+ "quemSeriaAfetado": "Os peregrinos, os romeiros, os visitantes e a população local. Também o Governo e as entidades chamadas a cooperar.",
+ "porque": "Quem propõe diz que a degradação põe em risco a segurança e a dignidade de quem frequenta o santuário. Diz também que prejudica o turismo e a imagem do município e falha compromissos com populações e peregrinos.",
+ "quando": "A avaliação é pedida com urgência, mas não há uma data concreta para a fazer nem para concluir as obras.",
+ "naPratica": "Um grupo de peregrinos visita o santuário e passa pela Alameda dos Romeiros.\nHoje: encontra zonas degradadas à volta do santuário.\nSe o Governo seguir a recomendação: faria uma avaliação urgente e juntaria as entidades para definir um calendário das obras.\nDiferença: passaria a haver um calendário para concluir as obras. A recomendação não obriga o Governo.",
+ "sha256": "ace4d66879a6f9c5dbc1cda55e4fcce95869829e1b0e6934592b8949196c5782",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "«O Governo seria recomendado a» is not correct Portuguese; card reordered to open with the effect, long sentences split, claims attributed.",
+  "strict": false
+ }
+}

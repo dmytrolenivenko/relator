@@ -1,0 +1,26 @@
+{
+ "id": "315118",
+ "tituloSimples": "Recomendar ao Governo que o Estado pague a 100% as vacinas antialérgicas",
+ "cardText": "As vacinas antialérgicas passariam a ser pagas a 100% pelo Estado para todos os doentes com indicação clínica para este tratamento. É uma recomendação ao Governo.",
+ "hoje": "As doenças alérgicas afetam cerca de um terço da população portuguesa. Entre 1981 e 2011, o Estado pagou 50% das vacinas antialérgicas (imunoterapia específica com alergénios). Esse apoio foi suspenso em 2011. O custo anual destas vacinas pode ultrapassar os 400 euros por doente.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que criasse um regime especial para o Estado pagar 100% das vacinas antialérgicas.",
+  "As vacinas seriam gratuitas para todos os doentes com indicação clínica para este tratamento."
+ ],
+ "quemSeriaAfetado": "Os doentes com indicação clínica para fazer tratamento com vacinas antialérgicas.",
+ "porque": "Quem propõe diz que estas vacinas são o único tratamento capaz de alterar a evolução natural das doenças alérgicas, reduzindo sintomas e medicação crónica. Diz também que muitos doentes não conseguem suportar o custo, o que cria desigualdades no acesso.",
+ "quando": "A proposta não indica prazos para o Governo aplicar a recomendação.",
+ "naPratica": "Uma pessoa com alergias tem indicação clínica para fazer estas vacinas.\nHoje: paga o custo total, que pode ultrapassar os 400 euros por ano.\nSe o Governo seguir a recomendação: o Estado pagaria 100% das vacinas.\nDiferença: deixaria de pagar as vacinas. A recomendação não obriga o Governo.",
+ "sha256": "ece73d39bd4e0d9ad0dec7d366bd416b8652ce78b5fd90a2795b91964b24f2ce",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with the recommendation, and «comparticipação» and «imunoterapia específica com alergénios» were not explained in plain words.",
+  "strict": false
+ }
+}

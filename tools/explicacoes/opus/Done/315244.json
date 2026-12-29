@@ -1,0 +1,29 @@
+{
+ "id": "315244",
+ "tituloSimples": "Recomendar ao Governo apoio financeiro aos agricultores do Douro e medidas para a crise do vinho",
+ "cardText": "Os pequenos e médios agricultores do Douro teriam uma linha de apoio financeiro urgente, e haveria mais fiscalização e outras medidas para a crise do vinho. É uma recomendação ao Governo.",
+ "hoje": "A Região Demarcada do Douro enfrenta uma crise no setor do vinho. Há excesso de vinho armazenado, redução do chamado «benefício» para Vinho do Porto e quebra de rendimentos dos agricultores.",
+ "oQueMudaria": [
+  "Seria recomendado ao Governo criar, com urgência, uma linha de apoio financeiro para pequenos e médios agricultores do Douro. Seriam também criadas compensações por perdas de rendimento.",
+  "Seria avaliado o uso exclusivo de aguardente de vinhos do Douro no Vinho do Porto.",
+  "A fiscalização das importações seria reforçada. O Instituto dos Vinhos do Douro e do Porto receberia meios e deixaria de ter verbas retidas (cativações).",
+  "As regras de rotulagem e armazenamento mudariam, para clarificar a origem dos vinhos vendidos na região mas produzidos fora dela.",
+  "Seriam exploradas ligações entre turismo e agricultura."
+ ],
+ "quemSeriaAfetado": "Os pequenos e médios agricultores da Região Demarcada do Douro, os operadores do setor do vinho e o Instituto dos Vinhos do Douro e do Porto.",
+ "porque": "Quem propõe diz que o excesso de vinho armazenado e a quebra de rendimentos põem em risco a sustentabilidade da região. Diz também que a medida dá seguimento a compromissos assumidos pelo chefe do Governo.",
+ "quando": "As medidas são pedidas com urgência, mas sem prazos concretos.",
+ "naPratica": "Um pequeno produtor de vinho do Douro perde rendimento devido ao excesso de vinho armazenado.\nHoje: suporta as perdas sem uma linha de apoio específica.\nSe o Governo seguir a recomendação: seria criada uma linha de apoio urgente e haveria compensações por perdas de rendimento.\nDiferença: poderia ter acesso a apoio financeiro. A recomendação não obriga o Governo.",
+ "sha256": "8f60c3c865773ce3fe74a91f83b4f7309738d1c8cbe3dc5638c463d613d22ac4",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "The card opened with the Assembly instead of the effect; items mixed several measures and used unexplained terms.",
+  "strict": false
+ }
+}

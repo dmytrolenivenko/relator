@@ -1,0 +1,27 @@
+{
+ "id": "315037",
+ "tituloSimples": "Recomendar ao Governo que reconheça o Estado da Palestina",
+ "cardText": "Portugal passaria a reconhecer o Estado da Palestina nas fronteiras anteriores a 1967, com capital em Jerusalém Oriental, e a defender essa posição nas instâncias internacionais, recomenda a Assembleia ao Governo.",
+ "hoje": "Portugal não reconhece oficialmente o Estado da Palestina. Segundo quem propõe, 146 Estados já o fizeram.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que reconhecesse o Estado da Palestina nas fronteiras anteriores a 1967, com capital em Jerusalém Oriental.",
+  "Recomendaria também que o Governo assumisse essa posição na ONU e noutras instâncias internacionais.",
+  "Recomendaria ainda que a ação internacional de Portugal tivesse como objetivo um Estado da Palestina soberano, independente e viável. Esse objetivo incluiria o cumprimento do direito de retorno dos refugiados."
+ ],
+ "quemSeriaAfetado": "O Governo português, a quem a recomendação se dirige, e a população palestiniana.",
+ "porque": "Quem propõe diz que Portugal deve pôr fim ao silêncio perante o conflito. Diz também que o direito internacional e os direitos humanos exigem este reconhecimento, face à ofensiva em curso.",
+ "quando": "A proposta não define um prazo para o Governo seguir a recomendação.",
+ "naPratica": "O Governo português toma posição sobre a Palestina numa reunião da ONU.\nHoje: Portugal não reconhece oficialmente o Estado da Palestina.\nSe o Governo seguir a recomendação: Portugal reconhece esse Estado nas fronteiras anteriores a 1967 e defende essa posição na ONU.\nDiferença: muda a posição oficial do país. A recomendação não obriga o Governo.",
+ "sha256": "16f0b2dc640db78701e78c559032913917b7771a461ea587f0fc7df86bb7254b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Clearer 'hoje' without notes about the text, spelling slip corrected (pôr fim), shorter sentences and a plainer example.",
+  "strict": false
+ }
+}

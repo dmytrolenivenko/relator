@@ -1,0 +1,26 @@
+{
+ "id": "315218",
+ "tituloSimples": "Recomendar ao Governo que acelere a criação de vagas em respostas sociais para idosos",
+ "cardText": "As pessoas idosas teriam mais respostas sociais, em mais zonas do país e com melhores cuidados, e os investimentos do Plano de Recuperação e Resiliência andariam mais depressa, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o INE (instituto de estatística), em 2024 havia 192,4 idosos por cada 100 jovens. O índice de dependência de idosos subiu para 38,6.\nO relatório 1/25 da comissão que acompanha o Plano de Recuperação e Resiliência (PRR) indica que 4% dos lugares contratados estavam concluídos. Nos lares de idosos eram 223 de 4.135 previstos. No apoio domiciliário eram 70 em mais de 11 mil.\nA Carta Social de 2023 regista mais de 2.600 lares, com cerca de 105.600 lugares.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que acelerasse os investimentos em respostas sociais para idosos, nomeadamente os do PRR. O objetivo é cumprir as metas a tempo e promover um envelhecimento digno.",
+  "Recomendaria também que reforçasse o número de respostas sociais, chegasse a mais zonas do país e melhorasse os cuidados aos idosos e às famílias. Para isso, combinaria a capacidade dos setores público, social e privado."
+ ],
+ "quemSeriaAfetado": "As pessoas idosas e as suas famílias. Também as entidades dos setores público, social e privado que prestam estas respostas.",
+ "porque": "Quem propõe diz que o envelhecimento da população exige prioridade, para evitar riscos para a coesão social. Aponta atrasos na execução do PRR e nos pagamentos do Estado, que levam a endividamento ou ao abandono de projetos.",
+ "quando": "É uma recomendação ao Governo, sem data de início nem prazo fixado.",
+ "naPratica": "Uma instituição social tem um projeto aprovado para criar vagas para idosos.\nHoje: segundo quem propõe, há atrasos nos pagamentos do Estado e dificuldades de licenciamento ou financiamento.\nSe o Governo seguir a recomendação: a execução destes investimentos seria acelerada, para as vagas ficarem prontas a tempo das metas.\nA recomendação não obriga o Governo.",
+ "sha256": "6aee71720292199b4f36a42a7084274a05b082d8bef88bf39a010ae5d3cfe4f2",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Title and card were heavy, 'hoje' was dense, PRR was not explained at first use and the example promised faster payments that the recommendation itself does not list.",
+  "strict": false
+ }
+}

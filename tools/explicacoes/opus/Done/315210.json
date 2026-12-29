@@ -1,0 +1,29 @@
+{
+ "id": "315210",
+ "tituloSimples": "Recomendar ao Governo mais profissionais e turmas revistas para a educação inclusiva",
+ "cardText": "As escolas públicas teriam mais profissionais para apoiar alunos com necessidades educativas específicas, e os limites de alunos por turma seriam revistos, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, faltam em muitas escolas profissionais de educação especial, assistentes operacionais e técnicos especializados. Há também turmas que ultrapassam os limites de alunos definidos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que contratasse mais professores de educação especial, assistentes operacionais e técnicos especializados para as escolas.",
+  "Recomendaria criar um grupo de recrutamento específico para a intervenção precoce.",
+  "Recomendaria garantir formação específica a todos os trabalhadores ligados à educação inclusiva.",
+  "Recomendaria rever os limites máximos de alunos por turma, com no máximo dois alunos com necessidades educativas específicas em cada turma.",
+  "Recomendaria criar formas de facilitar a passagem do ensino secundário para o superior, e regras próprias para o ensino superior."
+ ],
+ "quemSeriaAfetado": "As crianças e jovens com deficiência ou necessidades educativas específicas, e os profissionais das escolas públicas.",
+ "porque": "Quem propõe diz que a falta de profissionais e de materiais nas escolas impede que o direito à educação inclusiva seja cumprido de forma igual e eficaz.",
+ "quando": "A proposta não indica uma data de início.",
+ "naPratica": "Uma turma tem três alunos com necessidades educativas específicas e a escola tem falta de assistentes operacionais.\nHoje: a escola trabalha com os meios que tem.\nSe o Governo seguir a recomendação: a turma teria no máximo dois destes alunos e a escola contaria com mais profissionais, com formação específica.\nDiferença: mais profissionais e um limite de dois destes alunos por turma. A recomendação não obriga o Governo.",
+ "sha256": "b9ef0979a263dd108eb092746de088e1c9a46717888a5dfe3b0e5420980218b0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Judgment wording in the title («garantir uma verdadeira»), claims in «hoje» stated as fact, card opening with who recommends, and measures worded as certain.",
+  "strict": false
+ }
+}

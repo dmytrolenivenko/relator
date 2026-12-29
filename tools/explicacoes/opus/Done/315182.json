@@ -1,0 +1,28 @@
+{
+ "id": "315182",
+ "tituloSimples": "Recomendar a suspensão de novas dragagens no Sado até serem divulgados os dados ambientais",
+ "cardText": "O procedimento para novas dragagens no estuário do Sado ficaria suspenso até serem públicos os resultados da monitorização exigida em 2017. Novas propostas precisariam de avaliação ambiental atualizada, recomenda a Assembleia ao Governo.",
+ "hoje": "O estuário do Sado teve dragagens (remoção de areias e lamas do fundo) entre 2019 e 2020. Foram feitas com base numa Declaração de Impacte Ambiental, a decisão ambiental sobre o projeto, de 2017. Segundo organizações, os resultados da monitorização obrigatória nunca foram divulgados.",
+ "oQueMudaria": [
+  "O Governo suspenderia o procedimento que atribui o título para usar o espaço marítimo e depositar no estuário os sedimentos dragados. A suspensão duraria até serem públicos os resultados da monitorização exigida em 2017.",
+  "O Governo asseguraria a verificação rigorosa das condições da declaração de 2017, através da Agência Portuguesa do Ambiente e de outras entidades competentes.",
+  "Qualquer nova proposta de dragagem ou depósito de sedimentos teria antes uma avaliação ambiental atualizada, com impacto cumulativo e participação pública.",
+  "Seria promovido um estudo independente, de várias áreas científicas, sobre o estado atual do estuário."
+ ],
+ "quemSeriaAfetado": "As populações e os ecossistemas do estuário do Sado e de Tróia, a Administração dos Portos de Setúbal e Sesimbra, a Agência Portuguesa do Ambiente e o Governo.",
+ "porque": "Quem propõe diz que as dragagens previstas para 2025-2026 levantam dúvidas sobre o cumprimento da declaração de 2017 e põem em risco o equilíbrio ecológico. Diz que faltam justificação técnica atualizada e estudos ecológicos e geológicos.",
+ "quando": "A proposta não define prazos.",
+ "naPratica": "Uma entidade propõe remover até 2 milhões de metros cúbicos de sedimentos no Sado e depositá-los na restinga de Tróia.\nHoje: o processo está em consulta pública, sem esses resultados divulgados.\nSe o Governo seguir a recomendação: o processo pararia até à divulgação e seria exigida nova avaliação ambiental.\nDiferença: os dados seriam conhecidos antes de avançar. A recomendação não obriga o Governo.",
+ "sha256": "48467fee112715ea80e1f3f27dc24ae626f1d38f93209b62163dc24ebd8046b1",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Unexplained acronyms in title and body, card opened with who recommends, and it blurred the 2017 declaration with 2017 data.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "315179",
+ "tituloSimples": "Recomendar ao Governo um relatório sobre a educação inclusiva",
+ "cardText": "A aplicação das regras da educação inclusiva nas escolas passaria a ser avaliada num relatório, a elaborar e apresentar pelo Governo. É uma recomendação, que não obriga o Governo.",
+ "hoje": "As regras da educação inclusiva preveem que o Governo avalie a sua aplicação a cada cinco anos. Segundo quem propõe, essa avaliação nunca foi apresentada em quase sete anos.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que elaborasse e apresentasse um relatório de avaliação das regras da educação inclusiva (o Regime Jurídico da Educação Inclusiva).",
+  "O relatório serviria para melhorar a aplicação dessas regras."
+ ],
+ "quemSeriaAfetado": "O Governo, que faria o relatório, e a comunidade escolar.",
+ "porque": "Quem propõe diz que, na prática, as regras não têm garantido a inclusão efetiva, por falta de recursos e de avaliação.",
+ "quando": "A proposta não indica um prazo para a entrega do relatório.",
+ "naPratica": "Uma escola procura dados oficiais sobre a aplicação da educação inclusiva.\nHoje: não existe o relatório de avaliação previsto nas regras.\nSe o Governo seguir a recomendação: a escola poderia consultar o relatório apresentado.\nA recomendação não obriga o Governo.",
+ "sha256": "34425e172b32b42e1538ac3f8edc86d101ab61dfd8df96f6e04495323d7dadc0",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card opened with who recommends, 'hoje' used 'diploma', and the regime was not explained in plain words.",
+  "strict": false
+ }
+}

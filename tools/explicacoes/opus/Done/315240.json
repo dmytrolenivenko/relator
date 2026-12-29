@@ -1,0 +1,29 @@
+{
+ "id": "315240",
+ "tituloSimples": "Recomendar ao Governo regras nacionais para a publicidade nas ruas e fachadas",
+ "cardText": "A publicidade exterior passaria a ter regras nacionais sobre o que é permitido e proibido, e as câmaras municipais teriam mais poderes para fiscalizar e multar, recomenda a Assembleia ao Governo.",
+ "hoje": "Já há regras sobre publicidade e ocupação do espaço público. Quem propõe considera-as insuficientes para travar a descaracterização dos centros urbanos. Aponta também competências dispersas e falta de meios de fiscalização.",
+ "oQueMudaria": [
+  "O Governo criaria uma lei nacional para ordenar a paisagem urbana e a publicidade, inspirada na lei brasileira de São Paulo.",
+  "Essa lei diria que publicidade é permitida e proibida, com limites de dimensão, localização, forma e material. Restringiria elementos que afetem a segurança rodoviária ou o património.",
+  "Os elementos fora das regras teriam de ser retirados em prazos definidos, com sanções. Haveria incentivos para os adaptar.",
+  "As câmaras teriam mais poderes para fiscalizar, multar, aplicar outras sanções e criar zonas de especial proteção. Haveria plataformas digitais e cooperação com entidades como a ASAE (segurança alimentar e económica) e o ICNF (natureza e florestas).",
+  "As câmaras receberiam meios humanos e financeiros. Seriam ponderados programas de apoio ou o uso de receitas das multas."
+ ],
+ "quemSeriaAfetado": "As empresas e os cidadãos com publicidade no espaço público. Também as câmaras municipais, as entidades de fiscalização e o Governo.",
+ "porque": "Quem propõe diz que a publicidade desordenada causa poluição visual e prejudica a qualidade de vida, a segurança rodoviária e o património. Diz também que as regras atuais são insuficientes.",
+ "quando": "A proposta não define prazos para o Governo apresentar a lei nem para as medidas começarem a valer.",
+ "naPratica": "Uma câmara municipal quer reduzir o excesso de publicidade no centro da cidade.\nHoje: tem meios limitados e regras dispersas.\nSe o Governo seguir a recomendação: teria uma lei nacional, mais poderes para multar e plataformas digitais de gestão.\nDiferença: a câmara teria mais instrumentos para agir. A recomendação não obriga o Governo.",
+ "sha256": "c50be9288fd40343445b4051f5ffcaffd5334e62ac8133ceba01a2050af07f69",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card and points were abstract and full of jargon; reworded in plain words, claims about today attributed to the proposers, recommendation strength kept.",
+  "strict": false
+ }
+}

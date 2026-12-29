@@ -1,0 +1,28 @@
+{
+ "id": "315126",
+ "tituloSimples": "Recomendar uma compensação para professores aposentados ou no topo da carreira sem descongelamento",
+ "cardText": "Os professores aposentados ou no topo da carreira que não beneficiam do descongelamento poderiam vir a ter uma compensação, negociada com os sindicatos, se o Governo seguir esta recomendação.",
+ "hoje": "A progressão na carreira dos professores esteve suspensa entre 30 de agosto de 2005 e 31 de dezembro de 2007. Voltou a estar entre 1 de janeiro de 2011 e 31 de dezembro de 2017. No total, foram 9 anos, 4 meses e 2 dias. Foram aprovadas medidas para recuperar este tempo no Continente. Ficaram de fora mais de 13 mil professores no 10.º escalão até 30 de setembro de 2024 e cerca de 15 mil aposentados.",
+ "oQueMudaria": [
+  "A Assembleia da República recomendaria ao Governo que criasse um regime de compensação para os professores que não beneficiam do descongelamento da carreira.",
+  "A medida abrangeria os docentes já aposentados ou no topo da carreira.",
+  "O regime seria negociado com os sindicatos dos educadores de infância e dos professores do ensino público pré-escolar, básico e secundário, e com as demais partes interessadas.",
+  "O objetivo seria valorizar os anos de trabalho prestados em posição inferior à devida e reduzir os efeitos nas pensões."
+ ],
+ "quemSeriaAfetado": "Os educadores de infância e os professores do ensino público pré-escolar, básico e secundário, aposentados ou no topo da carreira. Também o Governo e os sindicatos, que negociariam o regime.",
+ "porque": "Quem propõe diz que estes professores perderam poder de compra, ficaram numa categoria inferior à devida e viram as pensões afetadas pelo congelamento. Defende, por isso, que os anos perdidos sejam compensados.",
+ "quando": "Não há data para criar o regime de compensação, por ser uma recomendação.",
+ "naPratica": "Uma professora aposentada ficou de fora da recuperação do tempo congelado.\nHoje: não tem compensação por esses anos.\nSe o Governo seguir a recomendação: negociaria com os sindicatos um regime que a abrangesse.\nDiferença: poderia vir a ser compensada, em condições ainda por negociar. A recomendação não obriga o Governo.",
+ "sha256": "5a950fa1686ba757baab91ad4431d2b1f647aaa9d4fe451138f97d51d7bbfd5c",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Title now starts with a verb, long sentences are split, and the example uses one teacher instead of rounded group totals.",
+  "strict": false
+ }
+}

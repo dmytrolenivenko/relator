@@ -1,0 +1,28 @@
+{
+ "id": "315107",
+ "tituloSimples": "Definir as 15 comissões parlamentares permanentes e quem faz parte delas",
+ "cardText": "As comissões permanentes do Parlamento seriam 15. Cada uma teria definidos o número de lugares de cada partido e os partidos que ficam com a presidência e as vice-presidências.",
+ "hoje": "O Parlamento define as suas comissões permanentes, o número de membros de cada uma e a forma como os lugares se dividem pelos partidos.",
+ "oQueMudaria": [
+  "Haveria 15 comissões parlamentares permanentes, cada uma com o seu nome e a sua composição.",
+  "Em cada comissão, ficaria definido o número de membros efetivos e suplentes de cada partido e de cada deputado único.",
+  "A presidência e as vice-presidências de cada comissão ficariam atribuídas a determinados partidos.",
+  "Nas comissões, os votos de cada grupo parlamentar (os deputados de um partido) corresponderiam ao seu peso na Assembleia da República. As regras sobre o número mínimo de presenças continuariam a aplicar-se."
+ ],
+ "quemSeriaAfetado": "Os deputados, os grupos parlamentares e a Assembleia da República.",
+ "porque": "Quem propõe diz que é necessário fixar a lista, a composição e a liderança das comissões permanentes, como prevê o Regimento (as regras internas do Parlamento).",
+ "quando": "Começaria a valer a partir da aprovação em plenário.",
+ "naPratica": "Um partido com deputados no Parlamento quer saber que lugares tem numa comissão.\nHoje: participa nas comissões segundo a distribuição em vigor.\nCom esta deliberação: teria em cada uma das 15 comissões o número de efetivos e suplentes ali fixado.\nDiferença: a distribuição dos lugares e das presidências passaria a ser a desta deliberação.",
+ "sha256": "f6712177f4e8f52df1142a6e46aa26501b7ad64f2e500abb0085b3d093f99b0a",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Bureaucratic wording and a vague example; reworded in plain Portuguese with the same facts.",
+  "strict": false
+ }
+}

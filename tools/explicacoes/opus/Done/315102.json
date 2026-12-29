@@ -1,0 +1,27 @@
+{
+ "id": "315102",
+ "tituloSimples": "Recomendar ao Governo que reforce os psicólogos e terapeutas nas escolas",
+ "cardText": "As escolas poderiam ter mais psicólogos e terapeutas para apoiar os alunos, depois de um levantamento das que têm falta destes profissionais, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo quem propõe, em 2023 havia 1 psicólogo para 744 alunos nas escolas portuguesas. Considera este número insuficiente para os alunos com Necessidades Educativas Especiais e distante das recomendações internacionais.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que fizesse um levantamento concreto e detalhado das escolas com falta de psicólogos e terapeutas.",
+  "Recomendaria que aumentasse o número de psicólogos e terapeutas, para dar melhor apoio aos estudantes nas escolas.",
+  "Recomendaria políticas públicas para valorizar estes profissionais, a partir do início do ano letivo de 2025/2026. O objetivo seria incentivar a motivação e a permanência nos quadros."
+ ],
+ "quemSeriaAfetado": "As crianças e jovens com Necessidades Educativas Especiais, os psicólogos e terapeutas escolares e as escolas públicas.",
+ "porque": "Quem propõe diz que faltam profissionais especializados para apoiar os alunos com necessidades educativas especiais. Diz que isso compromete o seu desenvolvimento e o direito constitucional ao ensino de qualidade.",
+ "quando": "As políticas de valorização começariam no início do ano letivo de 2025/2026. Por ser uma recomendação, não obriga o Governo.",
+ "naPratica": "Uma escola pública não tem psicólogos suficientes para apoiar alunos com necessidades educativas especiais.\nHoje: trabalha com os profissionais que tem.\nSe o Governo seguir a recomendação: a falta seria registada num levantamento e o número de psicólogos e terapeutas nas escolas seria reforçado.\nDiferença: a escola poderia vir a ter mais apoio especializado. A recomendação não obriga o Governo.",
+ "sha256": "c71494ae521aefcf8b25e2ddf1bf37c63432b9d724aa26626bb24053cc9d9333",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "The 2025/2026 date belongs only to the policies to value staff, but the card and example tied it to hiring; corrected, and repetition cut.",
+  "strict": false
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "315130",
+ "tituloSimples": "Recomendar a criação da carreira especial de Técnico de Secretariado Clínico",
+ "cardText": "Os profissionais administrativos do Serviço Nacional de Saúde passariam a ter uma carreira especial própria, a de Técnico de Secretariado Clínico, se o Governo seguir esta recomendação.",
+ "hoje": "Os profissionais administrativos da saúde estão na carreira geral de Assistente Técnico, criada em 2008. Segundo o texto, isso levou a uma perda de reconhecimento profissional.",
+ "oQueMudaria": [
+  "A Assembleia da República recomendaria ao Governo que criasse a carreira especial de Técnico de Secretariado Clínico no Serviço Nacional de Saúde.",
+  "Recomendaria também que a medida fosse negociada com as organizações que representam os profissionais de secretariado e com a Direção Executiva do Serviço Nacional de Saúde."
+ ],
+ "quemSeriaAfetado": "Os profissionais administrativos e os secretários clínicos que trabalham no Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que o trabalho administrativo na saúde é complexo e merece uma carreira própria. Diz também que exige especialização, devido às novas tecnologias e às Unidades Locais de Saúde.",
+ "quando": "A proposta não indica uma data para a criação da carreira.",
+ "naPratica": "Um profissional administrativo trata de dados clínicos e recebe os doentes numa unidade do Serviço Nacional de Saúde.\nHoje: está na carreira geral de Assistente Técnico.\nSe o Governo seguir a recomendação: passaria a estar numa carreira especial, a de Técnico de Secretariado Clínico.\nA recomendação não obriga o Governo a criar a carreira.",
+ "sha256": "ed1a52e441d6fd681f1316022207ba73b07ea22e9452a1a23198eae7036eb287",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Card now opens with the people affected, the loss of recognition is attributed to the text instead of stated as fact, and the example follows the standard order.",
+  "strict": false
+ }
+}

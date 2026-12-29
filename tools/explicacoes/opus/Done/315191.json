@@ -1,0 +1,27 @@
+{
+ "id": "315191",
+ "tituloSimples": "Recomendar uma rede pública e solidária de lares de idosos e centros de dia",
+ "cardText": "As pessoas idosas passariam a ter uma rede pública e solidária de lares e centros de dia, criada por fases. O interior, as ilhas e as zonas com pouca cobertura teriam prioridade, recomenda-se ao Governo.",
+ "hoje": "Quem propõe diz que a resposta do Estado é insuficiente. Diz que os apoios na velhice estão quase só no setor privado ou no terceiro setor (o setor social), com custos inacessíveis para quem tem uma pensão modesta.",
+ "oQueMudaria": [
+  "O Governo criaria, por fases, uma rede pública e solidária de lares de idosos e centros de dia.",
+  "Teriam prioridade o interior do país, as ilhas e as zonas com fraca cobertura social.",
+  "Se fosse necessário, poderia recorrer-se ao setor privado para assegurar condições dignas de acolhimento e apoio médico, psicológico e social."
+ ],
+ "quemSeriaAfetado": "As pessoas idosas que precisam de um lar ou centro de dia. Também o Governo, a quem a recomendação é dirigida.",
+ "porque": "Quem propõe diz que milhares de idosos não têm cuidados residenciais adequados. Refere listas de espera sem fim e pessoas entregues a estruturas informais e hospitais. Defende soluções estruturais e uma base pública acessível.",
+ "quando": "A proposta não indica uma data de início nem um prazo para concluir a rede.",
+ "naPratica": "Uma pessoa idosa com uma pensão modesta espera vaga num lar.\nHoje: depende sobretudo de vagas no setor privado ou social, que pode não conseguir pagar.\nSe o Governo seguir a recomendação: poderia também procurar vaga na nova rede, criada por fases.\nDiferença: teria mais uma opção, primeiro nas zonas com menor cobertura. A recomendação não obriga o Governo.",
+ "sha256": "4516abda16aa85d698e7ed160ef6d69670903f6cb521eb7b07352f1d8f3b8c91",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-29",
+  "reason": "Title left out the 'solidária' part of the network, the card opened with the recommendation, and loaded wording in the reasons and example could be plainer.",
+  "strict": false
+ }
+}
