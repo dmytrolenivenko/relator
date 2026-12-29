@@ -2,7 +2,7 @@
 
 Private repo only (dmytrolenivenko/relator-dossie). Never copy any of this into the public relator repo.
 
-## Done (on disk; not committed since 5420364)
+## Done (committed and pushed in 2b29bc1, 2026-12-29)
 
 - **Promessa entregue**: tools/cofre/entregue-pack.mjs → .work/cofre/ai-in/entregue-*.json; AI brief tools/cofre/prompt-entregue.md;
   outputs .work/cofre/ai-out/entregue-*.json for all 8 parties; tools/cofre/verifica.mjs checks them (all OK).
