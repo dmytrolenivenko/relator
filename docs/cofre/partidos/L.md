@@ -69,6 +69,18 @@ Das 16 promessas com uma lei publicada sobre o mesmo assunto: cumpre 5, em parte
 - «da criação de um período de licença parental acrescida de até 14 semanas, paga na totalidade, para os pais cujos filhos necessitem internamento neonatal de mais de 7 dias» (p. 34) → **faz outra coisa**: «Alargar a licença parental inicial para 180 dias» (de outro, i:315518). _Lei sobre licença parental inicial; não prevê licença acrescida por internamento neonatal._
 - «reformular o Imposto Sobre Veículos e o Imposto Único de Circulação em função de critérios ambientais (com base na Avaliação do Ciclo de Vida), do uso do veículo e de eficiência energética» (p. 119) → **faz outra coisa**: «Autorizar o Governo a alterar o Código do Imposto Único de Circulação» (de Governo, i:335943). _Altera a liquidação do IUC; não o liga a critérios ambientais._
 
+## Quem escreve ao Parlamento (contributos e pareceres desde 2025, leitura IA)
+
+_pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo conta uma vez por proposta; votações unânimes fora; poucos casos. Das 136 propostas votadas com documentos, 118 foram aprovadas._
+- **empresas e patrões:** votou como pediam em 3 de 14 (21,4%), ao contrário em 5, absteve-se em 6.
+- **sindicatos:** votou como pediam em 6 de 6 (100%), ao contrário em 0, absteve-se em 0.
+- **ordens profissionais:** votou como pediam em 4 de 9 (44,4%), ao contrário em 3, absteve-se em 2.
+- **associações e ONG:** votou como pediam em 20 de 27 (74,1%), ao contrário em 5, absteve-se em 2.
+- **autarquias e regiões:** votou como pediam em 6 de 8 (75%), ao contrário em 2, absteve-se em 0.
+- **organismos públicos:** votou como pediam em 7 de 10 (70%), ao contrário em 1, absteve-se em 2.
+- **académicos:** votou como pediam em 5 de 5 (100%), ao contrário em 0, absteve-se em 0.
+- **particulares:** votou como pediam em 1 de 6 (16,7%), ao contrário em 4, absteve-se em 1.
+
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
 
 

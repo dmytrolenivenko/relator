@@ -54,6 +54,18 @@ Das 18 promessas com uma lei publicada sobre o mesmo assunto: cumpre 5, em parte
 - «Prever a proibição do acorrentamento permanente de aves, como é o caso da falcoaria» (p. 62) → **em parte**: «Proibir acorrentar animais de forma permanente e mantê-los em varandas» (de PAN, i:356610). _Proíbe acorrentar animais de companhia; aves de falcoaria não aparecem._
 - «Repor o visto prévio do Tribunal de Contas no âmbito dos» (p. 214) → **faz outra coisa**: «Isentar de IVA alimentos doados ao gado e facilitar apoios após os incêndios rurais» (de Governo, i:315492). _A lei isenta de visto prévio do Tribunal de Contas, em vez de o repor._
 
+## Quem escreve ao Parlamento (contributos e pareceres desde 2025, leitura IA)
+
+_pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo conta uma vez por proposta; votações unânimes fora; poucos casos. Das 136 propostas votadas com documentos, 118 foram aprovadas._
+- **empresas e patrões:** votou como pediam em 3 de 14 (21,4%), ao contrário em 7, absteve-se em 4.
+- **sindicatos:** votou como pediam em 4 de 6 (66,7%), ao contrário em 0, absteve-se em 2.
+- **ordens profissionais:** votou como pediam em 3 de 9 (33,3%), ao contrário em 3, absteve-se em 3.
+- **associações e ONG:** votou como pediam em 22 de 27 (81,5%), ao contrário em 4, absteve-se em 1.
+- **autarquias e regiões:** votou como pediam em 3 de 8 (37,5%), ao contrário em 2, absteve-se em 3.
+- **organismos públicos:** votou como pediam em 6 de 9 (66,7%), ao contrário em 1, absteve-se em 2.
+- **académicos:** votou como pediam em 5 de 5 (100%), ao contrário em 0, absteve-se em 0.
+- **particulares:** votou como pediam em 2 de 6 (33,3%), ao contrário em 4, absteve-se em 0.
+
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
 
 

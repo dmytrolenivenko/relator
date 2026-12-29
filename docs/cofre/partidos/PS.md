@@ -85,6 +85,18 @@ Das 21 promessas com uma lei publicada sobre o mesmo assunto: cumpre 8, em parte
 - «Revisitar o Estatuto do Antigo Combatente» (p. 235) → **em parte**: «Dar transportes públicos gratuitos aos antigos combatentes» (de CH, i:315441). _Gratuitidade de transportes aos antigos combatentes; revê só uma parte do estatuto._
 - «Assegurar a assistência parental para famílias de crianças e jovens com deficiência, assim como famílias cuidadoras de pessoas adultas com deficiência e incapacidades, apresentando uma nova resposta social» (p. 85) → **em parte**: «Tornar gratuito o serviço de assistência pessoal a pessoas com deficiência» (de PS, i:356523). _Torna gratuita a assistência pessoal; trata de adultos e jovens, a assistência parental não consta._
 
+## Quem escreve ao Parlamento (contributos e pareceres desde 2025, leitura IA)
+
+_pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo conta uma vez por proposta; votações unânimes fora; poucos casos. Das 136 propostas votadas com documentos, 118 foram aprovadas._
+- **empresas e patrões:** votou como pediam em 4 de 14 (28,6%), ao contrário em 7, absteve-se em 3.
+- **sindicatos:** votou como pediam em 3 de 6 (50%), ao contrário em 0, absteve-se em 3.
+- **ordens profissionais:** votou como pediam em 4 de 9 (44,4%), ao contrário em 3, absteve-se em 2.
+- **associações e ONG:** votou como pediam em 18 de 27 (66,7%), ao contrário em 4, absteve-se em 5.
+- **autarquias e regiões:** votou como pediam em 4 de 8 (50%), ao contrário em 1, absteve-se em 3.
+- **organismos públicos:** votou como pediam em 8 de 10 (80%), ao contrário em 1, absteve-se em 1.
+- **académicos:** votou como pediam em 4 de 5 (80%), ao contrário em 0, absteve-se em 1.
+- **particulares:** votou como pediam em 2 de 6 (33,3%), ao contrário em 4, absteve-se em 0.
+
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
 
 

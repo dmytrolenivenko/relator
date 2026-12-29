@@ -46,6 +46,18 @@ Das 5 promessas com uma lei publicada sobre o mesmo assunto: cumpre 3, em parte 
 - «A garantia de direito ao esquecimento/eliminação de dados pessoais» (p. 40) → **em parte**: «Reforçar o direito ao esquecimento e as proteções do consumidor no crédito e nos seguros» (de PS, i:335931). _Reforça o direito ao esquecimento, mas só no crédito e seguros, não em geral._
 - «A Iniciativa Liberal propõe uma revisão profunda deste regime, centrada na criação de um Estatuto do Mecenato Cultural autónomo, separado do atual Estatuto dos Benefícios Fiscais, com regras próprias, incentivos claros e mecanismos de controlo eficazes» (p. 135) → **em parte**: «Autorizar o Governo a rever o regime do mecenato» (de Governo, i:346039). _Autoriza rever o regime do mecenato; não se vê um estatuto autónomo._
 
+## Quem escreve ao Parlamento (contributos e pareceres desde 2025, leitura IA)
+
+_pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo conta uma vez por proposta; votações unânimes fora; poucos casos. Das 136 propostas votadas com documentos, 118 foram aprovadas._
+- **empresas e patrões:** votou como pediam em 10 de 14 (71,4%), ao contrário em 3, absteve-se em 1.
+- **sindicatos:** votou como pediam em 4 de 6 (66,7%), ao contrário em 1, absteve-se em 1.
+- **ordens profissionais:** votou como pediam em 4 de 9 (44,4%), ao contrário em 2, absteve-se em 3.
+- **associações e ONG:** votou como pediam em 6 de 27 (22,2%), ao contrário em 7, absteve-se em 14.
+- **autarquias e regiões:** votou como pediam em 4 de 8 (50%), ao contrário em 3, absteve-se em 1.
+- **organismos públicos:** votou como pediam em 4 de 10 (40%), ao contrário em 0, absteve-se em 6.
+- **académicos:** votou como pediam em 2 de 5 (40%), ao contrário em 1, absteve-se em 2.
+- **particulares:** votou como pediam em 1 de 6 (16,7%), ao contrário em 5, absteve-se em 0.
+
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
 
 

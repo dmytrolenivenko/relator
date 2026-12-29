@@ -1,0 +1,272 @@
+[
+ {
+  "n": 191,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Pede diploma urgente para suspender a revogação do RGEU, evitando vazio legal sobre áreas mínimas de habitação."
+ },
+ {
+  "n": 192,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia criminalizar a esterilização forçada e sugere ajustes, incluindo atualizar a Estratégia Nacional para a Inclusão."
+ },
+ {
+  "n": 193,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia criminalizar a esterilização forçada e sugere ajustes, incluindo atualizar a Estratégia Nacional para a Inclusão."
+ },
+ {
+  "n": 194,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia criminalizar a esterilização forçada e sugere ajustes, incluindo atualizar a Estratégia Nacional para a Inclusão."
+ },
+ {
+  "n": 195,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Relatório técnico sobre o impacto orçamental das medidas de habitação, sem tomar posição."
+ },
+ {
+  "n": 196,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia alargar a Lei do Esquecimento a créditos profissionais; pede ajustes e definições clínicas mais claras."
+ },
+ {
+  "n": 197,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Considera positivo alargar o direito ao esquecimento; pede alterações a regras de seguros e proteção de dados."
+ },
+ {
+  "n": 198,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede regras sobre quem paga o IUC, ficheiros e API para frotas, ambiente de testes e regime específico."
+ },
+ {
+  "n": 199,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Congratula-se com a iniciativa; defende também pagamento direto no bilhete e atendimento presencial."
+ },
+ {
+  "n": 200,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Congratula-se com a iniciativa; defende pagamento direto na compra do bilhete e prazos legais de pagamento."
+ },
+ {
+  "n": 202,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Companhia aérea defende o modelo de pagamento direto, regras iguais nas duas regiões e atenção ao impacto no mercado."
+ },
+ {
+  "n": 204,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Operadora aérea reserva-se sobre opções políticas e contesta pontos da compensação aos operadores."
+ },
+ {
+  "n": 205,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Concorda com a proposta mas pede lista de crimes mais ampla e apoio a crianças sem consentimento do suspeito."
+ },
+ {
+  "n": 206,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Adere às alterações e sugere pequenas correções, como nulidade insanável e remissões expressas."
+ },
+ {
+  "n": 207,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Saúda as iniciativas mas pede abordagem mais ampla, com plano nacional que inclua a violência sexual."
+ },
+ {
+  "n": 208,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Propõe redações sobre advogados formados em vitimologia e licenças, mas sobre outros projetos de violência doméstica."
+ },
+ {
+  "n": 209,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Saúda as iniciativas mas pede abordagem mais ampla, com plano nacional que inclua a violência sexual."
+ },
+ {
+  "n": 210,
+  "type": "ordem",
+  "stance": "neutro",
+  "ask": "Defende conceito amplo de violência doméstica; texto sem posição clara sobre esta proposta."
+ },
+ {
+  "n": 211,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Defende proteção às vítimas paga pelo Orçamento do Estado e não pela Segurança Social; contra bonificações a empresas."
+ },
+ {
+  "n": 212,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Parecer técnico sobre violência doméstica; prefere a redação do Governo na análise retrospetiva de homicídios."
+ },
+ {
+  "n": 213,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Congratula-se com as reformas mas pede recursos humanos e financeiros, e programas obrigatórios para agressores."
+ },
+ {
+  "n": 214,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Concorda com a generalidade mas considera as alterações insuficientes; propõe medidas contra demoras abusivas."
+ },
+ {
+  "n": 215,
+  "type": "outro",
+  "stance": "contra",
+  "ask": "Considera que reduz garantias de defesa, duplica a taxa de justiça e não combate a demora do inquérito."
+ },
+ {
+  "n": 216,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Comenta gestão processual e outros pontos centrais da proposta, com sugestões de melhoria."
+ },
+ {
+  "n": 217,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Saúda a iniciativa mas pede evitar patologizar a menopausa e acrescentar campanhas públicas e igualdade de género."
+ },
+ {
+  "n": 218,
+  "type": "pessoa",
+  "stance": "a_favor",
+  "ask": "Apoia impedir o apoio público a touradas e pede também fiscalização e, depois, proibição da prática."
+ },
+ {
+  "n": 219,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Apoia baixar o IVA do gás engarrafado mas pede que inclua o gás propano canalizado."
+ },
+ {
+  "n": 220,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Apoia baixar o IVA das garrafas mas pede que inclua o gás propano canalizado."
+ },
+ {
+  "n": 221,
+  "type": "empresa",
+  "stance": "a_favor",
+  "ask": "Apoia reduzir o IVA do gás doméstico e pede a aprovação, tratando igual o propano canalizado."
+ },
+ {
+  "n": 222,
+  "type": "empresa",
+  "stance": "contra",
+  "ask": "Opõe-se ao modelo espanhol de preço fixado e subsídio; defende que o problema são os impostos."
+ },
+ {
+  "n": 223,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Regulador prefere apoios sociais dirigidos e mecanismos excecionais a soluções automáticas de aplicação geral."
+ },
+ {
+  "n": 224,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Considera o programa importante mas pede evitar institucionalização forçada, mais respostas e financiamento, e projeto-piloto comunitário."
+ },
+ {
+  "n": 225,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "texto ilegível ou sem posição"
+ },
+ {
+  "n": 226,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Reconhece a urgência mas pede estabilidade das respostas, evitar soluções precárias e candidaturas menos complexas."
+ },
+ {
+  "n": 227,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Vê falha de coordenação entre saúde e social; alerta que o programa só troca camas hospitalares por sociais."
+ },
+ {
+  "n": 228,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Diagnóstico correto, mas pede revisão: investir em prevenção e domicílio e clarificar a relação com as camas sociais."
+ },
+ {
+  "n": 229,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Reconhece o problema; pede mais recursos humanos e financiamento, planeamento e modelos comunitários e domiciliários."
+ },
+ {
+  "n": 230,
+  "type": "academico",
+  "stance": "contra",
+  "ask": "Sociedade científica considera o projeto contrário ao consenso clínico e prejudicial à saúde mental de jovens trans."
+ },
+ {
+  "n": 231,
+  "type": "academico",
+  "stance": "contra",
+  "ask": "Defende a lei atual e vê o projeto como retrocesso em direitos e desalinhado da evidência científica."
+ },
+ {
+  "n": 232,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Pede que os projetos respeitem os direitos humanos das pessoas intersexo."
+ },
+ {
+  "n": 233,
+  "type": "academico",
+  "stance": "contra",
+  "ask": "Defende manter a Lei 38/2018 sem alterações e rejeita retrocessos."
+ },
+ {
+  "n": 234,
+  "type": "academico",
+  "stance": "contra",
+  "ask": "Considera as propostas do CDS-PP e do PSD um risco para a saúde mental de jovens trans."
+ },
+ {
+  "n": 235,
+  "type": "ong",
+  "stance": "contra",
+  "ask": "Vê retrocesso nos direitos das pessoas trans e intersexo; rejeita exigir diagnóstico médico e revogar a Lei 38/2018."
+ },
+ {
+  "n": 237,
+  "type": "academico",
+  "stance": "contra",
+  "ask": "Alerta que a proibição de bloqueadores da puberdade a menores levanta problemas científicos, clínicos e éticos."
+ },
+ {
+  "n": 238,
+  "type": "ordem",
+  "stance": "contra",
+  "ask": "Recomenda manter a autodeterminação e considera o projeto desalinhado do conhecimento científico."
+ }
+]

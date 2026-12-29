@@ -1,0 +1,272 @@
+[
+ {
+  "n": 239,
+  "type": "ordem",
+  "stance": "contra",
+  "ask": "Parecer da OPP: o projeto contraria direitos e o conhecimento científico; recomenda não aprovar."
+ },
+ {
+  "n": 240,
+  "type": "ong",
+  "stance": "contra",
+  "ask": "Associações LGBTI e de famílias pedem o voto contra os três projetos e a manutenção da Lei 38/2018."
+ },
+ {
+  "n": 241,
+  "type": "academico",
+  "stance": "contra",
+  "ask": "Sociedade científica recusa exigir validação externa da identidade e pede respeito pelos direitos fundamentais."
+ },
+ {
+  "n": 242,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Análise crítica de pareceres contrários, defendendo a legislação aprovada sobre validação médica e menores."
+ },
+ {
+  "n": 243,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Saúda a revogação da Lei 38/2018 e defende a proteção especial dos menores, com ajustes pontuais."
+ },
+ {
+  "n": 245,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Critica o parecer da Ordem dos Médicos e pede prudência na intervenção médica em menores."
+ },
+ {
+  "n": 246,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Rebate o parecer da Ordem dos Médicos e apoia a validação médica e a restrição para menores."
+ },
+ {
+  "n": 247,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Pede revisão prudente das políticas de afirmação de género, com mais acompanhamento psicológico e menos medicalização precoce."
+ },
+ {
+  "n": 248,
+  "type": "outro",
+  "stance": "contra",
+  "ask": "Alto Comissariado da ONU pede reconsideração dos três projetos, invocando obrigações internacionais de direitos humanos."
+ },
+ {
+  "n": 249,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Organização norte-americana apoia restringir intervenções médicas em menores, alegando evidência científica fraca."
+ },
+ {
+  "n": 250,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Contesta a posição da ONU e defende que os tratados não impõem autodeterminação de género."
+ },
+ {
+  "n": 251,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Defende abordagem prudente com base na evidência, alertando para incerteza e riscos dos tratamentos em menores."
+ },
+ {
+  "n": 252,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Rejeita a pressão da ONU e apoia salvaguardas clínicas e travar procedimentos irreversíveis em menores."
+ },
+ {
+  "n": 253,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Versão em português: rejeita a posição da ONU e apoia salvaguardas clínicas para menores."
+ },
+ {
+  "n": 254,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Federação internacional apoia proteger crianças de medicação e cirurgia, e envia documentação à comissão."
+ },
+ {
+  "n": 255,
+  "type": "pessoa",
+  "stance": "a_favor",
+  "ask": "Envia artigos de opinião sobre contágio social na disforia de género em menores, apoiando proteção contra intervenções irreversíveis."
+ },
+ {
+  "n": 256,
+  "type": "academico",
+  "stance": "contra",
+  "ask": "Grupo de investigação defende preservar a Lei 38/2018 sem alterações e rejeita os retrocessos propostos."
+ },
+ {
+  "n": 257,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Apresenta estudo sobre proibições nos EUA e pede mais avaliação psicoterapêutica antes de transição médica."
+ },
+ {
+  "n": 258,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Apresenta revisão de evidência sobre bloqueadores e hormonas em menores, indicando qualidade baixa da evidência."
+ },
+ {
+  "n": 259,
+  "type": "ong",
+  "stance": "contra",
+  "ask": "Organizações europeias LGBTI e intersexo pedem retirar o projeto ou votar contra, por conflito com direitos humanos."
+ },
+ {
+  "n": 260,
+  "type": "ong",
+  "stance": "contra",
+  "ask": "Human Rights Watch pede rejeitar os três projetos e manter as proteções em vigor."
+ },
+ {
+  "n": 262,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Companhia aérea defende ajustes ao subsídio e uniformizar os regimes das duas regiões, atendendo ao mercado."
+ },
+ {
+  "n": 264,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Companhia aérea sem observações sobre algumas propostas; reserva-se quanto à compensação por operador e ao preço de mercado."
+ },
+ {
+  "n": 265,
+  "type": "sindicato",
+  "stance": "a_favor",
+  "ask": "Acompanha o projeto: dispensa ao trabalho no dia da dádiva, sem perda de retribuição."
+ },
+ {
+  "n": 266,
+  "type": "sindicato",
+  "stance": "neutro",
+  "ask": "Excerto só tem a carta de envio do parecer; posição não visível."
+ },
+ {
+  "n": 267,
+  "type": "sindicato",
+  "stance": "a_favor",
+  "ask": "Comissão de trabalhadores concorda com o projeto e com a dispensa remunerada no dia da dádiva."
+ },
+ {
+  "n": 268,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Concorda com o sentido, mas pede coerência com o regime do táxi, prazos às plataformas e representação física."
+ },
+ {
+  "n": 269,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Associação de operadores TVDE apoia revisão da lei com correções estruturais, ocupação e tarifas mínimas."
+ },
+ {
+  "n": 270,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Associação de operadores TVDE propõe alterações ao projeto, incluindo valores mínimos de tarifa."
+ },
+ {
+  "n": 271,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Saúda o projeto e estranha a definição de «criança» diferente da usada no direito nacional e internacional."
+ },
+ {
+  "n": 272,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Associação de consumidores congratula-se com o projeto e junta comentários na generalidade."
+ },
+ {
+  "n": 273,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Indústria dos videojogos aceita o objetivo, mas pede distinguir videojogos de redes sociais por incerteza jurídica."
+ },
+ {
+  "n": 274,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Considera o projeto pertinente, mas pede juntar literacia mediática à proteção."
+ },
+ {
+  "n": 275,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Parecer jurídico com observações técnicas, por exemplo sobre terminologia da responsabilidade civil."
+ },
+ {
+  "n": 276,
+  "type": "ong",
+  "stance": "contra",
+  "ask": "Vê dúvidas graves de constitucionalidade e restrições desproporcionadas; prefere educação e combate aos ilícitos."
+ },
+ {
+  "n": 277,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Sociedade de psiquiatria pede implementação faseada, avaliação independente, indicadores e dados para investigação."
+ },
+ {
+  "n": 278,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Recomenda aprovar se forem feitas as alterações dos pontos 1 a 4, e passos nos pontos 5 e 6."
+ },
+ {
+  "n": 279,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Sociedade de pediatria subscreve os princípios e considera adequada a idade de 16 anos."
+ },
+ {
+  "n": 280,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Saúda o objetivo e oferece colaboração para aperfeiçoar o texto, equilibrando proteção, liberdade e autonomia das famílias."
+ },
+ {
+  "n": 281,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Meta apoia o objetivo, mas recomenda um quadro consistente para todo o ecossistema digital."
+ },
+ {
+  "n": 282,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Associação de apoio à vítima vê o projeto útil, com ajustamentos identificados no parecer."
+ },
+ {
+  "n": 284,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Vê o problema como real, mas critica o projeto por sobrepor-se à regulação europeia e ser vago na literacia."
+ },
+ {
+  "n": 285,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Movimento de pais defende urgência de uma lei que regule o acesso de crianças a redes sociais."
+ },
+ {
+  "n": 286,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Associação de software open source alerta para impactos na indústria e pede análise baseada em evidência científica."
+ },
+ {
+  "n": 287,
+  "type": "sindicato",
+  "stance": "neutro",
+  "ask": "Federação de professores levanta questões sobre regular e promover competências, sem posição clara."
+ }
+]

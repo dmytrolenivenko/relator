@@ -24,6 +24,18 @@ _Interno. Gerado por tools/cofre/retratos.mjs. «prova» = facto direto; «pista
 - «Alargar apoios dos incêndios rurais a outros fenómenos naturais extremos» de L: **abstenção** (v:171957) · «Alargar os apoios dos incêndios a outros fenómenos naturais extremos» de PAN: **a favor** (v:171158)
 - «Alargar a dedução dos juros do crédito à habitação em IRS» de PAN: **a favor** (v:139094) · «Alargar a dedução de juros do crédito à habitação no IRS» de BE: **abstenção** (v:139088)
 
+## Quem escreve ao Parlamento (contributos e pareceres desde 2025, leitura IA)
+
+_pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo conta uma vez por proposta; votações unânimes fora; poucos casos. Das 136 propostas votadas com documentos, 118 foram aprovadas._
+- **empresas e patrões:** votou como pediam em 4 de 13 (30,8%), ao contrário em 7, absteve-se em 2.
+- **sindicatos:** votou como pediam em 4 de 6 (66,7%), ao contrário em 0, absteve-se em 2.
+- **ordens profissionais:** votou como pediam em 4 de 9 (44,4%), ao contrário em 4, absteve-se em 1.
+- **associações e ONG:** votou como pediam em 24 de 27 (88,9%), ao contrário em 3, absteve-se em 0.
+- **autarquias e regiões:** votou como pediam em 5 de 8 (62,5%), ao contrário em 1, absteve-se em 2.
+- **organismos públicos:** votou como pediam em 7 de 9 (77,8%), ao contrário em 1, absteve-se em 1.
+- **académicos:** votou como pediam em 5 de 5 (100%), ao contrário em 0, absteve-se em 0.
+- **particulares:** votou como pediam em 2 de 6 (33,3%), ao contrário em 4, absteve-se em 0.
+
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
 
 

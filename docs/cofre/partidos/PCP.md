@@ -62,6 +62,18 @@ Das 10 promessas com uma lei publicada sobre o mesmo assunto: cumpre 1, em parte
 - «o alargamento dos direitos consagrados do Estatuto do Antigo Combatente nas áreas dos direi-tos sociais e transportes» (p. 98) → **em parte**: «Dar transportes públicos gratuitos aos antigos combatentes» (de CH, i:315441). _Estende transportes gratuitos; não cobre direitos sociais._
 - «a eliminação da baixa da taxa de IRC para os grupos monopolistas aprovada pelo Governo e pelo PS, CH e IL» (p. 18) → **faz outra coisa**: «Baixar as taxas gerais de IRC» (de Governo, i:315386). _A lei baixa a taxa de IRC, em vez de eliminar a baixa._
 
+## Quem escreve ao Parlamento (contributos e pareceres desde 2025, leitura IA)
+
+_pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo conta uma vez por proposta; votações unânimes fora; poucos casos. Das 136 propostas votadas com documentos, 118 foram aprovadas._
+- **empresas e patrões:** votou como pediam em 3 de 14 (21,4%), ao contrário em 4, absteve-se em 7.
+- **sindicatos:** votou como pediam em 5 de 6 (83,3%), ao contrário em 0, absteve-se em 1.
+- **ordens profissionais:** votou como pediam em 3 de 9 (33,3%), ao contrário em 2, absteve-se em 4.
+- **associações e ONG:** votou como pediam em 12 de 27 (44,4%), ao contrário em 4, absteve-se em 11.
+- **autarquias e regiões:** votou como pediam em 6 de 8 (75%), ao contrário em 1, absteve-se em 1.
+- **organismos públicos:** votou como pediam em 4 de 10 (40%), ao contrário em 2, absteve-se em 4.
+- **académicos:** votou como pediam em 3 de 5 (60%), ao contrário em 0, absteve-se em 2.
+- **particulares:** votou como pediam em 2 de 6 (33,3%), ao contrário em 3, absteve-se em 1.
+
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
 
 

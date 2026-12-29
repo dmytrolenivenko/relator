@@ -110,6 +110,18 @@ Das 24 promessas com uma lei publicada sobre o mesmo assunto: cumpre 9, em parte
 - «Dignificar e respeitar os antigos combatentes e a sua memória, continuando a avaliar o aumento dos apoios que lhes são concedidos» (p. 189) → **em parte**: «Dar transportes públicos gratuitos aos antigos combatentes» (de CH, i:315441). _Transportes gratuitos para antigos combatentes; vai no sentido do apoio, sem avaliar outros apoios._
 - «Melhoria do Programa de Sapadores Florestais» (p. 102) → **em parte**: «Reforçar medidas urgentes de apoio às vítimas dos incêndios» (de PCP, i:315508). _Cria equipas de sapadores florestais; cobre só parte do programa._
 
+## Quem escreve ao Parlamento (contributos e pareceres desde 2025, leitura IA)
+
+_pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo conta uma vez por proposta; votações unânimes fora; poucos casos. Das 136 propostas votadas com documentos, 118 foram aprovadas._
+- **empresas e patrões:** votou como pediam em 7 de 14 (50%), ao contrário em 3, absteve-se em 4.
+- **sindicatos:** votou como pediam em 2 de 6 (33,3%), ao contrário em 4, absteve-se em 0.
+- **ordens profissionais:** votou como pediam em 3 de 9 (33,3%), ao contrário em 5, absteve-se em 1.
+- **associações e ONG:** votou como pediam em 9 de 27 (33,3%), ao contrário em 11, absteve-se em 7.
+- **autarquias e regiões:** votou como pediam em 5 de 8 (62,5%), ao contrário em 2, absteve-se em 1.
+- **organismos públicos:** votou como pediam em 7 de 10 (70%), ao contrário em 1, absteve-se em 2.
+- **académicos:** votou como pediam em 0 de 5 (0%), ao contrário em 5, absteve-se em 0.
+- **particulares:** votou como pediam em 4 de 6 (66,7%), ao contrário em 2, absteve-se em 0.
+
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
 
 

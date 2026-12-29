@@ -90,6 +90,18 @@ Das 22 promessas com uma lei publicada sobre o mesmo assunto: cumpre 6, em parte
 - «Dignificar os Antigos Combatentes, garantindo acesso privilegiado à saúde e habitação digna» (p. 112) → **faz outra coisa**: «Dar transportes públicos gratuitos aos antigos combatentes» (de CH, i:315441). _Transportes gratuitos para antigos combatentes; a promessa é acesso privilegiado à saúde e habitação._
 - «Garantir a permanência dos requerentes de asilo nos Centros de Acolhimento Temporários, enquanto os pedidos aguardam deferimento» (p. 61) → **faz outra coisa**: «Adaptar a lei do asilo ao novo Pacto europeu em matéria de Migração e Asilo» (de Governo, i:356751). _Executa regras europeias de asilo; a permanência nos centros de acolhimento não consta do sumário._
 
+## Quem escreve ao Parlamento (contributos e pareceres desde 2025, leitura IA)
+
+_pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo conta uma vez por proposta; votações unânimes fora; poucos casos. Das 136 propostas votadas com documentos, 118 foram aprovadas._
+- **empresas e patrões:** votou como pediam em 4 de 14 (28,6%), ao contrário em 6, absteve-se em 4.
+- **sindicatos:** votou como pediam em 3 de 6 (50%), ao contrário em 0, absteve-se em 3.
+- **ordens profissionais:** votou como pediam em 2 de 9 (22,2%), ao contrário em 5, absteve-se em 2.
+- **associações e ONG:** votou como pediam em 17 de 27 (63%), ao contrário em 3, absteve-se em 7.
+- **autarquias e regiões:** votou como pediam em 0 de 8 (0%), ao contrário em 5, absteve-se em 3.
+- **organismos públicos:** votou como pediam em 3 de 10 (30%), ao contrário em 3, absteve-se em 4.
+- **académicos:** votou como pediam em 3 de 5 (60%), ao contrário em 2, absteve-se em 0.
+- **particulares:** votou como pediam em 4 de 6 (66,7%), ao contrário em 1, absteve-se em 1.
+
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
 
 

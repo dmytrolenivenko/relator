@@ -38,6 +38,22 @@ for (const U of ['AD', 'PS', 'CH', 'IL', 'L', 'PCP', 'BE', 'PAN']) {
       if (o.verdict !== 'sem_relacao' && !(o.why || '').trim()) bad(`entregue ${U} sem porquê ${k}`); });
     console.log('entregue', U, JSON.stringify(c));
   } }
+// lobby reading: one answer per document, n exact, labels allowed, a short «ask», and never a private sender's real name
+{ const RAWIX = new Map(readJson(path.join(WORK, '../raw/lobby/index.json')).map(x => [x.n, x.who]));
+  const nk = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(contributo|parecer|espont[a-z]*)\s*(-|–)?\s*/g, '').trim();
+  const T = ['empresa', 'sindicato', 'ordem', 'ong', 'autarquia', 'publico', 'academico', 'pessoa', 'outro'], St = ['a_favor', 'alteracoes', 'contra', 'neutro'];
+  for (let k = 1; k <= 6; k++) {
+    const f = path.join(WORK, 'ai-out', `lobby-${k}.json`); if (!fs.existsSync(f)) { bad(`lobby-${k} em falta`); continue; }
+    const I = inp(`lobby-${k}.json`), O = out(`lobby-${k}.json`); const c = {};
+    if (I.length !== O.length) bad(`lobby ${k}: contagem ${I.length}/${O.length}`);
+    O.forEach((o, j) => { const x = I[j]; c[o.stance] = (c[o.stance] || 0) + 1;
+      if (!x || o.n !== x.n) bad(`lobby ${k} chave ${j}: ${o.n}`);
+      if (!T.includes(o.type)) bad(`lobby ${k} tipo ${o.n}: ${o.type}`); if (!St.includes(o.stance)) bad(`lobby ${k} posição ${o.n}: ${o.stance}`);
+      if (!(o.ask || '').trim() || o.ask.split(/\s+/).length > 30) bad(`lobby ${k} ask ${o.n}`);
+      if (x && x.who === 'pessoa singular?' && ['pessoa', 'academico', 'outro'].includes(o.type)) { const real = nk(RAWIX.get(x.n)).split(/\s+/).filter(w => w.length > 3);
+        if (real.filter(w => new RegExp('\\b' + w + '\\b').test(nk(o.ask))).length >= 2) bad(`lobby ${k} nome de pessoa em ${o.n}`); } });
+    console.log('lobby', k, JSON.stringify(c));
+  } }
 // hand-written findings: every v:<id> cited must exist
 const A = path.join(DOCS, 'achados.json');
 if (fs.existsSync(A)) { const t = fs.readFileSync(A, 'utf8'); const cited = [...t.matchAll(/v:(\d+)/g)].map(m => m[1]); const miss = cited.filter(x => !ids.has(x));

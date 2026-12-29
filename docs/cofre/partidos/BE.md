@@ -48,6 +48,18 @@ Das 11 promessas com uma lei publicada sobre o mesmo assunto: cumpre 3, em parte
 - «Revisão do Regime Jurídico das Instituições de Ensino Superior, recuperando a participação paritária entre corpos e de género nos órgãos de gestão e a eleição do ou da reitora/presidente por um colégio eleitoral alargado e representativo» (p. 176) → **em parte**: «Rever o regime jurídico das instituições de ensino superior» (de Governo, i:315537). _Revê o regime das instituições de ensino superior; o resumo não mostra o conteúdo._
 - «Limitar os atuais benefícios fiscais em sede de IMT e IMI apenas a operações de reabilitação que se destinem a habitação própria e permanente» (p. 20) → **faz outra coisa**: «Autorizar o Governo a criar incentivos fiscais para a habitação» (de Governo, i:315797). _A lei cria incentivos fiscais; a promessa propunha limitar benefícios._
 
+## Quem escreve ao Parlamento (contributos e pareceres desde 2025, leitura IA)
+
+_pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo conta uma vez por proposta; votações unânimes fora; poucos casos. Das 136 propostas votadas com documentos, 118 foram aprovadas._
+- **empresas e patrões:** votou como pediam em 3 de 14 (21,4%), ao contrário em 7, absteve-se em 4.
+- **sindicatos:** votou como pediam em 4 de 6 (66,7%), ao contrário em 0, absteve-se em 2.
+- **ordens profissionais:** votou como pediam em 4 de 9 (44,4%), ao contrário em 2, absteve-se em 3.
+- **associações e ONG:** votou como pediam em 21 de 27 (77,8%), ao contrário em 5, absteve-se em 1.
+- **autarquias e regiões:** votou como pediam em 5 de 8 (62,5%), ao contrário em 1, absteve-se em 2.
+- **organismos públicos:** votou como pediam em 5 de 10 (50%), ao contrário em 1, absteve-se em 4.
+- **académicos:** votou como pediam em 5 de 5 (100%), ao contrário em 0, absteve-se em 0.
+- **particulares:** votou como pediam em 2 de 6 (33,3%), ao contrário em 4, absteve-se em 0.
+
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
 
 

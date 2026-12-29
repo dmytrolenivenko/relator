@@ -1,0 +1,272 @@
+[
+ {
+  "n": 706,
+  "type": "autarquia",
+  "stance": "contra",
+  "ask": "Rejeita limitar a licenciatura a áreas de proteção civil; parecer desfavorável."
+ },
+ {
+  "n": 707,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Projeto legítimo, mas pede requisitos mais precisos e flexíveis quanto aos perfis técnicos."
+ },
+ {
+  "n": 708,
+  "type": "outro",
+  "stance": "a_favor",
+  "ask": "Apoia o suplemento: reconhece as responsabilidades acrescidas dos agentes únicos."
+ },
+ {
+  "n": 709,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Apoia o suplemento, mas pede efeito imediato e recuperação da carreira de agente único."
+ },
+ {
+  "n": 711,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Pede correção de remissões legais e adaptação do regime de suplementos à administração local."
+ },
+ {
+  "n": 712,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Informação técnica do serviço da administração pública; posição não legível no excerto."
+ },
+ {
+  "n": 721,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Parecer favorável; sugere pequenos ajustes aos artigos sobre cuidados primários e pré-natal."
+ },
+ {
+  "n": 722,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Apoia a lei contra a violência obstétrica, vista como violência de género."
+ },
+ {
+  "n": 723,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Acompanha o projeto, com base nos direitos humanos e no consentimento informado."
+ },
+ {
+  "n": 724,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Pede acesso universal no SNS, formação, estudo do fenómeno e medidas concretas."
+ },
+ {
+  "n": 725,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Favorável na generalidade; pede incluir deficiência e acessibilidade na formação e denúncia."
+ },
+ {
+  "n": 726,
+  "type": "ong",
+  "stance": "contra",
+  "ask": "Contra a revogação da Lei 33/2025: seria retrocesso; defende melhorar e regulamentar a lei."
+ },
+ {
+  "n": 727,
+  "type": "ong",
+  "stance": "contra",
+  "ask": "Contra a revogação da Lei 33/2025: seria retrocesso no combate à violência obstétrica."
+ },
+ {
+  "n": 728,
+  "type": "ong",
+  "stance": "neutro",
+  "ask": "Apoia o outro projeto sobre violência obstétrica; posição sobre a revogação não consta do excerto."
+ },
+ {
+  "n": 729,
+  "type": "ong",
+  "stance": "neutro",
+  "ask": "Foca acesso universal e direitos das mulheres no SNS; posição sobre a revogação não explícita."
+ },
+ {
+  "n": 730,
+  "type": "ong",
+  "stance": "neutro",
+  "ask": "Descreve a violência obstétrica como fenómeno estrutural; posição final não consta do excerto."
+ },
+ {
+  "n": 731,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Não concorda na redação atual; pede incluir as freguesias nas medidas de apoio."
+ },
+ {
+  "n": 732,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Pede acolher as suas propostas para dar aos municípios instrumentos de resposta às tempestades."
+ },
+ {
+  "n": 734,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Parecer favorável à elevação das Termas de São Vicente a vila."
+ },
+ {
+  "n": 736,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Nada a opor; associa-se à elevação, que cumpre a lei aplicável."
+ },
+ {
+  "n": 740,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Propõe um sistema nacional de resposta animal em emergência, com fundo e articulado próprio."
+ },
+ {
+  "n": 741,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Apoia incluir o socorro animal na resposta a incêndios; urgente e necessário."
+ },
+ {
+  "n": 742,
+  "type": "outro",
+  "stance": "neutro",
+  "ask": "Excerto reproduz o texto do projeto; posição da Liga dos Bombeiros não consta."
+ },
+ {
+  "n": 743,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Acompanha o objetivo, mas pede densificar na especialidade e regulamentar a resposta operacional."
+ },
+ {
+  "n": 744,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Não concorda na redação atual; pede incluir as freguesias e adaptar à sua capacidade."
+ },
+ {
+  "n": 745,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Pede acolher as suas propostas para os municípios afetados pelas tempestades."
+ },
+ {
+  "n": 746,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Não concorda na redação atual; pede apoio financeiro e inclusão das freguesias."
+ },
+ {
+  "n": 747,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Pede acolher as suas propostas para os municípios afetados pelas tempestades."
+ },
+ {
+  "n": 748,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Não concorda na redação atual; pede apoio direto às freguesias em calamidade."
+ },
+ {
+  "n": 749,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Pede acolher as suas propostas para os municípios afetados pelas tempestades."
+ },
+ {
+  "n": 750,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "texto ilegível ou sem posição"
+ },
+ {
+  "n": 751,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Favorável na generalidade; recusa afastar as assembleias municipais e pede controlo democrático."
+ },
+ {
+  "n": 752,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Reconhece a necessidade do regime, mas pede medidas específicas para as freguesias."
+ },
+ {
+  "n": 760,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Sem observações setoriais; regime pode dar enquadramento mais estável ao mecenato."
+ },
+ {
+  "n": 761,
+  "type": "empresa",
+  "stance": "neutro",
+  "ask": "Nada a comentar sobre o projeto da IL; comenta apenas a proposta do Governo."
+ },
+ {
+  "n": 762,
+  "type": "empresa",
+  "stance": "neutro",
+  "ask": "Mecenato não é prioridade; pede que qualquer alteração simplifique e clarifique o sistema fiscal."
+ },
+ {
+  "n": 763,
+  "type": "empresa",
+  "stance": "a_favor",
+  "ask": "Apoia a estabilidade temporal e a consolidação em grupos de sociedades; pede mais ambição."
+ },
+ {
+  "n": 764,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Sem aspetos a rever na sua esfera; sugere verificar a coerência do Estatuto dos Benefícios Fiscais."
+ },
+ {
+  "n": 765,
+  "type": "outro",
+  "stance": "alteracoes",
+  "ask": "Analisa as iniciativas em conjunto; pede regime equivalente para as artes performativas."
+ },
+ {
+  "n": 766,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede alargar o mecenato às entidades de gestão coletiva e uniformizar o regime ARI."
+ },
+ {
+  "n": 767,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Avanço positivo, mas insuficiente: pede deduções mais fortes e menos burocracia."
+ },
+ {
+  "n": 768,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Balanço positivo, mas pede adaptações às especificidades do cinema e audiovisual."
+ },
+ {
+  "n": 769,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Disponível a colaborar; pede um regime de mecenato mais robusto e inclusivo para festivais."
+ },
+ {
+  "n": 770,
+  "type": "publico",
+  "stance": "a_favor",
+  "ask": "Revisão relevante do mecenato cultural: mais clareza, transparência e simplificação (proposta do Governo)."
+ },
+ {
+  "n": 771,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Plataforma útil; pede detalhar as entidades beneficiárias; nada comenta sobre o projeto da IL."
+ }
+]

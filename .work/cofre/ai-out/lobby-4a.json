@@ -1,0 +1,272 @@
+[
+ {
+  "n": 441,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia o estatuto, mas pede que a proteção previna o agravamento da dívida e recupere a capacidade financeira."
+ },
+ {
+  "n": 442,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Pede criar antes o Fundo de Garantia do Arrendamento, prazos máximos e regime especial para freguesias senhorias."
+ },
+ {
+  "n": 443,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Não se pronuncia enquanto não houver auscultação completa sobre o conjunto das iniciativas de arrendamento."
+ },
+ {
+  "n": 444,
+  "type": "empresa",
+  "stance": "a_favor",
+  "ask": "Apoia contratar docentes sem habilitação profissional, por falta de professores e incentivos de qualidade das escolas."
+ },
+ {
+  "n": 445,
+  "type": "sindicato",
+  "stance": "contra",
+  "ask": "Define habilitações é responsabilidade do Estado, com critérios nacionais; rejeita transferi-la para os estabelecimentos."
+ },
+ {
+  "n": 446,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Favorável, mas exige formação, acompanhamento, avaliação e controlo para proteger a qualidade do ensino."
+ },
+ {
+  "n": 447,
+  "type": "empresa",
+  "stance": "a_favor",
+  "ask": "Apoia as duas iniciativas como resposta imediata à falta de professores; disponível para colaborar."
+ },
+ {
+  "n": 448,
+  "type": "sindicato",
+  "stance": "contra",
+  "ask": "Rejeita docentes sem habilitação profissional; exige via financiada de profissionalização e igualdade remuneratória."
+ },
+ {
+  "n": 449,
+  "type": "sindicato",
+  "stance": "contra",
+  "ask": "Discorda: pede os mesmos critérios de habilitação do ensino público, mantendo unidade nacional."
+ },
+ {
+  "n": 450,
+  "type": "sindicato",
+  "stance": "contra",
+  "ask": "Parecer desfavorável: pede rejeição, por contratação subqualificada sem fiscalização, e valorização da carreira docente."
+ },
+ {
+  "n": 451,
+  "type": "outro",
+  "stance": "alteracoes",
+  "ask": "Federações desportivas propõem alterações ao financiamento, custas, árbitros, prazos e recursos do Tribunal Arbitral do Desporto."
+ },
+ {
+  "n": 452,
+  "type": "outro",
+  "stance": "alteracoes",
+  "ask": "Louva a arbitragem potestativa e propõe ajustes técnicos, como decisão do presidente sem maioria."
+ },
+ {
+  "n": 453,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Saúda a arbitragem potestativa; propõe alargar prazos e regular decisão sem maioria arbitral."
+ },
+ {
+  "n": 454,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Pede equilíbrio: segurança ao senhorio sem transferir risco ao arrendatário, e prevenção da perda de habitação."
+ },
+ {
+  "n": 455,
+  "type": "empresa",
+  "stance": "contra",
+  "ask": "Pede que não passem as alterações ao arrendamento comercial e que haja lei própria com associações."
+ },
+ {
+  "n": 458,
+  "type": "empresa",
+  "stance": "a_favor",
+  "ask": "Apoia contratar docentes sem habilitação profissional, por falta de professores e incentivos de qualidade das escolas."
+ },
+ {
+  "n": 459,
+  "type": "sindicato",
+  "stance": "contra",
+  "ask": "Define habilitações é responsabilidade do Estado, com critérios nacionais; rejeita transferi-la para os estabelecimentos."
+ },
+ {
+  "n": 460,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Favorável, mas exige formação, acompanhamento, avaliação e controlo para proteger a qualidade do ensino."
+ },
+ {
+  "n": 461,
+  "type": "empresa",
+  "stance": "a_favor",
+  "ask": "Apoia as duas iniciativas como resposta imediata à falta de professores; disponível para colaborar."
+ },
+ {
+  "n": 462,
+  "type": "sindicato",
+  "stance": "contra",
+  "ask": "Rejeita docentes sem habilitação profissional; exige via financiada de profissionalização e igualdade remuneratória."
+ },
+ {
+  "n": 463,
+  "type": "sindicato",
+  "stance": "contra",
+  "ask": "Discorda: pede os mesmos critérios de habilitação do ensino público, mantendo unidade nacional."
+ },
+ {
+  "n": 464,
+  "type": "sindicato",
+  "stance": "contra",
+  "ask": "Parecer desfavorável: pede rejeição, por desqualificar a profissão docente e dispensar habilitação profissional."
+ },
+ {
+  "n": 465,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "texto ilegível ou sem posição"
+ },
+ {
+  "n": 466,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Não emite parecer: matéria fora das competências das freguesias."
+ },
+ {
+  "n": 467,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Pede manter bicicletas elétricas dentro dos limites no regime das convencionais; sem capacete nem vestuário retrorrefletor obrigatórios."
+ },
+ {
+  "n": 468,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Propõe reforma antecipada para pessoas com deficiência, a considerar no Orçamento do Estado."
+ },
+ {
+  "n": 469,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Pede regularizar a situação dos funcionários consulares «extra-tabela» no Orçamento do Estado para 2027."
+ },
+ {
+  "n": 470,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Pede regularizar a situação dos funcionários consulares «extra-tabela» no Orçamento do Estado para 2027."
+ },
+ {
+  "n": 471,
+  "type": "outro",
+  "stance": "alteracoes",
+  "ask": "Propõe medidas de soberania digital, cibersegurança e resiliência de infraestruturas críticas no Orçamento."
+ },
+ {
+  "n": 472,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Pede medidas para a carreira dos oficiais de justiça e conclusão da revisão do Estatuto."
+ },
+ {
+  "n": 473,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede corrigir a tributação dos frutos secos no Orçamento do Estado para 2027."
+ },
+ {
+  "n": 474,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Pede alterar o IRS para reconhecer menos-valias de títulos de entidades em liquidação prolongada."
+ },
+ {
+  "n": 475,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Recomenda que o orçamento indique recursos, necessidades e resultados para os direitos das pessoas com deficiência."
+ },
+ {
+  "n": 477,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Propõe regime jurídico para planos e cartões de saúde e pede audiência sobre o orçamento."
+ },
+ {
+  "n": 478,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Propõe incentivo fiscal ao mercado digital de música e pede audiência no Orçamento."
+ },
+ {
+  "n": 479,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Pede medidas para desbloquear imóveis penhorados por garantias fiscais antigas, ligadas à habitação."
+ },
+ {
+  "n": 480,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Propõe medidas fiscais e de conservação do parque habitacional, incluindo dedução das quotas de condomínio."
+ },
+ {
+  "n": 481,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede travar o agravamento do ISV das autocaravanas, que chega a 100% da tabela em 2027."
+ },
+ {
+  "n": 482,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apresenta propostas de alteração ao Orçamento do Estado para 2027 sobre economia social e desenvolvimento local."
+ },
+ {
+  "n": 483,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Pede intervenção no orçamento sobre desigualdades dos docentes do ensino artístico especializado particular face ao público."
+ },
+ {
+  "n": 484,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Propõe subir o limite de isenção de IVA de 15.000 para 25.000 euros, com atualização automática."
+ },
+ {
+  "n": 485,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede revisão da contribuição extraordinária sobre a indústria farmacêutica e audiência na comissão."
+ },
+ {
+  "n": 486,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Pede reduzir despesas evitáveis e combater abusos nos apoios públicos antes de aumentar impostos."
+ },
+ {
+  "n": 487,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Reconhece pontos positivos na saúde e propõe medidas, como fiscalidade saudável, para o orçamento."
+ },
+ {
+  "n": 488,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Pede financiamento para projetos da região de Leiria, complementando fundos europeus no Orçamento do Estado."
+ }
+]

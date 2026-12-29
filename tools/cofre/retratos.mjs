@@ -65,6 +65,11 @@ for (const u of UNITS) {
     L.push('', '## Promessa entregue (leis publicadas desde 2025)', '', `Das ${rel.length} promessas com uma lei publicada sobre o mesmo assunto: cumpre ${c('cumpre')}, em parte ${c('parcial')}, faz outra coisa ${c('nao')}.`, '');
     const V = { cumpre: 'cumpre', parcial: 'em parte', nao: 'faz outra coisa' };
     for (const b of rel) L.push(`- «${b.x.promise.text}» (p. ${b.x.promise.page}) → **${V[b.verdict]}**: «${b.x.law.plain || b.x.law.title}» (de ${b.x.law.authors.filter(Boolean).map(a => a === 'GOV' ? 'Governo' : a).join('+') || 'outro'}, i:${b.law}). _${b.why}_`); }
+  const LB = fs.existsSync(path.join(WORK, 'lobby.json')) ? W('lobby.json') : null;
+  if (LB) { const LT = { empresa: 'empresas e patrões', sindicato: 'sindicatos', ordem: 'ordens profissionais', ong: 'associações e ONG', autarquia: 'autarquias e regiões', publico: 'organismos públicos', academico: 'académicos', pessoa: 'particulares' };
+    const rows = Object.entries(LT).map(([k, l]) => [l, LB.agree[k][u]]).filter(([, a]) => a && a.n >= 3);
+    L.push('', '## Quem escreve ao Parlamento (contributos e pareceres desde 2025, leitura IA)', '', `_pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo conta uma vez por proposta; votações unânimes fora; poucos casos. Das ${LB.base.n} propostas votadas com documentos, ${LB.base.passed} foram aprovadas._`, '',
+      ...rows.map(([l, a]) => `- **${l}:** votou como pediam em ${a.with} de ${a.n} (${pc(100 * a.with / a.n)}), ao contrário em ${a.against}, absteve-se em ${a.abst}.`)); }
   L.push('', '## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)', '', '| Tema | 2022–24 | 2024–25 | desde 2025 | próprias | lei |', '|---|---|---|---|---|---|');
   for (const tp of TM.topics) { const sm = TM.summary[tp.id]; const sumOf = k => ['XV', 'XVI', 'XVII'].reduce((s, l) => s + (sm[l].parties[u]?.[k] || 0) + (TM.gov[l] === u ? sm[l].parties.GOV?.[k] || 0 : 0), 0), own = sumOf('own'), law = sumOf('ownLaw');
     L.push(`| ${tp.icon} ${tp.label} | ${['XV', 'XVI', 'XVII'].map(l => { const x = sm[l].parties[u]; return x && x.votes >= 3 ? pc(x.yes) + (TM.gov[l] === u ? ' (Gov)' : '') : '–'; }).join(' | ')} | ${own} | ${law} |`); }

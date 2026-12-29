@@ -1,0 +1,272 @@
+[
+ {
+  "n": 649,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Parecer favorável na generalidade ao fim do acorrentamento; pede que se acolham observações na especialidade."
+ },
+ {
+  "n": 650,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Parecer técnico com críticas jurídicas e propostas de redação alternativa, incluindo período transitório."
+ },
+ {
+  "n": 651,
+  "type": "publico",
+  "stance": "contra",
+  "ask": "GNR/SEPNA não considera prudente proibir totalmente o acorrentamento; conceitos vagos dificultam a fiscalização."
+ },
+ {
+  "n": 652,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Apoia o fim do acorrentamento permanente, com a experiência de terreno do movimento."
+ },
+ {
+  "n": 653,
+  "type": "ordem",
+  "stance": "a_favor",
+  "ask": "Saúda a iniciativa: o acorrentamento permanente causa dor e sofrimento aos animais."
+ },
+ {
+  "n": 654,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Reconhece o mérito; pede exceção das três horas, definições claras e 180 dias de adaptação."
+ },
+ {
+  "n": 655,
+  "type": "ordem",
+  "stance": "contra",
+  "ask": "Parecer desfavorável: sem alternativas, canis lotados; defende regular a detenção e permitir cercas invisíveis."
+ },
+ {
+  "n": 656,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Nada tem a acrescentar sobre o projeto."
+ },
+ {
+  "n": 657,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Informa o reposicionamento já feito e que os retroativos aguardam o sistema de processamento."
+ },
+ {
+  "n": 658,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Levanta dúvidas jurídicas de aplicação do aditamento ao artigo 6.º; sem posição expressa."
+ },
+ {
+  "n": 659,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Informa que a aplicação da Lei 51/2025 depende do sistema de processamento salarial."
+ },
+ {
+  "n": 660,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "texto ilegível ou sem posição"
+ },
+ {
+  "n": 661,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "texto ilegível ou sem posição"
+ },
+ {
+  "n": 662,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Informa que pagou a primeira tranche dos créditos; falta código para pagar retroativos."
+ },
+ {
+  "n": 664,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Condiciona a aprovação a financiamento adequado e específico para as unidades de saúde."
+ },
+ {
+  "n": 665,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Já aplicou a Lei 51/2025; recuar a 2019 exigiria reforço orçamental."
+ },
+ {
+  "n": 667,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Não toma posição; estima cerca de 230 profissionais e 4,5 milhões de euros de custo."
+ },
+ {
+  "n": 668,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Nada a opor; estima 2,3 milhões de euros de encargos de 2019 a 2024 sem previsão orçamental."
+ },
+ {
+  "n": 670,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Objetivo legítimo, mas o projeto precisa de revisão substancial: técnica legislativa e exequibilidade."
+ },
+ {
+  "n": 671,
+  "type": "publico",
+  "stance": "a_favor",
+  "ask": "Considera que a solução conclui a regularização e dá mais equidade na carreira de enfermagem."
+ },
+ {
+  "n": 672,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Parecer favorável a elevar Meirinhas a vila."
+ },
+ {
+  "n": 673,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Município de Pombal concorda; reconhece o mérito e nada tem a opor."
+ },
+ {
+  "n": 676,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Assembleia Municipal de Pombal aprova por unanimidade elevar Meirinhas a vila."
+ },
+ {
+  "n": 677,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Câmara de Pombal aprova por unanimidade elevar Meirinhas a vila."
+ },
+ {
+  "n": 678,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Parecer favorável a elevar Carvalho, em Penacova, a vila."
+ },
+ {
+  "n": 679,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Município de Penacova concorda; nada tem a opor à elevação de Carvalho a vila."
+ },
+ {
+  "n": 680,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Considera cumpridos os requisitos históricos para Carvalho ser vila."
+ },
+ {
+  "n": 684,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Nada tem a opor às elevações a vila, com audição dos municípios."
+ },
+ {
+  "n": 685,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Congratula-se com o projeto e nada tem a opor à elevação de Cernache."
+ },
+ {
+  "n": 686,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Parecer favorável: Cernache cumpre os requisitos históricos de vila."
+ },
+ {
+  "n": 688,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Nada tem a opor às elevações a vila, com audição dos municípios."
+ },
+ {
+  "n": 689,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Congratula-se com o projeto e nada tem a opor à elevação de Botão."
+ },
+ {
+  "n": 690,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Parecer favorável: Botão cumpre os requisitos históricos de vila."
+ },
+ {
+  "n": 693,
+  "type": "publico",
+  "stance": "a_favor",
+  "ask": "Parecer favorável; sugere analisar em conjunto com a proposta sobre prescrição nos processos pendentes."
+ },
+ {
+  "n": 694,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Artigo académico geral sobre prescrição, sem posição sobre o projeto."
+ },
+ {
+  "n": 695,
+  "type": "ordem",
+  "stance": "contra",
+  "ask": "Juízo desfavorável: aplicar o regime a processos pendentes viola a proibição de retroatividade."
+ },
+ {
+  "n": 696,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Parecer jurídico: o regime já se aplica a processos pendentes e não viola, necessariamente, a confiança."
+ },
+ {
+  "n": 697,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Parecer jurídico: o regime já se aplica a processos pendentes e não viola, necessariamente, a confiança."
+ },
+ {
+  "n": 699,
+  "type": "autarquia",
+  "stance": "contra",
+  "ask": "Concorda em geral com a celeridade, mas não dá concordância; pede atender às freguesias."
+ },
+ {
+  "n": 700,
+  "type": "autarquia",
+  "stance": "contra",
+  "ask": "Parecer desfavorável: as alterações ficam aquém da revisão estrutural do Tribunal de Contas."
+ },
+ {
+  "n": 701,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Sem menção expressa às freguesias e outras salvaguardas, não dá concordância."
+ },
+ {
+  "n": 702,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Considera positiva a criação das regiões administrativas; pede consenso e outras iniciativas."
+ },
+ {
+  "n": 703,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Artigo académico geral sobre prescrição, sem posição sobre o projeto."
+ },
+ {
+  "n": 704,
+  "type": "ordem",
+  "stance": "contra",
+  "ask": "Juízo desfavorável: aplicar o regime a processos pendentes viola a proibição de retroatividade."
+ },
+ {
+  "n": 705,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Parecer positivo a exigir concurso público e qualificações aos coordenadores de proteção civil."
+ }
+]
