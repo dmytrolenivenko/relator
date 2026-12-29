@@ -10,6 +10,7 @@
       </span>
       <vp-checked [files]="checkedFiles()" />
     </ng-container>
+    <ng-container acts><vp-follow kind="deputado" [ref]="d.id" [name]="d.name.value" /></ng-container>
   </vp-l3-head>
   <vp-stat-strip [cells]="facts()" />
 

@@ -4,11 +4,11 @@
  * The day's events for «Seguir» (docs/ToDo/plano-seguir-email.md §4): what changed in the official Parliament data since
  * the copy committed in git. The rules and every word: lib/events.mjs.
  *
- *   web/public/data/events/<day>.json   { format, day, generatedAt, legislature, order, rule, basis, items, parties, unreadable }
+ *   web/public/data/events/<day>.json   { format, day, generatedAt, legislature, order, rule, basis, items, parties, deputies, unreadable }
  *   web/public/data/events/index.json   { format, generatedAt, keepDays, days: [{ day, at, n }] }  (the last 90 days, newest first)
  *
  * A day file is written only on a day with a change; older than 90 days it is deleted. No personal data: initiatives,
- * parties and votes only. The daily job (deploy-prod.yml, data job) runs it after `npm run data` and commits the folder
+ * parties and votes, and the deputies who signed a new initiative (public officials, official id and name: lib/events.mjs). The daily job (deploy-prod.yml, data job) runs it after `npm run data` and commits the folder
  * with the data.
  *
  * run.mjs replaces web/public/data whole, so the folder is gone after a data run: it is put back from git first (only the
@@ -24,7 +24,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { EVENTS_FORMAT, EVENTS_RULE, KEEP_DAYS, diffEvents, indexOf, itemText, partiesOf, seenKeys } from './lib/events.mjs';
+import { EVENTS_FORMAT, EVENTS_RULE, KEEP_DAYS, deputiesOf, diffEvents, indexOf, itemText, partiesOf, seenKeys } from './lib/events.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DATA = path.join(ROOT, 'web', 'public', 'data');
@@ -97,6 +97,7 @@ if (allItems.length || allUnreadable.length) {
     },
     items: allItems.map(it => ({ ...it, t: itemText(it) })),
     parties: partiesOf(allItems, order),
+    deputies: { ...(old?.deputies ?? {}), ...deputiesOf(allItems, today.activity.deputyNames ?? {}) },
     unreadable: allUnreadable
   };
   fs.writeFileSync(dayFile(day), JSON.stringify(file));

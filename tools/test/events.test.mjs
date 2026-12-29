@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { KEEP_DAYS, diffEvents, indexOf, itemText, partyText, seenKeys } from '../lib/events.mjs';
+import { KEEP_DAYS, deputiesOf, diffEvents, indexOf, itemText, partyText, seenKeys } from '../lib/events.mjs';
 
 /*
  * The events of «Seguir» (tools/events.mjs, lib/events.mjs, docs/ToDo/plano-seguir-email.md §4): a fixed yesterday/today
@@ -124,12 +124,19 @@ test('events: the words (one vote, a burst, results counted)', () => {
   assert.equal(itemText({ k: 'nova', by: 'Governo', votes: [] }), 'nova iniciativa · Governo');
 });
 
-test('events: no person in an event (no deputies, no signers)', () => {
+// Owner, 29-12-2026 (plano-cofre-tres-partes.md 1b): deputies can be followed. A person enters an event only as a deputy who signed
+// a new initiative, by the official id; the day file names those ids (deputiesOf), nothing else about anyone.
+test('events: a new initiative lists its signers by id only; the day file names them, nobody else', () => {
   const { items } = diffEvents(yesterday, today);
   for (const it of items) {
-    assert.deepEqual(Object.keys(it).sort(), ['by', 'com', 'groups', 'ini', 'k', 'ref', 'stage', 't', 'title', 'url', 'votes']);
+    assert.deepEqual(Object.keys(it).sort(), ['by', 'com', 'deps', 'groups', 'ini', 'k', 'ref', 'stage', 't', 'title', 'url', 'votes']);
     assert.doesNotMatch(JSON.stringify(it), /Uma Deputada|signers|deputies/);
+    for (const id of it.deps) assert.match(id, /^\d+$/);
+    if (it.k !== 'nova') assert.deepEqual(it.deps, []);
   }
+  assert.ok(items.some(it => it.k === 'nova'), 'the fixture has a new initiative');
+  const signed = [{ k: 'nova', deps: ['9', '77'] }, { k: 'voto', deps: [] }];
+  assert.deepEqual(deputiesOf(signed, { 9: 'Uma Deputada', 8: 'Outro Deputado' }), { 9: 'Uma Deputada' });
 });
 
 test('events: the index keeps the last 90 days, newest first', () => {

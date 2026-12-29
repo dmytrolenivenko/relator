@@ -65,9 +65,10 @@ export class AvisosService {
     const need = (k: string) => list.some(f => f.kind === k);
     return forkJoin({
       p: need('partido') ? this.parties.file$.pipe(map(f => new Map(f.parties.map(p => [p.code, p.name.value])))) : of(new Map<string, string>()),
-      i: need('iniciativa') ? this.activity.file$.pipe(map(f => f.initiatives)) : of({} as Record<string, { title: string }>)
-    }).pipe(map(({ p, i }) => (kind: FollowKind, ref: string) =>
-      kind === 'partido' ? p.get(ref) ?? null : kind === 'iniciativa' ? i[ref]?.title ?? null : kind === 'tema' ? THEMES.find(t => t.key === ref)?.label ?? null : null));
+      a: need('iniciativa') || need('deputado') ? this.activity.file$.pipe(map(f => ({ i: f.initiatives as Record<string, { title: string }>, d: f.deputyNames ?? {} })))
+        : of({ i: {} as Record<string, { title: string }>, d: {} as Record<string, string> })
+    }).pipe(map(({ p, a }) => (kind: FollowKind, ref: string) =>
+      kind === 'partido' ? p.get(ref) ?? null : kind === 'deputado' ? a.d[ref] ?? null : kind === 'iniciativa' ? a.i[ref]?.title ?? null : kind === 'tema' ? THEMES.find(t => t.key === ref)?.label ?? null : null));
   }
   namesNow(list: readonly ServerFollow[]): Promise<(kind: FollowKind, ref: string) => string | null> {
     return firstValueFrom(this.namesFor(list)).catch(() => () => null);
