@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-27701",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Transfere até 10 milhões do Fundo Ambiental para o IMT para a mobilidade ativa"
+ },
+ {
+  "key": "2027-27706",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Dotação de 10 milhões para geradores solares e baterias nas freguesias"
+ },
+ {
+  "key": "2027-27710",
+  "kind": "despesa",
+  "eur": 89500000,
+  "basis": "declarado",
+  "what": "Aumenta a tabela salarial da Administração Pública; valor líquido estimado 89,5 milhões"
+ },
+ {
+  "key": "2027-27711",
+  "kind": "mais_receita",
+  "eur": 400000000,
+  "basis": "declarado",
+  "what": "Repõe taxa de IRC de 21% para grandes empresas; recupera cerca de 400 milhões/ano"
+ },
+ {
+  "key": "2027-27721",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reabilitação e cedência à Madeira do antigo Centro Educativo; custo não indicado"
+ },
+ {
+  "key": "2027-27723",
+  "kind": "despesa",
+  "eur": 2500000,
+  "basis": "declarado",
+  "what": "Programa-piloto de gémeos digitais territoriais com 2,5 milhões"
+ },
+ {
+  "key": "2027-27724",
+  "kind": "despesa",
+  "eur": 2100000,
+  "basis": "declarado",
+  "what": "Apoio de 3 000 € por banda filarmónica; verba até 2,1 milhões à DGArtes"
+ },
+ {
+  "key": "2027-27725",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa prazos de pagamento a bombeiros e liquida dívidas vencidas; montante não fixado"
+ },
+ {
+  "key": "2027-27728",
+  "kind": "despesa",
+  "eur": 1300000,
+  "basis": "declarado",
+  "what": "Transfere 1,3 milhões do Fundo Ambiental para a CP: horário noturno e Passe Verde"
+ },
+ {
+  "key": "2027-27732",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Financia candidaturas a comunidades de energia, até 75 milhões em 2027-2029"
+ },
+ {
+  "key": "2027-27740",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Programa «Um painel em cada telhado» com 20 milhões"
+ },
+ {
+  "key": "2027-27753",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria imposto sobre o lucro extraordinário das concessões mineiras; receita não estimada"
+ },
+ {
+  "key": "2027-27760",
+  "kind": "despesa",
+  "eur": 4250000,
+  "basis": "deduzido",
+  "what": "Garante pagamento das compensações à pesca dos Açores; 4,25 milhões previstos para 2027"
+ },
+ {
+  "key": "2027-27761",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Sobe o subsídio de desemprego para 75% e repõe o teto de três IAS"
+ },
+ {
+  "key": "2027-27764",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Novo acelerador de carreiras na Administração Pública: de oito para seis pontos"
+ },
+ {
+  "key": "2027-27768",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Proíbe vender imóveis públicos com aptidão habitacional em 2027; deixa de haver receita de venda"
+ },
+ {
+  "key": "2027-27772",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Permite aos municípios usar verbas da educação em protocolos com clubes desportivos"
+ },
+ {
+  "key": "2027-27774",
+  "kind": "despesa",
+  "eur": 3415056,
+  "basis": "declarado",
+  "what": "Sobe o orçamento de referência dos bombeiros para 40,5 milhões, mais 3,4 milhões"
+ },
+ {
+  "key": "2027-27780",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Pede relatórios sobre profissionalização de comandantes e proteção civil"
+ },
+ {
+  "key": "2027-27782",
+  "kind": "poupanca",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reduz o número de eleitos locais; poupança não estimada"
+ },
+ {
+  "key": "2027-27784",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Relatórios de execução da Reforma do Estado; sem custo próprio"
+ },
+ {
+  "key": "2027-27786",
+  "kind": "despesa",
+  "eur": 80000000,
+  "basis": "declarado",
+  "what": "Reforço de até 80 milhões à CP pela perda de receita do Passe Ferroviário Verde"
+ },
+ {
+  "key": "2027-27792",
+  "kind": "despesa",
+  "eur": 17700000,
+  "basis": "deduzido",
+  "what": "Estado financia a requalificação da Escola de Amares, custo estimado 17,7 milhões"
+ },
+ {
+  "key": "2027-27793",
+  "kind": "despesa",
+  "eur": 300000000,
+  "basis": "declarado",
+  "what": "Reforça o Incentiva+TP em 300 milhões para passes de 20 € e gratuitidade"
+ },
+ {
+  "key": "2027-27807",
+  "kind": "despesa",
+  "eur": 5500000,
+  "basis": "declarado",
+  "what": "Transfere 5,5 milhões do MAR2030 para o IPMA: viaturas, navios e monitorização"
+ },
+ {
+  "key": "2027-27808",
+  "kind": "despesa",
+  "eur": 25000000,
+  "basis": "declarado",
+  "what": "Verba de 25 milhões para não aumentar os passes"
+ },
+ {
+  "key": "2027-27811",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "deduzido",
+  "what": "Assegura verba para reabilitar a Escola Paulo Quintela; investimento estimado 10 milhões"
+ },
+ {
+  "key": "2027-27812",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Revoga a contribuição extraordinária sobre o setor energético"
+ },
+ {
+  "key": "2027-27817",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Governo incentiva sensores para reduzir perdas de água; sem verba"
+ },
+ {
+  "key": "2027-27824",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Governo aprova estratégia nacional para a proteína vegetal; sem verba"
+ },
+ {
+  "key": "2027-27833",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforça financiamento para mais vagas em mestrados de ensino; valor não indicado"
+ },
+ {
+  "key": "2027-27834",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Até 10 milhões para autoconsumo coletivo na habitação pública"
+ },
+ {
+  "key": "2027-27838",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Proíbe prorrogar a concessão da Brisa e prevê reversão para o Estado em 2035"
+ },
+ {
+  "key": "2027-27841",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Acaba as portagens nas pontes de Lisboa, encargos pagos pelo Orçamento do Estado"
+ },
+ {
+  "key": "2027-27842",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "1 milhão ao ICNF para gestão de combustível na Serra da Estrela"
+ },
+ {
+  "key": "2027-27850",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria contribuição das grandes empresas para a Segurança Social; receita não estimada"
+ },
+ {
+  "key": "2027-27854",
+  "kind": "despesa",
+  "eur": 70000000,
+  "basis": "deduzido",
+  "what": "Reforça apoio aos custos indiretos do CELE até 100 milhões, face a 30 milhões atuais"
+ },
+ {
+  "key": "2027-27858",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Estudos e empreitada para reabrir o ramal de Aljustrel e linha do Alentejo"
+ },
+ {
+  "key": "2027-27860",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Cria Fundo de Transição Tecnológica com 20 milhões para formação"
+ },
+ {
+  "key": "2027-27863",
+  "kind": "despesa",
+  "eur": 50000000,
+  "basis": "declarado",
+  "what": "Refeições escolares gratuitas, primeira fase com dotação de 50 milhões"
+ }
+]

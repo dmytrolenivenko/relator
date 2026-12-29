@@ -54,6 +54,36 @@ for (const U of ['AD', 'PS', 'CH', 'IL', 'L', 'PCP', 'BE', 'PAN']) {
         if (real.filter(w => new RegExp('\\b' + w + '\\b').test(nk(o.ask))).length >= 2) bad(`lobby ${k} nome de pessoa em ${o.n}`); } });
     console.log('lobby', k, JSON.stringify(c));
   } }
+// every number in an amendment's full text, with its scale; a comma before exactly 3 digits is also read as a thousands separator
+const textNums = key => { const f = path.join(WORK, '../raw/oe', key + '.txt'); if (!fs.existsSync(f)) return [];
+  const t = fs.readFileSync(f, 'utf8').replace(/\s+/g, ' '), out = new Set();
+  for (const m of t.matchAll(/(\d{1,3}(?:[ .\u00a0]\d{3})+|\d+)(?:,(\d+))?\s*(mil milh[õo]es|milh[õo]es|milh[ãa]o|mil\b|M€|M\b|m€)?/gi)) {
+    const int = +m[1].replace(/[ .\u00a0]/g, ''), dec = m[2], sc = (m[3] || '').toLowerCase();
+    const mult = /mil milh/.test(sc) ? 1e9 : /milh|^m€$|^m$/.test(sc) ? 1e6 : sc === 'mil' ? 1e3 : 1;
+    out.add((dec ? +(int + '.' + dec) : int) * mult); if (dec && dec.length === 3) out.add(+(String(int) + dec) * mult); }
+  for (const m of t.matchAll(/\b(\d+)\.(\d{1,2})\s*(mil milh[õo]es|milh[õo]es|M€)/gi)) out.add(+(m[1] + '.' + m[2]) * (/mil milh/i.test(m[3]) ? 1e9 : 1e6)); // «1.5 milhões»
+  for (const m of t.matchAll(/(\d+(?:,\d+)?)\s+(?:a|e|ou)\s+\d+(?:,\d+)?\s*(mil milh[õo]es|milh[õo]es)/gi)) out.add(+m[1].replace(',', '.') * (/mil milh/i.test(m[2]) ? 1e9 : 1e6)); // «435 a 450 milhões»
+  return [...out].filter(x => x > 0); };
+// budget in euros: one answer per amendment, key exact, labels allowed, and every euro figure found in the amendment's own text
+{ const outs = fs.readdirSync(path.join(WORK, 'ai-out')).filter(f => /^oe-\d+\.json$/.test(f));
+  if (outs.length) { const R = new Map(readJson(path.join(WORK, 'oe-euros.json')).rows.map(r => [r.key, r])); const c = {}; let euros = 0;
+    const ins = fs.readdirSync(path.join(WORK, 'ai-in')).filter(f => /^oe-\d+\.json$/.test(f)); if (ins.length !== outs.length) bad(`oe: ${ins.length} pacotes, ${outs.length} respostas`);
+    for (const f of ins) { const op = path.join(WORK, 'ai-out', f); if (!fs.existsSync(op)) { bad('oe em falta ' + f); continue; } const I = inp(f), O = out(f);
+      if (I.length !== O.length) bad(`oe ${f}: contagem ${I.length}/${O.length}`);
+      O.forEach((o, j) => { const x = I[j]; c[o.kind] = (c[o.kind] || 0) + 1;
+        if (!x || o.key !== x.key) bad(`oe ${f} chave ${j}: ${o.key}`);
+        if (!['despesa', 'menos_receita', 'mais_receita', 'poupanca', 'sem_custo', 'incerto'].includes(o.kind)) bad(`oe tipo ${o.key}: ${o.kind}`);
+        if (!['declarado', 'deduzido', 'nenhum'].includes(o.basis)) bad(`oe base ${o.key}: ${o.basis}`);
+        if (o.basis === 'nenhum' ? o.eur != null : !(typeof o.eur === 'number' && o.eur > 0)) bad(`oe valor/base ${o.key}`);
+        if (['sem_custo', 'incerto'].includes(o.kind) && o.eur != null) bad(`oe ${o.kind} com valor ${o.key}`);
+        if (typeof o.eur === 'number' && o.eur > 0) { euros++; const v = textNums(o.key); const near = a => Math.abs(a - o.eur) <= Math.max(1, .005 * o.eur);
+          let okv = v.some(near);
+          if (!okv && o.basis === 'deduzido') { const W = v.filter(a => a >= o.eur / 500 && a <= o.eur * 50).slice(0, 120);
+            outer: for (let i = 0; i < W.length; i++) for (let j = i; j < W.length; j++) { if (near(W[i] + W[j]) || near(Math.abs(W[i] - W[j]))) { okv = true; break outer; }
+              for (let k = j; k < W.length; k++) if (near(W[i] + W[j] + W[k])) { okv = true; break outer; } } }
+          if (!okv) bad(`oe valor ${o.key}: ${o.eur} não está no texto`); } });
+    }
+    console.log('oe', JSON.stringify(c), '· com €', euros); } }
 // hand-written findings: every v:<id> cited must exist
 const A = path.join(DOCS, 'achados.json');
 if (fs.existsSync(A)) { const t = fs.readFileSync(A, 'utf8'); const cited = [...t.matchAll(/v:(\d+)/g)].map(m => m[1]); const miss = cited.filter(x => !ids.has(x));

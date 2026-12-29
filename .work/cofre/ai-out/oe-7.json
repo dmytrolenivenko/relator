@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2026-24660",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Elimina o benefício fiscal do SIFIDE para fundos de investimento e capital de risco"
+ },
+ {
+  "key": "2026-24679",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 10 milhões entre verbas para o Pacto para o Interior e projeto-piloto"
+ },
+ {
+  "key": "2026-24690",
+  "kind": "despesa",
+  "eur": 25000000,
+  "basis": "declarado",
+  "what": "Cria o Programa Casas de Função, com verba inicial de 25 milhões"
+ },
+ {
+  "key": "2026-24694",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere verba das Finanças para a ERC, para geradores nas rádios locais"
+ },
+ {
+  "key": "2026-24699",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Altera a repartição da receita do imposto de jogo online; efeito não indicado"
+ },
+ {
+  "key": "2026-24705",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda implementar o Programa de Revitalização da Serra da Estrela, sem verba própria"
+ },
+ {
+  "key": "2026-24714",
+  "kind": "despesa",
+  "eur": 2307463.17,
+  "basis": "declarado",
+  "what": "Verba até 2,3 milhões para dragagens dos portos de pesca do Algarve"
+ },
+ {
+  "key": "2026-24715",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Inicia a 2.ª fase de descontaminação de solos no Arco Ribeirinho Sul"
+ },
+ {
+  "key": "2026-24716",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Põe o biocarvão na lista de IVA reduzido; o texto prevê mais receita"
+ },
+ {
+  "key": "2026-24722",
+  "kind": "despesa",
+  "eur": 1590319,
+  "basis": "declarado",
+  "what": "Reembolso de despesas do projeto da Casa do Passal, Carregal do Sal"
+ },
+ {
+  "key": "2026-24739",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria mecanismo para apoiar municípios na compra de espaços verdes"
+ },
+ {
+  "key": "2026-24748",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda rever os critérios de atribuição do rendimento social de inserção"
+ },
+ {
+  "key": "2026-24756",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Inicia a captação de água no Guadiana a montante do Pomarão"
+ },
+ {
+  "key": "2026-24761",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Inicia a construção do adutor do Pomarão, investimento total de vários anos"
+ },
+ {
+  "key": "2026-24786",
+  "kind": "despesa",
+  "eur": 6000000,
+  "basis": "declarado",
+  "what": "Reforça o orçamento da ASAE para contratação, instalações e viaturas"
+ },
+ {
+  "key": "2026-24787",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Assegura dotação para o Plano de Ação para as Doenças Raras"
+ },
+ {
+  "key": "2026-24801",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria programa de continuidade pós-PRR, sem verba indicada"
+ },
+ {
+  "key": "2026-24804",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Inclui escola de Famões no concurso de escolas financiado pelo BEI"
+ },
+ {
+  "key": "2026-24813",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Medidas de valorização florestal, sem verba própria indicada"
+ },
+ {
+  "key": "2026-24821",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Apoio do Estado a 50% do custo do Hospital da Madeira, valor 2026 já previsto"
+ },
+ {
+  "key": "2026-24822",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Escola secundária da Quinta do Conde, investimento global de 25 milhões em vários anos"
+ },
+ {
+  "key": "2026-24830",
+  "kind": "despesa",
+  "eur": 1500000,
+  "basis": "declarado",
+  "what": "Verba mínima de 1,5 milhões para a Rede de Teatros e Cineteatros"
+ },
+ {
+  "key": "2026-24838",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Financia projetos de indústria 4.0, sem verba indicada"
+ },
+ {
+  "key": "2026-24844",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere até 10 milhões do Fundo Ambiental para o IMT, para mobilidade ativa"
+ },
+ {
+  "key": "2026-24852",
+  "kind": "despesa",
+  "eur": 50000000,
+  "basis": "declarado",
+  "what": "Cria fundo para inovação e acessibilidade no ensino superior, 50 milhões"
+ },
+ {
+  "key": "2026-24856",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Aumenta a consignação de IRC ao fundo da Segurança Social, de 2 para 2,1 pontos"
+ },
+ {
+  "key": "2026-24864",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Reforça em 10 milhões o Incentiva+TP, passe com 50% de desconto para deficiência"
+ },
+ {
+  "key": "2026-24869",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Programa de 20 milhões para acessibilidade em parques infantis"
+ },
+ {
+  "key": "2026-24872",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Reforça em 1 milhão o apoio à agência da ONU para refugiados palestinianos"
+ },
+ {
+  "key": "2026-24879",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Aumenta o apoio anual por equipa de sapadores florestais, valor por equipa"
+ },
+ {
+  "key": "2026-24885",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Autoriza 2 milhões para recuperar auto-escadas e viaturas dos bombeiros"
+ },
+ {
+  "key": "2026-24902",
+  "kind": "menos_receita",
+  "eur": 7800000,
+  "basis": "declarado",
+  "what": "Permite gasóleo colorido na indústria extrativa; custo estimado de 7,8 milhões"
+ },
+ {
+  "key": "2026-24916",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Afeta parte da reserva orçamental à correção da carreira dos professores"
+ },
+ {
+  "key": "2026-24924",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforça o apoio do Estado às indústrias eletrointensivas pela compensação de CO2"
+ },
+ {
+  "key": "2026-24931",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Financia a construção da Barragem de Girabolhos"
+ },
+ {
+  "key": "2026-24937",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa apoio anual por equipa de sapadores florestais, valor por equipa"
+ },
+ {
+  "key": "2026-24948",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria a carreira especial de médico dentista no SNS"
+ },
+ {
+  "key": "2026-24952",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Elimina o modelo C das unidades de saúde familiar"
+ },
+ {
+  "key": "2026-24957",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere até 1 milhão do FRI para programa de apoio a artistas no estrangeiro"
+ },
+ {
+  "key": "2026-24975",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Mantém gratuito o registo de prédios rústicos no BUPi"
+ }
+]

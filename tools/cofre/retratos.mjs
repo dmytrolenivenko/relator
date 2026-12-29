@@ -70,6 +70,12 @@ for (const u of UNITS) {
     const rows = Object.entries(LT).map(([k, l]) => [l, LB.agree[k][u]]).filter(([, a]) => a && a.n >= 3);
     L.push('', '## Quem escreve ao Parlamento (contributos e pareceres desde 2025, leitura IA)', '', `_pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo conta uma vez por proposta; votações unânimes fora; poucos casos. Das ${LB.base.n} propostas votadas com documentos, ${LB.base.passed} foram aprovadas._`, '',
       ...rows.map(([l, a]) => `- **${l}:** votou como pediam em ${a.with} de ${a.n} (${pc(100 * a.with / a.n)}), ao contrário em ${a.against}, absteve-se em ${a.abst}.`)); }
+  const OEJ = fs.existsSync(path.join(WORK, 'oe.json')) ? W('oe.json') : null;
+  if (OEJ && OEJ.by[u]) { const a = OEJ.by[u].all, M = v => v >= 1e9 ? `${(Math.round(v / 1e8) / 10).toString().replace('.', ',')} mil M€` : `${Math.round(v / 1e6)} M€`;
+    const line = (k, l) => a[k].n ? `- **${l}:** ${M(a[k].eur)} em ${a[k].n} propostas com valor escrito; aprovado ${M(a[k].okEur)} (${a[k].okN} propostas).` : '';
+    L.push('', '## Orçamento em euros (propostas de alteração 2026 + 2027, valor escrito no texto, leitura IA conferida)', '', '_Propostas conjuntas contam inteiras para cada autor; valores por pessoa, limites e casos sem valor não somam euros._', '',
+      line('despesa', 'gastar mais'), line('menos_receita', 'cobrar menos (impostos, taxas, isenções)'), line('mais_receita', 'cobrar mais'), line('poupanca', 'gastar menos'));
+    const big = OEJ.top.filter(i => i.by.includes(u)).slice(0, 5); if (big.length) L.push('', ...big.map(i => `- ${i.y}: ${i.what} — ${M(i.eur)} (${i.ok ? 'aprovada' : i.state})`)); }
   L.push('', '## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)', '', '| Tema | 2022–24 | 2024–25 | desde 2025 | próprias | lei |', '|---|---|---|---|---|---|');
   for (const tp of TM.topics) { const sm = TM.summary[tp.id]; const sumOf = k => ['XV', 'XVI', 'XVII'].reduce((s, l) => s + (sm[l].parties[u]?.[k] || 0) + (TM.gov[l] === u ? sm[l].parties.GOV?.[k] || 0 : 0), 0), own = sumOf('own'), law = sumOf('ownLaw');
     L.push(`| ${tp.icon} ${tp.label} | ${['XV', 'XVI', 'XVII'].map(l => { const x = sm[l].parties[u]; return x && x.votes >= 3 ? pc(x.yes) + (TM.gov[l] === u ? ' (Gov)' : '') : '–'; }).join(' | ')} | ${own} | ${law} |`); }

@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-27332",
+  "kind": "despesa",
+  "eur": 6000000,
+  "basis": "declarado",
+  "what": "Transfere 6 milhões para o Fundo Ambiental para incentivos a deslocações de bicicleta."
+ },
+ {
+  "key": "2027-27337",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Contratos-programa para financiar os Laboratórios do Estado; sem montante próprio."
+ },
+ {
+  "key": "2027-27365",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Garante continuidade de investimentos em saúde em Viseu; valores citados são investimentos já previstos."
+ },
+ {
+  "key": "2027-27368",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transferência entre programas orçamentais, até 60 milhões, para a rede de apoio a vítimas de violência doméstica."
+ },
+ {
+  "key": "2027-27372",
+  "kind": "despesa",
+  "eur": 4000000,
+  "basis": "declarado",
+  "what": "Cria bolsa para estágios de mestrado profissionalizante, com dotação de 4 milhões."
+ },
+ {
+  "key": "2027-27379",
+  "kind": "despesa",
+  "eur": 12300000,
+  "basis": "declarado",
+  "what": "Cria apoio a farmácias em zonas de baixa densidade; custo anual estimado 12,3 milhões."
+ },
+ {
+  "key": "2027-27382",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Instrumento nacional de financiamento de base para laboratórios colaborativos; sem montante fixado."
+ },
+ {
+  "key": "2027-27393",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Garante 20 milhões para restauro de áreas ardidas após incêndios."
+ },
+ {
+  "key": "2027-27395",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa o orçamento de referência dos bombeiros em 39 milhões; valor anterior não consta do texto."
+ },
+ {
+  "key": "2027-27397",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere receitas próprias do Fundo Ambiental para a APA, projeto de monitorização."
+ },
+ {
+  "key": "2027-27398",
+  "kind": "despesa",
+  "eur": 30300000,
+  "basis": "declarado",
+  "what": "Programa de apoio à renovação de acervos das bibliotecas públicas, 30,3 milhões."
+ },
+ {
+  "key": "2027-27400",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "O Governo estuda a emissão de dívida verde e azul; sem efeito direto."
+ },
+ {
+  "key": "2027-27403",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Prazos para programa de restauro fluvial e estratégia de remoção de infraestruturas; sem verba própria."
+ },
+ {
+  "key": "2027-27406",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Transfere 15 milhões para a DGLAB continuar a digitalização de arquivos."
+ },
+ {
+  "key": "2027-27420",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Reforça em 2 milhões o apoio às ONG de pessoas com deficiência."
+ },
+ {
+  "key": "2027-27425",
+  "kind": "despesa",
+  "eur": 12295056,
+  "basis": "deduzido",
+  "what": "Eleva a transferência para bombeiros de 37,08 para 49,38 milhões, reforço de 12,3 milhões."
+ },
+ {
+  "key": "2027-27427",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Apoia todas as estruturas artísticas elegíveis nos concursos de 2027; sem montante fixado."
+ },
+ {
+  "key": "2027-27429",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "O Governo assegura o Programa Escolas e envia relatórios de execução."
+ },
+ {
+  "key": "2027-27437",
+  "kind": "despesa",
+  "eur": 28000000,
+  "basis": "declarado",
+  "what": "Reforça o Fundo de Emergência Municipal em 28 milhões em 2027, para danos das tempestades."
+ },
+ {
+  "key": "2027-27446",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "O Governo programa a recuperação de infraestruturas afetadas pelas tempestades; sem verba própria."
+ },
+ {
+  "key": "2027-27447",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Linha de 10 milhões para viaturas elétricas de transporte de crianças."
+ },
+ {
+  "key": "2027-27448",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Acompanhamento da recuperação do património cultural afetado por tempestades; sem verba própria."
+ },
+ {
+  "key": "2027-27452",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Linha de 5 milhões para veículos de mercadorias de emissões nulas."
+ },
+ {
+  "key": "2027-27458",
+  "kind": "despesa",
+  "eur": 2915056,
+  "basis": "deduzido",
+  "what": "Eleva o orçamento de referência dos bombeiros de 37,08 para 40 milhões."
+ },
+ {
+  "key": "2027-27465",
+  "kind": "despesa",
+  "eur": 124000000,
+  "basis": "declarado",
+  "what": "Aloca 124 milhões a residências universitárias, com 5 mil camas novas em 2027."
+ },
+ {
+  "key": "2027-27467",
+  "kind": "despesa",
+  "eur": 1600000,
+  "basis": "declarado",
+  "what": "Estratégia anticorrupção e 1,6 milhões para meios do Tribunal Constitucional."
+ },
+ {
+  "key": "2027-27474",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Dotação específica para encerrar o Estabelecimento Prisional de Lisboa; sem montante próprio."
+ },
+ {
+  "key": "2027-27476",
+  "kind": "despesa",
+  "eur": 47000000,
+  "basis": "deduzido",
+  "what": "Repõe o investimento em regadio ao nível de 2026: 71 menos 24 milhões."
+ },
+ {
+  "key": "2027-27477",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Autoriza reforço de 2 milhões em comunidades terapêuticas para dependências."
+ },
+ {
+  "key": "2027-27479",
+  "kind": "menos_receita",
+  "eur": 1700000,
+  "basis": "declarado",
+  "what": "Prorroga até 2031 a isenção de IRC das entidades de gestão florestal; despesa fiscal cerca de 1,7 milhões."
+ },
+ {
+  "key": "2027-27488",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere até 8 milhões de verbas já inscritas para Évora Capital da Cultura."
+ },
+ {
+  "key": "2027-27492",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 40 milhões do capítulo 60 para produtos de apoio a pessoas com deficiência."
+ },
+ {
+  "key": "2027-27499",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Indemnização compensatória à RTP pelos serviços internacionais; sem montante fixado."
+ },
+ {
+  "key": "2027-27501",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere até 4,2 milhões de verbas já inscritas no capítulo 60 para a RTP."
+ },
+ {
+  "key": "2027-27505",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Verba acrescida de 10 milhões para passe com 50% de desconto a pessoas com deficiência."
+ },
+ {
+  "key": "2027-27507",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "O Governo inverte a queda da ajuda ao desenvolvimento; sem montante fixado."
+ },
+ {
+  "key": "2027-27513",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Atribui 20 milhões a programa de acessibilidade em parques infantis."
+ },
+ {
+  "key": "2027-27515",
+  "kind": "despesa",
+  "eur": 40000000,
+  "basis": "declarado",
+  "what": "Transfere 40 milhões para ministérios atribuírem produtos de apoio; origem das verbas não indicada."
+ },
+ {
+  "key": "2027-27517",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga a incluir advertências sobre adição nos jogos; sem efeito orçamental próprio."
+ },
+ {
+  "key": "2027-27520",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "O Governo lança a construção da Escola Portuguesa de Díli; sem montante no articulado."
+ }
+]

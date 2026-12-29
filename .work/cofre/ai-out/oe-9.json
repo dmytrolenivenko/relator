@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2026-25213",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga o Governo a aprovar o Programa Alcateia com verba plurianual global mínima de 12 M€ até 2035."
+ },
+ {
+  "key": "2026-25219",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Reforça o orçamento da Agricultura e Mar com 1 M€ para o projeto do porto de pesca da Trafaria."
+ },
+ {
+  "key": "2026-25222",
+  "kind": "despesa",
+  "eur": 2500000,
+  "basis": "declarado",
+  "what": "Transfere até 2,5 M€ do Fundo Ambiental para os Açores, compensando a pesca pelo Parque Marinho."
+ },
+ {
+  "key": "2026-25224",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Corrige o teto da receita de IRC consignada ao fundo de reserva da Segurança Social."
+ },
+ {
+  "key": "2026-25227",
+  "kind": "despesa",
+  "eur": 1200000,
+  "basis": "declarado",
+  "what": "Cria fundo para pagar direitos de partituras a associações culturais, com dotação inicial de 1,2 M€."
+ },
+ {
+  "key": "2026-25230",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Assegura 1 M€ para projetos de duas escolas secundárias em Fernão Ferro e Quinta do Conde."
+ },
+ {
+  "key": "2026-25231",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Restringe o benefício fiscal à valorização salarial em grupos de sociedades; sem valor indicado."
+ },
+ {
+  "key": "2026-25236",
+  "kind": "despesa",
+  "eur": 1800000,
+  "basis": "declarado",
+  "what": "Cria linha de 1,8 M€ a fundo perdido para clubes comprarem veículos adaptados."
+ },
+ {
+  "key": "2026-25241",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Transfere 10 M€ das Finanças para o IPDJ, para funcionamento e apoio ao alto rendimento."
+ },
+ {
+  "key": "2026-25244",
+  "kind": "despesa",
+  "eur": 7000000,
+  "basis": "declarado",
+  "what": "Transfere 7 M€ para o IPDJ, para o programa de reabilitação de instalações desportivas."
+ },
+ {
+  "key": "2026-25245",
+  "kind": "despesa",
+  "eur": 4200000,
+  "basis": "deduzido",
+  "what": "Sobe a verba para centros de animais e esterilização de 14,5 para 18,7 M€."
+ },
+ {
+  "key": "2026-25246",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Transfere 2 M€ para a Fundação do Desporto para estudos de requalificação dos centros de alto rendimento."
+ },
+ {
+  "key": "2026-25252",
+  "kind": "mais_receita",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Cria taxa de ISP de 500 € por 1000 litros para querosene da aviação privada."
+ },
+ {
+  "key": "2026-25256",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Exclui do benefício fiscal salarial as empresas que alarguem o leque salarial; sem valor indicado."
+ },
+ {
+  "key": "2026-25257",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Reforça em 10 M€ a verba do Ensino de Português no Estrangeiro."
+ },
+ {
+  "key": "2026-25259",
+  "kind": "menos_receita",
+  "eur": 250000000,
+  "basis": "declarado",
+  "what": "Cria devolução de IVA em bens essenciais a famílias de baixos rendimentos, custo estimado 250 M€ por ano."
+ },
+ {
+  "key": "2026-25262",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Reforça em 2 M€ o programa nacional de infeções sexualmente transmissíveis e VIH."
+ },
+ {
+  "key": "2026-25266",
+  "kind": "despesa",
+  "eur": 50000000,
+  "basis": "declarado",
+  "what": "Fixa em 50 M€ a dotação do incentivo a veículos de emissões nulas (total, não aumento)."
+ },
+ {
+  "key": "2026-25268",
+  "kind": "despesa",
+  "eur": 2915056,
+  "basis": "deduzido",
+  "what": "Sobe o orçamento de referência das associações de bombeiros de 37,08 para 40 M€."
+ },
+ {
+  "key": "2026-25273",
+  "kind": "despesa",
+  "eur": 2500000,
+  "basis": "declarado",
+  "what": "Transfere até 2,5 M€ do Fundo Ambiental para os Açores, compensando a pesca pelo Parque Marinho."
+ },
+ {
+  "key": "2026-25282",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere receitas próprias do Fundo Ambiental para a APA, para o projeto de redes de monitorização."
+ },
+ {
+  "key": "2026-25287",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Dota com 3 M€ o Fundo do Serviço Público de Transportes para planos de mobilidade urbana."
+ },
+ {
+  "key": "2026-25292",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Cria programa de bicicletas partilhadas municipais com dotação de 5 M€."
+ },
+ {
+  "key": "2026-25295",
+  "kind": "despesa",
+  "eur": 182500000,
+  "basis": "declarado",
+  "what": "Complemento de 20 € mensais em transportes a funcionários públicos; investimento máximo estimado 182,5 M€ por ano."
+ },
+ {
+  "key": "2026-25302",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Restringe o benefício fiscal à valorização salarial em grupos de sociedades; sem valor indicado."
+ },
+ {
+  "key": "2026-25305",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda atualizar o contrato com a CP para compensar perda de receita do Passe Ferroviário Verde."
+ },
+ {
+  "key": "2026-25312",
+  "kind": "despesa",
+  "eur": 30000000,
+  "basis": "declarado",
+  "what": "Cria grupo de trabalho para estudar rendimento básico incondicional, com projeto-piloto de 30 M€."
+ },
+ {
+  "key": "2026-25313",
+  "kind": "despesa",
+  "eur": 300000,
+  "basis": "declarado",
+  "what": "Dota a APA com 300 mil euros para campanha de reciclagem de equipamentos eletrónicos; mais 1 M€ em três anos."
+ },
+ {
+  "key": "2026-25315",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Permite ao jogador autoexcluir-se de todos os sítios de apostas online de uma vez."
+ },
+ {
+  "key": "2026-25324",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Afeta 10 M€ ao Instituto Nacional de Estatística para modernizar e divulgar dados estatísticos."
+ },
+ {
+  "key": "2026-25325",
+  "kind": "despesa",
+  "eur": 40000000,
+  "basis": "declarado",
+  "what": "Destina 40 M€ ao Sistema de Atribuição de Produtos de Apoio."
+ },
+ {
+  "key": "2026-25331",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Estende a atualização anual das pensões aos reformados de 2023; sem custo indicado."
+ },
+ {
+  "key": "2026-25340",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Redistribui a repartição da receita do imposto de jogo online entre entidades; sem valor indicado."
+ },
+ {
+  "key": "2026-25348",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Restringe o benefício fiscal à valorização salarial em grupos de sociedades; sem valor indicado."
+ },
+ {
+  "key": "2026-25350",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria taxa adicional de 7,5% de IMT em imóveis de valor igual ou superior a 1,15 M€."
+ },
+ {
+  "key": "2026-25357",
+  "kind": "despesa",
+  "eur": 4200000,
+  "basis": "deduzido",
+  "what": "Sobe a verba para centros de animais e esterilização de 14,5 para 18,7 M€."
+ },
+ {
+  "key": "2026-25358",
+  "kind": "despesa",
+  "eur": 4200000,
+  "basis": "deduzido",
+  "what": "Sobe a verba para centros de animais e esterilização de 14,5 para 18,7 M€."
+ },
+ {
+  "key": "2026-25360",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Move até 1 M€ do orçamento do FRI para um programa de apoio a artistas portugueses no estrangeiro."
+ },
+ {
+  "key": "2026-25364",
+  "kind": "despesa",
+  "eur": 150000000,
+  "basis": "deduzido",
+  "what": "Transfere 75 M€ para os Açores e 75 M€ para a Madeira, para reduzir a dívida regional."
+ },
+ {
+  "key": "2026-25378",
+  "kind": "despesa",
+  "eur": 1500000,
+  "basis": "declarado",
+  "what": "Transfere 1,5 M€ das Finanças para a ERC, para geradores nas rádios locais."
+ }
+]

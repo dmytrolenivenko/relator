@@ -46,6 +46,9 @@ const TOPIC_ITEMS = TM.items.map(i => ({ l: i.leg, d: i.date, t: i.title, by: i.
 const LB = fs.existsSync(path.join(WORK, 'lobby.json')) ? W('lobby.json') : null;
 const LOBBY = LB && { docs: LB.docs, inis: LB.inis, typeBills: LB.typeBills, base: LB.base, agree: LB.agree, byType: LB.byType, outcome: LB.outcome, top: LB.topBills,
   eu: LB.eu.map(e => ({ name: e.name, cat: e.category, com: /Trade and business|Companies|consultanc|Law firms|Self-employed/i.test(e.category || '') ? 1 : 0, fte: e.fte, n: e.docs.length, st: e.docs.map(d => d.stance) })) };
+// budget in euros (AI reading of each amendment's own stated amount)
+const OEJ = fs.existsSync(path.join(WORK, 'oe.json')) ? W('oe.json') : null;
+const OE = OEJ && { n: OEJ.n, withEur: OEJ.withEur, by: Object.fromEntries(Object.entries(OEJ.by).map(([u, x]) => [u, x.all])), top: OEJ.top.slice(0, 15).map(i => ({ y: i.y, nr: i.nr, by: i.by, kind: i.kind, eur: i.eur, what: i.what, ok: i.ok, state: i.state })) };
 const ACH = fs.existsSync(path.join(DOCS, 'achados.json')) ? readJson(path.join(DOCS, 'achados.json')) : { secoes: [] };
 const UN = ['AD', 'CH', 'PS', 'IL', 'L', 'PCP', 'BE', 'PAN', 'JPP'];
 const D = {
@@ -58,7 +61,7 @@ const D = {
   gaveta: Object.fromEntries(Object.entries(G.units).map(([u, x]) => [u, { n: x.n, recShare: x.recShare, voted: x.voted, approved: x.approved, waiting: x.waiting, noVote: x.noVote.length, withdrawn: x.withdrawn.length, refiledShare: x.refiledShare, refiledAfterRejection: x.refiledAfterRejection, burst: x.bursts[0] }])),
   questions: Object.fromEntries(UN.map(u => [u, { n: S.questions.units[u].n, perSeat: S.questions.units[u].perSeat, answered: S.questions.units[u].govAnsweredShare, days: S.questions.units[u].medianDays, words: S.questions.words[u].slice(0, 12).map(w => w[0]) }])),
   committee: Object.fromEntries(Object.entries(C.legs).map(([l, x]) => [l, x.byGroup])),
-  same, turns, prom: PROM, ent: ENT, lobby: LOBBY,
+  same, turns, prom: PROM, ent: ENT, lobby: LOBBY, oe: OE,
   topics: TM.topics, tsum: TM.summary, gov: TM.gov, titems: TOPIC_ITEMS,
 };
 const COLORS = Object.fromEntries([...fs.readFileSync(path.resolve(WORK, '../../../relator/web/src/app/core/site/party-colors.ts'), 'utf8').matchAll(/'([A-Z-]+)':\s*'(#[0-9A-Fa-f]{6})'/g)].map(m => [m[1], m[2]]));
@@ -126,6 +129,7 @@ a{color:var(--s1)}.toc a{margin-right:12px;font-size:13px}
  <div class="card"><h2>Promessa entregue</h2><p class="sub">Promessas de 2025 com uma lei publicada desde 2025 sobre o mesmo assunto: a lei cumpre, cumpre em parte, ou faz outra coisa.</p><div id="ent"></div></div>
 </div>
 <div class="card"><h2>Promessa ao lado do que aconteceu</h2><p class="sub">Escolha um partido em cima para abrir a lista dele.</p><div id="plist"></div></div>
+<div class="card" id="oe-card"><button class="tbtn" data-t="oe">Ver tabela</button><h2>Orçamento em euros: quem propõe gastar, quem propõe cobrar menos</h2><p class="sub">Propostas de alteração aos Orçamentos de 2026 e 2027 com o valor escrito no próprio texto (lido por IA e conferido com o texto). Parte cheia = aprovada; clara = chumbada ou retirada. Propostas conjuntas contam para cada autor.</p><div id="oe"></div><div id="oe-top"></div><div id="oe-t"></div></div>
 <div class="card"><button class="tbtn" data-t="lob">Ver tabela</button><h2>Quem escreve ao Parlamento, e o voto vai para onde?</h2><p class="sub">Contributos e pareceres enviados sobre propostas desde 2025, lidos por IA. Cada célula: em quantas das propostas em que esse tipo de remetente tomou posição clara (a favor ou contra) o partido votou como ele pedia. Um tipo conta uma vez por proposta. Votações unânimes fora.</p><div class="grid2"><div id="lob"></div><div id="lob-st"></div></div><div id="lob-eu"></div><div id="lob-t"></div></div>
 <p class="sub">Fontes: Assembleia da República (Iniciativas XV, XVI, XVII; Requerimentos XVII; Orçamento 2026 e 2027), programas eleitorais de 2025. Cores dos partidos do Relator.pt; o nome do partido está sempre escrito ao lado.</p>
 </div><div class="tip" id="tip" role="tooltip"></div></div>
@@ -354,6 +358,25 @@ function drawLobby() {
   h('div', {class: 'legend'}, E, 'azul = empresa ou associação empresarial (categoria no registo) · número = documentos enviados');
   table($('lob-t'), ['Remetente', ...UN], LT.map(([k, l]) => [l, ...UN.map(u => { const a = X.agree[k][u]; return a && a.n ? a.with + '/' + a.n + ' (' + fmt(100 * a.with / a.n) + ')' : '–'; })]));
 }
+// ---------- budget in euros ----------
+const OEK = [['despesa', 'gasta mais', '--s1'], ['menos_receita', 'cobra menos', '--s2'], ['mais_receita', 'cobra mais', '--s3']];
+const meur = v => v >= 1e9 ? (Math.round(v / 1e8) / 10).toLocaleString('pt-PT') + ' mil M€' : Math.round(v / 1e6).toLocaleString('pt-PT') + ' M€';
+function drawOE() {
+  const X = D.oe, card = $('oe-card'); if (!X) { card.style.display = 'none'; return; }
+  const host = $('oe'); host.replaceChildren(); const P = UN.filter(u => X.by[u]);
+  const mx = Math.max(1, ...P.flatMap(u => OEK.map(([k]) => X.by[u][k].eur))), W = 760, L = 46, gw = 230, bh = 13, rh = 3 * (bh + 2) + 10;
+  const svg = el('svg', {viewBox: '0 0 ' + W + ' ' + (P.length * rh + 8), width: '100%', role: 'img', 'aria-label': 'Euros propostos por partido'}, host);
+  P.forEach((u, i) => { const y0 = i * rh + 4, g = el('g', {opacity: lit(u) ? 1 : .3}, svg); const t = el('text', {x: 4, y: y0 + rh / 2, 'font-size': 12, 'font-weight': 700}, g); t.textContent = u;
+    OEK.forEach(([k, l, c], j) => { const x = X.by[u][k], y = y0 + j * (bh + 2), w = 420 * x.eur / mx, wo = 420 * x.okEur / mx;
+      if (x.eur) { el('rect', {x: L, y, width: Math.max(1, w), height: bh, rx: 2, fill: css(c), opacity: .3}, g); if (x.okEur) el('rect', {x: L, y, width: Math.max(1, wo), height: bh, rx: 2, fill: css(c)}, g); }
+      const v = el('text', {x: L + w + 6, y: y + 10.5, 'font-size': 10.5, class: x.eur ? '' : 'sec'}, g); v.textContent = x.eur ? l + ' ' + meur(x.eur) + ' · aprovado ' + meur(x.okEur) : l + ' —';
+      hover(el('rect', {x: 0, y, width: W, height: bh + 2, fill: 'transparent'}, g), () => [u + ' · ' + l, meur(x.eur) + ' em ' + x.n + ' propostas com valor', 'aprovado: ' + meur(x.okEur) + ' (' + x.okN + ' propostas)']); }); });
+  const lg = h('div', {class: 'legend'}, host); for (const [, l, c] of OEK) { const sp = h('span', {}, lg); h('i', {}, sp).style.background = css(c); sp.append(l); } h('span', {}, lg, 'cheio = aprovado');
+  const T = $('oe-top'); T.replaceChildren(); h('h3', {}, T, 'As maiores, pelo valor escrito').style.marginTop = '12px';
+  const tb = h('table', {}, T), hr = h('tr', {}, h('thead', {}, tb)); ['Orç.', 'De', 'O que faz', 'Valor', 'Resultado'].forEach(x => h('th', {}, hr, x)); const bd = h('tbody', {}, tb);
+  for (const i of X.top.filter(i => !S.party || i.by.includes(S.party))) { const r = h('tr', {}, bd); h('td', {}, r, String(i.y)); h('td', {}, r, i.by.join('+')); h('td', {}, r, i.what + ' (' + (OEK.find(k => k[0] === i.kind)?.[1] || i.kind) + ')'); h('td', {}, r, meur(i.eur)); h('td', {}, r, i.ok ? 'aprovada' : i.state); }
+  table($('oe-t'), ['Partido', ...OEK.map(k => k[1] + ' (M€)'), ...OEK.map(k => k[1] + ' aprovado (M€)')], P.map(u => [u, ...OEK.map(([k]) => Math.round(X.by[u][k].eur / 1e6)), ...OEK.map(([k]) => Math.round(X.by[u][k].okEur / 1e6))]));
+}
 // ---------- topics ----------
 const YRS = {XV: '2022–24', XVI: '2024–25', XVII: 'desde 2025'}, LEGS = ['XV', 'XVI', 'XVII'];
 S.topic = 'casa'; S.tlist = 'law'; S.tall = false;
@@ -392,7 +415,7 @@ function drawTopic() {
   for (const i of show) { const r = h('tr', {}, tb); h('td', {}, r, (i.d || '').slice(0, 7)); h('td', {}, r, i.t + (i.k === 'recomendação' ? ' (recomendação)' : '')); h('td', {}, r, i.by.map(b => b === 'GOV' ? 'Governo' : b).join('+')); const c = h('td', {}, r); if (i.u) h('span', {class: 'pos F'}, c, 'unânime'); else posChips(c, i.pos); }
   if (L2.length > show.length) { const b = h('button', {class: 'tbtn'}, H, 'Mostrar todas (' + L2.length + ')'); b.style.float = 'none'; b.style.marginTop = '6px'; b.addEventListener('click', () => { S.tall = true; render(); }); }
 }
-function render() { hideTip(); drawAchados(); drawTopic(); drawRole(); drawPivot(); drawSupport(); drawBudget(); drawMonthly(); drawGaveta(); drawDissent(); drawQuestions(); drawSame(); drawTurns(); drawProm(); drawLobby(); }
+function render() { hideTip(); drawAchados(); drawTopic(); drawRole(); drawPivot(); drawSupport(); drawBudget(); drawMonthly(); drawGaveta(); drawDissent(); drawQuestions(); drawSame(); drawTurns(); drawProm(); drawLobby(); drawOE(); }
 render(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
 </script></body></html>`;
 fs.writeFileSync(path.join(DOCS, 'cofre.html'), html);

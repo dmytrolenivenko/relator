@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-27095",
+  "kind": "menos_receita",
+  "eur": 1600000000,
+  "basis": "declarado",
+  "what": "Baixa taxas do IRS nos escalões intermédios; custo indicado de cerca de 1,6 mil milhões."
+ },
+ {
+  "key": "2027-27096",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Cria a Agência Portuguesa para a Inteligência Artificial com dotação de instalação."
+ },
+ {
+  "key": "2027-27110",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Passa a tributar prémios de jogos sociais acima de 150 euros em Imposto do Selo."
+ },
+ {
+  "key": "2027-27115",
+  "kind": "despesa",
+  "eur": 140000000,
+  "basis": "declarado",
+  "what": "Mecanismo de apoio à tesouraria das explorações agrícolas, com dotação em 2027."
+ },
+ {
+  "key": "2027-27116",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Dotação do Fundo Ambiental para restauro e valorização da Herdade da Boca do Rio."
+ },
+ {
+  "key": "2027-27128",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Transfere verba para centros de recolha, esterilização e registo de animais."
+ },
+ {
+  "key": "2027-27129",
+  "kind": "despesa",
+  "eur": 7200000,
+  "basis": "declarado",
+  "what": "Cria carreira de médico veterinário e contrata veterinários, com dotação global."
+ },
+ {
+  "key": "2027-27131",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Garante o pagamento dos rateios POSEI aos agricultores dos Açores, sem montante fixado."
+ },
+ {
+  "key": "2027-27154",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Dotação do PRID para pequenas obras urgentes em clubes, sem montante indicado."
+ },
+ {
+  "key": "2027-27163",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "SNS paga às regiões autónomas dívidas por cuidados a beneficiários de subsistemas; montante a certificar."
+ },
+ {
+  "key": "2027-27171",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Suspende artigos da lei das finanças regionais até à sua revisão."
+ },
+ {
+  "key": "2027-27175",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Verba para tribunais dos Açores e empreitada da prisão de São Miguel."
+ },
+ {
+  "key": "2027-27182",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Entrega às regiões a receita proporcional dos encargos de cobrança consignados."
+ },
+ {
+  "key": "2027-27184",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Isenta de IVA (taxa zero) produtos do cabaz alimentar essencial durante 2027."
+ },
+ {
+  "key": "2027-27189",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Interpreta a suspensão do empréstimo da Madeira, excluindo capitalização de juros em dívida."
+ },
+ {
+  "key": "2027-27200",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria contribuição sobre lucros extraordinários de banca, distribuição, eletricidade e petróleo."
+ },
+ {
+  "key": "2027-27201",
+  "kind": "mais_receita",
+  "eur": 150000000,
+  "basis": "declarado",
+  "what": "Agrava taxas do adicional ao IMI sobre imóveis, com receita para a Segurança Social."
+ },
+ {
+  "key": "2027-27205",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa preço máximo de venda ao público de gasolina e gasóleo em 2027."
+ },
+ {
+  "key": "2027-27206",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Isenta de taxa de licença de caça quem tem até 25 ou desde 65 anos."
+ },
+ {
+  "key": "2027-27213",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Plano nacional de mosteiros e conventos: levantamento e priorização, sem verba indicada."
+ },
+ {
+  "key": "2027-27228",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Protocolo com o município de Alandroal para conservação e visita da Fortaleza de Juromenha."
+ },
+ {
+  "key": "2027-27229",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 300 mil euros para a Mata do Buçaco, compensados por igual redução noutra transferência."
+ },
+ {
+  "key": "2027-27230",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Equipa permanente na oficina de vitral do Mosteiro da Batalha, sem montante indicado."
+ },
+ {
+  "key": "2027-27232",
+  "kind": "despesa",
+  "eur": 4000000,
+  "basis": "declarado",
+  "what": "Dotação para residências de estudantes do Politécnico de Viseu; reforça ainda financiamento do interior."
+ },
+ {
+  "key": "2027-27234",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Redistribui a verba de 14,6 milhões do bem-estar animal sem aumentar a despesa global."
+ },
+ {
+  "key": "2027-27245",
+  "kind": "poupanca",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reduz a subvenção aos partidos para metade e revoga as suas isenções fiscais."
+ },
+ {
+  "key": "2027-27256",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga a investimentos rodoviários nos distritos de Vila Real e Bragança, sem montante indicado."
+ },
+ {
+  "key": "2027-27258",
+  "kind": "despesa",
+  "eur": 1500000,
+  "basis": "declarado",
+  "what": "Transfere verba do Fundo Ambiental para a APA monitorizar centros de dados."
+ },
+ {
+  "key": "2027-27267",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Programa de estudo e alternativas não letais para gestão do javali, sem montante indicado."
+ },
+ {
+  "key": "2027-27273",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Sobe a tributação de rendimentos de fundos imobiliários de não residentes de 10% para taxas gerais."
+ },
+ {
+  "key": "2027-27276",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Plano contra capturas acidentais marinhas; assegura verbas sem indicar montante para 2027."
+ },
+ {
+  "key": "2027-27277",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforça incentivos à utilização de medicamentos genéricos, sem custo indicado."
+ },
+ {
+  "key": "2027-27278",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Devolve o IVA de alimentos básicos às famílias dos dois primeiros escalões de IRS."
+ },
+ {
+  "key": "2027-27279",
+  "kind": "despesa",
+  "eur": 40000000,
+  "basis": "declarado",
+  "what": "Ligação marítima regular Madeira–continente, com compensação pública até 40 milhões por ano."
+ },
+ {
+  "key": "2027-27282",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reafeta 40 milhões da dotação provisional para a ligação marítima; total da despesa igual."
+ },
+ {
+  "key": "2027-27313",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Aplica IVA reduzido ao biocarvão."
+ },
+ {
+  "key": "2027-27314",
+  "kind": "mais_receita",
+  "eur": 209000000,
+  "basis": "declarado",
+  "what": "Revoga a taxa reduzida de IRS nas rendas moderadas; perda de receita estimada evitada."
+ },
+ {
+  "key": "2027-27318",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Contrato-programa com Almada: Estado paga 50% da rede de água, até 2 milhões."
+ },
+ {
+  "key": "2027-27323",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Sobe para 4% a percentagem de prémios de seguros que financia o INEM."
+ },
+ {
+  "key": "2027-27327",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Transferência do Fundo Ambiental para o ICNF para o regime de microreservas."
+ }
+]

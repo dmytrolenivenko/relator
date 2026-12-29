@@ -5,6 +5,6 @@
  */
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
-for (const s of ['pivo', 'dissidencia', 'gaveta', 'sala', 'comissao', 'tempo', 'autor', 'extras', 'temas', 'lobby', 'verifica', 'retratos', 'painel']) {
+for (const s of ['pivo', 'dissidencia', 'gaveta', 'sala', 'comissao', 'tempo', 'autor', 'extras', 'temas', 'lobby', 'verifica', 'oe', 'retratos', 'painel']) {
   console.log('▶', s); execFileSync(process.execPath, [path.join(import.meta.dirname, s + '.mjs')], { stdio: 'inherit' });
 }

@@ -25,7 +25,7 @@ for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.txt'))) {
   if (!am.length) continue;
   const max = Math.max(...am.map(a => a.v));
   rows.push({ key, y: m.y, id: m.id, nr: m.number, title: m.title, about: m.about, by: (m.proposer || '').split(/,\s*/).filter(Boolean), state: m.state, themes: m.themes || [],
-    pos: Object.fromEntries((m.votes?.at(-1)?.positions || []).map(p => [p.code, p.vote])), max, n: am.length,
+    pos: Object.fromEntries((m.votes?.at(-1)?.positions || []).map(p => [p.code, p.vote])), max, n: am.length, vals: [...new Set(am.map(a => a.v))],
     amounts: am.sort((a, b) => b.v - a.v).slice(0, 6).map(a => ({ v: a.v, s: a.s, ctx: t.slice(Math.max(0, a.at - 220), a.at + 120).replace(/\s+/g, ' ') })),
     text: t.length <= 2400 ? t : t.slice(0, 1500) + '\n[…]\n' + t.slice(-900) });
 }

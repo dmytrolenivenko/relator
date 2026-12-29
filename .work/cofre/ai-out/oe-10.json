@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2026-25379",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 10 milhões entre verbas (capítulo 60 para o ministério) para o Pacto para o Interior"
+ },
+ {
+  "key": "2026-25381",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Sobe as taxas de IRC sobre lucros muito elevados com novos escalões"
+ },
+ {
+  "key": "2026-25382",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa em 39 milhões o orçamento de referência dos bombeiros e garante transferências mínimas"
+ },
+ {
+  "key": "2026-25386",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Permite garantias a empréstimos municipais de habitação e arrendamento; sem verba própria"
+ },
+ {
+  "key": "2026-25387",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Dota com 3 milhões o apoio aos planos de mobilidade urbana sustentável"
+ },
+ {
+  "key": "2026-25390",
+  "kind": "despesa",
+  "eur": 2915056,
+  "basis": "deduzido",
+  "what": "Eleva o orçamento de referência dos bombeiros de 37 084 944 € para 40 milhões"
+ },
+ {
+  "key": "2027-25391",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa o Fundo de Emergência Municipal no máximo legal e permite reforço após calamidades"
+ },
+ {
+  "key": "2027-25392",
+  "kind": "despesa",
+  "eur": 44010804,
+  "basis": "declarado",
+  "what": "Reforça a participação das freguesias nos impostos de 2,50% para 2,75%"
+ },
+ {
+  "key": "2027-25395",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa o orçamento de referência dos bombeiros em 40,5 milhões e aumenta financiamento a agrupamentos e fusões"
+ },
+ {
+  "key": "2027-25397",
+  "kind": "despesa",
+  "eur": 100000,
+  "basis": "declarado",
+  "what": "Acrescenta 100 mil euros ao Vale Saúde Animal e atualiza a verba de bem-estar animal"
+ },
+ {
+  "key": "2027-25407",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Cria a linha 112 animal com dotação de 1 milhão"
+ },
+ {
+  "key": "2027-25411",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria imposto mínimo sobre património de agregados com 100 milhões ou mais"
+ },
+ {
+  "key": "2027-25425",
+  "kind": "despesa",
+  "eur": 145000000,
+  "basis": "declarado",
+  "what": "Aumenta em 10% o abono de família em todos os escalões"
+ },
+ {
+  "key": "2027-25428",
+  "kind": "menos_receita",
+  "eur": 435000000,
+  "basis": "declarado",
+  "what": "Baixa a taxa normal de IVA de 23% para 22,5%; custo estimado de 435 a 450 milhões"
+ },
+ {
+  "key": "2027-25429",
+  "kind": "menos_receita",
+  "eur": 435000000,
+  "basis": "declarado",
+  "what": "Reduz o IVA em fases de 0,5 pontos até 21% em 2030; 435 a 450 milhões por fase"
+ },
+ {
+  "key": "2027-25431",
+  "kind": "despesa",
+  "eur": 1000000000,
+  "basis": "declarado",
+  "what": "Cria o Fundo para a Habitação Pública com dotação inicial de mil milhões"
+ },
+ {
+  "key": "2027-25432",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria acompanhamento e relatórios sobre preços após a descida do IVA"
+ },
+ {
+  "key": "2027-25436",
+  "kind": "despesa",
+  "eur": 6098000,
+  "basis": "deduzido",
+  "what": "Dota o Fundo para a Mobilidade e Transportes com 18 milhões, face a 11,9 milhões"
+ },
+ {
+  "key": "2027-25437",
+  "kind": "despesa",
+  "eur": 50000000,
+  "basis": "declarado",
+  "what": "Dota o Incentiva+TP com 50 milhões para tarifas e passe nacional"
+ },
+ {
+  "key": "2027-25439",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Baixa taxas de IRS em quase todos os escalões e sobe a taxa máxima; custo não indicado"
+ },
+ {
+  "key": "2027-25442",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Cria linha de 3 milhões para a rede de refúgios climáticos"
+ },
+ {
+  "key": "2027-25443",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Cria a rede de cafés de reparação com linha de 1 milhão"
+ },
+ {
+  "key": "2027-25444",
+  "kind": "despesa",
+  "eur": 45000000,
+  "basis": "declarado",
+  "what": "Retoma o programa 3C de eficiência energética de casas com 45 milhões em 2027"
+ },
+ {
+  "key": "2027-25446",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa a taxa geral de IRC em 21% em vez de 17%; custo por ponto não aplicado"
+ },
+ {
+  "key": "2027-25448",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere até 12,3 milhões entre verbas para a rede de apoio a vítimas de violência doméstica"
+ },
+ {
+  "key": "2027-25451",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Passa a tributar em IRS o saldo positivo de jogos e apostas online"
+ },
+ {
+  "key": "2027-25453",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Garante funcionamento e alargamento das equipas comunitárias de saúde mental; sem valor"
+ },
+ {
+  "key": "2027-25461",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Cria o programa PARES 4.0 de equipamentos sociais com 20 milhões"
+ },
+ {
+  "key": "2027-25463",
+  "kind": "despesa",
+  "eur": 25000000,
+  "basis": "declarado",
+  "what": "Cria o programa Casas de Função com 25 milhões para alojar profissionais públicos"
+ },
+ {
+  "key": "2027-25468",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Acaba a isenção de IMI para imóveis públicos usados em espetáculos tauromáquicos"
+ },
+ {
+  "key": "2027-25474",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere até 4,5 milhões de receitas do Fundo Ambiental para projetos florestais"
+ },
+ {
+  "key": "2027-25477",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Cria linha de 1 milhão para hangares de bicicletas em parques de estacionamento"
+ },
+ {
+  "key": "2027-25478",
+  "kind": "menos_receita",
+  "eur": 435000000,
+  "basis": "declarado",
+  "what": "Baixa a taxa normal de IVA de 23% para 22,5%; custo estimado de 435 a 450 milhões"
+ },
+ {
+  "key": "2027-25479",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Abre linha de 1 milhão para projetos-piloto de logística urbana sustentável"
+ },
+ {
+  "key": "2027-25481",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Alarga de 50 mil para 100 mil euros a matéria coletável com IRC reduzido de 15% nas PME"
+ },
+ {
+  "key": "2027-25482",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Baixa o IRC para 17% às empresas que reservem a poupança de imposto para capitalização"
+ },
+ {
+  "key": "2027-25483",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Revoga os vistos gold (autorização de residência por investimento); efeito financeiro não indicado"
+ },
+ {
+  "key": "2027-25501",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Cria programa-piloto de rendimento básico para jovens do interior; custo máximo de 5 milhões"
+ },
+ {
+  "key": "2027-25521",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga a reduzir comissões e encargos de crédito à habitação quando sobem os juros"
+ },
+ {
+  "key": "2027-25522",
+  "kind": "despesa",
+  "eur": 900000000,
+  "basis": "declarado",
+  "what": "Dá 900 milhões ao IHRU para reabilitar e construir habitação pública"
+ }
+]

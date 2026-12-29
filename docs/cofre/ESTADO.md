@@ -21,20 +21,27 @@ Private repo only (dmytrolenivenko/relator-dossie). Never copy any of this into 
   real estate; Cultura Deloitte; Presidência Cuatrecasas; Saúde Ordem dos Farmacêuticos/ANF) and their ministries proposed almost
   nothing in those sectors (2 medicines bills, 1 rental authorisation): add as one «pista» finding saying exactly that.
 
-## To continue, in order
+## Done in the second session (2026-12-29)
 
-1. **Lobbies**: tools/cofre/lobby-pdfs.mjs downloaded 931/941 docs to .work/raw/lobby (index.json). tools/cofre/lobby-pack.mjs
-   made 6 packs of 135 (.work/cofre/ai-in/lobby-1..6.json; private persons shown only as «pessoa singular?»). Brief:
-   tools/cofre/prompt-lobby.md. **lobby-1 is done** (135/135, keys ok). Packs 2–6 still to read: the agents struggled with 135
-   long items; split into smaller packs (~30–45 items) and run Sonnet agents. Then: add lobby checks to verifica.mjs; build
-   tools/cofre/lobby.mjs: per initiative, final result and party votes vs each sender's stance; per type (empresa, sindicato,
-   ordem, ong, autarquia, publico…) how often each party voted with it; did bills opposed by a type pass; match org names
-   to ../relator/web/public/data/registo-ue.json (EU register, costs). Add a card to the page and lines to the portraits.
-2. **Budget in euros**: tools/cofre/oe-pdfs.mjs (resumable, skips done files): 2514 of 5112 texts in .work/raw/oe. Run it again
-   (`node tools/cofre/oe-pdfs.mjs`, ~1 h). Then extract € amounts (regex on text), classify spending vs revenue/tax, AI-check the
-   largest, aggregate per proposer and topic (who proposes spending, who proposes cuts), joined with orcamento-alteracoes.json
-   votes.
-3. New findings (lobbies, budget €, revolving door) in achados.json, every number checked against the data.
-4. `node tools/cofre/build.mjs` (add temas.mjs before painel if not yet in build), verifica, headless-Chrome screenshots of
-   cofre.html (topic card, share bars, new cards), fix layout.
-5. Commit and push to relator-dossie only; update the memory note relator-party-dossier.md.
+- **Lobbies**: all 806 documents read (lobby-1 + packs 2–6 split into 15 packs of ~45 by tools/cofre/lobby-split.mjs, merged back).
+  tools/cofre/lobby.mjs → .work/cofre/lobby.json: one stance per sender type and bill (a letter campaign counts once), party
+  agreement per type on non-unanimous decisive votes, pass rate baseline (118/136: opinions reach bills that already passed in
+  general, so «opposed but approved» is not influence), 24 exact matches in the EU Transparency Register. verifica.mjs checks every
+  pack, incl. that no private sender's real name appears. Card on the page, lines in every portrait.
+- **Budget in euros**: 5103 of 5112 amendment texts (9 PDFs fail every time). tools/cofre/oe-euros.mjs → 967 amendments whose
+  largest amount ≥ 1 M€ → 25 AI packs (brief tools/cofre/prompt-oe.md) → tools/cofre/oe.mjs totals per party and kind
+  (spend more / collect less / collect more / save), approved vs not, same money repeated in several amendments counted once
+  (209 repeats). verifica.mjs re-reads every number in the full text and rejects any euro figure not built from them (single
+  amount, or sum/difference of up to three). 279 distinct stated amounts. Card on the page, section in every portrait.
+- **Findings**: new section «Quem escreve e quem governa»: what senders ask (prova), companies and unions vs party votes (pista),
+  revolving door (pista, wording corrected: 2 bills touch pharmacy, 1 rental authorisation), budget spending (pista), taxes (pista).
+- build.mjs now runs temas, lobby and oe. oe-euros.mjs and lobby-split.mjs are manual (they change AI inputs).
+
+## Known limits / possible next steps
+
+1. Budget: readers were not consistent about money moved from the dotação provisional or the Finance chapter (some despesa, some
+   sem_custo with no amount). About 19% of counted spending is such moves; stated in the caveat. A second pass with one fixed rule
+   (re-read only those items, record the amount even when sem_custo) would make «new money» exact.
+2. Budget: only amendments that write their own amount count (279 of 5103). Amendments without a stated cost are not estimated.
+3. Lobbies: small samples per type (companies 14 bills, unions 6). Grows as more opinions arrive; rerun lobby-pdfs.mjs → lobby-pack.mjs
+   → agents → lobby.mjs.

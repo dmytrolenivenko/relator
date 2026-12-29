@@ -6,6 +6,9 @@ _Interno. Gerado por tools/cofre/retratos.mjs. «prova» = facto direto; «pista
 
 - **Quem mais mudou de ideias sem mudar de lugar?** _(prova)_ A IL. Em propostas iguais votadas antes e agora, passou 6 vezes de «a favor» para «contra» e só 1 ao contrário (propostas confirmadas iguais), sempre na oposição. Exemplos: subsídio de doença a 100% na doença oncológica, proibir coleiras de choque, proteção de idosos vítimas de crimes, patrono para vítimas de violência doméstica. (i:315048, i:356420, i:315712, i:315371)
 - **Quanto do que propõem obriga a alguma coisa?** _(prova)_ Dois terços das 491 iniciativas do CH são recomendações ao Governo, que não obrigam (67%); AD 69%, JPP 67%, PS 64%, L 62%, PAN 60%, PCP 51%, BE 52%, IL 47%. O CH tem 162 iniciativas à espera de votação; o PCP 115, com 284 dias de espera a meio da lista.
+- **Quem vota como pedem as empresas e os sindicatos?** _(pista)_ Nas 14 propostas em que empresas ou associações patronais tomaram posição clara, a IL votou como pediam em 10 e a AD em 7; CH e PS em 4, L, PCP, BE e PAN em 3 (o JPP em 4 de 13). Nas 6 em que os sindicatos tomaram posição, o L votou como pediam nas 6, o PCP em 5, a IL em 4 e a AD em 2. _Ressalva: Poucos casos; posição lida por IA a partir de excertos; cada tipo de remetente conta uma vez por proposta e as votações unânimes ficam de fora. Votar como uma empresa pede pode ser só concordar com ela._
+- **Quem propõe gastar mais no Orçamento, e quanto passa?** _(pista)_ Pelo valor escrito nas próprias propostas de alteração aos Orçamentos de 2026 e 2027: o PCP propôs 7,7 mil M€ de despesa e o L 5,1 mil M€; seguem-se BE 1,2 mil M€, CH 585 M€, PS 559 M€, JPP 380 M€, PAN 272 M€, AD 212 M€ e IL 70 M€. Aprovado: AD 212 M€ (tudo o que propôs com valor), PCP 150 M€, PS 56 M€, CH 41 M€, L 36 M€; BE, JPP, PAN e IL nada. _Ressalva: Só contam as propostas de alteração que escrevem o próprio valor (279 valores distintos, em 967 lidas por IA de 5103); propostas conjuntas contam para cada autor; a mesma verba repetida em várias propostas conta uma vez; somam-se os Orçamentos de 2026 e 2027. Cerca de 19% da despesa proposta é verba mudada de outra rubrica (dotação provisional, Finanças), não dinheiro novo._
+- **Quem propõe cobrar menos impostos, e quem cobrar mais?** _(pista)_ A IL propôs cobrar menos 1,75 mil M€ (1,6 mil M€ numa descida do IRS nos escalões intermédios) e o L menos 710 M€ (sobretudo descer o IVA para 22,5%). Para cobrar mais: PAN 2,0 mil M€ (1,9 mil M€ do fim do regime dos residentes não habituais), PCP 1,0 mil M€, BE 550 M€, L 435 M€, PS 209 M€. Nenhuma destas, com valor, foi aprovada; das descidas, só passaram 8 M€ da AD e 2 M€ do PS. _Ressalva: Só contam as propostas de alteração que escrevem o próprio valor (279 valores distintos, em 967 lidas por IA de 5103); propostas conjuntas contam para cada autor; a mesma verba repetida em várias propostas conta uma vez; somam-se os Orçamentos de 2026 e 2027. Cerca de 19% da despesa proposta é verba mudada de outra rubrica (dotação provisional, Finanças), não dinheiro novo. O valor é a estimativa que o próprio proponente escreve._
 
 ## Em números
 
@@ -57,6 +60,15 @@ _pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo
 - **organismos públicos:** votou como pediam em 4 de 10 (40%), ao contrário em 0, absteve-se em 6.
 - **académicos:** votou como pediam em 2 de 5 (40%), ao contrário em 1, absteve-se em 2.
 - **particulares:** votou como pediam em 1 de 6 (16,7%), ao contrário em 5, absteve-se em 0.
+
+## Orçamento em euros (propostas de alteração 2026 + 2027, valor escrito no texto, leitura IA conferida)
+
+_Propostas conjuntas contam inteiras para cada autor; valores por pessoa, limites e casos sem valor não somam euros._
+- **gastar mais:** 70 M€ em 3 propostas com valor escrito; aprovado 0 M€ (0 propostas).
+- **cobrar menos (impostos, taxas, isenções):** 1,8 mil M€ em 6 propostas com valor escrito; aprovado 0 M€ (0 propostas).
+- **gastar menos:** 0 M€ em 2 propostas com valor escrito; aprovado 0 M€ (0 propostas).
+- 2027: Baixa taxas do IRS nos escalões intermédios; custo indicado de cerca de 1,6 mil milhões. — 1,6 mil M€ (Rejeitado(a) em Comissão)
+- 2026: Revoga o adicional ao IMI; o texto indica cerca de 150 milhões por ano. — 150 M€ (Rejeitado(a) em Plenário)
 
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
 

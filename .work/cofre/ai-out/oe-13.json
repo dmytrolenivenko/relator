@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-25889",
+  "kind": "despesa",
+  "eur": 250000000,
+  "basis": "declarado",
+  "what": "Reforça 250 M€ para concluir obras que saíram do PRR."
+ },
+ {
+  "key": "2027-25890",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Aumenta verbas para serviços veterinários e alimentação animal; aumento total não indicado."
+ },
+ {
+  "key": "2027-25891",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Campanha nacional de esterilização de animais com 5 M€."
+ },
+ {
+  "key": "2027-25897",
+  "kind": "despesa",
+  "eur": 50000000,
+  "basis": "declarado",
+  "what": "Cria fundo de 50 M€ para inovação e inclusão no ensino superior."
+ },
+ {
+  "key": "2027-25898",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa em 35 M€ o Fundo de Emergência Municipal; valor anterior não consta."
+ },
+ {
+  "key": "2027-25900",
+  "kind": "despesa",
+  "eur": 176043214.8,
+  "basis": "declarado",
+  "what": "Acréscimo de 176 M€ à subvenção das freguesias."
+ },
+ {
+  "key": "2027-25901",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Altera o artigo do fundo da descentralização; efeito face ao texto base não é claro."
+ },
+ {
+  "key": "2027-25916",
+  "kind": "despesa",
+  "eur": 8000000,
+  "basis": "declarado",
+  "what": "Programa de apoio a primeiras obras e criação cultural, 8 M€."
+ },
+ {
+  "key": "2027-25920",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Campanha sobre jogos sociais paga por verba já prevista no mesmo artigo."
+ },
+ {
+  "key": "2027-25923",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Aviso de 10 M€ para painéis solares em escolas."
+ },
+ {
+  "key": "2027-25936",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Lança procedimentos para construir escola secundária; custo não fixado no articulado."
+ },
+ {
+  "key": "2027-25955",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Promove a obra de um açude; encargos e valor não indicados."
+ },
+ {
+  "key": "2027-25956",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Relatório do Governo sobre investimentos nas redes elétricas."
+ },
+ {
+  "key": "2027-25958",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Linha de 3 M€ para bicicletas partilhadas nos municípios."
+ },
+ {
+  "key": "2027-25972",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Avaliação dos contratos públicos de energia, sem verba própria."
+ },
+ {
+  "key": "2027-25977",
+  "kind": "despesa",
+  "eur": 88021607,
+  "basis": "deduzido",
+  "what": "Eleva a subvenção das freguesias de 440 M€ para 528 M€."
+ },
+ {
+  "key": "2027-25978",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Lança contratação de obras na sede da UEP da PSP; sem valor fixado."
+ },
+ {
+  "key": "2027-25990",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Alarga o acesso à prestação social para a inclusão; encargo não quantificado."
+ },
+ {
+  "key": "2027-26010",
+  "kind": "poupanca",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Elimina sobreposições de competências na Administração Pública; poupança não quantificada."
+ },
+ {
+  "key": "2027-26012",
+  "kind": "poupanca",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Proíbe aumentos de remuneração a administradores de empresas com prejuízo."
+ },
+ {
+  "key": "2027-26014",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Liga a remuneração variável de gestores a indicadores de desempenho."
+ },
+ {
+  "key": "2027-26022",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Diligências para construir escola EB 2,3 em Lagos; sem valor no articulado."
+ },
+ {
+  "key": "2027-26030",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Prazo para pagar à Madeira montantes de IRC e IRS em dívida; valor por apurar."
+ },
+ {
+  "key": "2027-26032",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Paga à Madeira encargos de saúde em dívida; montante por apurar."
+ },
+ {
+  "key": "2027-26037",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Plano de redução gradual de portagens, com compensação às concessionárias."
+ },
+ {
+  "key": "2027-26040",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Auditoria da IGF aos encargos na fatura de eletricidade."
+ },
+ {
+  "key": "2027-26055",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria plano de ciência e tecnologia com instrumentos de financiamento existentes."
+ },
+ {
+  "key": "2027-26059",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria linha de incentivos a empresas no Algarve; sem montante no articulado."
+ },
+ {
+  "key": "2027-26064",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Revoga partes do benefício fiscal à investigação e desenvolvimento empresarial (SIFIDE)."
+ },
+ {
+  "key": "2027-26065",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria programa de ligações rodoviárias a áreas empresariais do interior; sem montante."
+ },
+ {
+  "key": "2027-26066",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Aumenta as taxas da contribuição sobre o setor bancário."
+ },
+ {
+  "key": "2027-26071",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Financia ampliação do Hospital de Aveiro; valor do articulado não indicado."
+ },
+ {
+  "key": "2027-26084",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria imposto de 3% sobre serviços digitais de grandes empresas."
+ },
+ {
+  "key": "2027-26085",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria escalões mais altos de taxa de IRC para lucros grandes."
+ },
+ {
+  "key": "2027-26087",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Programa de recuperação de dívida fiscal em execução; ganho não indicado."
+ },
+ {
+  "key": "2027-26095",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa complemento de pensão em 300 € mensais; custo líquido depende de pagamentos atuais."
+ },
+ {
+  "key": "2027-26111",
+  "kind": "despesa",
+  "eur": 22500000,
+  "basis": "deduzido",
+  "what": "20 M€ para serviços regionais de saúde mental e 2,5 M€ para unidade de adolescentes."
+ },
+ {
+  "key": "2027-26116",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Financia construção do Centro de Saúde de Grijó; valor próprio não fixado."
+ },
+ {
+  "key": "2027-26117",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Concurso e programação do investimento no Hospital de Beja, de 118 M€ plurianuais."
+ },
+ {
+  "key": "2027-26121",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 6 M€ do Fundo Ambiental para a APA monitorizar recursos hídricos."
+ }
+]

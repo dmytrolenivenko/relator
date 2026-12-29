@@ -18,6 +18,8 @@ _Interno. Gerado por tools/cofre/retratos.mjs. «prova» = facto direto; «pista
 - **Quem repete propostas já chumbadas?** _(prova)_ O PCP: 37% das suas iniciativas desde 2025 são quase iguais a outras que já apresentou em 2022–25, e 46 dessas já tinham sido chumbadas. O CH repetiu 71 (30 chumbadas antes), o BE 50 (29) e o PAN 65 (24).
 - **Quem manda propostas para a comissão em vez de as votar?** _(pista)_ Mandar a própria iniciativa para a comissão sem votação evita uma derrota no plenário. O PAN fê-lo 16 vezes, o L 14, o PS 11, o CH 8 (incluindo restringir a nacionalidade e quotas para estrangeiros) e o Governo 6 (incluindo restringir vistos e mudar a Lei da Nacionalidade). _Ressalva: Também se usa para negociar o texto em comissão, não só para fugir ao chumbo._
 - **Quem pergunta mais ao Governo, e sobre quê?** _(prova)_ O deputado único do BE fez 620 perguntas escritas; os 3 do PCP 730 (243 cada); o CH 1 374 (23 por deputado); a AD 444 (5 por deputado). O Governo responde a todos por igual (85% a 92%), em cerca de 30 dias. Palavras próprias: CH câmaras municipais, dívidas, ocupação, rendas; PS fundos do PRR, concelhos, urgências, incêndios, Algarve; JPP quase só Madeira; PAN animais e bem-estar.
+- **Quem vota como pedem as empresas e os sindicatos?** _(pista)_ Nas 14 propostas em que empresas ou associações patronais tomaram posição clara, a IL votou como pediam em 10 e a AD em 7; CH e PS em 4, L, PCP, BE e PAN em 3 (o JPP em 4 de 13). Nas 6 em que os sindicatos tomaram posição, o L votou como pediam nas 6, o PCP em 5, a IL em 4 e a AD em 2. _Ressalva: Poucos casos; posição lida por IA a partir de excertos; cada tipo de remetente conta uma vez por proposta e as votações unânimes ficam de fora. Votar como uma empresa pede pode ser só concordar com ela._
+- **Quem propõe gastar mais no Orçamento, e quanto passa?** _(pista)_ Pelo valor escrito nas próprias propostas de alteração aos Orçamentos de 2026 e 2027: o PCP propôs 7,7 mil M€ de despesa e o L 5,1 mil M€; seguem-se BE 1,2 mil M€, CH 585 M€, PS 559 M€, JPP 380 M€, PAN 272 M€, AD 212 M€ e IL 70 M€. Aprovado: AD 212 M€ (tudo o que propôs com valor), PCP 150 M€, PS 56 M€, CH 41 M€, L 36 M€; BE, JPP, PAN e IL nada. _Ressalva: Só contam as propostas de alteração que escrevem o próprio valor (279 valores distintos, em 967 lidas por IA de 5103); propostas conjuntas contam para cada autor; a mesma verba repetida em várias propostas conta uma vez; somam-se os Orçamentos de 2026 e 2027. Cerca de 19% da despesa proposta é verba mudada de outra rubrica (dotação provisional, Finanças), não dinheiro novo._
 
 ## Em números
 
@@ -101,6 +103,15 @@ _pista: propostas em que esse tipo de remetente tomou posição clara; cada tipo
 - **organismos públicos:** votou como pediam em 3 de 10 (30%), ao contrário em 3, absteve-se em 4.
 - **académicos:** votou como pediam em 3 de 5 (60%), ao contrário em 2, absteve-se em 0.
 - **particulares:** votou como pediam em 4 de 6 (66,7%), ao contrário em 1, absteve-se em 1.
+
+## Orçamento em euros (propostas de alteração 2026 + 2027, valor escrito no texto, leitura IA conferida)
+
+_Propostas conjuntas contam inteiras para cada autor; valores por pessoa, limites e casos sem valor não somam euros._
+- **gastar mais:** 585 M€ em 104 propostas com valor escrito; aprovado 41 M€ (8 propostas).
+- **cobrar menos (impostos, taxas, isenções):** 27 M€ em 9 propostas com valor escrito; aprovado 0 M€ (0 propostas).
+- **cobrar mais:** 0 M€ em 5 propostas com valor escrito; aprovado 0 M€ (1 propostas).
+- **gastar menos:** 11 M€ em 6 propostas com valor escrito; aprovado 0 M€ (0 propostas).
+- 2027: Mecanismo de apoio à tesouraria das explorações agrícolas, com dotação em 2027. — 140 M€ (Rejeitado(a) em Comissão)
 
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
 
