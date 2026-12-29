@@ -110,3 +110,8 @@ Private repo only (dmytrolenivenko/relator-dossie). Never copy any of this into 
   - Out: the deciding vote, author bias and the question words.
 - **Lobby floor of 20 votes.** Only ONGs (27) pass it today. The other sender types are listed as «ainda com poucas» with their counts.
 - **Label fix.** «Promessas que já têm lei» became «promessas cumpridas por lei · X no todo + Y em parte, de N». Some promises have a law that does something else, so «têm lei» was wrong.
+- **Values test: 16 → 18 questions.** Added 💶 borrowing to invest and 🏛️ touradas, to separate PS from PAN. Party answers: PS C/C, PAN B/A. Wording was fixed after the playtest («contas certas» read as a slogan).
+- **Playtest result** (exact match scores):
+  - Magdalena: PAN 88.9 · PS 87.5. Left ✓, but PS is not first. She answers like PAN on public money for bullfights and on borrowing.
+  - Pedro: PS 84.7 · PAN 80.6.
+- I did not tune the party answers to get the expected order.

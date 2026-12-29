@@ -540,7 +540,7 @@ function showSec(id, scroll) { if (!document.querySelector('.qs[data-s="' + id +
 document.querySelectorAll('.qt').forEach(b => b.addEventListener('click', () => showSec(b.dataset.s, true)));
 document.querySelectorAll('.qnext').forEach(b => b.addEventListener('click', () => showSec(b.dataset.go, true)));
 // ---------- E tu? A values test, not a vote game ----------
-// 16 everyday questions that never name a law or a party (8 economia, 8 sociedade; every rumo line has at least one). Each has
+// 18 everyday questions that never name a law or a party (9 economia, 9 sociedade; every rumo line has at least one). Each has
 // 5 short answers, written from radical left (−2) to radical right (+2) in o, but SHOWN in a fixed mixed order, so where an
 // answer sits on screen says nothing about its side. «Tanto faz» leaves the question out of the result.
 // Side label: the mean of your answers per axis, −1…+1. The line places parties where political scientists do: Chapel Hill
@@ -567,6 +567,8 @@ const TQ = [
  {ax: 'soc', q: 'Prisão perpétua para os crimes mais graves?', o: ['Não, e as penas máximas já são longas demais.', 'Não: toda a pena tem de ter fim.', 'Não, mas a pena toda, sem saídas antes do fim.', 'Sim, nos casos mais graves, com revisão.', 'Sim, e sem revisão.']},
  {ax: 'eco', q: 'A partir de 2035 deixam de se vender carros novos a gasolina e gasóleo.', o: ['Bem, e devia ser antes, com transportes públicos grátis.', 'Bem: é preciso para o clima.', 'Sim, mas com mais tempo e apoio a quem precisa.', 'Mal: deve escolher quem compra.', 'Mal: as regras do clima já foram longe demais.']},
  {ax: 'soc', q: 'Educação sexual e temas LGBT nas aulas.', o: ['Para todos os alunos, desde a primária.', 'Fazem parte das aulas, adaptadas à idade.', 'Na escola, mas os pais podem dispensar o filho.', 'Só educação sexual básica; o resto é com os pais.', 'Ficam fora da escola: isso é com os pais.']},
+ {ax: 'eco', q: 'O Estado pode pedir dinheiro emprestado para investir?', o: ['Sim, também para subir salários e pensões.', 'Sim, para casas, transportes e hospitais.', 'Só um pouco, e com a dívida sempre a descer.', 'Não: primeiro equilibrar as contas.', 'Não: o Estado deve ter excedente e baixar impostos.']},
+ {ax: 'soc', q: 'Touradas.', o: ['Proibir.', 'Continuam, mas sem dinheiro público.', 'Cada município decide.', 'Manter como estão: são tradição.', 'Apoiar com dinheiro público: são cultura.']},
 ];
 // the order the 5 answers are shown in, mixed and different per question (index into o)
 const TORD = TQ.map((x, i) => [0, 1, 2, 3, 4].map(k => [k, Math.sin(i * 12.9898 + k * 78.233) * 43758.5453 % 1]).sort((p, q) => p[1] - q[1]).map(p => p[0]));
@@ -576,10 +578,10 @@ const LEFTRIGHT = v => v < -0.8 ? 'esquerda radical' : v < -0.55 ? 'esquerda' : 
 // Chapel Hill Expert Survey 2024, Portugal: [lrecon, galtan], 0 = esquerda … 10 = direita
 const CHES = {AD: [6.74, 6.77], CH: [8.09, 9.64], IL: [8.09, 3.36], PS: [4.18, 2.82], L: [3.40, 1.33], PCP: [0.60, 3.50], BE: [1.27, 0.73], PAN: [3.40, 1.67]};
 // each party's answer per question in TQ order: A = −2 … C = 0 … E = +2, «.» = split or no clear position
-const PANS = {AD: 'DDDCDCCDDDDCDCCD', CH: 'EECE.EEEDEDDDEEE', IL: 'ECECECEBEDEAEBDB', PS: 'BBBBCBCBBBCBBBBB', L: 'AAAABBBAAAAABBAA', PCP: 'AAABABBDABACABCB', BE: 'AAAAABAAAAAAAABA', PAN: 'BBBBBBBABBBABBAB'};
+const PANS = {AD: 'DDDCDCCDDDDCDCCDDD', CH: 'EECE.EEEDEDDDEEEDE', IL: 'ECECECEBEDEAEBDBEC', PS: 'BBBBCBCBBBCBBBBBCC', L: 'AAAABBBAAAAABBAABA', PCP: 'AAABABBDABACABCBAD', BE: 'AAAAABAAAAAAAABAAB', PAN: 'BBBBBBBABBBABBABBA'};
 const pv = (u, i) => { const c = PANS[u][i]; return c === '.' ? null : ('ABCDE'.indexOf(c) - 2) / 2; };
 const match = u => { let s = 0, n = 0; TQ.forEach((x, i) => { const me = tval(TA[i]), p = pv(u, i); if (me != null && p != null) { s += 1 - Math.abs(me - p) / 2; n++; } }); return n ? Math.round(100 * s / n) : null; };
-// parties on the line by their own 16 answers, on the same scale as yours; CHES is the outside check (same order: BE, L/PCP, PAN, PS · AD/IL, CH)
+// parties on the line by their own 18 answers, on the same scale as yours; CHES is the outside check (same order: BE, L/PCP, PAN, PS · AD/IL, CH)
 const pax = (u, ax) => { const v = TQ.map((x, i) => x.ax === ax ? pv(u, i) : null).filter(v => v != null); return v.reduce((s, x) => s + x, 0) / v.length; };
 function partyPlace() { return Object.keys(PANS).map(u => ({u, eco: pax(u, 'eco'), soc: pax(u, 'soc'), ches: (CHES[u][0] + CHES[u][1] - 10) / 10})); }
 function drawQuiz() {
