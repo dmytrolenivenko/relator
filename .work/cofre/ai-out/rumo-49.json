@@ -1,0 +1,272 @@
+[
+ {
+  "key": "356356:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Controla preços de alimentos; não mexe em direitos laborais."
+ },
+ {
+  "key": "356471:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Prazos de pagamento a associações; tema laboral ausente."
+ },
+ {
+  "key": "356896:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Autoexclusão de jogos online; sem efeito laboral."
+ },
+ {
+  "key": "356988:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Aviso ao consumidor sobre produtos mais pequenos; sem efeito laboral."
+ },
+ {
+  "key": "356901:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Alarga licenças parentais de mãe e pai."
+ },
+ {
+  "key": "356913:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Direitos a independentes e licença parental mais longa; efeito misto."
+ },
+ {
+  "key": "377176:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Obriga empregadores a proteger trabalhadores do calor."
+ },
+ {
+  "key": "377407:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça direitos de segurança e saúde no trabalho."
+ },
+ {
+  "key": "315201:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda profissões de desgaste rápido e reforma sem penalização."
+ },
+ {
+  "key": "346037:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda carreira própria e valorização salarial."
+ },
+ {
+  "key": "356351:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Margens dos combustíveis; tema de consumidores."
+ },
+ {
+  "key": "356503:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Medidas fiscais sobre combustíveis e transportes; sem efeito laboral."
+ },
+ {
+  "key": "356393:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoios sociais e alimentares; sem efeito laboral."
+ },
+ {
+  "key": "356448:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Benefícios fiscais a empresas com creches; efeito laboral incerto."
+ },
+ {
+  "key": "356403:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda desgaste rápido e pensões especiais para uma profissão."
+ },
+ {
+  "key": "356536:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda valorização salarial e progressão dos enfermeiros."
+ },
+ {
+  "key": "356525:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Preços dos combustíveis; sem efeito laboral."
+ },
+ {
+  "key": "356512:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda negociação para repor condições salariais e laborais."
+ },
+ {
+  "key": "356556:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Preços máximos e apoios a empresas; sem efeito laboral."
+ },
+ {
+  "key": "356575:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda mais inspeção e proteção contra discriminação salarial."
+ },
+ {
+  "key": "356578:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda fiscalização e sanções sobre discriminação salarial."
+ },
+ {
+  "key": "356603:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda transpor diretiva e reforçar inspeção salarial."
+ },
+ {
+  "key": "356588:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda igualdade salarial e meios de fiscalização."
+ },
+ {
+  "key": "356589:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda contratação coletiva e subida de salários."
+ },
+ {
+  "key": "356692:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Margens de fertilizantes; tema agrícola."
+ },
+ {
+  "key": "356716:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda falta justificada sem perda de pagamento para dadores."
+ },
+ {
+  "key": "356717:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "IVA, combustíveis e fertilizantes; sem efeito laboral."
+ },
+ {
+  "key": "356871:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualização de escalões de IRS; é matéria fiscal."
+ },
+ {
+  "key": "315146:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria direito a subsídio de refeição no Código do Trabalho."
+ },
+ {
+  "key": "315561:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Garante subsídio de refeição no setor privado."
+ },
+ {
+  "key": "315699:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reduz horário para 35 horas e dá 25 dias de férias."
+ },
+ {
+  "key": "315708:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Fixa 35 horas semanais sem perda de salário."
+ },
+ {
+  "key": "315818:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoios a emprego apoiado; efeito laboral geral incerto."
+ },
+ {
+  "key": "377261:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Preço máximo dos combustíveis; sem efeito laboral."
+ },
+ {
+  "key": "377241:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Redução do ISP; matéria fiscal."
+ },
+ {
+  "key": "377216:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Controlo de preços; sem efeito laboral."
+ },
+ {
+  "key": "377276:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "IVA zero em alimentos; matéria fiscal."
+ },
+ {
+  "key": "377248:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda salários mais altos para educadores de infância."
+ },
+ {
+  "key": "377318:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda subsídio de risco e financiamento para carreira de bombeiros."
+ },
+ {
+  "key": "377410:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede avaliação; não altera regras."
+ },
+ {
+  "key": "377452:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda integração na carreira de trabalhadores de outras carreiras."
+ },
+ {
+  "key": "377447:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda aumento do salário mínimo."
+ },
+ {
+  "key": "315489:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda integração na carreira de bombeiros sapadores."
+ },
+ {
+  "key": "315683:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda carreiras especiais e fim da precariedade na escola."
+ },
+ {
+  "key": "315695:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda integração na carreira de bombeiros sapadores."
+ }
+]

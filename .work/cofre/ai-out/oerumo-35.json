@@ -1,0 +1,302 @@
+[
+ {
+  "key": "2026-25012:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Contrata profissionais de saúde oral, visual, nutrição e fisioterapia para os cuidados primários do SNS."
+ },
+ {
+  "key": "2026-25014:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede regime laboral e de aposentação próprio para enfermeiros, sem criar regra concreta."
+ },
+ {
+  "key": "2026-25018:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Repõe o preço na rotulagem dos medicamentos; não altera meios nem prestadores."
+ },
+ {
+  "key": "2026-25021:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Paga aos enfermeiros retroativos da progressão desde 2018."
+ },
+ {
+  "key": "2026-25023:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Plano de formação de médicos sobre uma tabela já existente."
+ },
+ {
+  "key": "2026-25025:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Garante meios nas unidades do SNS para acompanhar doentes com demência."
+ },
+ {
+  "key": "2026-25029:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria suplemento remuneratório para médicos de saúde pública em disponibilidade permanente."
+ },
+ {
+  "key": "2026-25033:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Valoriza a carreira dos técnicos auxiliares de saúde por negociação coletiva."
+ },
+ {
+  "key": "2026-25036:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Novo plano nacional de prevenção do suicídio; sem mudança de meios ou prestadores."
+ },
+ {
+  "key": "2026-25038:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualiza financiamento do ensino profissional, entregue a escolas públicas e privadas."
+ },
+ {
+  "key": "2026-25040:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Autoriza recrutamento a termo para monitorizar abandono e ação social no superior."
+ },
+ {
+  "key": "2026-25044:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Ajusta a carreira médica no SNS para fixar médicos internos."
+ },
+ {
+  "key": "2026-25045:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria programa para atrair de volta profissionais de saúde emigrados."
+ },
+ {
+  "key": "2026-25055:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Limita as propinas no ensino superior público ao valor atual mais inflação."
+ },
+ {
+  "key": "2026-25062:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria suplemento pago duas vezes por ano aos docentes da rede pública."
+ },
+ {
+  "key": "2026-25067:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comissão técnica para apurar encargos de saúde das regiões; só um estudo."
+ },
+ {
+  "key": "2026-25070:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cedência de um edifício desativado a uma região; sem efeito nesta linha."
+ },
+ {
+  "key": "2026-25071:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Verba para ensino de português a alunos migrantes recém-chegados nas escolas."
+ },
+ {
+  "key": "2026-25075:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Análise de encargos dos cuidados continuados; sem decisão de pagamento ou de meios."
+ },
+ {
+  "key": "2026-25082:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Inclui escolas privadas e cooperativas numa norma de exceção orçamental."
+ },
+ {
+  "key": "2026-25084:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça inspeção de agricultura e ambiente; fora da saúde e da escola."
+ },
+ {
+  "key": "2026-25085:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Sobe subsídio de assistência a filhos doentes; é matéria laboral e social."
+ },
+ {
+  "key": "2026-25087:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estudo sobre comparticipação de vacinas antialérgicas; sem decisão."
+ },
+ {
+  "key": "2026-25089:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça em 300 vagas a profissionalização de docentes na universidade pública."
+ },
+ {
+  "key": "2026-25091:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria suplemento e apoios para docentes que se fixem em áreas carenciadas."
+ },
+ {
+  "key": "2026-25092:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Análise dos encargos dos cuidados paliativos; sem decisão concreta."
+ },
+ {
+  "key": "2026-25094:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reembolsa deslocações a técnicos especializados da escola pública."
+ },
+ {
+  "key": "2026-25096:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Abre vinculação extraordinária de todos os docentes com três anos de serviço."
+ },
+ {
+  "key": "2026-25099:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Contrata psicólogos escolares para um psicólogo por 500 alunos."
+ },
+ {
+  "key": "2026-25100:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria dois grupos de recrutamento docente nas escolas públicas."
+ },
+ {
+  "key": "2026-25102:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Contrata psicólogos para escolas e ensino superior no rácio de um por 500."
+ },
+ {
+  "key": "2026-25104:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reposiciona docentes no escalão correspondente ao tempo de serviço prestado."
+ },
+ {
+  "key": "2026-25106:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa para académicos refugiados; não mexe em meios do SNS ou da escola."
+ },
+ {
+  "key": "2026-25107:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Verba de 25 milhões para requalificar recreios das escolas públicas."
+ },
+ {
+  "key": "2026-25108:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Abre pelo menos 150 salas de pré-escolar na rede pública."
+ },
+ {
+  "key": "2026-25111:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria estabelecimento público de ensino artístico em cada distrito sem oferta."
+ },
+ {
+  "key": "2026-25113:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Formação em saúde mental para docentes e não docentes das escolas."
+ },
+ {
+  "key": "2026-25114:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Conectividade gratuita para professores e alunos do básico e secundário."
+ },
+ {
+  "key": "2026-25116:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualiza financiamento do artístico especializado, misto de escolas públicas e privadas."
+ },
+ {
+  "key": "2026-25117:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Acesso direto de ambulâncias à urgência de um só hospital."
+ },
+ {
+  "key": "2026-25119:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Elimina taxas e emolumentos na escolaridade obrigatória, compensando as escolas."
+ },
+ {
+  "key": "2026-25121:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Contrata professores para garantir educação física no 1.º ciclo."
+ },
+ {
+  "key": "2026-25122:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Material escolar obrigatório gratuito em todas as escolas públicas."
+ },
+ {
+  "key": "2026-25123:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça verba de acolhimento de menores; não é saúde nem escola pública."
+ },
+ {
+  "key": "2026-25125:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça equipas e meios para alunos com necessidades específicas na escola pública."
+ },
+ {
+  "key": "2026-25126:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Fixa valores de apoio ao material didático nos pré-escolares públicos."
+ },
+ {
+  "key": "2026-25129:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Apoio extraordinário de deslocação para docentes colocados longe de casa."
+ },
+ {
+  "key": "2026-25131:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Sobe subsídio de assistência a filho doente; é matéria de proteção parental."
+ },
+ {
+  "key": "2026-25132:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda mobilidade de docentes por doença; regra de pessoal sem efeito em meios."
+ },
+ {
+  "key": "2026-25134:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Mil milhões para reabilitar escolas públicas dos 2.º e 3.º ciclos e secundário."
+ }
+]

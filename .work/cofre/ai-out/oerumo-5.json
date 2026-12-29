@@ -1,0 +1,302 @@
+[
+ {
+  "key": "2026-23610:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Financia planos municipais de ação climática em todas as autarquias."
+ },
+ {
+  "key": "2026-23616:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia planos regionais de ação climática nas cinco regiões."
+ },
+ {
+  "key": "2026-23618:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Obra costeira num só local, sem efeito na linha."
+ },
+ {
+  "key": "2026-23619:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Mantém IVA reduzido em bens em segunda mão, incentivando economia circular."
+ },
+ {
+  "key": "2026-23641:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reflorestação de uma área ardida num parque natural."
+ },
+ {
+  "key": "2026-23681:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Linha de financiamento para recolha seletiva de resíduos têxteis."
+ },
+ {
+  "key": "2026-23682:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria rede de reparação e reutilização, apoio à economia circular."
+ },
+ {
+  "key": "2026-23683:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Linha de financiamento para refúgios climáticos urbanos."
+ },
+ {
+  "key": "2026-23685:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia fraldas reutilizáveis, reduzindo resíduos."
+ },
+ {
+  "key": "2026-23686:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Transferência para gestão do comércio de licenças existente, sem mudança de regras."
+ },
+ {
+  "key": "2026-23687:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça o financiamento da agência do ambiente."
+ },
+ {
+  "key": "2026-23689:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas pede um estudo de viabilidade."
+ },
+ {
+  "key": "2026-23733:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mapeamento de dados sobre água, sem mudar regras."
+ },
+ {
+  "key": "2026-23736:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Auditoria à agência do ambiente, sem efeito na linha."
+ },
+ {
+  "key": "2026-23742:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas um estudo sobre exploração de gás natural."
+ },
+ {
+  "key": "2026-23744:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa-piloto de energia renovável em corredores rodoviários."
+ },
+ {
+  "key": "2026-23751:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Verba para instituto do mar e pequena pesca, sem direção clara."
+ },
+ {
+  "key": "2026-23769:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Obra hídrica numa região, fora da linha."
+ },
+ {
+  "key": "2026-23783:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Plano de ação para conservação da natureza e biodiversidade."
+ },
+ {
+  "key": "2026-23802:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Contrata duzentos vigilantes da natureza para conservação."
+ },
+ {
+  "key": "2026-23803:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Novas regras de garantia e durabilidade contra a obsolescência programada."
+ },
+ {
+  "key": "2026-23804:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa de monitorização dos sistemas de resíduos urbanos."
+ },
+ {
+  "key": "2026-23805:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça a monitorização dos recursos hídricos."
+ },
+ {
+  "key": "2026-23806:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia o controlo de espécies exóticas invasoras em áreas protegidas."
+ },
+ {
+  "key": "2026-23807:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa de valorização e recuperação de um parque natural."
+ },
+ {
+  "key": "2026-23809:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria conselho nacional para o ruído ambiente."
+ },
+ {
+  "key": "2026-23810:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Lista de habitats, trabalho de avaliação sem efeito direto."
+ },
+ {
+  "key": "2026-23811:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede regulamentação da rede de áreas marinhas protegidas."
+ },
+ {
+  "key": "2026-23812:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Plano nacional de conservação de tubarões e raias."
+ },
+ {
+  "key": "2026-23816:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Aumenta bastante o financiamento de áreas protegidas e prevenção de incêndios."
+ },
+ {
+  "key": "2026-23817:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Garante verba e meios para restauro de áreas ardidas."
+ },
+ {
+  "key": "2026-23832:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Concurso para projetos privados de biodiversidade, verba pequena."
+ },
+ {
+  "key": "2026-23834:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa de gestão de combustível e paisagem numa serra."
+ },
+ {
+  "key": "2026-23837:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Projeto de conservação de uma espécie num parque."
+ },
+ {
+  "key": "2026-23841:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas um estudo nacional sobre poluição luminosa."
+ },
+ {
+  "key": "2026-23848:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Incentivo a biocombustíveis, direção na linha pouco clara."
+ },
+ {
+  "key": "2026-23856:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa de reaproveitamento de calor industrial residual."
+ },
+ {
+  "key": "2026-23883:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça a rede de medição de ruído ambiente."
+ },
+ {
+  "key": "2026-23885:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia municípios para planos de redução do ruído."
+ },
+ {
+  "key": "2026-23886:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria comissão de coordenação das áreas marinhas protegidas."
+ },
+ {
+  "key": "2026-23917:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estudos para uma barragem, sem efeito direto na linha."
+ },
+ {
+  "key": "2026-23950:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recuperação de ecossistemas de um rio num local."
+ },
+ {
+  "key": "2026-23956:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa financiado para a rede de arrojamentos de fauna marinha."
+ },
+ {
+  "key": "2026-23966:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção de ex-trabalhadores de uma mina, fora da linha."
+ },
+ {
+  "key": "2026-24046:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Descontaminação de solos e aquíferos num concelho."
+ },
+ {
+  "key": "2026-24077:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Descontaminação de solos e aquíferos num concelho."
+ },
+ {
+  "key": "2026-24159:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Verba para santuários animais, fora da linha."
+ },
+ {
+  "key": "2026-24170:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Plano de emergência para uma central estrangeira, sem mexer na linha."
+ },
+ {
+  "key": "2026-24171:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Fundo de emergência municipal em calamidade, fora da linha."
+ },
+ {
+  "key": "2026-24182:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Retoma programa nacional de eficiência e sustentabilidade de edifícios, 150 milhões."
+ }
+]

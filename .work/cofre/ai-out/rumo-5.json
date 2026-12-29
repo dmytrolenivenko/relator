@@ -1,0 +1,272 @@
+[
+ {
+  "key": "315576:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Ajuda de crédito para comprar casa, sem o Estado a construir"
+ },
+ {
+  "key": "315574:casa",
+  "side": "incerto",
+  "strength": null,
+  "why": "Texto ausente; apoio à renda para vítimas, efeito pouco claro"
+ },
+ {
+  "key": "315820:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acessibilidade em edifícios públicos, não mexe nesta linha"
+ },
+ {
+  "key": "377235:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede travão aos juros do crédito à habitação na Caixa"
+ },
+ {
+  "key": "377266:casa",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede dedução fiscal das prestações do crédito à habitação"
+ },
+ {
+  "key": "377250:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede mais apoio à renda e alojamento antes de despejos"
+ },
+ {
+  "key": "315645:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa de segurança sísmica na construção"
+ },
+ {
+  "key": "356785:casa",
+  "side": "incerto",
+  "strength": null,
+  "why": "Cede imóveis públicos a projetos de habitação para arrendamento; promotor pouco claro"
+ },
+ {
+  "key": "356789:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede apenas inventário de imóveis públicos e um plano"
+ },
+ {
+  "key": "315927:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa IVA da construção e IRS das rendas, revoga AIMI e injunção de despejo"
+ },
+ {
+  "key": "356201:casa",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Isenta de IMI prédios em concelhos em calamidade, só em 2026"
+ },
+ {
+  "key": "356234:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IRS sobre rendas para 5%"
+ },
+ {
+  "key": "356538:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita o alojamento local em zonas de pressão habitacional"
+ },
+ {
+  "key": "356551:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Proíbe vender imóveis públicos habitáveis em zonas carenciadas"
+ },
+ {
+  "key": "356541:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Repõe regras mais duras para o alojamento local e a contribuição"
+ },
+ {
+  "key": "356985:casa",
+  "side": "incerto",
+  "strength": null,
+  "why": "Obriga a vender em hasta pública imóveis públicos parados; efeito pouco claro"
+ },
+ {
+  "key": "315797:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Autoriza incentivos fiscais à construção, venda e arrendamento"
+ },
+ {
+  "key": "315898:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede cedência gratuita de terrenos públicos a cooperativas de habitação"
+ },
+ {
+  "key": "315899:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Financiamento dos municípios, sem efeito direto na habitação"
+ },
+ {
+  "key": "315246:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Registo e regras da habitação municipal, sem mover a linha"
+ },
+ {
+  "key": "315403:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Crédito bonificado a pessoas com deficiência, ajuda a comprar"
+ },
+ {
+  "key": "356996:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga o IVA reduzido à promoção imobiliária"
+ },
+ {
+  "key": "315282:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede regulamentar o fundo de emergência e apoio à renda"
+ },
+ {
+  "key": "315316:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede mobilizar casas vazias para arrendamento"
+ },
+ {
+  "key": "356779:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede mobilizar património público devoluto para habitação"
+ },
+ {
+  "key": "356787:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede reabilitar bairros públicos e suspender vendas até ao inventário"
+ },
+ {
+  "key": "356365:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Proíbe comissão de reembolso antecipado no crédito variável"
+ },
+ {
+  "key": "356354:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita encargos do crédito e impede recusa de renegociar"
+ },
+ {
+  "key": "356812:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita o desconto fiscal a rendas moderadas"
+ },
+ {
+  "key": "356984:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria bolsa pública de habitação e regula o alojamento local"
+ },
+ {
+  "key": "315446:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede levantamento e relatório sobre famílias vulneráveis"
+ },
+ {
+  "key": "377236:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede proteger inquilinos em contratos informais"
+ },
+ {
+  "key": "377251:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede que mudar de seguro não piore o crédito"
+ },
+ {
+  "key": "377267:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede manter controlo das rendas e teto à caução"
+ },
+ {
+  "key": "377293:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Prazos de reinvestimento na casa própria, ajuste técnico"
+ },
+ {
+  "key": "377218:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Dá direito a renegociar o crédito com taxa de esforço alta"
+ },
+ {
+  "key": "377253:casa",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Cria garantia pública que protege senhorios de rendas em atraso"
+ },
+ {
+  "key": "121389:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pressão sobre pagamentos de combustíveis russos, fora desta linha"
+ },
+ {
+  "key": "131785:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede regras para novas centrais fotovoltaicas em zonas florestais"
+ },
+ {
+  "key": "152290:clima",
+  "side": "incerto",
+  "strength": null,
+  "why": "Título vago sem texto sobre comércio de carbono"
+ },
+ {
+  "key": "152434:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Resíduos orgânicos para energia, não muda metas nem regras"
+ },
+ {
+  "key": "152574:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Fundo de garantia para riscos climáticos, seguros"
+ },
+ {
+  "key": "172819:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede solução para a poluição suinícola no rio Lis"
+ },
+ {
+  "key": "173040:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede incentivo a sacos reutilizáveis e transparência na contribuição"
+ },
+ {
+  "key": "173087:clima",
+  "side": "incerto",
+  "strength": null,
+  "why": "Pede rever propostas de eólicas offshore; efeito pouco claro"
+ }
+]

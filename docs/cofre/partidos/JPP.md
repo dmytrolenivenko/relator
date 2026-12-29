@@ -4,6 +4,7 @@ _Interno. Gerado por tools/cofre/retratos.mjs. «prova» = facto direto; «pista
 
 ## O que se descobriu
 
+- **Quem propõe proteger o trabalhador, e quem vota por isso?** _(pista)_ Quase todas as propostas de trabalho com lado dão mais proteção (195, contra 6 que flexibilizam). O CH apresentou 30, todas desse lado, e votou a favor de 112 das 195 (57%). A AD votou a favor de 18 (9%), a IL de 23 (12%), o PS de 30 (15%). L, PCP, BE, PAN e JPP votaram a favor de 72% a 96%. Desde 2024 passaram 3 leis de mais proteção; a AD votou contra 2 delas. _Ressalva: Muitas são recomendações ao Governo; cada proposta conta uma vez, forte ou fraca. Lado lido por IA no texto de cada proposta, sem saber o autor nem os votos (uma segunda leitura independente concordou em 84% de uma amostra de 99). Leis que juntaram várias propostas num só texto contam uma vez._
 - **Quem pergunta mais ao Governo, e sobre quê?** _(prova)_ O deputado único do BE fez 620 perguntas escritas; os 3 do PCP 730 (243 cada); o CH 1 374 (23 por deputado); a AD 444 (5 por deputado). O Governo responde a todos por igual (85% a 92%), em cerca de 30 dias. Palavras próprias: CH câmaras municipais, dívidas, ocupação, rendas; PS fundos do PRR, concelhos, urgências, incêndios, Algarve; JPP quase só Madeira; PAN animais e bem-estar.
 - **Quem muda de voto entre a primeira e a última votação da mesma lei?** _(prova)_ O PS a governar com maioria (2022–24) mudou 29 vezes, todas para «a favor» no fim. Na 2025–26, o JPP mudou 11 vezes em propostas do Governo, 8 delas para menos apoio: da abstenção na generalidade ao contra no Orçamento de 2026 e na triagem na fronteira, e de a favor para abstenção na descida do IRS.
 - **Quem vota como pedem as empresas e os sindicatos?** _(pista)_ Nas 14 propostas em que empresas ou associações patronais tomaram posição clara, a IL votou como pediam em 10 e a AD em 7; CH e PS em 4, L, PCP, BE e PAN em 3 (o JPP em 4 de 13). Nas 6 em que os sindicatos tomaram posição, o L votou como pediam nas 6, o PCP em 5, a IL em 4 e a AD em 2. _Ressalva: Poucos casos; posição lida por IA a partir de excertos; cada tipo de remetente conta uma vez por proposta e as votações unânimes ficam de fora. Votar como uma empresa pede pode ser só concordar com ela._
@@ -44,6 +45,20 @@ _Propostas conjuntas contam inteiras para cada autor; valores por pessoa, limite
 - **gastar mais:** 380 M€ em 24 propostas com valor escrito; aprovado 0 M€ (1 propostas).
 - 2026: Cria fundo de garantia da mobilidade aérea dotado de 190 milhões. — 190 M€ (Rejeitado(a) em Plenário)
 
+## Para que lado puxa (leitura IA cega de cada proposta: −1 = primeiro lado, +1 = segundo; votações unânimes fora)
+
+| Linha | lados | propõe | vota | pergunta / propõe (desde 2025) |
+|---|---|---|---|---|
+| 🌍 Imigração | mais aberta ↔ mais restritiva | – | ◄◄ -0,46 (31) | 5% / 3% |
+| 🧾 Impostos | mais imposto ↔ menos imposto | ►► 1,00 (5) | ►► 0,70 (85) | 0% / 14% |
+| 🏠 Habitação | mais Estado e regras ↔ mais mercado | ◄◄ -0,50 (4) | ◄◄ -0,46 (56) | 0% / 14% |
+| 💶 Trabalho | mais proteção ↔ mais flexível | ◄◄ -1,00 (4) | ◄◄ -0,92 (93) | 0% / 20% |
+| 🛡️ Segurança e penas | mais garantias ↔ mais duro | – | ►► 0,33 (52) | 10% / 14% |
+| 🩺 Saúde | mais serviço público ↔ mais privado e social | – | ◄◄ -0,84 (73) | 5% / 9% |
+| 🎒 Escola e filhos | mais serviço público ↔ mais privado e social | – | ◄◄ -0,61 (63) | 5% / 26% |
+| 🌱 Clima e ambiente | mais ambição ↔ menos regras | – | ◄◄ -0,87 (22) | 0% / 0% |
+| ⚖️ Costumes | mais liberal ↔ mais conservador | – | – | 0% / 0% |
+
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
 
 
@@ -59,4 +74,5 @@ _Propostas conjuntas contam inteiras para cada autor; valores por pessoa, limite
 | 🌍 Imigração | – | – | 60% | 1 | 0 |
 | 🌱 Clima e ambiente | – | – | 92,6% | 0 | 0 |
 | 🔎 Corrupção e transparência | – | – | 82,4% | 2 | 1 |
+| ⚖️ Costumes | – | – | 66,7% | 0 | 0 |
 | ⛪ Religião | – | – | 69,2% | 0 | 0 |

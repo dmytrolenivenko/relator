@@ -84,6 +84,38 @@ const textNums = key => { const f = path.join(WORK, '../raw/oe', key + '.txt'); 
           if (!okv) bad(`oe valor ${o.key}: ${o.eur} não está no texto`); } });
     }
     console.log('oe', JSON.stringify(c), '· com €', euros); } }
+// «Para que lado»: one side per (initiative, line), key exact, labels allowed, strength only with a side, short «why» with no party
+// names; and a second blind reader on a random sample: agreement reported, fails under 75%.
+const allOe = () => Object.fromEntries(fs.readdirSync(path.join(WORK, 'ai-out')).filter(f => /^oerumo-\d+\.json$/.test(f)).flatMap(f => readJson(path.join(WORK, 'ai-out', f))).map(o => [o.key, o]));
+// Same checks for the State Budget amendments (oerumo, oe-rumo-pack.mjs).
+for (const PFX of ['rumo', 'oerumo']) { const ins = fs.readdirSync(path.join(WORK, 'ai-in')).filter(f => new RegExp('^' + PFX + '-\\d+\\.json$').test(f));
+  if (ins.length) { const c = {}, all = {}; const PARTY = /\b(PSD|PS|CDS|Chega|Livre(?!-tr)|PCP|Bloco|BE|IL|Iniciativa Liberal|PAN|JPP|AD)\b/;
+    for (const f of ins) { const op = path.join(WORK, 'ai-out', f); if (!fs.existsSync(op)) { bad('rumo em falta ' + f); continue; } const I = inp(f), O = out(f);
+      if (I.length !== O.length) bad(`rumo ${f}: contagem ${I.length}/${O.length}`);
+      O.forEach((o, j) => { const x = I[j]; all[o.key] = o;
+        if (!x || o.key !== x.key) bad(`rumo ${f} chave ${j}: ${o.key}`);
+        if (!['a', 'b', 'neutro', 'incerto'].includes(o.side)) bad(`rumo lado ${o.key}: ${o.side}`);
+        if (['a', 'b'].includes(o.side) ? !['forte', 'fraca'].includes(o.strength) : o.strength != null) bad(`rumo força ${o.key}: ${o.strength}`);
+        if (!o.why || o.why.split(/\s+/).length > 18) bad(`rumo porquê ${o.key}`);
+        if (PARTY.test(o.why || '')) bad(`rumo partido no porquê ${o.key}: ${o.why}`);
+        c[o.side] = (c[o.side] || 0) + 1; }); }
+    console.log(PFX, ins.length, 'pacotes', JSON.stringify(c));
+    const d = path.join(WORK, 'ai-out', PFX + '-dupla.json');
+    if (fs.existsSync(d)) { let same = 0, near = 0, n = 0; const off = [];
+      for (const o of readJson(d)) { const p = all[o.key]; if (!p) { bad('rumo dupla chave ' + o.key); continue; } n++;
+        if (o.side === p.side) same++; else if ([o.side, p.side].some(s => s === 'neutro' || s === 'incerto')) near++; else off.push(o.key); }
+      const agree = same / n; console.log(`${PFX} segunda leitura: ${n} itens · iguais ${Math.round(100 * agree)}% · um diz neutro/incerto ${Math.round(100 * near / n)}% · lados opostos ${off.length}`, off.join(' '));
+      if (agree < 0.75) bad(PFX + ': concordância abaixo de 75%'); }
+    // Hand check by the user («Tu vs a IA» on the page, saved as docs/cofre/rumo-calibra.json).
+    const cf = path.join(WORK, '../../docs/cofre/rumo-calibra.json');
+    if (PFX === 'rumo' && fs.existsSync(cf)) { const C = readJson(cf); const its = C.items.map(x => ({ ...x, now: all[x.key]?.side || allOe()[x.key]?.side })).filter(x => x.now);
+      const eq = its.filter(x => x.tu === x.now).length; console.log(`leitura à mão: ${its.length} itens · igual à IA ${Math.round(100 * eq / its.length)}% · lados opostos ${its.filter(x => ['a', 'b'].includes(x.tu) && ['a', 'b'].includes(x.now) && x.tu !== x.now).length}`); }
+    const pi = path.join(WORK, 'ai-in', PFX + '-peso.json'), po = path.join(WORK, 'ai-out', 'rumo-peso.json');
+    if (fs.existsSync(pi)) { if (!fs.existsSync(po)) bad('rumo-peso em falta'); else { const I = readJson(pi), O = readJson(po), c = {};
+      if (I.length !== O.length) bad(`rumo-peso: contagem ${I.length}/${O.length}`);
+      O.forEach((o, j) => { if (o.key !== I[j]?.key) bad('rumo-peso chave ' + o.key); if (!['alto', 'medio', 'baixo'].includes(o.peso)) bad('rumo-peso ' + o.key + ': ' + o.peso);
+        if (!o.why || o.why.split(/\s+/).length > 18 || PARTY.test(o.why)) bad('rumo-peso porquê ' + o.key); c[o.peso] = (c[o.peso] || 0) + 1; });
+      console.log('rumo-peso', JSON.stringify(c)); } } } }
 // hand-written findings: every v:<id> cited must exist
 const A = path.join(DOCS, 'achados.json');
 if (fs.existsSync(A)) { const t = fs.readFileSync(A, 'utf8'); const cited = [...t.matchAll(/v:(\d+)/g)].map(m => m[1]); const miss = cited.filter(x => !ids.has(x));

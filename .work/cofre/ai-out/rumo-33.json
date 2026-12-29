@@ -1,0 +1,272 @@
+[
+ {
+  "key": "356528:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede reforço de meios das ULS e horários alargados para rastreios."
+ },
+ {
+  "key": "356535:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede plano de deteção precoce do cancro no SNS."
+ },
+ {
+  "key": "356463:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Prorroga cartões de aplicador; não toca no serviço público ou privado."
+ },
+ {
+  "key": "356536:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede negociação de tabela salarial e carreira dos enfermeiros."
+ },
+ {
+  "key": "356553:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede igualar comparticipação de contratos de associação à do ensino público."
+ },
+ {
+  "key": "356602:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa de prevenção de violência sexual para todas as entidades."
+ },
+ {
+  "key": "356690:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede convergência do financiamento de refeições em contratos de associação."
+ },
+ {
+  "key": "356668:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede atualização de comparticipações e equiparar alunos de contratos de associação."
+ },
+ {
+  "key": "356683:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede refeições escolares gratuitas e financiadas pelo Estado."
+ },
+ {
+  "key": "356691:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede integrar bolseiros na carreira de investigação pública."
+ },
+ {
+  "key": "356737:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Texto ilegível, sem conteúdo que permita julgar."
+ },
+ {
+  "key": "356706:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Política de atuação para doentes em risco de fuga; sem mudança público-privado."
+ },
+ {
+  "key": "356715:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pulseiras e acompanhamento de doentes; medida técnica sem efeito nesta linha."
+ },
+ {
+  "key": "356682:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede reforço de meios e profissionais nas unidades de saúde."
+ },
+ {
+  "key": "356780:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede relatório e via clínica sobre fibromialgia; sem efeito nesta linha."
+ },
+ {
+  "key": "356770:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede urgência básica no centro de saúde de Coruche."
+ },
+ {
+  "key": "315263:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria centros de nascimento geridos por enfermeiros em unidades hospitalares."
+ },
+ {
+  "key": "315277:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Altera currículos e relatórios sobre cuidados no parto; não move esta linha."
+ },
+ {
+  "key": "315229:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Altera deduções de IRS; não é matéria de serviço público."
+ },
+ {
+  "key": "315291:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Prazos de prescrição em crimes sexuais; fora desta linha."
+ },
+ {
+  "key": "315295:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos de acompanhamento no parto e internamento; sem mudança público-privado."
+ },
+ {
+  "key": "315518:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga licença parental; tema laboral, não de serviço público."
+ },
+ {
+  "key": "315433:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Muda a escolha dos presidentes das ULS para eleição com voto dos trabalhadores."
+ },
+ {
+  "key": "315415:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Garante oferta pública gratuita e 150 novas salas de pré-escolar."
+ },
+ {
+  "key": "315455:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Abono e bolsas para trabalhadores-estudantes; sem efeito público-privado."
+ },
+ {
+  "key": "315513:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria Provedor da Criança; não move esta linha."
+ },
+ {
+  "key": "315598:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda o regime de gestão das escolas públicas; sem efeito público-privado."
+ },
+ {
+  "key": "315743:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reposiciona docentes da escola pública na carreira com efeitos retroativos."
+ },
+ {
+  "key": "315583:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Muda a gestão do SNS para concurso público e eleição de diretores."
+ },
+ {
+  "key": "315678:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Dois encarregados de educação em residência alternada; fora desta linha."
+ },
+ {
+  "key": "315677:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Acaba o regime fundacional e volta ao regime público no ensino superior."
+ },
+ {
+  "key": "315682:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Eleição dos órgãos de gestão das escolas; muda governação, não financiamento."
+ },
+ {
+  "key": "315679:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Torna gratuito o acompanhamento nas creches e divulga vagas."
+ },
+ {
+  "key": "315822:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Prioridade de acesso e alojamento para estudantes com necessidades específicas."
+ },
+ {
+  "key": "315688:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mobilidade por doença de docentes; ajuste técnico de colocação."
+ },
+ {
+  "key": "315714:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regras dos estágios do mestrado em ensino; ajuste técnico."
+ },
+ {
+  "key": "315703:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria carreira especial de técnico auxiliar de educação na escola pública."
+ },
+ {
+  "key": "315706:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Mantém apoio à deslocação de docentes da escola pública sem prazo."
+ },
+ {
+  "key": "315740:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Complemento de alojamento e apoio à deslocação para estudantes do superior."
+ },
+ {
+  "key": "315709:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Acaba o regime de fundações privadas nas instituições públicas de ensino superior."
+ },
+ {
+  "key": "315741:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Elimina propinas e taxas no ensino superior público."
+ },
+ {
+  "key": "315807:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Impõe serviços mínimos em greves; matéria laboral, não de financiamento."
+ },
+ {
+  "key": "377248:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede custo de referência para comparticipar creches e pré-escolar sociais."
+ },
+ {
+  "key": "377265:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede reforçar o papel dos enfermeiros especialistas no SNS na maternidade."
+ },
+ {
+  "key": "315588:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede rever rácios e valorizar assistentes das escolas públicas."
+ }
+]

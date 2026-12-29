@@ -76,6 +76,11 @@ for (const u of UNITS) {
     L.push('', '## Orçamento em euros (propostas de alteração 2026 + 2027, valor escrito no texto, leitura IA conferida)', '', '_Propostas conjuntas contam inteiras para cada autor; valores por pessoa, limites e casos sem valor não somam euros._', '',
       line('despesa', 'gastar mais'), line('menos_receita', 'cobrar menos (impostos, taxas, isenções)'), line('mais_receita', 'cobrar mais'), line('poupanca', 'gastar menos'));
     const big = OEJ.top.filter(i => i.by.includes(u)).slice(0, 5); if (big.length) L.push('', ...big.map(i => `- ${i.y}: ${i.what} — ${M(i.eur)} (${i.ok ? 'aprovada' : i.state})`)); }
+  const RJ = fs.existsSync(path.join(WORK, 'rumo.json')) ? W('rumo.json') : null;
+  if (RJ?.judged) { const dir = v => v == null ? '–' : (v <= -0.33 ? '◄◄' : v < -0.1 ? '◄' : v >= 0.33 ? '►►' : v > 0.1 ? '►' : '•') + ' ' + v.toFixed(2).replace('.', ',');
+    L.push('', '## Para que lado puxa (leitura IA cega de cada proposta: −1 = primeiro lado, +1 = segundo; votações unânimes fora)', '', '| Linha | lados | propõe | vota | pergunta / propõe (desde 2025) |', '|---|---|---|---|---|');
+    for (const l of RJ.lines) { const p = l.parties[u]; if (!p) continue;
+      L.push(`| ${l.icon} ${l.label} | ${l.a} ↔ ${l.b} | ${p.own.n >= 3 ? dir(p.own.mean) + ' (' + p.own.n + ')' : '–'} | ${p.vote.n >= 5 ? dir(p.vote.mean) + ' (' + p.vote.n + ')' : '–'} | ${p.ask && p.ask.qN ? Math.round(100 * p.ask.qShare) + '% / ' + Math.round(100 * p.ask.ownShare) + '%' : '–'} |`); } }
   L.push('', '## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)', '', '| Tema | 2022–24 | 2024–25 | desde 2025 | próprias | lei |', '|---|---|---|---|---|---|');
   for (const tp of TM.topics) { const sm = TM.summary[tp.id]; const sumOf = k => ['XV', 'XVI', 'XVII'].reduce((s, l) => s + (sm[l].parties[u]?.[k] || 0) + (TM.gov[l] === u ? sm[l].parties.GOV?.[k] || 0 : 0), 0), own = sumOf('own'), law = sumOf('ownLaw');
     L.push(`| ${tp.icon} ${tp.label} | ${['XV', 'XVI', 'XVII'].map(l => { const x = sm[l].parties[u]; return x && x.votes >= 3 ? pc(x.yes) + (TM.gov[l] === u ? ' (Gov)' : '') : '–'; }).join(' | ')} | ${own} | ${law} |`); }

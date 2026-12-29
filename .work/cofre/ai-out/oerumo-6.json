@@ -1,0 +1,302 @@
+[
+ {
+  "key": "2026-24216:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Plano e apoios para trocar a frota de táxis por elétricos."
+ },
+ {
+  "key": "2026-24224:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Alarga apoio à eficiência energética a condomínios residenciais."
+ },
+ {
+  "key": "2026-24248:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Programa nacional de painéis solares em escolas públicas, dez milhões."
+ },
+ {
+  "key": "2026-24257:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa de tratamento de efluentes para proteger uma bacia hidrográfica."
+ },
+ {
+  "key": "2026-24258:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça o investimento na recuperação de uma mata nacional."
+ },
+ {
+  "key": "2026-24284:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regras de acesso à tarifa regulada de gás, sem efeito direto na linha."
+ },
+ {
+  "key": "2026-24285:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga acesso à tarifa regulada de eletricidade, sem efeito direto na linha."
+ },
+ {
+  "key": "2026-24298:clima",
+  "side": "b",
+  "strength": "forte",
+  "why": "Fixa preços de referência dos combustíveis, tornando-os mais baratos."
+ },
+ {
+  "key": "2026-24371:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Agiliza um projeto hídrico, sem direção clara na linha."
+ },
+ {
+  "key": "2026-24398:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Programa nacional de microturbinas eólicas domésticas com apoios e incentivos fiscais."
+ },
+ {
+  "key": "2026-24399:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reparação de uma barragem num local."
+ },
+ {
+  "key": "2026-24401:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Incentivo à plantação para captar carbono em áreas desflorestadas."
+ },
+ {
+  "key": "2026-24402:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Contentores para lixo marinho nos portos e monitorização de artes de pesca."
+ },
+ {
+  "key": "2026-24403:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Levantamento e obras em edifícios de um instituto, fora da linha."
+ },
+ {
+  "key": "2026-24404:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Sistemas energéticos em parques industriais, de fontes convencionais ou renováveis."
+ },
+ {
+  "key": "2026-24407:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Trabalhos preparatórios para um plano de energia eólica urbana."
+ },
+ {
+  "key": "2026-24408:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa nacional de mobilidade elétrica partilhada."
+ },
+ {
+  "key": "2026-24410:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa nacional de recuperação de minerais de resíduos eletrónicos."
+ },
+ {
+  "key": "2026-24411:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Apoio a pequena produção hídrica de energia em propriedades rurais."
+ },
+ {
+  "key": "2026-24415:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Incentiva abate de carros antigos e compra de veículos sem emissões."
+ },
+ {
+  "key": "2026-24417:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa de biocombustíveis, direção na linha pouco clara."
+ },
+ {
+  "key": "2026-24424:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Sistemas energéticos renováveis em parques industriais, com fundos europeus."
+ },
+ {
+  "key": "2026-24438:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Tarifa de água para famílias numerosas, fora da linha."
+ },
+ {
+  "key": "2026-24442:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa de créditos por poupança de energia dos cidadãos."
+ },
+ {
+  "key": "2026-24445:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualização de plano costeiro e dragagens, sem direção clara."
+ },
+ {
+  "key": "2026-24447:clima",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Impede a atualização de 4% das taxas ambientais em 2026."
+ },
+ {
+  "key": "2026-24472:clima",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Reforça o apoio à indústria pelos custos de carbono incluídos na eletricidade."
+ },
+ {
+  "key": "2026-24474:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda o IVA da eletricidade e gás, que não é matéria desta linha."
+ },
+ {
+  "key": "2026-24475:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa de financiamento ao reaproveitamento de águas residuais tratadas."
+ },
+ {
+  "key": "2026-24477:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa de financiamento para reduzir perdas de água na rede pública."
+ },
+ {
+  "key": "2026-24478:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Elimina contribuição sobre o setor energético, fora desta linha."
+ },
+ {
+  "key": "2026-24479:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Programa de solar descentralizado e simplificação das regras de instalação."
+ },
+ {
+  "key": "2026-24480:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Renova e reforça programa de eficiência energética para famílias carenciadas."
+ },
+ {
+  "key": "2026-24481:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Dedução no IRS de despesas com reabilitação energética de edifícios."
+ },
+ {
+  "key": "2026-24522:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas aprova uma estratégia, sem medidas concretas."
+ },
+ {
+  "key": "2026-24534:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Exige uma estratégia industrial verde prevista na lei do clima."
+ },
+ {
+  "key": "2026-24540:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Equipamento para combater uma planta infestante, fora da linha."
+ },
+ {
+  "key": "2026-24554:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas avaliação de um programa de formação."
+ },
+ {
+  "key": "2026-24565:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Exige o orçamento de carbono 2026-2030 previsto na lei do clima."
+ },
+ {
+  "key": "2026-24567:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Programa de seis milhões com recompensa por quilómetro de bicicleta."
+ },
+ {
+  "key": "2026-24578:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Contratação de técnicos de saúde ambiental, fora da linha."
+ },
+ {
+  "key": "2026-24580:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Amplia áreas marinhas protegidas e cria zonas de proibição de pesca."
+ },
+ {
+  "key": "2026-24611:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Acordos de conversão de dívida em financiamento climático."
+ },
+ {
+  "key": "2026-24615:clima",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Suspende imediatamente o licenciamento de uma central solar."
+ },
+ {
+  "key": "2026-24621:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "IVA reduzido em vestuário em segunda mão, apoiando a reutilização."
+ },
+ {
+  "key": "2026-24627:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Plano de ação para têxteis sustentáveis e circulares."
+ },
+ {
+  "key": "2026-24630:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Plataforma de informação sobre impacto ambiental de roupa, sem regra nova."
+ },
+ {
+  "key": "2026-24634:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Sensibilização escolar sobre consumo têxtil, sem efeito direto."
+ },
+ {
+  "key": "2026-24636:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Apoio anual até 30 euros para reparar roupa e calçado."
+ },
+ {
+  "key": "2026-24638:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Programa nacional de comunidades de energia com solar em equipamentos públicos."
+ }
+]

@@ -1,0 +1,272 @@
+[
+ {
+  "key": "377324:imigracao",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede levantamento e reforço da cobrança de encargos a estrangeiros no SNS."
+ },
+ {
+  "key": "151851:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IVA da eletricidade."
+ },
+ {
+  "key": "152716:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de IVA produtos alimentares."
+ },
+ {
+  "key": "121356:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda incentivos fiscais de solidariedade."
+ },
+ {
+  "key": "152377:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede cobrança de impostos devidos; não altera taxas."
+ },
+ {
+  "key": "172827:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda atualizar escalões de IRS, reduzindo imposto."
+ },
+ {
+  "key": "233244:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda redução do IRS."
+ },
+ {
+  "key": "121375:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta temporariamente de IMI a habitação própria."
+ },
+ {
+  "key": "121414:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz impostos sobre combustíveis."
+ },
+ {
+  "key": "121412:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA da eletricidade e gás para 6%."
+ },
+ {
+  "key": "121426:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA dos atos veterinários para 6%."
+ },
+ {
+  "key": "121551:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Revoga benefícios fiscais dos partidos."
+ },
+ {
+  "key": "151843:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria incentivos fiscais ao uso de transportes coletivos."
+ },
+ {
+  "key": "151867:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Clarifica isenção de IVA para psicólogos."
+ },
+ {
+  "key": "151853:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA do gás para 6%."
+ },
+ {
+  "key": "151871:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IVA de eletricidade e gás."
+ },
+ {
+  "key": "151902:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria incentivo fiscal no IRS para alojamento de estudantes."
+ },
+ {
+  "key": "152079:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Altera prazos de prescrição de crimes; não muda impostos."
+ },
+ {
+  "key": "152109:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria contribuição extraordinária sobre lucros."
+ },
+ {
+  "key": "152651:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA da construção e obras de imóveis."
+ },
+ {
+  "key": "152652:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Permite descontar rendas pagas às recebidas no IRS."
+ },
+ {
+  "key": "152678:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz a tributação autónoma das rendas."
+ },
+ {
+  "key": "152745:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mais prestações para pagar impostos; não muda taxas."
+ },
+ {
+  "key": "152804:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Agrava o IMI de prédios devolutos."
+ },
+ {
+  "key": "162807:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a isenção de IMT."
+ },
+ {
+  "key": "172869:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça identificação de prédios devolutos para agravar o IMI."
+ },
+ {
+  "key": "172859:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Permite às IPSS recuperar IVA de equipamento médico."
+ },
+ {
+  "key": "172868:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Texto sem conteúdo; só indica alteração a códigos fiscais."
+ },
+ {
+  "key": "173122:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga isenções do imposto sobre veículos."
+ },
+ {
+  "key": "173160:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Elimina discriminação fiscal de veículos usados da UE, reduzindo o imposto."
+ },
+ {
+  "key": "233246:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz as taxas de IRS dos jovens até 15%."
+ },
+ {
+  "key": "263461:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria incentivos fiscais à mobilidade ciclável."
+ },
+ {
+  "key": "152089:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Repõe eletricidade, gás e internet na taxa reduzida de IVA."
+ },
+ {
+  "key": "233252:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Prorroga a isenção de IVA em alimentos."
+ },
+ {
+  "key": "121350:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA da eletricidade e gás para 6%."
+ },
+ {
+  "key": "121519:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Elimina benefícios fiscais dos partidos."
+ },
+ {
+  "key": "121560:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Texto cortado; não é claro se aumenta ou reduz imposto."
+ },
+ {
+  "key": "131696:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Simplifica recuperação de IVA em créditos duvidosos."
+ },
+ {
+  "key": "151852:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA da eletricidade para 6%."
+ },
+ {
+  "key": "151866:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reorganiza obrigações declarativas; não muda impostos."
+ },
+ {
+  "key": "151868:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA de equipamentos eficientes."
+ },
+ {
+  "key": "151993:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a isenção de IMT a toda a habitação própria."
+ },
+ {
+  "key": "152177:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria incentivos fiscais ao investimento ambiental."
+ },
+ {
+  "key": "152334:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça transparência dos benefícios fiscais; não muda taxas."
+ },
+ {
+  "key": "152383:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Elimina obstáculos fiscais a híbridos da UE no imposto de veículos."
+ }
+]

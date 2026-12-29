@@ -1,0 +1,272 @@
+[
+ {
+  "key": "151873:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria regime de exclusividade dos profissionais no SNS, com incentivos para os fixar."
+ },
+ {
+  "key": "151878:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a gratuitidade da creche às creches privadas quando não há vaga no setor social."
+ },
+ {
+  "key": "151898:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Comparticipação estatal da frequência de creches privadas onde falta oferta pública ou protocolada."
+ },
+ {
+  "key": "151903:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Compensação a docentes deslocados da residência, nas escolas públicas."
+ },
+ {
+  "key": "151905:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Extingue o regime fundacional e muda o financiamento do ensino superior público."
+ },
+ {
+  "key": "151907:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Universaliza o pré-escolar público a partir dos 3 anos e obriga a divulgar dados."
+ },
+ {
+  "key": "151909:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Alarga acordos de cooperação de creche a entidades públicas."
+ },
+ {
+  "key": "151913:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça a avaliação do regime jurídico do ensino superior; não move a linha."
+ },
+ {
+  "key": "151915:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Mais apoios de ação social aos estudantes do ensino superior público."
+ },
+ {
+  "key": "151916:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Elimina propinas, taxas e emolumentos no ensino superior público."
+ },
+ {
+  "key": "151991:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça apoios ao alojamento de estudantes do ensino superior."
+ },
+ {
+  "key": "151987:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Complemento extraordinário às bolsas de estudo, só para um ano letivo."
+ },
+ {
+  "key": "151992:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Taxa de IRS reduzida sobre rendas a estudantes; não trata de serviço público nem privado."
+ },
+ {
+  "key": "152097:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Altera o Estatuto do SNS para dar primazia ao público e limitar privados e PPP."
+ },
+ {
+  "key": "152066:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Sem texto; só o título sobre igualdade nos manuais escolares."
+ },
+ {
+  "key": "152084:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Estende manuais gratuitos aos alunos do ensino privado e cooperativo."
+ },
+ {
+  "key": "152134:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Elimina uma obrigação de afixação de informação laboral; sem relação com a linha."
+ },
+ {
+  "key": "152120:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atestados multiuso: procedimento administrativo, sem relação com a linha."
+ },
+ {
+  "key": "152171:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estatuto de estudante praticante de atividades artísticas; não move a linha."
+ },
+ {
+  "key": "152186:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos de parentalidade no trabalho; fora desta linha."
+ },
+ {
+  "key": "152308:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Regras de aposentação antecipada para docentes da escola pública."
+ },
+ {
+  "key": "152328:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Altera a carreira docente da escola pública: valorização e condições de trabalho."
+ },
+ {
+  "key": "152391:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Transporte não urgente de doentes gratuito, a cargo do Estado."
+ },
+ {
+  "key": "152399:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Adoção e Código Civil; sem relação com a linha."
+ },
+ {
+  "key": "152507:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Calendário das provas de aferição; não move a linha."
+ },
+ {
+  "key": "152531:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Altera o Estatuto do SNS por equidade; o texto lido não mostra o sentido."
+ },
+ {
+  "key": "152553:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Agrava penas por abuso sexual de crianças; fora desta linha."
+ },
+ {
+  "key": "152588:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Regulariza dívidas de propinas no ensino superior público, medida extraordinária."
+ },
+ {
+  "key": "152589:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Obriga as instituições de ensino superior a ter serviços de saúde mental."
+ },
+ {
+  "key": "152595:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça a colocação de psicólogos nas escolas públicas."
+ },
+ {
+  "key": "152592:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Clarifica gratuitidade e prioridade de admissão na creche; ajuste técnico."
+ },
+ {
+  "key": "152631:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos de maternidade e paternidade; fora desta linha."
+ },
+ {
+  "key": "152662:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz descontos para subsistemas de saúde; não move a linha."
+ },
+ {
+  "key": "152734:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Base de desconto do SAD de GNR e PSP; ajuste técnico."
+ },
+ {
+  "key": "243290:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Recomenda ações sobre dispositivos tecnológicos na escola; não move a linha."
+ },
+ {
+  "key": "233272:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda valorizar os trabalhadores da escola pública."
+ },
+ {
+  "key": "243292:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar os cuidados de saúde primários públicos."
+ },
+ {
+  "key": "263396:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Integração de estudantes estrangeiros; não move a linha."
+ },
+ {
+  "key": "243291:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda regime laboral e de aposentação próprio para enfermeiros do SNS."
+ },
+ {
+  "key": "243334:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda investir no SNS local de Ovar."
+ },
+ {
+  "key": "253370:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar os cuidados de saúde do SNS em Ovar."
+ },
+ {
+  "key": "243307:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Isenção de IVA em alimentos; é imposto, não esta linha."
+ },
+ {
+  "key": "243313:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria linha de prevenção do suicídio no SNS."
+ },
+ {
+  "key": "243317:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Assegura direitos de valorização da carreira dos professores."
+ },
+ {
+  "key": "243312:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Recupera todo o tempo de serviço dos professores da escola pública."
+ }
+]

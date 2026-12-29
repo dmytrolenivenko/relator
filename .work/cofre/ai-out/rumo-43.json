@@ -1,0 +1,272 @@
+[
+ {
+  "key": "356736:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Complemento salarial a forças de segurança; não mexe em penas nem poderes."
+ },
+ {
+  "key": "356861:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Financiamento de redes de apoio a vítimas; não altera penas nem poderes."
+ },
+ {
+  "key": "357030:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforço de meios do Ministério Público; sem efeito direto nesta linha."
+ },
+ {
+  "key": "356240:seguranca",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Exige botão de pânico, registo criminal e deteção de anomalias aos motoristas TVDE."
+ },
+ {
+  "key": "356700:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Suplemento remuneratório das forças de segurança, sem novos agentes nem poderes."
+ },
+ {
+  "key": "377330:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reconhecimento histórico de crimes soviéticos; não toca em penas nem polícia."
+ },
+ {
+  "key": "377328:seguranca",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede revisão das regras sobre atos dilatórios para salvaguardar garantias de defesa."
+ },
+ {
+  "key": "377477:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Política externa sobre relações comerciais e mandados do TPI."
+ },
+ {
+  "key": "315262:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Dá à PJ poder de bloquear conteúdos online, com coimas e sem efeito suspensivo."
+ },
+ {
+  "key": "315159:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mais transparência estatística no relatório de segurança interna."
+ },
+ {
+  "key": "377339:seguranca",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforma e obras no sistema prisional, melhorando condições dos reclusos."
+ },
+ {
+  "key": "315260:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mudanças de estatuto e organização judiciária; sem efeito em penas ou polícia."
+ },
+ {
+  "key": "141822:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Aumenta o subsídio de risco, uma subida de remuneração para profissionais de segurança."
+ },
+ {
+  "key": "172919:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Entrada de trabalhadores altamente qualificados; fora desta linha de trabalho."
+ },
+ {
+  "key": "121323:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda aumento do salário mínimo nacional."
+ },
+ {
+  "key": "121345:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio ao gasóleo agrícola; não mexe em direitos laborais."
+ },
+ {
+  "key": "121406:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Campanha de informação sobre preços de combustíveis."
+ },
+ {
+  "key": "121386:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Divulgação da tarifa social de internet; não é matéria laboral."
+ },
+ {
+  "key": "121630:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Incentivo a moinhos para eletricidade; não é matéria laboral."
+ },
+ {
+  "key": "151999:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda contar 2013–2016 na progressão de carreira dos trabalhadores da CGD."
+ },
+ {
+  "key": "152070:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda 35 horas semanais e 25 dias de férias."
+ },
+ {
+  "key": "152305:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda fiscalização das condições laborais dos marítimos."
+ },
+ {
+  "key": "152318:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede só um estudo sobre critérios de desgaste rápido."
+ },
+ {
+  "key": "152465:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reconhecer motoristas de pesados como profissão de desgaste rápido."
+ },
+ {
+  "key": "152757:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio financeiro às associações de bombeiros."
+ },
+ {
+  "key": "172879:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reconhecimento de um comando de bombeiros; sem efeito laboral claro."
+ },
+ {
+  "key": "121328:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Repõe tratamento mais favorável e acaba com a caducidade da contratação coletiva."
+ },
+ {
+  "key": "121380:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria o crime de assédio sexual; não mexe nas regras laborais centrais."
+ },
+ {
+  "key": "121387:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Desconto no preço dos combustíveis; fora da linha laboral."
+ },
+ {
+  "key": "121412:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz IVA da energia; fora da linha laboral."
+ },
+ {
+  "key": "121437:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita o trabalho temporário e reforça os direitos dos trabalhadores."
+ },
+ {
+  "key": "121438:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Combate a precariedade e reforça direitos dos trabalhadores no Código do Trabalho."
+ },
+ {
+  "key": "121440:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Revoga adaptabilidade e bancos de horas; garante cumprimento dos horários."
+ },
+ {
+  "key": "121439:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reduz para 35 horas o limite semanal de trabalho."
+ },
+ {
+  "key": "131650:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria faltas por dores menstruais, mais licença."
+ },
+ {
+  "key": "141826:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reconhece o desgaste rápido dos motoristas de pesados, com regime mais favorável."
+ },
+ {
+  "key": "131778:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção da habitação face à inflação; não é matéria laboral."
+ },
+ {
+  "key": "151843:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Incentivos fiscais aos transportes coletivos; não é matéria laboral."
+ },
+ {
+  "key": "151853:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz o IVA do gás; fora da linha laboral."
+ },
+ {
+  "key": "151871:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz o IVA da eletricidade e gás; fora da linha laboral."
+ },
+ {
+  "key": "151908:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Garantias de desempregados na formação; não move esta linha de forma clara."
+ },
+ {
+  "key": "152011:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Iguala o suplemento de fixação dos guardas prisionais nas regiões autónomas."
+ },
+ {
+  "key": "152057:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reduz o horário máximo e consagra 25 dias úteis de férias."
+ },
+ {
+  "key": "152107:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Aumenta o suplemento por serviço e risco, subindo a remuneração."
+ },
+ {
+  "key": "152142:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Fim de aviso nas linhas de contacto do consumidor; não é laboral."
+ }
+]

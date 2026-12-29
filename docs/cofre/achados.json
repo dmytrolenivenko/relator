@@ -2,6 +2,165 @@
  "nota": "Escrito à mão a partir das análises em tools/cofre/ (números em .work/cofre/*.json). Cada v:<id> é uma votação e cada i:<id> uma iniciativa nos ficheiros oficiais da AR; tools/cofre/verifica.mjs confirma que existem. forca: prova = facto direto; pista = padrão com outra explicação possível (dita na ressalva).",
  "secoes": [
   {
+   "titulo": "Para que lado",
+   "itens": [
+    {
+     "pergunta": "Para que lado andaram as leis da imigração?",
+     "forca": "prova",
+     "partidos": [
+      "AD",
+      "CH",
+      "PS",
+      "IL",
+      "L",
+      "PCP",
+      "BE",
+      "PAN"
+     ],
+     "resposta": "De 2022 a 2024 (Governo PS) saíram 2 leis com lado, as duas a abrir (nacionalidade e estatuto de apátrida). Desde 2024 (Governo AD) saíram 5: 4 a restringir (a unidade de estrangeiros e fronteiras na PSP, em duas leis; menos vistos de trabalho e reagrupamento familiar; nacionalidade mais difícil) e 1 a abrir (procedimento do estatuto de apátrida). Pesando cada lei pelo alcance (alto 3, médio 2, baixo 1), 10 a restringir contra 1 a abrir. A AD votou a favor das 4, o CH a favor de 3 e absteve-se na outra, a IL a favor de 2 e absteve-se em 2, o PS absteve-se em 2 e votou contra 2. L, PCP, BE e PAN não votaram a favor de nenhuma.",
+     "ressalva": "Lado lido por IA no texto de cada proposta, sem saber o autor nem os votos (uma segunda leitura independente concordou em 84% de uma amostra de 99). Leis que juntaram várias propostas num só texto contam uma vez.",
+     "provas": [
+      "i:294134",
+      "v:139250",
+      "v:139245",
+      "v:140043",
+      "v:172437"
+     ]
+    },
+    {
+     "pergunta": "Alguém propõe subir impostos?",
+     "forca": "prova",
+     "partidos": [
+      "CH",
+      "IL",
+      "PAN",
+      "PCP",
+      "BE",
+      "L",
+      "AD",
+      "PS"
+     ],
+     "resposta": "Quase ninguém. Das 202 propostas sobre impostos com lado, 177 baixam e 25 sobem. Até o PCP (6 baixam, 3 sobem), o BE (15 e 6) e o L (16 e 7) propõem mais descidas do que subidas; o CH (38 e 0), a IL (34 e 1) e o PAN (34 e 4) quase só descidas. Leis: 4 descidas em 2022–24; 16 descidas e 1 subida desde 2024 (pesadas pelo alcance: 34 contra 2; as de maior alcance são as descidas do IRS e do IRC). Das 15 descidas não unânimes desde 2024, a IL votou a favor de 14, a AD de 11, o CH de 9 (absteve-se em 6), o PS de 7; o PCP votou contra 10.",
+     "ressalva": "Conta propostas, não euros: uma pequena isenção pesa o mesmo que a descida do IRC (para euros, ver o Orçamento). Lado lido por IA no texto de cada proposta, sem saber o autor nem os votos (uma segunda leitura independente concordou em 84% de uma amostra de 99). Leis que juntaram várias propostas num só texto contam uma vez.",
+     "provas": [
+      "v:139953",
+      "v:139242"
+     ]
+    },
+    {
+     "pergunta": "Quem propõe proteger o trabalhador, e quem vota por isso?",
+     "forca": "pista",
+     "partidos": [
+      "CH",
+      "AD",
+      "PS",
+      "IL",
+      "L",
+      "PCP",
+      "BE",
+      "PAN",
+      "JPP"
+     ],
+     "resposta": "Quase todas as propostas de trabalho com lado dão mais proteção (195, contra 6 que flexibilizam). O CH apresentou 30, todas desse lado, e votou a favor de 112 das 195 (57%). A AD votou a favor de 18 (9%), a IL de 23 (12%), o PS de 30 (15%). L, PCP, BE, PAN e JPP votaram a favor de 72% a 96%. Desde 2024 passaram 3 leis de mais proteção; a AD votou contra 2 delas.",
+     "ressalva": "Muitas são recomendações ao Governo; cada proposta conta uma vez, forte ou fraca. Lado lido por IA no texto de cada proposta, sem saber o autor nem os votos (uma segunda leitura independente concordou em 84% de uma amostra de 99). Leis que juntaram várias propostas num só texto contam uma vez.",
+     "provas": []
+    },
+    {
+     "pergunta": "Que leis de saúde e escola passaram, e quem votou contra?",
+     "forca": "pista",
+     "partidos": [
+      "AD",
+      "CH",
+      "PS",
+      "IL",
+      "L",
+      "PCP",
+      "BE",
+      "PAN"
+     ],
+     "resposta": "Desde 2024 passaram 12 leis (6 de saúde, 6 de escola) que reforçam o serviço público e nenhuma para o lado privado ou social. Nenhuma foi proposta pelo Governo; 4 são mudanças fortes (carreira de médico dentista no SNS, rede de psicólogos nas escolas públicas, compensação a professores deslocados, fim das posições intermédias dos enfermeiros). A AD votou contra 8 e absteve-se em 3; a IL absteve-se em 8; o CH votou a favor de 9; PS, L, PCP, BE e PAN a favor de 11 ou 12.",
+     "ressalva": "Leis de origem parlamentar: o Governo pode atrasar a aplicação. Lado lido por IA no texto de cada proposta, sem saber o autor nem os votos (uma segunda leitura independente concordou em 84% de uma amostra de 99). Leis que juntaram várias propostas num só texto contam uma vez.",
+     "provas": [
+      "v:171472",
+      "i:304252",
+      "i:263771",
+      "i:263584"
+     ]
+    },
+    {
+     "pergunta": "Alguém propõe penas mais leves?",
+     "forca": "pista",
+     "partidos": [
+      "CH",
+      "PAN",
+      "L",
+      "BE",
+      "AD",
+      "PS",
+      "PCP"
+     ],
+     "resposta": "Pouco. Das propostas de segurança e justiça com lado, 89 endurecem e 14 dão mais garantias. O CH (30 a 0) e o PAN (17 a 0) só endurecem; o BE (7 a 1) e o L (7 a 4) também endurecem mais do que aliviam. Leis: em 2022–24, 5 mais duras e 3 com mais garantias; desde 2024, 10 mais duras e 1 com mais garantias. A AD votou a favor das 10; o PS a favor de 4 e contra 5; o PCP e o BE contra 8.",
+     "ressalva": "«Mais duro» inclui crimes novos de qualquer tipo (por exemplo ocupação de imóveis, tráfico de pessoas, ocultar o rosto). Lado lido por IA no texto de cada proposta, sem saber o autor nem os votos (uma segunda leitura independente concordou em 84% de uma amostra de 99). Leis que juntaram várias propostas num só texto contam uma vez.",
+     "provas": [
+      "v:140031",
+      "v:172151",
+      "v:140202",
+      "v:172589"
+     ]
+    },
+    {
+     "pergunta": "Para que lado foram as leis da habitação?",
+     "forca": "pista",
+     "partidos": [
+      "PS",
+      "AD",
+      "IL",
+      "CH",
+      "L",
+      "PCP",
+      "BE"
+     ],
+     "resposta": "Em 2022–24 (Governo PS) saíram 3 leis no sentido de mais Estado e regras (Mais Habitação, Programa Nacional de Habitação, limite à atualização das rendas de 2023); o PS votou a favor das 3, a IL contra as 3, a AD contra 2. Desde 2024 saíram 3 no sentido de mais mercado (fim da contribuição extraordinária sobre o alojamento local, prisão ou multa pela ocupação de imóveis, incentivos fiscais à construção e ao arrendamento); a AD e a IL votaram a favor das 3, L, PCP e BE contra as 3. O CH propõe dos dois lados: 8 propostas com mais Estado, 13 com mais mercado.",
+     "ressalva": "Lado lido por IA no texto de cada proposta, sem saber o autor nem os votos (uma segunda leitura independente concordou em 84% de uma amostra de 99). Leis que juntaram várias propostas num só texto contam uma vez.",
+     "provas": [
+      "i:263808",
+      "v:140031",
+      "v:170761"
+     ]
+    },
+    {
+     "pergunta": "Para que lado foram as leis de costumes?",
+     "forca": "prova",
+     "partidos": [
+      "CH",
+      "AD",
+      "PS",
+      "IL",
+      "L",
+      "PCP",
+      "BE",
+      "PAN"
+     ],
+     "resposta": "Em 2022–24 passaram 4 leis no sentido mais liberal (morte medicamente assistida, proteção da orientação sexual e da identidade de género, autodeterminação da identidade de género, nome próprio). O CH votou contra as 4, a AD contra 2; PS, L, BE e PAN a favor das 4. Desde 2024 passou 1 no sentido conservador: proibir ocultar o rosto em espaços públicos (proposta do CH), com AD, CH e IL a favor e PS, L, PCP, BE e JPP contra. Nas votações de costumes a AD e o CH votam quase igual.",
+     "ressalva": "Só leis e votos, nunca crenças de deputados. Lado lido por IA no texto de cada proposta, sem saber o autor nem os votos (uma segunda leitura independente concordou em 84% de uma amostra de 99). Leis que juntaram várias propostas num só texto contam uma vez.",
+     "provas": [
+      "v:172580"
+     ]
+    },
+    {
+     "pergunta": "Perguntam ao Governo sobre o que propõem?",
+     "forca": "pista",
+     "partidos": [
+      "IL",
+      "AD"
+     ],
+     "resposta": "Em geral sim: nas 8 linhas nenhum partido pergunta muito sobre um tema em que não propõe nada. A maior diferença é ao contrário, propor muito e perguntar pouco: a IL tem 30% das suas propostas em impostos e 2% das perguntas; a AD tem 49% das propostas em saúde e escola e 11% das perguntas.",
+     "ressalva": "Desde 2025. A mesma pergunta enviada a muitas entidades (por exemplo a todas as câmaras) conta uma vez.",
+     "provas": []
+    }
+   ]
+  },
+  {
    "titulo": "Quem manda de facto",
    "itens": [
     {

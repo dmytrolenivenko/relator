@@ -1,0 +1,272 @@
+[
+ {
+  "key": "173085:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Plano de prevenção de violência sexual, não mexe em serviço público nem privado"
+ },
+ {
+  "key": "173035:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Garante por lei acesso universal a médico de família no SNS"
+ },
+ {
+  "key": "173020:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Altera conceito de crime, fora da linha"
+ },
+ {
+  "key": "173183:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Nova lei de bases que substitui o sistema centrado no SNS"
+ },
+ {
+  "key": "173083:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estatuto de estudante deslocado, sem efeito na rede pública ou privada"
+ },
+ {
+  "key": "173126:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regra sobre smartphones na escola, sem mudar meios"
+ },
+ {
+  "key": "233225:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Liberdade de escolha da creche, reforça redes privadas e cooperativas"
+ },
+ {
+  "key": "233269:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Valoriza estatuto de trabalhador-estudante, sem ligação a público ou privado"
+ },
+ {
+  "key": "243277:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede cumprimento da reabilitação de escolas públicas"
+ },
+ {
+  "key": "243330:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede remoção de amianto nas escolas"
+ },
+ {
+  "key": "243285:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede investimento na medicina geral e cuidados primários do SNS"
+ },
+ {
+  "key": "243302:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede atualizar remoção de amianto nas escolas públicas"
+ },
+ {
+  "key": "243300:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede vinculação e progressão de docentes, mais meios na escola pública"
+ },
+ {
+  "key": "243299:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede valorização do pessoal não docente das escolas"
+ },
+ {
+  "key": "152055:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Fim de leis da pandemia, fora da linha"
+ },
+ {
+  "key": "121364:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforço de medidas para crianças com cancro, genérico"
+ },
+ {
+  "key": "121464:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede fim de limite de vagas na progressão de docentes"
+ },
+ {
+  "key": "121511:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede contratar profissionais de saúde para hospitais públicos do Algarve"
+ },
+ {
+  "key": "121531:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede rever recrutamento de docentes da escola pública"
+ },
+ {
+  "key": "121530:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Comparticipa creche privada e inicia rede pública"
+ },
+ {
+  "key": "121520:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda nome do ministério"
+ },
+ {
+  "key": "121600:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção da grávida, sem mexer em público ou privado"
+ },
+ {
+  "key": "131758:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede valorizar trabalhadores da escola pública"
+ },
+ {
+  "key": "141793:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede investimento em saúde no interior"
+ },
+ {
+  "key": "151965:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede residências universitárias em património do Estado"
+ },
+ {
+  "key": "151885:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede professores em todas as disciplinas da escola pública"
+ },
+ {
+  "key": "151888:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Antecipar datas de resultados de acesso, medida técnica"
+ },
+ {
+  "key": "151953:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direito ao esquecimento em crédito e seguros, fora da linha"
+ },
+ {
+  "key": "151950:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Obras de proteção costeira, fora da linha"
+ },
+ {
+  "key": "151956:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede apoio e requisição de imóveis para alojamento estudantil público"
+ },
+ {
+  "key": "151974:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede acelerar construção de residências universitárias"
+ },
+ {
+  "key": "151963:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acesso a um medicamento, sem mudar quem presta"
+ },
+ {
+  "key": "152101:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Carreiras de técnicos de reinserção, fora da linha"
+ },
+ {
+  "key": "152068:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Ensino de português no estrangeiro, fora da linha"
+ },
+ {
+  "key": "152310:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Avaliação do impacto psicológico, estudo"
+ },
+ {
+  "key": "152356:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estratégia de educação ambiental, fora da linha"
+ },
+ {
+  "key": "152533:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Auditoria ao acesso à IVG no SNS, estudo"
+ },
+ {
+  "key": "152509:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede mais autonomia de contratação ao ensino particular e cooperativo"
+ },
+ {
+  "key": "152535:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Clarifica critérios de prioridade da creche gratuita"
+ },
+ {
+  "key": "152666:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Elimina taxas de provas de doutoramento, fora da linha"
+ },
+ {
+  "key": "152761:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Interesses de alunos em Erasmus, fora da linha"
+ },
+ {
+  "key": "172816:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforço de formação em educação especial, genérico"
+ },
+ {
+  "key": "152552:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça proteção penal de vítimas, fora da linha"
+ },
+ {
+  "key": "152590:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Verbas municipais para várias finalidades, fora da linha"
+ },
+ {
+  "key": "152593:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria por lei rede de psicologia nas escolas públicas"
+ }
+]

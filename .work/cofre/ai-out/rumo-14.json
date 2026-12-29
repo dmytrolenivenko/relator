@@ -1,0 +1,272 @@
+[
+ {
+  "key": "314629:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Impede contratação pública com paraísos fiscais; não muda impostos cobrados."
+ },
+ {
+  "key": "314746:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Altera limites de restituição de IVA às IPSS, em benefício destas."
+ },
+ {
+  "key": "284059:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda tributar grandes fortunas e combater a fuga de capitais."
+ },
+ {
+  "key": "304152:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Designa o fiscal único da CNPD; não é matéria de impostos."
+ },
+ {
+  "key": "263828:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Altera as taxas de IMT, no contexto de alívio às famílias."
+ },
+ {
+  "key": "314507:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Repõe o IVA de 23% nos espetáculos tauromáquicos."
+ },
+ {
+  "key": "273902:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda apoiar iniciativas internacionais de justiça fiscal sobre grandes fortunas."
+ },
+ {
+  "key": "263524:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa a retenção mínima de IRS, revoga pagamento por conta, alarga isenção de IVA."
+ },
+ {
+  "key": "263606:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Altera as deduções específicas do IRS, aliviando o imposto sobre o trabalho."
+ },
+ {
+  "key": "263535:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IVA da construção e reabilitação de imóveis."
+ },
+ {
+  "key": "263572:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Atualiza escalões de IRS e alarga o IRS Jovem."
+ },
+ {
+  "key": "263729:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aumenta o consumo de eletricidade com IVA reduzido."
+ },
+ {
+  "key": "263686:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Penaliza fiscalmente operações com paraísos fiscais."
+ },
+ {
+  "key": "263704:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de IRS o trabalho suplementar dos profissionais do SNS."
+ },
+ {
+  "key": "263735:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga o Adicional ao IMI."
+ },
+ {
+  "key": "263779:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Aumenta a consignação de IRS a favor de associações zoófilas."
+ },
+ {
+  "key": "263756:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IVA da eletricidade e do gás para 6%."
+ },
+ {
+  "key": "263822:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria isenção de IMT na compra de primeira casa entre 35 e 45 anos."
+ },
+ {
+  "key": "315227:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda IVA de 6% em equipamentos de energia renovável."
+ },
+ {
+  "key": "356973:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda IVA reduzido nos combustíveis e IVA zero em bens alimentares."
+ },
+ {
+  "key": "356931:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda quociente familiar no IRS, reduzindo o imposto das famílias."
+ },
+ {
+  "key": "377222:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Põe o IVA a 0% no cabaz alimentar durante um período."
+ },
+ {
+  "key": "377239:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de IVA o cabaz alimentar durante três meses."
+ },
+ {
+  "key": "377316:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Põe a zero o imposto mínimo dos combustíveis até 2027."
+ },
+ {
+  "key": "377275:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Exclui o ISP da base do IVA nos combustíveis."
+ },
+ {
+  "key": "377303:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de IRS mais-valias imobiliárias se reinvestidas em crédito à habitação."
+ },
+ {
+  "key": "377325:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Sobe a dedução específica do IRS para 6 mil euros e baixa taxas."
+ },
+ {
+  "key": "377370:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Obriga a afixar os impostos nos combustíveis; não muda taxas."
+ },
+ {
+  "key": "335943:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda a forma e os prazos de liquidação do IUC, sem mudar o valor."
+ },
+ {
+  "key": "356938:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda quem liquida o IVA (inversão do sujeito passivo), sem mudar taxas."
+ },
+ {
+  "key": "356061:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda subir a consignação de IRS de 1% para 1,5%."
+ },
+ {
+  "key": "356066:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda isenção temporária de IVA para reabilitar casas afetadas por tempestade."
+ },
+ {
+  "key": "356407:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda redução automática do ISP quando o petróleo sobe."
+ },
+ {
+  "key": "356934:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda reforçar as deduções do IMI Familiar."
+ },
+ {
+  "key": "315178:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IRS para duas taxas, 15% e 28%."
+ },
+ {
+  "key": "315232:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Atualiza escalões e a dedução específica do IRS."
+ },
+ {
+  "key": "315233:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a dedução de juros do crédito à habitação no IRS."
+ },
+ {
+  "key": "315559:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IRC e elimina o primeiro escalão da Derrama Estadual."
+ },
+ {
+  "key": "315919:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de IMI a habitação própria até 350.000 euros."
+ },
+ {
+  "key": "345993:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Acaba com benefícios fiscais do SIFIDE a fundos de investimento."
+ },
+ {
+  "key": "356090:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Suspende o IUC de veículos com matrícula cancelada."
+ },
+ {
+  "key": "356207:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Isenta de IMI casas muito danificadas pelas tempestades."
+ },
+ {
+  "key": "356453:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA dos combustíveis para a taxa intermédia."
+ },
+ {
+  "key": "356660:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Introduz quociente familiar no IRS, baixando o imposto das famílias."
+ },
+ {
+  "key": "356891:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga a isenção de IRS a compensações de vítimas de violações graves."
+ }
+]

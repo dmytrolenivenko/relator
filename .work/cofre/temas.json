@@ -61,6 +61,11 @@
    "label": "Corrupção e transparência"
   },
   {
+   "id": "costumes",
+   "icon": "⚖️",
+   "label": "Costumes"
+  },
+  {
    "id": "religiao",
    "icon": "⛪",
    "label": "Religião"
@@ -2658,7 +2663,8 @@
    "unanimous": false,
    "law": true,
    "topics": [
-    "seguranca"
+    "seguranca",
+    "costumes"
    ],
    "pos": {
     "CH": "C",
@@ -2859,7 +2865,8 @@
    "unanimous": false,
    "law": true,
    "topics": [
-    "seguranca"
+    "seguranca",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -3910,7 +3917,8 @@
    "unanimous": false,
    "law": true,
    "topics": [
-    "seguranca"
+    "seguranca",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -4931,7 +4939,8 @@
    "unanimous": false,
    "law": true,
    "topics": [
-    "filhos"
+    "filhos",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -6303,7 +6312,8 @@
    "unanimous": false,
    "law": true,
    "topics": [
-    "seguranca"
+    "seguranca",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -8311,7 +8321,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "imigracao"
+    "imigracao",
+    "costumes"
    ],
    "pos": {
     "AD": "A",
@@ -8369,7 +8380,8 @@
    "unanimous": false,
    "law": true,
    "topics": [
-    "seguranca"
+    "seguranca",
+    "costumes"
    ],
    "pos": {
     "CH": "C",
@@ -8915,7 +8927,8 @@
    "unanimous": false,
    "law": true,
    "topics": [
-    "seguranca"
+    "seguranca",
+    "costumes"
    ],
    "pos": {
     "CH": "C",
@@ -11177,6 +11190,35 @@
   },
   {
    "leg": "XV",
+   "id": "152751",
+   "vote": "126116",
+   "date": "2023-12-21",
+   "type": "lei",
+   "title": "Proíbe práticas atentatórias contra pessoas LGBT+ através das denominadas «terapias de conversão sexual»",
+   "official": "Proíbe práticas atentatórias contra pessoas LGBT+ através das denominadas «terapias de conversão sexual»",
+   "by": [
+    "PS"
+   ],
+   "result": "Aprovado",
+   "phase": "Votação final global",
+   "unanimous": false,
+   "law": true,
+   "topics": [
+    "costumes"
+   ],
+   "pos": {
+    "AD": "C",
+    "CH": "C",
+    "PS": "F",
+    "IL": "F",
+    "L": "F",
+    "PCP": "F",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "leg": "XV",
    "id": "152753",
    "vote": "115563",
    "date": "2023-07-19",
@@ -12867,7 +12909,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "CH": "F",
@@ -18844,7 +18887,8 @@
    "unanimous": false,
    "law": true,
    "topics": [
-    "seguranca"
+    "seguranca",
+    "costumes"
    ],
    "pos": {
     "CH": "C",
@@ -18882,6 +18926,35 @@
     "L": "F",
     "PCP": "C",
     "BE": "C",
+    "PAN": "F"
+   }
+  },
+  {
+   "leg": "XV",
+   "id": "121355",
+   "vote": "126069",
+   "date": "2023-12-15",
+   "type": "lei",
+   "title": "Procede à primeira alteração da Lei n.º 38/2018, de 7 de agosto, que estabelece o direito à autodeterminação da identidade de género e expressão de género e o direito à proteção das características sexuais de cada pessoa, e à aprovação da respetiva regulamentação",
+   "official": "Procede à primeira alteração da Lei n.º 38/2018, de 7 de agosto, que estabelece o direito à autodeterminação da identidade de género e expressão de género e o direito à proteção das características sexuais de cada pessoa, e à aprovação da respetiva regulamentação",
+   "by": [
+    "PAN"
+   ],
+   "result": "Aprovado",
+   "phase": "Votação final global",
+   "unanimous": false,
+   "law": true,
+   "topics": [
+    "costumes"
+   ],
+   "pos": {
+    "AD": "C",
+    "CH": "C",
+    "PS": "F",
+    "IL": "C",
+    "L": "F",
+    "PCP": "A",
+    "BE": "F",
     "PAN": "F"
    }
   },
@@ -20014,6 +20087,35 @@
     "IL": "A",
     "L": "F",
     "PCP": "F",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "leg": "XV",
+   "id": "172892",
+   "vote": "126181",
+   "date": "2024-01-05",
+   "type": "lei",
+   "title": "Altera o regime de atribuição do nome próprio promovendo a autodeterminação da identidade e expressão de género",
+   "official": "Altera o regime de atribuição do nome próprio promovendo a autodeterminação da identidade e expressão de género",
+   "by": [
+    "PS"
+   ],
+   "result": "Aprovado",
+   "phase": "Votação final global",
+   "unanimous": false,
+   "law": true,
+   "topics": [
+    "costumes"
+   ],
+   "pos": {
+    "AD": "F",
+    "CH": "C",
+    "PS": "F",
+    "IL": "F",
+    "L": "F",
+    "PCP": "A",
     "BE": "F",
     "PAN": "F"
    }
@@ -21439,6 +21541,35 @@
   },
   {
    "leg": "XV",
+   "id": "121461",
+   "vote": "93177",
+   "date": "2022-07-08",
+   "type": "recomendação",
+   "title": "Recomenda ao Governo a implementação de um programa EXIT para saída do sistema de prostituição",
+   "official": "Recomenda ao Governo a implementação de um programa EXIT para saída do sistema de prostituição",
+   "by": [
+    "PAN"
+   ],
+   "result": "Rejeitado",
+   "phase": "Votação Deliberação",
+   "unanimous": false,
+   "law": false,
+   "topics": [
+    "costumes"
+   ],
+   "pos": {
+    "AD": "A",
+    "CH": "F",
+    "PS": "C",
+    "IL": "F",
+    "L": "F",
+    "PCP": "F",
+    "BE": "C",
+    "PAN": "F"
+   }
+  },
+  {
+   "leg": "XV",
    "id": "121511",
    "vote": "93161",
    "date": "2022-06-30",
@@ -22360,7 +22491,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "A",
@@ -24689,7 +24821,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "filhos"
+    "filhos",
+    "costumes"
    ],
    "pos": {
     "AD": "F",
@@ -26498,7 +26631,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "F",
@@ -26702,7 +26836,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "F",
@@ -26847,7 +26982,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "F",
@@ -26876,7 +27012,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -27748,7 +27885,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -27805,7 +27943,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -28735,7 +28874,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -29053,7 +29193,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "seguranca"
+    "seguranca",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -30380,6 +30521,35 @@
   },
   {
    "leg": "XVI",
+   "id": "263752",
+   "vote": "126738",
+   "date": "2024-06-12",
+   "type": "recomendação",
+   "title": "Recomenda ao Governo que condene a aprovação de legislação anti-LGBTI+ no Gana e que inclua informação sobre questões LGBTI+ no Portal Diplomático e na app “Registo Viajante”",
+   "official": "Recomenda ao Governo que condene a aprovação de legislação anti-LGBTI+ no Gana e que inclua informação sobre questões LGBTI+ no Portal Diplomático e na app “Registo Viajante”",
+   "by": [
+    "L"
+   ],
+   "result": "Aprovado",
+   "phase": "Votação Deliberação",
+   "unanimous": false,
+   "law": false,
+   "topics": [
+    "costumes"
+   ],
+   "pos": {
+    "AD": "A",
+    "CH": "C",
+    "PS": "F",
+    "IL": "F",
+    "L": "F",
+    "PCP": "F",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "leg": "XVI",
    "id": "263766",
    "vote": "126799",
    "date": "2024-06-21",
@@ -30577,6 +30747,35 @@
     "L": "A",
     "PCP": "A",
     "BE": "A",
+    "PAN": "F"
+   }
+  },
+  {
+   "leg": "XVI",
+   "id": "284072",
+   "vote": "127058",
+   "date": "2024-09-27",
+   "type": "recomendação",
+   "title": "Recomenda ao Governo que proceda à conclusão do processo de regulamentação das disposições legais que permitem o acesso à gestação de substituição",
+   "official": "Recomenda ao Governo que proceda à conclusão do processo de regulamentação das disposições legais que permitem o acesso à gestação de substituição",
+   "by": [
+    "PS"
+   ],
+   "result": "Rejeitado",
+   "phase": "Votação na generalidade",
+   "unanimous": false,
+   "law": false,
+   "topics": [
+    "costumes"
+   ],
+   "pos": {
+    "AD": "C",
+    "CH": "C",
+    "PS": "F",
+    "IL": "F",
+    "L": "F",
+    "PCP": "C",
+    "BE": "F",
     "PAN": "F"
    }
   },
@@ -32283,7 +32482,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "F",
@@ -34066,6 +34266,35 @@
   },
   {
    "leg": "XVI",
+   "id": "284076",
+   "vote": "127154",
+   "date": "2024-10-04",
+   "type": "recomendação",
+   "title": "Propõe a realização de um referendo sobre a abolição das touradas em Portugal",
+   "official": "Propõe a realização de um referendo sobre a abolição das touradas em Portugal",
+   "by": [
+    "PAN"
+   ],
+   "result": "Rejeitado",
+   "phase": "Votação na generalidade",
+   "unanimous": false,
+   "law": false,
+   "topics": [
+    "costumes"
+   ],
+   "pos": {
+    "AD": "C",
+    "CH": "C",
+    "PS": "C",
+    "IL": "C",
+    "L": "F",
+    "PCP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "leg": "XVI",
    "id": "294110",
    "vote": "128640",
    "date": "2025-03-06",
@@ -35388,7 +35617,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "filhos"
+    "filhos",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -35417,7 +35647,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -35455,6 +35686,35 @@
     "IL": "A",
     "L": "F",
     "PCP": "F",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "leg": "XVI",
+   "id": "294121",
+   "vote": "127219",
+   "date": "2024-10-04",
+   "type": "lei",
+   "title": "Impede o apoio institucional à realização de touradas e outros espetáculos que inflijam sofrimento físico ou psíquico ou provoquem a morte de animais",
+   "official": "Impede o apoio institucional à realização de touradas e outros espetáculos que inflijam sofrimento físico ou psíquico ou provoquem a morte de animais",
+   "by": [
+    "BE"
+   ],
+   "result": "Rejeitado",
+   "phase": "Votação na generalidade",
+   "unanimous": false,
+   "law": false,
+   "topics": [
+    "costumes"
+   ],
+   "pos": {
+    "AD": "C",
+    "CH": "C",
+    "PS": "C",
+    "IL": "F",
+    "L": "F",
+    "PCP": "C",
     "BE": "F",
     "PAN": "F"
    }
@@ -35823,7 +36083,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -38250,7 +38511,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "C",
@@ -40497,6 +40759,7 @@
    "law": true,
    "topics": [
     "seguranca",
+    "costumes",
     "religiao"
    ],
    "pos": {
@@ -42932,7 +43195,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "A",
@@ -58800,6 +59064,7 @@
    "law": false,
    "topics": [
     "seguranca",
+    "costumes",
     "religiao"
    ],
    "pos": {
@@ -58830,7 +59095,8 @@
    "unanimous": false,
    "law": false,
    "topics": [
-    "saude"
+    "saude",
+    "costumes"
    ],
    "pos": {
     "AD": "F",
@@ -60856,6 +61122,36 @@
     "L": "F",
     "PCP": "A",
     "BE": "A",
+    "PAN": "F",
+    "JPP": "F"
+   }
+  },
+  {
+   "leg": "XVII",
+   "id": "356315",
+   "vote": "171125",
+   "date": "2026-03-20",
+   "type": "lei",
+   "title": "Promover nas escolas os direitos à identidade e expressão de género",
+   "official": "Altera a Lei n.º 38/2018, de 7 de agosto e estabelece o quadro jurídico da sua implementação",
+   "by": [
+    "BE"
+   ],
+   "result": "Rejeitado",
+   "phase": "Votação na generalidade",
+   "unanimous": false,
+   "law": false,
+   "topics": [
+    "costumes"
+   ],
+   "pos": {
+    "AD": "C",
+    "CH": "C",
+    "PS": "F",
+    "IL": "C",
+    "L": "F",
+    "PCP": "A",
+    "BE": "F",
     "PAN": "F",
     "JPP": "F"
    }
@@ -67533,6 +67829,326 @@
       "backedLaws": 7,
       "opposedLaws": 0,
       "lawsVoted": 7
+     }
+    }
+   }
+  },
+  "costumes": {
+   "XV": {
+    "n": 15,
+    "laws": 11,
+    "parties": {
+     "AD": {
+      "votes": 10,
+      "yes": 10,
+      "no": 60,
+      "abst": 30,
+      "own": 0,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 1,
+      "opposedLaws": 6,
+      "lawsVoted": 7
+     },
+     "CH": {
+      "votes": 15,
+      "yes": 13.3,
+      "no": 80,
+      "abst": 6.7,
+      "own": 1,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 11,
+      "lawsVoted": 11
+     },
+     "PS": {
+      "votes": 15,
+      "yes": 80,
+      "no": 20,
+      "abst": 0,
+      "own": 3,
+      "ownApproved": 3,
+      "ownLaw": 3,
+      "backedLaws": 11,
+      "opposedLaws": 0,
+      "lawsVoted": 11
+     },
+     "IL": {
+      "votes": 15,
+      "yes": 80,
+      "no": 20,
+      "abst": 0,
+      "own": 1,
+      "ownApproved": 1,
+      "ownLaw": 1,
+      "backedLaws": 9,
+      "opposedLaws": 2,
+      "lawsVoted": 11
+     },
+     "L": {
+      "votes": 15,
+      "yes": 93.3,
+      "no": 6.7,
+      "abst": 0,
+      "own": 2,
+      "ownApproved": 2,
+      "ownLaw": 1,
+      "backedLaws": 11,
+      "opposedLaws": 0,
+      "lawsVoted": 11
+     },
+     "PCP": {
+      "votes": 15,
+      "yes": 40,
+      "no": 40,
+      "abst": 20,
+      "own": 0,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 4,
+      "opposedLaws": 4,
+      "lawsVoted": 11
+     },
+     "BE": {
+      "votes": 15,
+      "yes": 86.7,
+      "no": 13.3,
+      "abst": 0,
+      "own": 4,
+      "ownApproved": 3,
+      "ownLaw": 3,
+      "backedLaws": 11,
+      "opposedLaws": 0,
+      "lawsVoted": 11
+     },
+     "PAN": {
+      "votes": 15,
+      "yes": 93.3,
+      "no": 6.7,
+      "abst": 0,
+      "own": 4,
+      "ownApproved": 3,
+      "ownLaw": 3,
+      "backedLaws": 11,
+      "opposedLaws": 0,
+      "lawsVoted": 11
+     }
+    }
+   },
+   "XVI": {
+    "n": 17,
+    "laws": 0,
+    "parties": {
+     "AD": {
+      "votes": 17,
+      "yes": 29.4,
+      "no": 64.7,
+      "abst": 5.9,
+      "own": 2,
+      "ownApproved": 2,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 0,
+      "lawsVoted": 0
+     },
+     "CH": {
+      "votes": 17,
+      "yes": 35.3,
+      "no": 64.7,
+      "abst": 0,
+      "own": 2,
+      "ownApproved": 1,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 0,
+      "lawsVoted": 0
+     },
+     "PS": {
+      "votes": 17,
+      "yes": 58.8,
+      "no": 29.4,
+      "abst": 11.8,
+      "own": 2,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 0,
+      "lawsVoted": 0
+     },
+     "IL": {
+      "votes": 14,
+      "yes": 85.7,
+      "no": 7.1,
+      "abst": 7.1,
+      "own": 0,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 0,
+      "lawsVoted": 0
+     },
+     "L": {
+      "votes": 17,
+      "yes": 82.4,
+      "no": 5.9,
+      "abst": 11.8,
+      "own": 3,
+      "ownApproved": 1,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 0,
+      "lawsVoted": 0
+     },
+     "PCP": {
+      "votes": 17,
+      "yes": 58.8,
+      "no": 35.3,
+      "abst": 5.9,
+      "own": 3,
+      "ownApproved": 1,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 0,
+      "lawsVoted": 0
+     },
+     "BE": {
+      "votes": 17,
+      "yes": 88.2,
+      "no": 5.9,
+      "abst": 5.9,
+      "own": 2,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 0,
+      "lawsVoted": 0
+     },
+     "PAN": {
+      "votes": 17,
+      "yes": 76.5,
+      "no": 5.9,
+      "abst": 17.6,
+      "own": 3,
+      "ownApproved": 1,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 0,
+      "lawsVoted": 0
+     }
+    }
+   },
+   "XVII": {
+    "n": 6,
+    "laws": 1,
+    "parties": {
+     "AD": {
+      "votes": 6,
+      "yes": 33.3,
+      "no": 50,
+      "abst": 16.7,
+      "own": 1,
+      "ownApproved": 1,
+      "ownLaw": 0,
+      "backedLaws": 1,
+      "opposedLaws": 0,
+      "lawsVoted": 1
+     },
+     "CH": {
+      "votes": 6,
+      "yes": 50,
+      "no": 33.3,
+      "abst": 16.7,
+      "own": 2,
+      "ownApproved": 2,
+      "ownLaw": 1,
+      "backedLaws": 1,
+      "opposedLaws": 0,
+      "lawsVoted": 1
+     },
+     "PS": {
+      "votes": 6,
+      "yes": 66.7,
+      "no": 16.7,
+      "abst": 16.7,
+      "own": 0,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 1,
+      "lawsVoted": 1
+     },
+     "IL": {
+      "votes": 6,
+      "yes": 50,
+      "no": 33.3,
+      "abst": 16.7,
+      "own": 0,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 1,
+      "opposedLaws": 0,
+      "lawsVoted": 1
+     },
+     "L": {
+      "votes": 6,
+      "yes": 50,
+      "no": 16.7,
+      "abst": 33.3,
+      "own": 1,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 1,
+      "lawsVoted": 1
+     },
+     "PCP": {
+      "votes": 6,
+      "yes": 33.3,
+      "no": 16.7,
+      "abst": 50,
+      "own": 0,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 1,
+      "lawsVoted": 1
+     },
+     "BE": {
+      "votes": 6,
+      "yes": 66.7,
+      "no": 16.7,
+      "abst": 16.7,
+      "own": 1,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 1,
+      "lawsVoted": 1
+     },
+     "PAN": {
+      "votes": 6,
+      "yes": 66.7,
+      "no": 0,
+      "abst": 33.3,
+      "own": 0,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 0,
+      "lawsVoted": 1
+     },
+     "JPP": {
+      "votes": 6,
+      "yes": 66.7,
+      "no": 16.7,
+      "abst": 16.7,
+      "own": 0,
+      "ownApproved": 0,
+      "ownLaw": 0,
+      "backedLaws": 0,
+      "opposedLaws": 1,
+      "lawsVoted": 1
      }
     }
    }

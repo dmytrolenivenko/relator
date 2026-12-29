@@ -1,0 +1,272 @@
+[
+ {
+  "key": "314789:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Altera o regime do ensino superior; o texto disponível não mostra o sentido da mudança."
+ },
+ {
+  "key": "263796:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda abrir urgência básica no hospital público de Cantanhede."
+ },
+ {
+  "key": "263795:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforço de um hospital público e de um centro de reabilitação."
+ },
+ {
+  "key": "263890:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alojamento, saúde mental e formação das forças de segurança; não é saúde nem escola públicas."
+ },
+ {
+  "key": "273918:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda mais acesso à procriação assistida, técnica oferecida no SNS."
+ },
+ {
+  "key": "283977:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda regras de inscrição em creches; não altera meios públicos nem privados."
+ },
+ {
+  "key": "283995:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualiza honorários do apoio judiciário; fora da saúde e do ensino."
+ },
+ {
+  "key": "284010:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Prioridade na matrícula por irmãos; regra de acesso sem mudar meios nem contratos."
+ },
+ {
+  "key": "284058:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Aumenta idade de acesso no SNS e propõe centro público de procriação assistida."
+ },
+ {
+  "key": "294098:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Valoriza carreiras do pessoal não docente das escolas públicas."
+ },
+ {
+  "key": "284088:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforço da oferta de cuidados paliativos."
+ },
+ {
+  "key": "284096:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Protecção da grávida; medidas gerais sem mudar meios ou contratos do SNS."
+ },
+ {
+  "key": "284074:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar a resposta dos centros públicos de procriação assistida."
+ },
+ {
+  "key": "284070:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Título vago; não diz se o acesso é público ou privado."
+ },
+ {
+  "key": "294111:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda corrigir a carreira dos docentes das escolas públicas."
+ },
+ {
+  "key": "304139:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar o acompanhamento da grávida nos cuidados do SNS."
+ },
+ {
+  "key": "304165:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Congela o preço da refeição social no ensino superior público."
+ },
+ {
+  "key": "304158:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Propõe projeto-piloto de parcerias público-privadas na gestão clínica de unidades de saúde."
+ },
+ {
+  "key": "304213:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforço dos cuidados paliativos no SNS."
+ },
+ {
+  "key": "304244:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Melhora condições de recreio e de permanência nas escolas."
+ },
+ {
+  "key": "304302:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda requalificar uma escola pública."
+ },
+ {
+  "key": "304255:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Segurança e combate à discriminação nas escolas; não muda meios nem contratos."
+ },
+ {
+  "key": "314437:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforço dos cuidados de saúde primários num concelho."
+ },
+ {
+  "key": "304356:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede apenas recolha de dados sobre o Fundo de Garantia de Alimentos."
+ },
+ {
+  "key": "314511:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda contar o tempo de serviço aos enfermeiros do SNS."
+ },
+ {
+  "key": "314490:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cálculo de pensões por acidente de trabalho; fora da saúde e do ensino."
+ },
+ {
+  "key": "314473:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda contratar médicos para garantir a IVG no serviço público."
+ },
+ {
+  "key": "314508:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regime da alimentação nas creches; não altera meios públicos nem privados."
+ },
+ {
+  "key": "314466:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda cumprir o acesso à IVG nos serviços públicos de saúde."
+ },
+ {
+  "key": "314518:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Projeto-piloto de intervenções em farmácias; sem contratação nem pagamento claros."
+ },
+ {
+  "key": "314539:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforço dos cuidados de saúde primários."
+ },
+ {
+  "key": "314536:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda contratar médicos de família para o SNS."
+ },
+ {
+  "key": "314543:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda cumprir acordo e negociar com os enfermeiros do SNS."
+ },
+ {
+  "key": "314547:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda atribuir médico de família aos grupos vulneráveis no SNS."
+ },
+ {
+  "key": "314750:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede mais transparência nos tempos de espera da linha SNS 24."
+ },
+ {
+  "key": "314779:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda aumentar a capacidade cirúrgica do SNS para reduzir listas de espera."
+ },
+ {
+  "key": "314783:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede um relatório sobre o subsistema de saúde dos militares."
+ },
+ {
+  "key": "314771:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Rede de transporte escolar elétrico; tema de transporte, não de meios do ensino."
+ },
+ {
+  "key": "314860:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda posicionar os docentes no escalão pelo tempo de serviço."
+ },
+ {
+  "key": "314870:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda carreiras especiais para o pessoal não docente das escolas."
+ },
+ {
+  "key": "314880:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda contar o tempo de serviço dos professores."
+ },
+ {
+  "key": "314869:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda criar a carreira de técnico auxiliar de educação."
+ },
+ {
+  "key": "314881:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda carreira digna para os técnicos auxiliares de educação."
+ },
+ {
+  "key": "263573:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acesso de trabalhadores-estudantes a abono e bolsas; apoio social, não meios públicos."
+ },
+ {
+  "key": "284050:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria rede universal e gratuita de educação na primeira infância a cargo do Estado."
+ }
+]

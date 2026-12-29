@@ -1,0 +1,272 @@
+[
+ {
+  "key": "151869:trabalho",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Elimina uma obrigação declarativa duplicada das empresas."
+ },
+ {
+  "key": "151933:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Tarifas de gás: tema de energia, não mexe nas relações de trabalho."
+ },
+ {
+  "key": "151994:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita horários das grandes superfícies e reduz o período normal de trabalho."
+ },
+ {
+  "key": "152132:trabalho",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Retira a obrigação do empregador de afixar o instrumento coletivo aplicável."
+ },
+ {
+  "key": "152139:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acaba com uma comunicação prévia e taxa; não é matéria laboral."
+ },
+ {
+  "key": "152198:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos de consumidores; não é matéria laboral."
+ },
+ {
+  "key": "152174:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Fixação de preços de bens alimentares; não mexe em regras de trabalho."
+ },
+ {
+  "key": "152202:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Iguala direitos dos trabalhadores com contrato individual aos da função pública na saúde."
+ },
+ {
+  "key": "152394:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comparticipação de medicamentos; não é matéria laboral."
+ },
+ {
+  "key": "152677:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Garante o pagamento de um suplemento remuneratório aos oficiais de justiça."
+ },
+ {
+  "key": "263402:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda revisão e valorização salarial dos profissionais das forças de segurança."
+ },
+ {
+  "key": "233259:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualiza escalões de IRS; é imposto, não regra laboral."
+ },
+ {
+  "key": "243296:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Fixa o salário mínimo nacional em 900 euros."
+ },
+ {
+  "key": "243304:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Aumenta suplementos remuneratórios dos profissionais das forças de segurança."
+ },
+ {
+  "key": "243328:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Preços de bens alimentares; não mexe em regras de trabalho."
+ },
+ {
+  "key": "263423:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça direitos no trabalho noturno e por turnos."
+ },
+ {
+  "key": "121463:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda combater a precariedade dos investigadores e subfinanciamento científico."
+ },
+ {
+  "key": "131731:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Posição sobre taxonomia europeia; fora do tema laboral."
+ },
+ {
+  "key": "152073:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda eliminar posições intermédias e atualizar salários dos enfermeiros especialistas."
+ },
+ {
+  "key": "152158:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Só cria um grupo de trabalho para estudar profissões de desgaste rápido."
+ },
+ {
+  "key": "152286:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Abandono de animais; fora do tema laboral."
+ },
+ {
+  "key": "152381:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda um regime laboral e de aposentação específico para trabalhadores dos transportes."
+ },
+ {
+  "key": "152466:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede apenas um levantamento das profissões de desgaste rápido."
+ },
+ {
+  "key": "131687:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Altera a carreira de enfermagem, valorizando remunerações e progressão."
+ },
+ {
+  "key": "131693:trabalho",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Elimina uma obrigação declarativa duplicada das empresas."
+ },
+ {
+  "key": "131773:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Preços de bens alimentares; não mexe em regras de trabalho."
+ },
+ {
+  "key": "151846:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz IVA do gás e eletricidade; imposto, não regra laboral."
+ },
+ {
+  "key": "151895:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Elimina uma contribuição na fatura da eletricidade; não é laboral."
+ },
+ {
+  "key": "151988:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Tarifas reguladas de energia; fora do tema laboral."
+ },
+ {
+  "key": "152134:trabalho",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Retira a obrigação do empregador de afixar informação sobre parentalidade."
+ },
+ {
+  "key": "152273:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção do consumidor de serviços financeiros; não é laboral."
+ },
+ {
+  "key": "152196:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Transparência de preços ao consumidor; não é laboral."
+ },
+ {
+  "key": "152200:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos de consumidores; não é laboral."
+ },
+ {
+  "key": "152283:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Só mostra no recibo o custo patronal da Segurança Social; não muda direitos."
+ },
+ {
+  "key": "152279:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Impõe transparência salarial e leques salariais de referência contra a desigualdade."
+ },
+ {
+  "key": "152399:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda regras de adoção; efeito laboral secundário e incerto."
+ },
+ {
+  "key": "152519:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Isenta os trabalhadores de custas processuais em litígios de trabalho."
+ },
+ {
+  "key": "152588:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regulariza dívidas de propinas no ensino superior; não é laboral."
+ },
+ {
+  "key": "152686:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Revê carreira, salários e aposentação dos funcionários de justiça."
+ },
+ {
+  "key": "152702:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Seguro automóvel e fundo de garantia; fora do tema laboral."
+ },
+ {
+  "key": "233272:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda valorização dos trabalhadores da educação."
+ },
+ {
+  "key": "233271:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda aumento do salário mínimo nacional."
+ },
+ {
+  "key": "243283:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mecanismo do ISP sobre combustíveis; imposto, não laboral."
+ },
+ {
+  "key": "243306:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar direitos laborais dos trabalhadores de serviços públicos deslocalizados."
+ },
+ {
+  "key": "233274:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Prorroga medidas sobre preço dos combustíveis; fora do tema laboral."
+ }
+]
