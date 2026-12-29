@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O teu percurso · abertura · 3 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from the real component's CSS) ===== */
+.hd{display:flex;gap:14px;align-items:flex-start;margin:0 0 14px}
+.hd .em{flex:none;width:56px;height:56px;border-radius:14px;background:var(--band);display:grid;place-items:center}
+.hd .em svg{width:30px;height:30px}
+.hd .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:2px 0 2px}
+.hd h1{margin:0;font-size:28px;line-height:1.15}
+.hd p{margin:4px 0 0;color:var(--muted)}
+.steps{display:flex;align-items:center;margin:6px 0 18px}
+.steps .st{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.steps .st span{width:28px;height:28px;border-radius:50%;border:2px solid var(--line-strong);display:grid;place-items:center;font-size:13px;background:#fff}
+.steps .st.on{color:var(--ink)} .steps .st.on span{border-color:var(--green);background:var(--green);color:#fff}
+.steps .st.done span{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.steps .bar{flex:1;height:2px;background:var(--line-strong);margin:0 12px}
+.steps .bar.done{background:var(--green)}
+.pane h2{margin:0 0 2px;font-size:22px}
+.pane .lead{margin:0 0 14px;color:var(--muted)}
+.all{display:inline-flex;align-items:center;gap:12px;font:inherit;font-weight:600;background:none;border:0;padding:4px 0;cursor:pointer;color:var(--ink);margin:0 0 10px}
+.all .tg{width:44px;height:26px;border-radius:13px;background:var(--line-strong);position:relative;transition:background .2s}
+.all .tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.all[aria-pressed=true] .tg{background:var(--green)} .all[aria-pressed=true] .tg::after{transform:translateX(18px)}
+.cta{display:flex;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.cta .btn{flex:1;font:inherit;font-weight:700;font-size:17px;border-radius:10px;padding:13px;border:0;background:var(--green);color:#fff}
+.cta .btn:disabled{background:#DCE1DE;color:var(--muted)}
+.cta .back{flex:none;font:inherit;font-weight:700;border:1px solid var(--line-strong);background:#fff;color:var(--green);border-radius:10px;padding:13px 18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two>section{border:1px solid var(--line);border-radius:14px;padding:18px}
+.two>section>.cap{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+.phone .two{grid-template-columns:1fr;gap:18px}
+.phone .two>section{padding:14px}
+.phone .hd h1{font-size:23px}
+.ic{width:20px;height:20px}
+.dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:var(--c);border:0;font-family:inherit;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s,background .3s}
+.dot.off{background:#E4E9E6;color:var(--muted)}
+.cnt{font-size:14px;color:var(--muted);margin:10px 0 0}
+.cnt b{color:var(--ink)}
+.yel{background:var(--yellow)!important;color:var(--ink)!important}
+.tu{width:52px;height:52px;border-radius:50%;background:#C3BAA8;color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+
+
+/* ===== OPTIONS: each scoped under its key (.A … .E) ===== */
+/* A · Fios: the web kept, for both screens */
+.A .web{position:relative;height:320px;margin:4px 0 0}
+.A .web svg.th{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.A .web line{stroke:var(--green);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:0;animation:aDraw .5s ease-out both}
+@keyframes aDraw{from{stroke-dashoffset:1}}
+.A .web .tu{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+.A .web .dot{position:absolute;transform:translate(-50%,-50%);z-index:2}
+.A .web .lc{position:absolute;transform:translate(0,-50%);width:38%;display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;padding:9px 10px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);cursor:pointer;z-index:2;text-align:left}
+.A .web .lc.r{flex-direction:row-reverse;text-align:right}
+.A .web .lc.on{border-color:var(--green);background:var(--green-soft)}
+.A .web .lc em{font-style:normal;margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center}
+.A .web .lc.r em{margin-left:0;margin-right:auto}
+.A .web.ph .lc{transform:none;width:47%;padding:8px}
+.A .web.ph .tu{top:30px}
+/* B · O caminho: the percurso's own path, for both screens */
+.B .track{position:relative;display:flex;align-items:center;gap:0;margin:8px 0 6px;padding:10px 0}
+.B .track::before{content:"";position:absolute;left:24px;right:8px;top:50%;height:4px;border-radius:2px;background:var(--line);transform:translateY(-50%)}
+.B .track .tu{position:relative;z-index:1;flex:none}
+.B .crew{position:relative;z-index:1;display:flex;gap:4px;margin-left:6px;min-height:40px;align-items:center}
+.B .crew .dot{width:34px;height:34px;font-size:11px;box-shadow:0 0 0 3px #fff;animation:bHop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes bHop{from{transform:translateY(-46px);opacity:0}}
+.B .crew .empty{width:34px;height:34px;border-radius:50%;border:2px dashed var(--line-strong);background:#fff}
+.B .ahead{position:relative;z-index:1;margin-left:auto;display:flex;gap:10px}
+.B .ahead i{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--line-strong);font-style:normal;font-size:11px;font-weight:800;color:var(--muted);display:grid;place-items:center}
+.B .bench{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
+.B .bench .dot.off{border:2px solid var(--line-strong);background:#fff;color:var(--ink)}
+.B .bench .dot.gone{opacity:.25}
+.B .stops{position:relative;display:flex;align-items:flex-start;margin:10px 0 14px}
+.B .stops::before{content:"";position:absolute;left:24px;right:30px;top:26px;height:4px;border-radius:2px;background:var(--line)}
+.B .stops .tu{position:relative;z-index:1;flex:none}
+.B .stop{position:relative;z-index:1;flex:1;display:grid;justify-items:center;gap:6px;text-align:center;font-size:13px;color:var(--muted)}
+.B .stop .ring{width:52px;height:52px;border-radius:50%;border:2px dashed var(--line-strong);background:#fff;display:grid;place-items:center;font-weight:800;color:var(--muted);position:relative}
+.B .stop.on .ring{border:0;background:var(--green);color:#fff;animation:bHop .45s cubic-bezier(.2,1.6,.4,1) both}
+.B .stop.on.first .ring{background:var(--yellow);color:var(--ink);box-shadow:0 0 0 5px color-mix(in srgb,var(--yellow) 30%,transparent)}
+.B .stop .ring .ic{width:24px;height:24px}
+.B .stop .ring b{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;display:grid;place-items:center}
+.B .stop.on span{color:var(--ink);font-weight:600}
+.B .stops .end{position:relative;z-index:1;flex:none;align-self:flex-start;margin-top:14px;font-size:12px;font-weight:700;color:var(--muted)}
+.B .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.B .tile{display:flex;align-items:center;gap:10px;font:inherit;font-size:15px;font-weight:600;text-align:left;padding:11px 12px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);cursor:pointer}
+.B .tile .ic{color:var(--green);flex:none}
+.B .tile.on{border-color:var(--green);background:var(--green-soft)}
+.B .tile em{font-style:normal;margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center}
+.B .tile.on.first em{background:var(--yellow);color:var(--ink)}
+.B .tile:disabled{opacity:.45;cursor:default}
+.phone .B .ahead{display:none}
+.phone .B .stop .ring{width:46px;height:46px}
+.phone .B .stops::before{top:23px}
+/* C · Bilhete: one ticket that fills in, screens below it */
+.C .tk{display:grid;grid-template-columns:1fr 76px;border-radius:14px;background:var(--paper);border:1px solid var(--line-strong);margin:0 0 14px;overflow:hidden}
+.C .tk .m{padding:12px 14px;display:grid;gap:8px}
+.C .tk .kk{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.C .tk .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;min-height:30px}
+.C .tk .row>small{width:80px;flex:none;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.C .tk .row .dot{width:28px;height:28px;font-size:10px;cursor:default;animation:cStamp .35s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes cStamp{from{transform:scale(1.8) rotate(-12deg);opacity:0}}
+.C .tk .row .ph{color:var(--muted);font-style:italic}
+.C .tk .pg{display:inline-flex;align-items:center;gap:5px;font-weight:600;animation:cStamp .35s cubic-bezier(.2,1.6,.4,1) both}
+.C .tk .pg b{width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;display:grid;place-items:center}
+.C .tk .pg.first b{background:var(--yellow);color:var(--ink)}
+.C .tk .stub{border-left:2px dashed var(--line-strong);display:grid;place-items:center;align-content:center;gap:4px;font-size:11px;color:var(--muted);text-align:center}
+.C .tk .stub .tu{width:40px;height:40px;font-size:13px}
+.C .chips{display:flex;flex-wrap:wrap;gap:8px}
+.C .chip{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);cursor:pointer}
+.C .chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.C .chip.on{border-color:var(--green);background:var(--green-soft)}
+.C .chip:disabled{opacity:.45}
+.C .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.C .tile{display:flex;align-items:center;gap:10px;font:inherit;font-size:15px;font-weight:600;text-align:left;padding:11px 12px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);cursor:pointer}
+.C .tile .ic{color:var(--green);flex:none}
+.C .tile.on{border-color:var(--green);background:var(--green-soft)}
+.C .tile em{font-style:normal;margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center}
+.C .tile:disabled{opacity:.45}
+
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA: real rows from web/public/data when possible; mark DEMO=true if any is made up ===== */
+const DEMO = false;
+const DATA = {
+  parties: [
+    { c: 'AD', n: 'Coligação PSD e CDS-PP', col: '#E57001', s: 91 }, { c: 'CH', n: 'Chega', col: '#1F2A6B', s: 60 },
+    { c: 'PS', n: 'Partido Socialista', col: '#C03D96', s: 58 }, { c: 'IL', n: 'Iniciativa Liberal', col: '#169BCD', s: 9 },
+    { c: 'L', n: 'Livre', col: '#7C9C00', s: 6 }, { c: 'PCP', n: 'Partido Comunista Português', col: '#C4121A', s: 3 },
+    { c: 'BE', n: 'Bloco de Esquerda', col: '#8E1537', s: 1 }, { c: 'PAN', n: 'Pessoas-Animais-Natureza', col: '#405112', s: 1 },
+    { c: 'JPP', n: 'Juntos pelo Povo', col: '#1A9479', s: 1 }
+  ],
+  life: [
+    { id: 'casa', l: 'Casa', d: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>' },
+    { id: 'saude', l: 'Saúde', d: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>' },
+    { id: 'salario', l: 'Trabalho e custo de vida', d: '<circle cx="12" cy="12" r="8"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M7.5 11h6M7.5 13h6"/>' },
+    { id: 'impostos', l: 'Impostos', d: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>' },
+    { id: 'pensoes', l: 'Reforma e idosos', d: '<circle cx="12" cy="5" r="2"/><path d="M12 7v7l-3 7M12 14l3 7M9 10h6"/><path d="M17 10v11"/>' },
+    { id: 'filhos', l: 'Filhos e escola', d: '<path d="M6 8h12v12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13h6"/>' },
+    { id: 'seguranca', l: 'Segurança e justiça', d: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>' },
+    { id: 'imigracao', l: 'Imigração', d: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>' }
+  ]
+}
+;
+
+/* ===== OPTIONS: 3 to 5. key, short name, one-paragraph note (pt-PT), render(data) -> HTML ===== */
+// ---- shared state and helpers (above OPTIONS) ----
+const ST = { p: [], all: false, t: [], fresh: '' };
+const MIN = 3, MAX = 5;
+const icon = d => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const inP = c => ST.all || ST.p.includes(c);
+const nP = () => ST.all ? 9 : ST.p.length;
+const EMBLEM = `<svg viewBox="0 0 30 30" fill="none" stroke="#046A38" stroke-width="2" stroke-linecap="round"><path d="M4 22h22"/><circle cx="6" cy="22" r="2.5" fill="#FFD500" stroke="#1C2621"/><circle cx="15" cy="22" r="2.5" fill="#fff"/><circle cx="24" cy="22" r="2.5" fill="#fff"/><path d="M24 19V8l-4 2.5L24 13"/></svg>`;
+const head = () => `<div class="hd"><span class="em">${EMBLEM}</span><div><p class="k">20 min · O teu percurso</p><h1>Quem vota como tu?</h1><p>6 atos, do que queres mudar até ao resultado.</p></div></div>`;
+const steps = s => `<div class="steps"><span class="st ${s === 1 ? 'on' : 'done'}"><span>${s === 1 ? 1 : '✓'}</span>Partidos</span><i class="bar ${s === 2 ? 'done' : ''}"></i><span class="st ${s === 2 ? 'on' : ''}"><span>2</span>Temas</span></div>`;
+const allBtn = () => `<button type="button" class="all" data-tall aria-pressed="${ST.all}"><span class="tg"></span>Todos os 9</button>`;
+const cta1 = () => { const n = nP(), ok = ST.all || n >= MIN; return `<div class="cta"><button class="btn" ${ok ? '' : 'disabled'}>${ST.all ? 'Jogar com todos' : n >= MIN ? `Continuar com ${n} partidos` : n ? `Escolhe mais ${MIN - n}` : `Escolhe pelo menos ${MIN}`}</button></div>`; };
+const cta2 = () => `<div class="cta"><button class="back">Voltar</button><button class="btn" ${ST.t.length ? '' : 'disabled'}>${ST.t.length ? 'Começar o percurso' : 'Escolhe pelo menos 1 tema'}</button></div>`;
+const full = c => !ST.all && !ST.p.includes(c) && ST.p.length >= MAX;
+const tFull = id => !ST.t.includes(id) && ST.t.length >= 3;
+const lead1 = '<p class="lead">De 3 a 5, ou Todos.</p>';
+const lead2 = '<p class="lead">Até 3. O 1.º pesa mais.</p>';
+const frame = (a, b) => `${head()}<div class="two"><section><p class="cap">Ecrã 1</p>${steps(1)}<div class="pane">${a}</div>${cta1()}</section><section><p class="cap">Ecrã 2</p>${steps(2)}<div class="pane">${b}</div>${cta2()}</section></div>`;
+const ph = () => dev === 'phone';
+
+const OPTIONS = [
+{ key: 'A', name: 'Fios', note: 'Fica a teia, agora nos dois ecrãs. No 1.º, os 9 partidos à volta de «Tu»: tocar num puxa um fio até ti. No 2.º, a teia de hoje, os assuntos da vida à volta de «Tu», com o número da ordem. No telemóvel, «Tu» sobe para cima e os assuntos ficam em duas colunas por baixo, para os fios não se cruzarem por cima do texto (o problema de hoje). É a opção segura: muda pouco, mas os fios não se ligam a mais nada no percurso, que agora usa os pontos numerados dos atos.',
+  render: d => {
+    const W = ph() ? 320 : 480, H = 300, cx = W / 2, cy = H / 2, R = ph() ? 118 : 128;
+    const pos = d.parties.map((p, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 9; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+    const lines = d.parties.map((p, k) => inP(p.c) ? `<line x1="${cx}" y1="${cy}" x2="${pos[k][0].toFixed(0)}" y2="${pos[k][1].toFixed(0)}" pathLength="1"/>` : '').join('');
+    const s1 = `<h2>Com quem jogas?</h2>${lead1}${allBtn()}<div class="web" style="height:${H}px;max-width:${W}px;margin:0 auto"><svg class="th" viewBox="0 0 ${W} ${H}">${lines}</svg><span class="tu">Tu</span>${d.parties.map((p, k) => `<button class="dot ${inP(p.c) ? '' : 'off'}" style="--c:${p.col};left:${pos[k][0]}px;top:${pos[k][1]}px" data-tp="${p.c}" ${full(p.c) ? 'disabled' : ''} aria-pressed="${inP(p.c)}">${p.c}</button>`).join('')}</div><p class="cnt"><b>${nP()}</b> em jogo</p>`;
+    // theme web
+    let cards, tl;
+    if (!ph()) {
+      const at = k => ({ side: k < 4 ? 'l' : 'r', y: ((k % 4) + .5) / 4 * 100 });
+      tl = d.life.map((v, k) => { const i = ST.t.indexOf(v.id); if (i < 0) return ''; const s = at(k); return `<line x1="50%" y1="50%" x2="${s.side === 'l' ? 38 : 62}%" y2="${s.y}%" pathLength="1"/>`; }).join('');
+      cards = d.life.map((v, k) => { const i = ST.t.indexOf(v.id), s = at(k); return `<button class="lc ${s.side} ${i >= 0 ? 'on' : ''}" style="${s.side === 'l' ? 'left:0' : 'right:0'};top:${s.y}%" data-tt="${v.id}" ${tFull(v.id) ? 'disabled' : ''}>${icon(v.d)}<span>${v.l}</span>${i >= 0 ? `<em>${i + 1}</em>` : ''}</button>`; }).join('');
+    } else {
+      const top = k => 70 + Math.floor(k / 2) * 58;
+      tl = d.life.map((v, k) => { const i = ST.t.indexOf(v.id); if (i < 0) return ''; return `<line x1="50%" y1="56" x2="${k % 2 ? 76 : 24}%" y2="${top(k)}" pathLength="1"/>`; }).join('');
+      cards = d.life.map((v, k) => { const i = ST.t.indexOf(v.id); return `<button class="lc ${i >= 0 ? 'on' : ''}" style="${k % 2 ? 'right:0' : 'left:0'};top:${top(k)}px" data-tt="${v.id}" ${tFull(v.id) ? 'disabled' : ''}>${icon(v.d)}<span>${v.l}</span>${i >= 0 ? `<em>${i + 1}</em>` : ''}</button>`; }).join('');
+    }
+    const s2 = `<h2>O que queres mudar?</h2>${lead2}<div class="web ${ph() ? 'ph' : ''}" style="height:${ph() ? 300 : 300}px"><svg class="th">${tl}</svg><span class="tu">Tu</span>${cards}</div>`;
+    return frame(s1, s2);
+  } },
+{ key: 'B', name: 'O caminho', note: 'O mundo do percurso passa a ser o caminho dos atos (os pontos numerados, o amarelo onde estás), também na abertura. No 1.º ecrã, «Quem vem contigo?»: os 9 partidos esperam no banco; tocar num salta para o caminho, ao lado de «Tu», à frente as paragens 1 a 6. No 2.º, «Por onde passa?»: três paragens no caminho; cada assunto tocado cai na próxima, com o ícone, e o 1.º fica amarelo (o que pesa mais). A teia sai: os mesmos pontos e números que o jogador vai ver em todos os atos, desde o primeiro ecrã.',
+  render: d => {
+    const crew = d.parties.filter(p => inP(p.c));
+    const slots = ST.all ? '' : Array.from({ length: Math.max(0, MIN - crew.length) }, () => '<i class="empty"></i>').join('');
+    const s1 = `<h2>Quem vem contigo?</h2>${lead1}${allBtn()}<div class="track"><span class="tu">Tu</span><span class="crew">${crew.map(p => `<span class="dot" style="--c:${p.col}" title="${p.n}">${p.c}</span>`).join('')}${slots}</span><span class="ahead">${[1, 2, 3, 4, 5, 6].map(n => `<i>${n}</i>`).join('')}</span></div>
+      <div class="bench" role="group" aria-label="Partidos">${d.parties.map(p => `<button class="dot ${inP(p.c) ? 'gone' : 'off'}" style="--c:${p.col}" data-tp="${p.c}" ${full(p.c) ? 'disabled' : ''} aria-pressed="${inP(p.c)}" title="${p.n}">${p.c}</button>`).join('')}</div><p class="cnt"><b>${nP()}</b> vêm contigo</p>`;
+    const LBL = ['O mais importante', 'Opcional', 'Opcional'];
+    const stops = [0, 1, 2].map(n => { const id = ST.t[n], v = d.life.find(x => x.id === id); return `<div class="stop ${v ? 'on' : ''} ${n === 0 ? 'first' : ''}"><span class="ring">${v ? icon(v.d) + `<b>${n + 1}</b>` : n + 1}</span><span>${v ? v.l : LBL[n]}</span></div>`; }).join('');
+    const s2 = `<h2>Por onde passa o teu percurso?</h2>${lead2}<div class="stops"><span class="tu">Tu</span>${stops}<span class="end">→ 6 atos</span></div>
+      <div class="tiles">${d.life.map(v => { const i = ST.t.indexOf(v.id); return `<button class="tile ${i >= 0 ? 'on' : ''} ${i === 0 ? 'first' : ''}" data-tt="${v.id}" ${tFull(v.id) ? 'disabled' : ''}>${icon(v.d)}<span>${v.l}</span>${i >= 0 ? `<em>${i + 1}</em>` : ''}</button>`; }).join('')}</div>`;
+    return frame(s1, s2);
+  } },
+{ key: 'C', name: 'Bilhete', note: 'Um bilhete do percurso, por cima dos dois ecrãs, que se vai preenchendo: «Com» ganha o carimbo de cada partido tocado, «Paragens» o nome de cada assunto, pela ordem. Por baixo, as escolhas simples de hoje (pastilhas de partido, quadrados de assunto). A teia sai. É a mais calma: tudo o que escolheste está sempre à vista num só sítio, mas o desenho dos atos (os pontos numerados) não aparece aqui.',
+  render: d => {
+    const ticket = () => `<div class="tk"><div class="m"><span class="kk">O teu percurso · 6 atos</span>
+      <div class="row"><small>Com</small>${ST.all ? '<b>Todos os 9</b>' : ST.p.length ? d.parties.filter(p => ST.p.includes(p.c)).map(p => `<span class="dot" style="--c:${p.col}">${p.c}</span>`).join('') : '<span class="ph">ninguém ainda</span>'}</div>
+      <div class="row"><small>Paragens</small>${ST.t.length ? ST.t.map((id, n) => `<span class="pg ${n === 0 ? 'first' : ''}"><b>${n + 1}</b>${d.life.find(x => x.id === id).l}</span>`).join('') : '<span class="ph">por escolher</span>'}</div></div>
+      <div class="stub"><span class="tu">Tu</span>Bilhete</div></div>`;
+    const s1 = `${ticket()}<h2>Com quem jogas?</h2>${lead1}${allBtn()}<div class="chips">${d.parties.map(p => `<button class="chip ${inP(p.c) ? 'on' : ''}" style="--c:${p.col}" data-tp="${p.c}" ${full(p.c) ? 'disabled' : ''} aria-pressed="${inP(p.c)}"><i></i>${p.c}</button>`).join('')}</div>`;
+    const s2 = `${ticket()}<h2>O que queres mudar?</h2>${lead2}<div class="tiles">${d.life.map(v => { const i = ST.t.indexOf(v.id); return `<button class="tile ${i >= 0 ? 'on' : ''}" data-tt="${v.id}" ${tFull(v.id) ? 'disabled' : ''}>${icon(v.d)}<span>${v.l}</span>${i >= 0 ? `<em>${i + 1}</em>` : ''}</button>`; }).join('')}</div>`;
+    return frame(s1, s2);
+  } }
+
+];
+
+/* ===== Optional: wire interaction after each draw (open rows, tabs…). Receives the device element. ===== */
+function wire(root){
+  root.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-tall')) { ST.all = !ST.all; ST.p = []; }
+    else if (b.dataset.tp) { const c = b.dataset.tp; if (ST.all) { ST.all = false; ST.p = ['AD','CH','PS','IL','L','PCP','BE','PAN','JPP'].filter(x => x !== c); } else ST.p = ST.p.includes(c) ? ST.p.filter(x => x !== c) : ST.p.length < MAX ? [...ST.p, c] : ST.p; if (ST.p.length > MAX) ST.p = ST.p.slice(0, MAX); }
+    else if (b.dataset.tt) { const id = b.dataset.tt; ST.t = ST.t.includes(id) ? ST.t.filter(x => x !== id) : ST.t.length < 3 ? [...ST.t, id] : ST.t; }
+    else return;
+    const o = OPTIONS.find(x => x.key === opt); root.firstElementChild.innerHTML = o.render(DATA);
+  };
+
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>
