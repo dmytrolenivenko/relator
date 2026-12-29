@@ -1,0 +1,472 @@
+[
+ {
+  "k": 0,
+  "same": "igual",
+  "diff": "Valor: 1010 € contra 1020 €"
+ },
+ {
+  "k": 1,
+  "same": "parecida",
+  "diff": "Só os títulos; texto e medidas não confirmáveis"
+ },
+ {
+  "k": 2,
+  "same": "parecida",
+  "diff": "Só os títulos; conteúdo da recomendação não confirmável"
+ },
+ {
+  "k": 3,
+  "same": "parecida",
+  "diff": "Só os títulos; conteúdo da recomendação não confirmável"
+ },
+ {
+  "k": 4,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 5,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 6,
+  "same": "parecida",
+  "diff": "Um sem valor indicado; o outro pede 965 € em 2026 e 1250 € em 2029"
+ },
+ {
+  "k": 7,
+  "same": "parecida",
+  "diff": "Resolução (recomendação) contra projeto de lei"
+ },
+ {
+  "k": 8,
+  "same": "parecida",
+  "diff": "Taxas diferentes em 2026 (19% contra 18%) e regime das PME"
+ },
+ {
+  "k": 9,
+  "same": "parecida",
+  "diff": "O segundo junta financiamento atempado do ensino artístico"
+ },
+ {
+  "k": 10,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 11,
+  "same": "parecida",
+  "diff": "Majoração ligada ao salário mínimo contra compensação de insularidade"
+ },
+ {
+  "k": 12,
+  "same": "parecida",
+  "diff": "O segundo junta financiamento atempado do ensino artístico"
+ },
+ {
+  "k": 13,
+  "same": "parecida",
+  "diff": "Resolução contra lei de direitos dos cuidadores"
+ },
+ {
+  "k": 14,
+  "same": "igual",
+  "diff": "Entidades abrangidas descritas de forma ligeiramente diferente"
+ },
+ {
+  "k": 15,
+  "same": "parecida",
+  "diff": "Complemento a bolseiros e deslocação contra complemento a não bolseiros até 6.º escalão"
+ },
+ {
+  "k": 16,
+  "same": "parecida",
+  "diff": "O segundo pede revisão do Estatuto do Cuidador Informal"
+ },
+ {
+  "k": 17,
+  "same": "parecida",
+  "diff": "Só os títulos; o segundo pede diligências para a continuidade"
+ },
+ {
+  "k": 18,
+  "same": "parecida",
+  "diff": "Lei temporária para cães errantes contra campanha nacional (resolução)"
+ },
+ {
+  "k": 19,
+  "same": "parecida",
+  "diff": "Resolução recomenda a carreira; a outra é lei com o estatuto"
+ },
+ {
+  "k": 20,
+  "same": "igual",
+  "diff": "Pormenores da pena podem variar"
+ },
+ {
+  "k": 21,
+  "same": "parecida",
+  "diff": "Um cobre oncológica e tuberculose; o outro doenças crónicas em geral"
+ },
+ {
+  "k": 22,
+  "same": "parecida",
+  "diff": "O segundo pede revisão do Estatuto do Cuidador Informal"
+ },
+ {
+  "k": 23,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 24,
+  "same": "parecida",
+  "diff": "Mesmo objetivo, mas lei contra recomendação ao Governo"
+ },
+ {
+  "k": 25,
+  "same": "parecida",
+  "diff": "O segundo pede renegociação do contrato de concessão"
+ },
+ {
+  "k": 26,
+  "same": "parecida",
+  "diff": "Subsídio a 80% contra 100%"
+ },
+ {
+  "k": 27,
+  "same": "igual",
+  "diff": "O segundo acrescenta alargamento da rede"
+ },
+ {
+  "k": 28,
+  "same": "parecida",
+  "diff": "Lei contra recomendação ao Governo"
+ },
+ {
+  "k": 29,
+  "same": "parecida",
+  "diff": "O segundo foca-se na execução do protocolo com o município"
+ },
+ {
+  "k": 30,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 31,
+  "same": "parecida",
+  "diff": "O primeiro cria o Dia Nacional da Comunicação"
+ },
+ {
+  "k": 32,
+  "same": "parecida",
+  "diff": "Só os títulos; o segundo pede diligências para a continuidade"
+ },
+ {
+  "k": 33,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 34,
+  "same": "parecida",
+  "diff": "Só os títulos; o segundo pede diligências para a continuidade"
+ },
+ {
+  "k": 35,
+  "same": "parecida",
+  "diff": "Resolução recomenda isenção; o outro é lei de não tributação"
+ },
+ {
+  "k": 36,
+  "same": "parecida",
+  "diff": "O segundo abrange também o salário médio; sem valor indicado"
+ },
+ {
+  "k": 37,
+  "same": "parecida",
+  "diff": "O segundo é lei com programa CED e campanha anual"
+ },
+ {
+  "k": 38,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 39,
+  "same": "parecida",
+  "diff": "1020 € em 2026 contra 1100 € em 2027"
+ },
+ {
+  "k": 40,
+  "same": "parecida",
+  "diff": "Resolução recomenda a carreira; a outra cria-a por lei"
+ },
+ {
+  "k": 41,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 42,
+  "same": "igual",
+  "diff": "Um cobre tuberculose e oncológica; o outro foca oncológicos"
+ },
+ {
+  "k": 43,
+  "same": "parecida",
+  "diff": "Lei do horário e aposentação contra resolução de valorização"
+ },
+ {
+  "k": 44,
+  "same": "parecida",
+  "diff": "Condições diferentes: 60-79% e 20 anos contra 55 anos e 15 anos"
+ },
+ {
+  "k": 45,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 46,
+  "same": "parecida",
+  "diff": "O primeiro pede renegociação da concessão; o segundo preços acessíveis"
+ },
+ {
+  "k": 47,
+  "same": "parecida",
+  "diff": "Recomendação ao Governo contra lei que altera o Estatuto"
+ },
+ {
+  "k": 48,
+  "same": "parecida",
+  "diff": "O segundo junta financiamento do ensino artístico"
+ },
+ {
+  "k": 49,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 50,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 51,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 52,
+  "same": "parecida",
+  "diff": "Todos os crimes sexuais contra violação, coação e abuso de incapaz"
+ },
+ {
+  "k": 53,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 54,
+  "same": "parecida",
+  "diff": "Novas regras de designação contra concurso como regra"
+ },
+ {
+  "k": 55,
+  "same": "parecida",
+  "diff": "Integração do internato na carreira contra categoria de interno"
+ },
+ {
+  "k": 56,
+  "same": "parecida",
+  "diff": "O segundo fixa equivalência à recuperação de tempo de serviço"
+ },
+ {
+  "k": 57,
+  "same": "parecida",
+  "diff": "Condição do estágio curricular descrita de forma diferente"
+ },
+ {
+  "k": 58,
+  "same": "parecida",
+  "diff": "Valor fixo de 1010 € contra aumento anual indexado na concertação"
+ },
+ {
+  "k": 59,
+  "same": "parecida",
+  "diff": "Limiar de 90% da última remuneração no segundo; âmbito pode diferir"
+ },
+ {
+  "k": 60,
+  "same": "parecida",
+  "diff": "Dia Nacional do Calceteiro contra valorização da calçada e da profissão"
+ },
+ {
+  "k": 61,
+  "same": "parecida",
+  "diff": "Resolução recomenda a isenção; o outro é lei de equiparação"
+ },
+ {
+  "k": 62,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 63,
+  "same": "parecida",
+  "diff": "Valor de 1010 € contra reforço genérico de rendimentos"
+ },
+ {
+  "k": 64,
+  "same": "parecida",
+  "diff": "O segundo pede instalações definitivas em imóveis públicos"
+ },
+ {
+  "k": 65,
+  "same": "parecida",
+  "diff": "O primeiro propõe reserva natural; ambos pedem execução do protocolo"
+ },
+ {
+  "k": 66,
+  "same": "parecida",
+  "diff": "Mínimo de 1 IAS e pessoas com incapacidade contra maior acompanhado"
+ },
+ {
+  "k": 67,
+  "same": "parecida",
+  "diff": "O segundo junta proteção financeira plena"
+ },
+ {
+  "k": 68,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 69,
+  "same": "parecida",
+  "diff": "Licença de terminais contra proibição de ligação a operadores"
+ },
+ {
+  "k": 70,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 71,
+  "same": "diferente",
+  "diff": "Destinos diferentes (Egito, Moçambique)"
+ },
+ {
+  "k": 72,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 73,
+  "same": "parecida",
+  "diff": "O segundo pede instalações definitivas em imóveis públicos"
+ },
+ {
+  "k": 74,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 75,
+  "same": "parecida",
+  "diff": "Estratégia de igualdade no trabalho contra igualdade remuneratória"
+ },
+ {
+  "k": 76,
+  "same": "parecida",
+  "diff": "Lei contra recomendação ao Governo"
+ },
+ {
+  "k": 77,
+  "same": "parecida",
+  "diff": "Alteração direta das taxas contra autorização ao Governo"
+ },
+ {
+  "k": 78,
+  "same": "parecida",
+  "diff": "Resolução recomenda ao Governo; a outra é lei de concursos"
+ },
+ {
+  "k": 79,
+  "same": "diferente",
+  "diff": "Destinos diferentes (Mónaco, Moçambique)"
+ },
+ {
+  "k": 80,
+  "same": "diferente",
+  "diff": "Comissões de inquérito diferentes"
+ },
+ {
+  "k": 81,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 82,
+  "same": "parecida",
+  "diff": "Resolução de recomendações contra lei de plano de investimento"
+ },
+ {
+  "k": 83,
+  "same": "parecida",
+  "diff": "Integração do internato na carreira contra categoria de interno"
+ },
+ {
+  "k": 84,
+  "same": "parecida",
+  "diff": "Valores da dedução específica diferentes (10,04 contra 10 IAS)"
+ },
+ {
+  "k": 85,
+  "same": "parecida",
+  "diff": "O primeiro também aumenta o montante máximo do empréstimo"
+ },
+ {
+  "k": 86,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 87,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 88,
+  "same": "parecida",
+  "diff": "O segundo pede instalações definitivas em imóveis públicos"
+ },
+ {
+  "k": 89,
+  "same": "parecida",
+  "diff": "O primeiro fixa mínimo de 11 €; valor do segundo não indicado"
+ },
+ {
+  "k": 90,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 91,
+  "same": "igual",
+  "diff": ""
+ },
+ {
+  "k": 92,
+  "same": "parecida",
+  "diff": "O segundo junta salário médio e indexação anual"
+ },
+ {
+  "k": 93,
+  "same": "parecida",
+  "diff": "Valor de 1020 € contra reforço genérico de rendimentos"
+ }
+]

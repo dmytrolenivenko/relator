@@ -1,0 +1,5168 @@
+{
+ "legs": {
+  "XV": {
+   "votes": 2192,
+   "byParty": {
+    "PSD": {
+     "events": 290,
+     "votes": 34,
+     "people": [
+      [
+       "Fátima Ramos",
+       11
+      ],
+      [
+       "António Topa Gomes",
+       11
+      ],
+      [
+       "Hugo Carneiro",
+       9
+      ],
+      [
+       "João Dias Coelho",
+       8
+      ],
+      [
+       "António Cunha",
+       8
+      ],
+      [
+       "Helga Correia",
+       8
+      ],
+      [
+       "Firmino Marques",
+       8
+      ],
+      [
+       "Cláudia André",
+       8
+      ],
+      [
+       "João Barbosa De Melo",
+       8
+      ],
+      [
+       "Sónia Ramos",
+       8
+      ],
+      [
+       "Hugo Patrício Oliveira",
+       8
+      ],
+      [
+       "Olga Silvestre",
+       8
+      ],
+      [
+       "Isabel Meireles",
+       8
+      ],
+      [
+       "Duarte Pacheco",
+       8
+      ],
+      [
+       "Tiago Moreira De Sá",
+       8
+      ],
+      [
+       "António Prôa",
+       8
+      ],
+      [
+       "Alexandre Simões",
+       8
+      ],
+      [
+       "Afonso Oliveira",
+       8
+      ],
+      [
+       "Andreia Neto",
+       8
+      ],
+      [
+       "João Moura",
+       8
+      ],
+      [
+       "Fernando Negrão",
+       8
+      ],
+      [
+       "João Montenegro",
+       8
+      ],
+      [
+       "Francisco Pimentel",
+       8
+      ],
+      [
+       "João Prata",
+       8
+      ],
+      [
+       "César Vasconcelos",
+       8
+      ],
+      [
+       "Mónica Quintela",
+       8
+      ],
+      [
+       "Ofélia Ramos",
+       8
+      ],
+      [
+       "João Marques",
+       8
+      ],
+      [
+       "Pedro Roque",
+       8
+      ],
+      [
+       "Paulo Ramalho",
+       8
+      ],
+      [
+       "Alexandre Poço",
+       7
+      ],
+      [
+       "Joana Barata Lopes",
+       5
+      ],
+      [
+       "Sofia Matos",
+       4
+      ],
+      [
+       "Hugo Martins De Carvalho",
+       4
+      ],
+      [
+       "Artur Soveral Andrade",
+       3
+      ],
+      [
+       "Rui Vilar",
+       2
+      ],
+      [
+       "Carlos Eduardo Reis",
+       2
+      ],
+      [
+       "Paulo Mota Pinto",
+       2
+      ],
+      [
+       "Pedro Melo Lopes",
+       2
+      ],
+      [
+       "Hugo Maravilha",
+       2
+      ],
+      [
+       "Sérgio Marques",
+       1
+      ],
+      [
+       "Sara Madruga Da Costa",
+       1
+      ],
+      [
+       "Patrícia Dantas",
+       1
+      ]
+     ]
+    },
+    "PS": {
+     "events": 692,
+     "votes": 134,
+     "people": [
+      [
+       "Cláudia Santos",
+       28
+      ],
+      [
+       "Maria João Castro",
+       27
+      ],
+      [
+       "Bruno Aragão",
+       27
+      ],
+      [
+       "Joana Sá Pereira",
+       27
+      ],
+      [
+       "Eduardo Alves",
+       23
+      ],
+      [
+       "Isabel Alves Moreira",
+       22
+      ],
+      [
+       "Cristina Sousa",
+       21
+      ],
+      [
+       "Sobrinho Teixeira",
+       21
+      ],
+      [
+       "Romualda Nunes Fernandes",
+       21
+      ],
+      [
+       "Filipe Neto Brandão",
+       21
+      ],
+      [
+       "Alexandra Leitão",
+       20
+      ],
+      [
+       "Miguel Matos",
+       19
+      ],
+      [
+       "Miguel Dos Santos Rodrigues",
+       18
+      ],
+      [
+       "João Azevedo",
+       17
+      ],
+      [
+       "José Carlos Alexandrino",
+       17
+      ],
+      [
+       "Marcos Perestrello",
+       17
+      ],
+      [
+       "Tiago Soares Monteiro",
+       16
+      ],
+      [
+       "Francisco Dinis",
+       14
+      ],
+      [
+       "Pedro Anastácio",
+       14
+      ],
+      [
+       "Carla Sousa",
+       11
+      ],
+      [
+       "Joaquim Barreto",
+       10
+      ],
+      [
+       "Paulo Araújo Correia",
+       10
+      ],
+      [
+       "António Pedro Faria",
+       10
+      ],
+      [
+       "Ricardo Pinheiro",
+       9
+      ],
+      [
+       "Diogo Cunha",
+       8
+      ],
+      [
+       "Pedro Cegonho",
+       8
+      ],
+      [
+       "Sofia Andrade",
+       8
+      ],
+      [
+       "Pedro Do Carmo",
+       7
+      ],
+      [
+       "Pedro Delgado Alves",
+       7
+      ],
+      [
+       "Sérgio Sousa Pinto",
+       7
+      ],
+      [
+       "Eunice Pratas",
+       7
+      ],
+      [
+       "Miguel Iglésias",
+       6
+      ],
+      [
+       "Maria Begonha",
+       6
+      ],
+      [
+       "Bárbara Dias",
+       6
+      ],
+      [
+       "Ivan Gonçalves",
+       6
+      ],
+      [
+       "Susana Correia",
+       6
+      ],
+      [
+       "João Paulo Rebelo",
+       6
+      ],
+      [
+       "José Carlos Barbosa",
+       5
+      ],
+      [
+       "Susana Barroso",
+       5
+      ],
+      [
+       "Raquel Ferreira",
+       5
+      ],
+      [
+       "Tiago Barbosa Ribeiro",
+       5
+      ],
+      [
+       "Rui Lage",
+       5
+      ],
+      [
+       "Luís Capoulas Santos",
+       4
+      ],
+      [
+       "Norberto Patinho",
+       4
+      ],
+      [
+       "Nuno Fazenda",
+       4
+      ],
+      [
+       "Jamila Madeira",
+       4
+      ],
+      [
+       "André Pinotes Batista",
+       4
+      ],
+      [
+       "Tiago Brandão Rodrigues",
+       4
+      ],
+      [
+       "Ana Isabel Santos",
+       4
+      ],
+      [
+       "Hugo Oliveira",
+       4
+      ],
+      [
+       "Berta Nunes",
+       4
+      ],
+      [
+       "Francisco César",
+       3
+      ],
+      [
+       "Sérgio Ávila",
+       3
+      ],
+      [
+       "José Pedro Ferreira",
+       3
+      ],
+      [
+       "Maria De Fátima Fonseca",
+       3
+      ],
+      [
+       "Carlos Brás",
+       3
+      ],
+      [
+       "Luís Graça",
+       3
+      ],
+      [
+       "Rosário Gambôa",
+       3
+      ],
+      [
+       "Alexandre Quintanilha",
+       3
+      ],
+      [
+       "Patrícia Faro",
+       3
+      ],
+      [
+       "Maria Antónia De Almeida Santos",
+       3
+      ],
+      [
+       "Nelson Brito",
+       2
+      ],
+      [
+       "Marta Freitas",
+       2
+      ],
+      [
+       "João Azevedo Castro",
+       2
+      ],
+      [
+       "Diogo Leão",
+       2
+      ],
+      [
+       "Porfírio Silva",
+       2
+      ],
+      [
+       "Catarina Lobo",
+       2
+      ],
+      [
+       "Maria Da Luz Rosinha",
+       2
+      ],
+      [
+       "Mara Lagriminha Coelho",
+       2
+      ],
+      [
+       "Carlos Pereira",
+       1
+      ],
+      [
+       "António Monteirinho",
+       1
+      ],
+      [
+       "Anabela Real",
+       1
+      ],
+      [
+       "Jorge Botelho",
+       1
+      ],
+      [
+       "Pedro Coimbra",
+       1
+      ],
+      [
+       "Tiago Estevão Martins",
+       1
+      ],
+      [
+       "Ricardo Lino",
+       1
+      ],
+      [
+       "Catarina Castro",
+       1
+      ],
+      [
+       "João Miguel Nicolau",
+       1
+      ],
+      [
+       "Clarisse Campos",
+       1
+      ],
+      [
+       "Hugo Pires",
+       1
+      ],
+      [
+       "Isabel Guerreiro",
+       1
+      ],
+      [
+       "António Sales",
+       1
+      ],
+      [
+       "Marta Temido",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "XVI": {
+   "votes": 1105,
+   "byParty": {
+    "PS": {
+     "events": 157,
+     "votes": 36,
+     "people": [
+      [
+       "Cláudia Santos",
+       18
+      ],
+      [
+       "Filipe Neto Brandão",
+       10
+      ],
+      [
+       "Paulo Pisco",
+       6
+      ],
+      [
+       "Isabel Alves Moreira",
+       6
+      ],
+      [
+       "Miguel Matos",
+       6
+      ],
+      [
+       "Sérgio Sousa Pinto",
+       6
+      ],
+      [
+       "Maria Begonha",
+       5
+      ],
+      [
+       "Lia Ferreira",
+       5
+      ],
+      [
+       "Carlos Brás",
+       5
+      ],
+      [
+       "José Costa",
+       5
+      ],
+      [
+       "Tiago Barbosa Ribeiro",
+       4
+      ],
+      [
+       "Marcos Perestrello",
+       4
+      ],
+      [
+       "Eurico Brilhante Dias",
+       4
+      ],
+      [
+       "Carlos Silva",
+       4
+      ],
+      [
+       "Fátima Correia Pinto",
+       4
+      ],
+      [
+       "Pedro Delgado Alves",
+       4
+      ],
+      [
+       "Rosário Gambôa",
+       3
+      ],
+      [
+       "Mara Lagriminha Coelho",
+       3
+      ],
+      [
+       "Manuel Pizarro",
+       3
+      ],
+      [
+       "João Torres",
+       3
+      ],
+      [
+       "Marina Gonçalves",
+       2
+      ],
+      [
+       "Ana Abrunhosa",
+       2
+      ],
+      [
+       "Raquel Ferreira",
+       2
+      ],
+      [
+       "Ricardo Lima",
+       2
+      ],
+      [
+       "Nelson Brito",
+       2
+      ],
+      [
+       "Susana Correia",
+       2
+      ],
+      [
+       "Nuno Fazenda",
+       2
+      ],
+      [
+       "Ana Sofia Antunes",
+       1
+      ],
+      [
+       "Pedro Coimbra",
+       1
+      ],
+      [
+       "Jamila Madeira",
+       1
+      ],
+      [
+       "Isabel Oneto",
+       1
+      ],
+      [
+       "Luís Dias",
+       1
+      ],
+      [
+       "Pedro Vaz",
+       1
+      ],
+      [
+       "André Rijo",
+       1
+      ],
+      [
+       "Jorge Botelho",
+       1
+      ],
+      [
+       "Walter Chicharro",
+       1
+      ],
+      [
+       "Ricardo Pinheiro",
+       1
+      ],
+      [
+       "Hugo Costa",
+       1
+      ],
+      [
+       "António Mendonça Mendes",
+       1
+      ],
+      [
+       "Eurídice Pereira",
+       1
+      ],
+      [
+       "Clarisse Campos",
+       1
+      ],
+      [
+       "Francisco César",
+       1
+      ],
+      [
+       "Sérgio Ávila",
+       1
+      ],
+      [
+       "Francisco De Assis",
+       1
+      ]
+     ]
+    },
+    "PSD": {
+     "events": 5,
+     "votes": 2,
+     "people": [
+      [
+       "Bruno Ventura",
+       1
+      ],
+      [
+       "Alexandre Poço",
+       1
+      ],
+      [
+       "Pedro Coelho",
+       1
+      ],
+      [
+       "Paula Margarido",
+       1
+      ],
+      [
+       "Paulo Neves",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "XVII": {
+   "votes": 2182,
+   "byParty": {
+    "PS": {
+     "events": 120,
+     "votes": 43,
+     "people": [
+      [
+       "Sofia Pereira",
+       9
+      ],
+      [
+       "Pedro Delgado Alves",
+       7
+      ],
+      [
+       "Miguel Matos",
+       6
+      ],
+      [
+       "Pedro Vaz",
+       6
+      ],
+      [
+       "Pedro Nuno Santos",
+       5
+      ],
+      [
+       "Eva Cruzeiro",
+       5
+      ],
+      [
+       "José Carlos Barbosa",
+       5
+      ],
+      [
+       "Rui Jorge Santos",
+       5
+      ],
+      [
+       "Sofia Canha",
+       4
+      ],
+      [
+       "Sandra Lopes",
+       3
+      ],
+      [
+       "Catarina Louro",
+       3
+      ],
+      [
+       "Margarida Afonso",
+       3
+      ],
+      [
+       "Elza Pais",
+       3
+      ],
+      [
+       "Francisco César",
+       3
+      ],
+      [
+       "Emanuel Câmara",
+       3
+      ],
+      [
+       "Aida Carvalho",
+       2
+      ],
+      [
+       "Carlos Pereira",
+       2
+      ],
+      [
+       "Luís Graça",
+       2
+      ],
+      [
+       "Edite Estrela",
+       2
+      ],
+      [
+       "Frederico Francisco",
+       2
+      ],
+      [
+       "Isabel Alves Moreira",
+       2
+      ],
+      [
+       "Dália Miranda",
+       2
+      ],
+      [
+       "Marina Gonçalves",
+       2
+      ],
+      [
+       "Filipe Neto Brandão",
+       1
+      ]
+     ]
+    },
+    "PSD": {
+     "events": 59,
+     "votes": 16,
+     "people": [
+      [
+       "Paulo Moniz",
+       9
+      ],
+      [
+       "Francisco Pimentel",
+       9
+      ],
+      [
+       "Nuna Menezes",
+       9
+      ],
+      [
+       "Pedro Coelho",
+       7
+      ],
+      [
+       "Vânia Jesus",
+       7
+      ],
+      [
+       "Paulo Neves",
+       6
+      ],
+      [
+       "João Pedro Louro",
+       3
+      ],
+      [
+       "Germana Rocha",
+       3
+      ]
+     ]
+    },
+    "IL": {
+     "events": 2,
+     "votes": 2,
+     "people": [
+      [
+       "Rui Rocha",
+       2
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "events": [
+  {
+   "leg": "XVII",
+   "vote": "150532",
+   "ini": "315408",
+   "date": "2026-01-23",
+   "phase": "Votação na generalidade",
+   "title": "Reduzir a remuneração de direitos de autor paga por associações sem fins lucrativos",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "A",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "140142",
+   "ini": "315042",
+   "date": "2025-12-05",
+   "phase": "Votação na generalidade",
+   "title": "Alarga a implementação do projeto-piloto da semana de 4 dias de trabalho",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "João Pedro Louro",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "150526",
+   "ini": "346032",
+   "date": "2026-01-23",
+   "phase": "Votação Deliberação",
+   "title": "Concessão de processo de urgência – Proposta de Lei n.º 51/XVII/1.ª (ALRAA)",
+   "tags": [
+    "saude"
+   ],
+   "authors": [],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "A",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "193608",
+   "ini": "377457",
+   "date": "2026-12-18",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que aplique e defenda sanções a Israel pela violência dos colonos e pela ocupação ilegal do território palestiniano",
+   "tags": [
+    "casa"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "A",
+   "group": "F",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "193210",
+   "ini": "377280",
+   "date": "2026-10-21",
+   "phase": "Votação na generalidade",
+   "title": "Tornar crime a zoofilia contra animais de companhia",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "C",
+   "group": "F",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "170754",
+   "ini": "346029",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Alterar o subsídio social de mobilidade aérea para Açores e Madeira",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Paulo Moniz",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170754",
+   "ini": "346029",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Alterar o subsídio social de mobilidade aérea para Açores e Madeira",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Francisco Pimentel",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170754",
+   "ini": "346029",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Alterar o subsídio social de mobilidade aérea para Açores e Madeira",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Nuna Menezes",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170754",
+   "ini": "346029",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Alterar o subsídio social de mobilidade aérea para Açores e Madeira",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Pedro Coelho",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170754",
+   "ini": "346029",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Alterar o subsídio social de mobilidade aérea para Açores e Madeira",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Vânia Jesus",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170754",
+   "ini": "346029",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Alterar o subsídio social de mobilidade aérea para Açores e Madeira",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Paulo Neves",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193462",
+   "ini": "356533",
+   "date": "2026-12-10",
+   "phase": "Votação na generalidade",
+   "title": "Mudar o cálculo da receita de IVA das regiões autónomas",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": null,
+   "n": 6,
+   "party": "PSD",
+   "me": "A",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "170705",
+   "ini": "335959",
+   "date": "2026-02-13",
+   "phase": "Votação Deliberação",
+   "title": "Recomenda ao Governo que condene a ofensiva sistemática contra a Ajuda Humanitária na Faixa de Gaza, Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "C",
+   "group": "F",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "139172",
+   "ini": "315047",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar públicos os crimes contra a liberdade sexual, exceto importunação sexual",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Pedro Nuno Santos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Aveiro"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139172",
+   "ini": "315047",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar públicos os crimes contra a liberdade sexual, exceto importunação sexual",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Sandra Lopes",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Braga"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139172",
+   "ini": "315047",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar públicos os crimes contra a liberdade sexual, exceto importunação sexual",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Catarina Louro",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Leiria"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139172",
+   "ini": "315047",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar públicos os crimes contra a liberdade sexual, exceto importunação sexual",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Eva Cruzeiro",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139172",
+   "ini": "315047",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar públicos os crimes contra a liberdade sexual, exceto importunação sexual",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Miguel Matos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139172",
+   "ini": "315047",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar públicos os crimes contra a liberdade sexual, exceto importunação sexual",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Sofia Canha",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "139172",
+   "ini": "315047",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar públicos os crimes contra a liberdade sexual, exceto importunação sexual",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Sofia Pereira",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139172",
+   "ini": "315047",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar públicos os crimes contra a liberdade sexual, exceto importunação sexual",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "José Carlos Barbosa",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139172",
+   "ini": "315047",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar públicos os crimes contra a liberdade sexual, exceto importunação sexual",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Margarida Afonso",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Setúbal"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139172",
+   "ini": "315047",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar públicos os crimes contra a liberdade sexual, exceto importunação sexual",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Rui Jorge Santos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Vila Real"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139172",
+   "ini": "315047",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar públicos os crimes contra a liberdade sexual, exceto importunação sexual",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Elza Pais",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Viseu"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139175",
+   "ini": "315305",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação crime público",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "Pedro Nuno Santos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Aveiro"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139175",
+   "ini": "315305",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação crime público",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "Sandra Lopes",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Braga"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139175",
+   "ini": "315305",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação crime público",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "Aida Carvalho",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Guarda"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139175",
+   "ini": "315305",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação crime público",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "Catarina Louro",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Leiria"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139175",
+   "ini": "315305",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação crime público",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "Eva Cruzeiro",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139175",
+   "ini": "315305",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação crime público",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "Miguel Matos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139175",
+   "ini": "315305",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação crime público",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "Sofia Canha",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "139175",
+   "ini": "315305",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação crime público",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "Sofia Pereira",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139175",
+   "ini": "315305",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação crime público",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "José Carlos Barbosa",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139175",
+   "ini": "315305",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação crime público",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "Margarida Afonso",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Setúbal"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139175",
+   "ini": "315305",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação crime público",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "Rui Jorge Santos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Vila Real"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139175",
+   "ini": "315305",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação crime público",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "Elza Pais",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Viseu"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170681",
+   "ini": "356058",
+   "date": "2026-02-12",
+   "phase": "Votação na generalidade",
+   "title": "Fixar idade mínima de 16 anos para acesso autónomo a plataformas digitais",
+   "tags": [
+    "filhos"
+   ],
+   "authors": [
+    "PSD"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "A",
+   "group": "F",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "170791",
+   "ini": "356136",
+   "date": "2026-02-20",
+   "phase": "Votação na generalidade",
+   "title": "Criar o crime de feminicídio e reforçar a proteção das vítimas",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": null,
+   "n": 3,
+   "party": "PS",
+   "me": "A",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "171494",
+   "ini": "356457",
+   "date": "2026-04-17",
+   "phase": "Votação na generalidade",
+   "title": "Alargar o Regime da Concorrência aos processos pendentes",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Pedro Delgado Alves",
+   "party": "PS",
+   "me": "C",
+   "group": "A",
+   "sameAs": [
+    "CDS-PP"
+   ],
+   "district": "Coimbra"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171494",
+   "ini": "356457",
+   "date": "2026-04-17",
+   "phase": "Votação na generalidade",
+   "title": "Alargar o Regime da Concorrência aos processos pendentes",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Pedro Vaz",
+   "party": "PS",
+   "me": "C",
+   "group": "A",
+   "sameAs": [
+    "CDS-PP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171889",
+   "ini": "356714",
+   "date": "2026-05-22",
+   "phase": "Votação na generalidade",
+   "title": "Trocar as bolsas de investigação por contratos de trabalho",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Sofia Pereira",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171853",
+   "ini": "356703",
+   "date": "2026-05-22",
+   "phase": "Votação na generalidade",
+   "title": "Acelerar processos do Tribunal de Contas e limitar as suas avaliações",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Pedro Vaz",
+   "party": "PS",
+   "me": "C",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "IL",
+    "L",
+    "PCP",
+    "CDS-PP",
+    "BE"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193212",
+   "ini": "356903",
+   "date": "2026-10-21",
+   "phase": "Votação na generalidade",
+   "title": "Altera o Decreto-Lei n.º 265/2007, de 24 de julho, alterado pelo Decreto-Lei n.º 158/2008, de 8 de agosto, restringindo a exportação de animais vivos por via marítima para países terceiros",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "JPP"
+   ],
+   "name": null,
+   "n": 3,
+   "party": "PS",
+   "me": "F",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "171511",
+   "ini": "335960",
+   "date": "2026-04-10",
+   "phase": "Votação na especialidade",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro - Altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Paulo Moniz",
+   "party": "PSD",
+   "me": "C",
+   "group": "F",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171511",
+   "ini": "335960",
+   "date": "2026-04-10",
+   "phase": "Votação na especialidade",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro - Altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Francisco Pimentel",
+   "party": "PSD",
+   "me": "C",
+   "group": "F",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171511",
+   "ini": "335960",
+   "date": "2026-04-10",
+   "phase": "Votação na especialidade",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro - Altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Nuna Menezes",
+   "party": "PSD",
+   "me": "C",
+   "group": "F",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171512",
+   "ini": "335960",
+   "date": "2026-04-10",
+   "phase": "Votação final global",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro - Altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Paulo Moniz",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171512",
+   "ini": "335960",
+   "date": "2026-04-10",
+   "phase": "Votação final global",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro - Altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Francisco Pimentel",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171512",
+   "ini": "335960",
+   "date": "2026-04-10",
+   "phase": "Votação final global",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro - Altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Nuna Menezes",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171512",
+   "ini": "335960",
+   "date": "2026-04-10",
+   "phase": "Votação final global",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro - Altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Pedro Coelho",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171512",
+   "ini": "335960",
+   "date": "2026-04-10",
+   "phase": "Votação final global",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro - Altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Vânia Jesus",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171512",
+   "ini": "335960",
+   "date": "2026-04-10",
+   "phase": "Votação final global",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro - Altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Paulo Neves",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193214",
+   "ini": "377319",
+   "date": "2026-10-21",
+   "phase": "Votação na generalidade",
+   "title": "Proibir acorrentar animais de companhia e criar plano nacional de bem-estar",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": null,
+   "n": 3,
+   "party": "PS",
+   "me": "F",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "193614",
+   "ini": "377486",
+   "date": "2026-12-18",
+   "phase": "Votação na generalidade",
+   "title": "Alarga, de forma excecional e temporária, os programas CED (Captura, Esterilização, Devolução) a cães errantes",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": null,
+   "n": 2,
+   "party": "PS",
+   "me": "F",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "172249",
+   "ini": "315422",
+   "date": "2026-06-19",
+   "phase": "Votação na generalidade",
+   "title": "Majorar prestações sociais para residentes nas Regiões Autónomas",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Francisco César",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "172249",
+   "ini": "315422",
+   "date": "2026-06-19",
+   "phase": "Votação na generalidade",
+   "title": "Majorar prestações sociais para residentes nas Regiões Autónomas",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Paulo Moniz",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "172249",
+   "ini": "315422",
+   "date": "2026-06-19",
+   "phase": "Votação na generalidade",
+   "title": "Majorar prestações sociais para residentes nas Regiões Autónomas",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Francisco Pimentel",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "172249",
+   "ini": "315422",
+   "date": "2026-06-19",
+   "phase": "Votação na generalidade",
+   "title": "Majorar prestações sociais para residentes nas Regiões Autónomas",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Nuna Menezes",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "172249",
+   "ini": "315422",
+   "date": "2026-06-19",
+   "phase": "Votação na generalidade",
+   "title": "Majorar prestações sociais para residentes nas Regiões Autónomas",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Emanuel Câmara",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "172249",
+   "ini": "315422",
+   "date": "2026-06-19",
+   "phase": "Votação na generalidade",
+   "title": "Majorar prestações sociais para residentes nas Regiões Autónomas",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Pedro Coelho",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "172249",
+   "ini": "315422",
+   "date": "2026-06-19",
+   "phase": "Votação na generalidade",
+   "title": "Majorar prestações sociais para residentes nas Regiões Autónomas",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Vânia Jesus",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "172249",
+   "ini": "315422",
+   "date": "2026-06-19",
+   "phase": "Votação na generalidade",
+   "title": "Majorar prestações sociais para residentes nas Regiões Autónomas",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Carlos Pereira",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Setúbal"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139190",
+   "ini": "315049",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo o reconhecimento urgente da independência da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "Pedro Delgado Alves",
+   "party": "PS",
+   "me": "A",
+   "group": "F",
+   "sameAs": [
+    "PCP",
+    "JPP"
+   ],
+   "district": "Coimbra"
+  },
+  {
+   "leg": "XVII",
+   "vote": "140400",
+   "ini": "315895",
+   "date": "2026-01-09",
+   "phase": "Votação na generalidade",
+   "title": "Pela abertura de um escritório de representação de Portugal em Taiwan",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "A",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "171891",
+   "ini": "356691",
+   "date": "2026-05-22",
+   "phase": "Votação na generalidade",
+   "title": "Recomendar ao Governo integrar os bolseiros na carreira de investigação",
+   "tags": [
+    "filhos"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Sofia Pereira",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "CH",
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "182922",
+   "ini": "377264",
+   "date": "2026-09-25",
+   "phase": "Votação na generalidade",
+   "title": "Pela defesa e valorização do serviço público de televisão e de uma RTP independente, acessível e comprometida com a democracia, a ciência, a sustentabilidade e os direitos fundamentais",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Pedro Delgado Alves",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Coimbra"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193281",
+   "ini": "315160",
+   "date": "2026-07-03",
+   "phase": "Votação na especialidade",
+   "title": "Mudar a Lei da Nacionalidade",
+   "tags": [
+    "imigracao"
+   ],
+   "authors": [
+    "Governo"
+   ],
+   "name": "Rui Rocha",
+   "party": "IL",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CDS-PP"
+   ],
+   "district": "Braga"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193282",
+   "ini": "315160",
+   "date": "2026-07-03",
+   "phase": "Votação na especialidade",
+   "title": "Mudar a Lei da Nacionalidade",
+   "tags": [
+    "imigracao"
+   ],
+   "authors": [
+    "Governo"
+   ],
+   "name": "Rui Rocha",
+   "party": "IL",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CDS-PP"
+   ],
+   "district": "Braga"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193616",
+   "ini": "377491",
+   "date": "2026-12-18",
+   "phase": "Votação na generalidade",
+   "title": "Campanha Nacional de Esterilização e Devolução de Cães Errantes",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": null,
+   "n": 2,
+   "party": "PS",
+   "me": "F",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "140398",
+   "ini": "315675",
+   "date": "2026-01-09",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo a abertura de uma Representação em Taiwan",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "IL"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "A",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "140138",
+   "ini": "315724",
+   "date": "2025-12-05",
+   "phase": "Votação na generalidade",
+   "title": "Pelo alargamento da experiência da “semana de quatro dias” nos setores privado e público",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PS"
+   ],
+   "name": "João Pedro Louro",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "140280",
+   "ini": "315881",
+   "date": "2025-12-19",
+   "phase": "Votação Deliberação",
+   "title": "Parecer sobre a Resolução legislativa do Parlamento Europeu, de 13 de novembro de 2025, sobre a alteração ao Ato Eleitoral Europeu, a fim de permitir às deputadas votar em sessão plenária, por procuração, durante a gravidez e após o parto",
+   "tags": [
+    "saude"
+   ],
+   "authors": [],
+   "name": "Pedro Delgado Alves",
+   "party": "PS",
+   "me": "C",
+   "group": "F",
+   "sameAs": [],
+   "district": "Coimbra"
+  },
+  {
+   "leg": "XVII",
+   "vote": "140403",
+   "ini": "325923",
+   "date": "2026-01-09",
+   "phase": "Votação na generalidade",
+   "title": "Por uma relação com o território de Taiwan que seja promotora da paz e do desenvolvimento, no respeito pelas relações diplomáticas da República Portuguesa com a República Popular da China",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "A",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "139170",
+   "ini": "315043",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação e a coação sexual crimes públicos",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Pedro Nuno Santos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Aveiro"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139170",
+   "ini": "315043",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação e a coação sexual crimes públicos",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Sandra Lopes",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Braga"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139170",
+   "ini": "315043",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação e a coação sexual crimes públicos",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Aida Carvalho",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Guarda"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139170",
+   "ini": "315043",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação e a coação sexual crimes públicos",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Catarina Louro",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Leiria"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139170",
+   "ini": "315043",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação e a coação sexual crimes públicos",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Eva Cruzeiro",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139170",
+   "ini": "315043",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação e a coação sexual crimes públicos",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Miguel Matos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139170",
+   "ini": "315043",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação e a coação sexual crimes públicos",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Sofia Canha",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "139170",
+   "ini": "315043",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação e a coação sexual crimes públicos",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Sofia Pereira",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139170",
+   "ini": "315043",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação e a coação sexual crimes públicos",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "José Carlos Barbosa",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139170",
+   "ini": "315043",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação e a coação sexual crimes públicos",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Margarida Afonso",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Setúbal"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139170",
+   "ini": "315043",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação e a coação sexual crimes públicos",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Rui Jorge Santos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Vila Real"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139170",
+   "ini": "315043",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Tornar a violação e a coação sexual crimes públicos",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Elza Pais",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "PSD",
+    "CH",
+    "IL",
+    "L",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Viseu"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170755",
+   "ini": "356089",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Mudar o nome do Subsídio Social de Mobilidade e acrescentar regras",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Paulo Moniz",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "BE",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170755",
+   "ini": "356089",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Mudar o nome do Subsídio Social de Mobilidade e acrescentar regras",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Francisco Pimentel",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "BE",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170755",
+   "ini": "356089",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Mudar o nome do Subsídio Social de Mobilidade e acrescentar regras",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Nuna Menezes",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "BE",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170755",
+   "ini": "356089",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Mudar o nome do Subsídio Social de Mobilidade e acrescentar regras",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Pedro Coelho",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "BE",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170755",
+   "ini": "356089",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Mudar o nome do Subsídio Social de Mobilidade e acrescentar regras",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Vânia Jesus",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "BE",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170755",
+   "ini": "356089",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Mudar o nome do Subsídio Social de Mobilidade e acrescentar regras",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Paulo Neves",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "BE",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "172628",
+   "ini": "356114",
+   "date": "2026-07-17",
+   "phase": "Votação na generalidade",
+   "title": "Mudar os limites entre freguesias de Gondomar e Campanhã, no Porto",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PSD",
+    "PS",
+    "CH",
+    "L",
+    "CDS-PP",
+    "JPP",
+    "IL"
+   ],
+   "name": "Germana Rocha",
+   "party": "PSD",
+   "me": "A",
+   "group": "F",
+   "sameAs": [],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "172629",
+   "ini": "356114",
+   "date": "2026-07-17",
+   "phase": "Votação na especialidade",
+   "title": "Mudar os limites entre freguesias de Gondomar e Campanhã, no Porto",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PSD",
+    "PS",
+    "CH",
+    "L",
+    "CDS-PP",
+    "JPP",
+    "IL"
+   ],
+   "name": "Germana Rocha",
+   "party": "PSD",
+   "me": "A",
+   "group": "F",
+   "sameAs": [],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "172630",
+   "ini": "356114",
+   "date": "2026-07-17",
+   "phase": "Votação final global",
+   "title": "Mudar os limites entre freguesias de Gondomar e Campanhã, no Porto",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PSD",
+    "PS",
+    "CH",
+    "L",
+    "CDS-PP",
+    "JPP",
+    "IL"
+   ],
+   "name": "Germana Rocha",
+   "party": "PSD",
+   "me": "A",
+   "group": "F",
+   "sameAs": [],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171795",
+   "ini": "356200",
+   "date": "2026-05-14",
+   "phase": "Votação na generalidade",
+   "title": "Dar suplemento de 15% aos polícias da PSP nos Açores e na Madeira",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Francisco César",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "CH",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171795",
+   "ini": "356200",
+   "date": "2026-05-14",
+   "phase": "Votação na generalidade",
+   "title": "Dar suplemento de 15% aos polícias da PSP nos Açores e na Madeira",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Emanuel Câmara",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "CH",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171795",
+   "ini": "356200",
+   "date": "2026-05-14",
+   "phase": "Votação na generalidade",
+   "title": "Dar suplemento de 15% aos polícias da PSP nos Açores e na Madeira",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": "Carlos Pereira",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "CH",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Setúbal"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171493",
+   "ini": "356345",
+   "date": "2026-04-17",
+   "phase": "Votação na generalidade",
+   "title": "Aplicar a nova Lei da Concorrência aos processos pendentes",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Pedro Delgado Alves",
+   "party": "PS",
+   "me": "C",
+   "group": "F",
+   "sameAs": [
+    "CH",
+    "CDS-PP"
+   ],
+   "district": "Coimbra"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171493",
+   "ini": "356345",
+   "date": "2026-04-17",
+   "phase": "Votação na generalidade",
+   "title": "Aplicar a nova Lei da Concorrência aos processos pendentes",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Pedro Vaz",
+   "party": "PS",
+   "me": "C",
+   "group": "F",
+   "sameAs": [
+    "CH",
+    "CDS-PP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171493",
+   "ini": "356345",
+   "date": "2026-04-17",
+   "phase": "Votação na generalidade",
+   "title": "Aplicar a nova Lei da Concorrência aos processos pendentes",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Filipe Neto Brandão",
+   "party": "PS",
+   "me": "A",
+   "group": "F",
+   "sameAs": [
+    "PSD",
+    "IL"
+   ],
+   "district": "Aveiro"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193056",
+   "ini": "356468",
+   "date": "2026-10-09",
+   "phase": "Votação na generalidade",
+   "title": "Assegura a majoração das prestações e dos apoios sociais atribuídos pela segurança social aos residentes nas Regiões Autónomas dos Açores e da Madeira, alterando a Lei n.º 4/2007, de 16 de janeiro",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Francisco César",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "CH",
+    "L",
+    "PCP",
+    "BE",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193056",
+   "ini": "356468",
+   "date": "2026-10-09",
+   "phase": "Votação na generalidade",
+   "title": "Assegura a majoração das prestações e dos apoios sociais atribuídos pela segurança social aos residentes nas Regiões Autónomas dos Açores e da Madeira, alterando a Lei n.º 4/2007, de 16 de janeiro",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Paulo Moniz",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "L",
+    "PCP",
+    "BE",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193056",
+   "ini": "356468",
+   "date": "2026-10-09",
+   "phase": "Votação na generalidade",
+   "title": "Assegura a majoração das prestações e dos apoios sociais atribuídos pela segurança social aos residentes nas Regiões Autónomas dos Açores e da Madeira, alterando a Lei n.º 4/2007, de 16 de janeiro",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Francisco Pimentel",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "L",
+    "PCP",
+    "BE",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193056",
+   "ini": "356468",
+   "date": "2026-10-09",
+   "phase": "Votação na generalidade",
+   "title": "Assegura a majoração das prestações e dos apoios sociais atribuídos pela segurança social aos residentes nas Regiões Autónomas dos Açores e da Madeira, alterando a Lei n.º 4/2007, de 16 de janeiro",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Nuna Menezes",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "L",
+    "PCP",
+    "BE",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193056",
+   "ini": "356468",
+   "date": "2026-10-09",
+   "phase": "Votação na generalidade",
+   "title": "Assegura a majoração das prestações e dos apoios sociais atribuídos pela segurança social aos residentes nas Regiões Autónomas dos Açores e da Madeira, alterando a Lei n.º 4/2007, de 16 de janeiro",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Emanuel Câmara",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "CH",
+    "L",
+    "PCP",
+    "BE",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193056",
+   "ini": "356468",
+   "date": "2026-10-09",
+   "phase": "Votação na generalidade",
+   "title": "Assegura a majoração das prestações e dos apoios sociais atribuídos pela segurança social aos residentes nas Regiões Autónomas dos Açores e da Madeira, alterando a Lei n.º 4/2007, de 16 de janeiro",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Sofia Canha",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "CH",
+    "L",
+    "PCP",
+    "BE",
+    "JPP"
+   ],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "193056",
+   "ini": "356468",
+   "date": "2026-10-09",
+   "phase": "Votação na generalidade",
+   "title": "Assegura a majoração das prestações e dos apoios sociais atribuídos pela segurança social aos residentes nas Regiões Autónomas dos Açores e da Madeira, alterando a Lei n.º 4/2007, de 16 de janeiro",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Pedro Coelho",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "L",
+    "PCP",
+    "BE",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193056",
+   "ini": "356468",
+   "date": "2026-10-09",
+   "phase": "Votação na generalidade",
+   "title": "Assegura a majoração das prestações e dos apoios sociais atribuídos pela segurança social aos residentes nas Regiões Autónomas dos Açores e da Madeira, alterando a Lei n.º 4/2007, de 16 de janeiro",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Vânia Jesus",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "L",
+    "PCP",
+    "BE",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193056",
+   "ini": "356468",
+   "date": "2026-10-09",
+   "phase": "Votação na generalidade",
+   "title": "Assegura a majoração das prestações e dos apoios sociais atribuídos pela segurança social aos residentes nas Regiões Autónomas dos Açores e da Madeira, alterando a Lei n.º 4/2007, de 16 de janeiro",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": "Paulo Neves",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "L",
+    "PCP",
+    "BE",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171898",
+   "ini": "356712",
+   "date": "2026-05-22",
+   "phase": "Votação na generalidade",
+   "title": "Proibir o acorrentamento permanente de animais de companhia",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Miguel Matos",
+   "party": "PS",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171898",
+   "ini": "356712",
+   "date": "2026-05-22",
+   "phase": "Votação na generalidade",
+   "title": "Proibir o acorrentamento permanente de animais de companhia",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Sofia Pereira",
+   "party": "PS",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171898",
+   "ini": "356712",
+   "date": "2026-05-22",
+   "phase": "Votação na generalidade",
+   "title": "Proibir o acorrentamento permanente de animais de companhia",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Pedro Delgado Alves",
+   "party": "PS",
+   "me": "A",
+   "group": "C",
+   "sameAs": [
+    "PCP"
+   ],
+   "district": "Coimbra"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171408",
+   "ini": "335956",
+   "date": "2026-04-10",
+   "phase": "Votação na especialidade",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro, que altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PS"
+   ],
+   "name": "Paulo Moniz",
+   "party": "PSD",
+   "me": "C",
+   "group": "F",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171408",
+   "ini": "335956",
+   "date": "2026-04-10",
+   "phase": "Votação na especialidade",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro, que altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PS"
+   ],
+   "name": "Francisco Pimentel",
+   "party": "PSD",
+   "me": "C",
+   "group": "F",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171408",
+   "ini": "335956",
+   "date": "2026-04-10",
+   "phase": "Votação na especialidade",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro, que altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PS"
+   ],
+   "name": "Nuna Menezes",
+   "party": "PSD",
+   "me": "C",
+   "group": "F",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171509",
+   "ini": "335956",
+   "date": "2026-04-10",
+   "phase": "Votação final global",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro, que altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PS"
+   ],
+   "name": "Paulo Moniz",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171509",
+   "ini": "335956",
+   "date": "2026-04-10",
+   "phase": "Votação final global",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro, que altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PS"
+   ],
+   "name": "Francisco Pimentel",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171509",
+   "ini": "335956",
+   "date": "2026-04-10",
+   "phase": "Votação final global",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro, que altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PS"
+   ],
+   "name": "Nuna Menezes",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171509",
+   "ini": "335956",
+   "date": "2026-04-10",
+   "phase": "Votação final global",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro, que altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PS"
+   ],
+   "name": "Pedro Coelho",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171509",
+   "ini": "335956",
+   "date": "2026-04-10",
+   "phase": "Votação final global",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro, que altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PS"
+   ],
+   "name": "Vânia Jesus",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "171509",
+   "ini": "335956",
+   "date": "2026-04-10",
+   "phase": "Votação final global",
+   "title": "Decreto-Lei n.º 1-A/2026, de 6 de janeiro, que altera o Decreto-Lei n.º 37-A/2025, de 24 de março, que define um novo modelo para a atribuição de um subsídio social de mobilidade no âmbito dos serviços aéreos entre o continente e as Regiões Autónomas dos Açores e da Madeira e entre estas Regiões",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PS"
+   ],
+   "name": "Paulo Neves",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "172098",
+   "ini": "356846",
+   "date": "2026-06-12",
+   "phase": "Requerimento Baixa Comissão sem Votação (Generalidade)",
+   "title": "Autorizar o Governo a criar a prestação social única",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "Governo"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "C",
+   "group": "F",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "171852",
+   "ini": "356639",
+   "date": "2026-05-22",
+   "phase": "Votação na generalidade",
+   "title": "Nova lei de organização e processo do Tribunal de Contas",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "Governo"
+   ],
+   "name": "Pedro Vaz",
+   "party": "PS",
+   "me": "C",
+   "group": "A",
+   "sameAs": [
+    "CH",
+    "L",
+    "PCP",
+    "BE",
+    "PAN"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193230",
+   "ini": "356639",
+   "date": "2026-10-21",
+   "phase": "Votação final global",
+   "title": "Nova lei de organização e processo do Tribunal de Contas",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "Governo"
+   ],
+   "name": null,
+   "n": 2,
+   "party": "PS",
+   "me": "C",
+   "group": "A",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "170753",
+   "ini": "345968",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Pagar o subsídio social de mobilidade independentemente da situação contributiva",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Paulo Moniz",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "IL",
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170753",
+   "ini": "345968",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Pagar o subsídio social de mobilidade independentemente da situação contributiva",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Francisco Pimentel",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "IL",
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170753",
+   "ini": "345968",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Pagar o subsídio social de mobilidade independentemente da situação contributiva",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Nuna Menezes",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "IL",
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Açores"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170753",
+   "ini": "345968",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Pagar o subsídio social de mobilidade independentemente da situação contributiva",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Pedro Coelho",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "IL",
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170753",
+   "ini": "345968",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Pagar o subsídio social de mobilidade independentemente da situação contributiva",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Vânia Jesus",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "IL",
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "170753",
+   "ini": "345968",
+   "date": "2026-02-18",
+   "phase": "Votação na generalidade",
+   "title": "Pagar o subsídio social de mobilidade independentemente da situação contributiva",
+   "tags": [
+    "outros"
+   ],
+   "authors": [],
+   "name": "Paulo Neves",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "CH",
+    "PS",
+    "IL",
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Madeira"
+  },
+  {
+   "leg": "XVII",
+   "vote": "140399",
+   "ini": "315676",
+   "date": "2026-01-09",
+   "phase": "Votação na generalidade",
+   "title": "Recomendar ao Governo novo tratamento dos assuntos administrativos de Taiwan",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "IL"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "A",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "140401",
+   "ini": "315896",
+   "date": "2026-01-09",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo medidas de correção relativas ao relacionamento entre Portugal e Taiwan",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PAN"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "A",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "171887",
+   "ini": "315343",
+   "date": "2026-05-22",
+   "phase": "Votação na generalidade",
+   "title": "Integrar investigadores doutorados na carreira de investigação científica",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Sofia Pereira",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "140185",
+   "ini": "315362",
+   "date": "2025-12-12",
+   "phase": "Votação na generalidade",
+   "title": "Mudar as licenças do transporte coletivo de crianças e jovens",
+   "tags": [
+    "filhos"
+   ],
+   "authors": [
+    "PSD"
+   ],
+   "name": "Pedro Delgado Alves",
+   "party": "PS",
+   "me": "A",
+   "group": "F",
+   "sameAs": [
+    "IL",
+    "L",
+    "PCP",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Coimbra"
+  },
+  {
+   "leg": "XVII",
+   "vote": "172140",
+   "ini": "315760",
+   "date": "2026-06-12",
+   "phase": "Votação na generalidade",
+   "title": "Reforçar no Código Penal o combate à discriminação",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "A",
+   "group": "F",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "172141",
+   "ini": "356803",
+   "date": "2026-06-12",
+   "phase": "Votação na generalidade",
+   "title": "Criar crime de recusar serviços por características pessoais",
+   "tags": [
+    "seguranca"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "A",
+   "group": "F",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Pedro Nuno Santos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Aveiro"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Luís Graça",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Faro"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Edite Estrela",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Frederico Francisco",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Pedro Vaz",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Isabel Alves Moreira",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Eva Cruzeiro",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Miguel Matos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Sofia Pereira",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Dália Miranda",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "José Carlos Barbosa",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Marina Gonçalves",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Viana do Castelo"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139189",
+   "ini": "315041",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "BE"
+   ],
+   "name": "Rui Jorge Santos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Vila Real"
+  },
+  {
+   "leg": "XVII",
+   "vote": "140145",
+   "ini": "315097",
+   "date": "2025-12-05",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda a criação do programa “Semana de quatro dias de trabalho” no setor privado e no setor público",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "L"
+   ],
+   "name": "João Pedro Louro",
+   "party": "PSD",
+   "me": "F",
+   "group": "C",
+   "sameAs": [
+    "PS",
+    "L",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193651",
+   "ini": "357056",
+   "date": "2026-12-18",
+   "phase": "Votação final global",
+   "title": "Autorizar o Governo a mudar a lista de países com regime fiscal favorável",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "Governo"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Pedro Nuno Santos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Aveiro"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Luís Graça",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Faro"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Edite Estrela",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Frederico Francisco",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Pedro Vaz",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Isabel Alves Moreira",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Eva Cruzeiro",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Miguel Matos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Lisboa"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Sofia Pereira",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Dália Miranda",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "José Carlos Barbosa",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Porto"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Marina Gonçalves",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Viana do Castelo"
+  },
+  {
+   "leg": "XVII",
+   "vote": "139188",
+   "ini": "315037",
+   "date": "2025-07-11",
+   "phase": "Votação na generalidade",
+   "title": "Recomenda ao Governo que reconheça o Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": "Rui Jorge Santos",
+   "party": "PS",
+   "me": "F",
+   "group": "A",
+   "sameAs": [
+    "L",
+    "PCP",
+    "BE",
+    "PAN",
+    "JPP"
+   ],
+   "district": "Vila Real"
+  },
+  {
+   "leg": "XVII",
+   "vote": "193609",
+   "ini": "377465",
+   "date": "2026-12-18",
+   "phase": "Votação na generalidade",
+   "title": "Medidas políticas necessárias face ao reconhecimento do Estado da Palestina",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "PCP"
+   ],
+   "name": null,
+   "n": 1,
+   "party": "PS",
+   "me": "A",
+   "group": "F",
+   "sameAs": [],
+   "district": null
+  },
+  {
+   "leg": "XVII",
+   "vote": "193613",
+   "ini": "377432",
+   "date": "2026-12-18",
+   "phase": "Votação na generalidade",
+   "title": "Implementa o programa de Captura, Esterilização e Devolução de cães assilvestrados e prevê a realização anual de campanha nacional de esterilização",
+   "tags": [
+    "outros"
+   ],
+   "authors": [
+    "CH"
+   ],
+   "name": null,
+   "n": 2,
+   "party": "PS",
+   "me": "A",
+   "group": "C",
+   "sameAs": [],
+   "district": null
+  }
+ ],
+ "islands": {
+  "events": 142,
+  "islandEvents": 53,
+  "share": 37.3,
+  "seatShare": 4.8,
+  "unmatched": [
+   "Sofia Canha",
+   "Sofia Canha",
+   "Sofia Canha",
+   "Sofia Canha"
+  ]
+ },
+ "islandBlocs": [
+  {
+   "vote": "172249",
+   "title": "Majorar prestações sociais para residentes nas Regiões Autónomas",
+   "date": "2026-06-19",
+   "who": [
+    "Francisco César (PS, Açores) F",
+    "Paulo Moniz (PSD, Açores) F",
+    "Francisco Pimentel (PSD, Açores) F",
+    "Nuna Menezes (PSD, Açores) F",
+    "Emanuel Câmara (PS, Madeira) F",
+    "Pedro Coelho (PSD, Madeira) F",
+    "Vânia Jesus (PSD, Madeira) F"
+   ]
+  },
+  {
+   "vote": "193056",
+   "title": "Assegura a majoração das prestações e dos apoios sociais atribuídos pela segurança social aos residentes nas Regiões Autónomas dos Açores e da Madeira, alterando a Lei n.º 4/2007, de 16 de janeiro",
+   "date": "2026-10-09",
+   "who": [
+    "Francisco César (PS, Açores) F",
+    "Paulo Moniz (PSD, Açores) F",
+    "Francisco Pimentel (PSD, Açores) F",
+    "Nuna Menezes (PSD, Açores) F",
+    "Emanuel Câmara (PS, Madeira) F",
+    "Pedro Coelho (PSD, Madeira) F",
+    "Vânia Jesus (PSD, Madeira) F",
+    "Paulo Neves (PSD, Madeira) F"
+   ]
+  }
+ ]
+}

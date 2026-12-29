@@ -1,0 +1,35 @@
+/*
+ * Checks every AI output against its input: one answer per item, keys copied exactly, labels from the allowed set, every vote id real
+ * (present in the raw XVII file), and for «contradiz» the party's recorded vote is a for/against (not missing). Exit 1 on failure.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { WORK, DOCS, loadLegislature, readJson } from './lib.mjs';
+
+const ids = new Set(loadLegislature('XVII').flatMap(i => i.votes.map(v => v.id)));
+const inp = f => readJson(path.join(WORK, 'ai-in', f)), out = f => readJson(path.join(WORK, 'ai-out', f));
+let fail = 0; const bad = (m) => { fail++; console.log('  FALHA', m); };
+
+{ const I = inp('autor.json'), O = out('autor.json'); console.log('autor', I.length, O.length);
+  if (I.length !== O.length) bad('autor: contagem'); O.forEach((o, k) => { if (o.k !== I[k].k) bad('autor k ' + k); if (!['igual', 'parecida', 'diferente'].includes(o.same)) bad('autor label ' + k); });
+  for (const p of I) for (const s of [p.a, p.b]) if (!ids.has(s.vote)) bad('autor vote ' + s.vote); }
+{ const I = inp('viragens.json'), O = out('viragens.json'); console.log('viragens', I.length, O.length);
+  if (I.length !== O.length) bad('viragens: contagem'); O.forEach((o, k) => { if (o.i !== k) bad('viragens i ' + k); if (!['igual', 'parecida', 'diferente'].includes(o.same)) bad('viragens label ' + k); }); }
+for (const U of ['AD', 'PS', 'CH', 'IL', 'L', 'PCP', 'BE', 'PAN']) {
+  const I = inp(`promessas-${U}.json`), O = out(`promessas-${U}.json`); const c = {};
+  if (I.length !== O.length) bad(U + ': contagem ' + I.length + '/' + O.length);
+  O.forEach((o, k) => { const x = I[k]; c[o.verdict] = (c[o.verdict] || 0) + 1;
+    if (!x || o.promise !== x.promise.id || String(o.vote) !== String(x.vote.id)) bad(`${U} chave ${k}: ${o.promise}/${o.vote}`);
+    if (!['coerente', 'contradiz', 'meio', 'sem_relacao'].includes(o.verdict)) bad(`${U} label ${k}`);
+    if (x && !ids.has(String(x.vote.id))) bad(`${U} voto inexistente ${x.vote.id}`);
+    if (x && o.verdict === 'contradiz' && x.vote.me === 'A') bad(`${U} contradiz com abstenção ${k} (devia ser meio)`); });
+  console.log('promessas', U, JSON.stringify(c));
+}
+// hand-written findings: every v:<id> cited must exist
+const A = path.join(DOCS, 'achados.json');
+if (fs.existsSync(A)) { const t = fs.readFileSync(A, 'utf8'); const cited = [...t.matchAll(/v:(\d+)/g)].map(m => m[1]); const miss = cited.filter(x => !ids.has(x));
+  console.log('achados: votações citadas', cited.length, miss.length ? 'FALHAS ' + miss.join(' ') : 'ok'); if (miss.length) fail++;
+  const inis = new Set(['XV', 'XVI', 'XVII'].flatMap(l => loadLegislature(l).map(i => i.id)));
+  const ci = [...t.matchAll(/i:(\d+)/g)].map(m => m[1]), mi = ci.filter(x => !inis.has(x));
+  console.log('achados: iniciativas citadas', ci.length, mi.length ? 'FALHAS ' + mi.join(' ') : 'ok'); if (mi.length) fail++; }
+console.log(fail ? `\n${fail} falhas` : '\ntudo ok'); process.exit(fail ? 1 : 0);

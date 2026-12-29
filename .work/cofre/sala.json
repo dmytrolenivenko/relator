@@ -1,0 +1,2759 @@
+{
+ "asOf": "2026-11-04",
+ "questions": {
+  "n": 4245,
+  "units": {
+   "AD": {
+    "n": 444,
+    "perSeat": 4.9,
+    "toGov": 115,
+    "govAnsweredShare": 86.1,
+    "govOld": 108,
+    "medianDays": 25,
+    "topTo": [
+     [
+      "Ministro das Infraestruturas e Habitação",
+      19
+     ],
+     [
+      "Ministro da Economia e da Coesão Territorial",
+      17
+     ],
+     [
+      "Ministra da Saúde",
+      17
+     ],
+     [
+      "Ministra do Ambiente e Energia",
+      15
+     ],
+     [
+      "Ministro de Estado e das Finanças",
+      13
+     ],
+     [
+      "Autoridade Nacional de Comunicações",
+      7
+     ],
+     [
+      "Ministro da Educação, Ciência e Inovação",
+      7
+     ],
+     [
+      "Ministro da Agricultura e Mar",
+      7
+     ]
+    ],
+    "unanswered": [
+     {
+      "id": "187978",
+      "date": "2025-07-24",
+      "to": "Ministro de Estado e das Finanças",
+      "subject": "Subsídio de insularidade para os trabalhadores em funções públicas da administração central nas Regiões Autónomas"
+     },
+     {
+      "id": "210169",
+      "date": "2026-07-06",
+      "to": "Ministra da Saúde",
+      "subject": "Programa Nacional de Saúde Escolar 2030"
+     },
+     {
+      "id": "210351",
+      "date": "2026-07-22",
+      "to": "Ministra da Saúde",
+      "subject": "Mortes relacionadas com as ondas de calor"
+     },
+     {
+      "id": "210355",
+      "date": "2026-07-22",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Medidas adicionais de apoio aos agricultores portugueses"
+     },
+     {
+      "id": "210360",
+      "date": "2026-07-22",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Portugal desperdiça 25 milhões de euros por ano em nutrientes e matéria orgânica. Agricultores e contribuintes pagam a fatura"
+     },
+     {
+      "id": "220434",
+      "date": "2026-07-24",
+      "to": "Ministra da Saúde",
+      "subject": "Especialidade de medicina paliativa"
+     },
+     {
+      "id": "220432",
+      "date": "2026-07-24",
+      "to": "Ministra da Saúde",
+      "subject": "Deficientes auditivos"
+     },
+     {
+      "id": "220433",
+      "date": "2026-07-24",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Setor leiteiro"
+     },
+     {
+      "id": "220436",
+      "date": "2026-07-24",
+      "to": "Ministra da Saúde",
+      "subject": "Doentes com Esclerose Lateral Amiotrófica"
+     },
+     {
+      "id": "230472",
+      "date": "2026-07-29",
+      "to": "Ministra da Saúde",
+      "subject": "Dados sobre a atividade da \"medicina de género\" e custos para o SNS"
+     },
+     {
+      "id": "230861",
+      "date": "2026-08-07",
+      "to": "Ministra da Saúde",
+      "subject": "Dados sobre a atividade da \"medicina de género\" e custos para o SNS"
+     },
+     {
+      "id": "210226",
+      "date": "2026-07-08",
+      "to": "Ministra da Saúde",
+      "subject": "Aumento da população residente por via da imigração"
+     },
+     {
+      "id": "210411",
+      "date": "2026-07-23",
+      "to": "Ministro da Educação, Ciência e Inovação",
+      "subject": "Financiamento do Conservatório de Música de Gondomar"
+     },
+     {
+      "id": "230835",
+      "date": "2026-08-04",
+      "to": "Ministra da Saúde",
+      "subject": "Ponto de situação sobre os programas de acesso precoce e as autorizações de utilização excecional de medicamentos"
+     },
+     {
+      "id": "209745",
+      "date": "2026-05-22",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Quebra na produção de Cereja do Fundão"
+     }
+    ]
+   },
+   "CH": {
+    "n": 1374,
+    "perSeat": 22.9,
+    "toGov": 576,
+    "govAnsweredShare": 84.7,
+    "govOld": 490,
+    "medianDays": 29,
+    "topTo": [
+     [
+      "Ministro das Infraestruturas e Habitação",
+      122
+     ],
+     [
+      "Ministra da Saúde",
+      92
+     ],
+     [
+      "Ministro da Educação, Ciência e Inovação",
+      70
+     ],
+     [
+      "Ministra da Justiça",
+      32
+     ],
+     [
+      "Ministra do Trabalho, Solidariedade e Segurança Social",
+      29
+     ],
+     [
+      "Ministro de Estado e das Finanças",
+      29
+     ],
+     [
+      "Ministro da Agricultura e Mar",
+      28
+     ],
+     [
+      "Ministra da Cultura, Juventude e Desporto",
+      25
+     ]
+    ],
+    "unanswered": [
+     {
+      "id": "188067",
+      "date": "2025-07-31",
+      "to": "Ministra do Trabalho, Solidariedade e Segurança Social",
+      "subject": "Funcionamento do grupo de trabalho e da nova comissão de avaliação para eventual integração dos beneficiários da CPAS ou outra eventual alternativa"
+     },
+     {
+      "id": "188249",
+      "date": "2025-10-01",
+      "to": "Ministra da Administração Interna",
+      "subject": "Esclarecimentos sobre as transferências de verbas às autarquias para o devido pagamento dos membros de mesa de voto"
+     },
+     {
+      "id": "188606",
+      "date": "2025-11-14",
+      "to": "Ministro de Estado e das Finanças",
+      "subject": "Esclarecimento sobre a situação dos lesados do papel comercial do BES ainda não ressarcidos"
+     },
+     {
+      "id": "188660",
+      "date": "2025-11-28",
+      "to": "Ministra da Administração Interna",
+      "subject": "Orientação da AIMA sobre irrelevância de medidas cautelares de paradeiro judicial ou policial no indeferimento de pedidos"
+     },
+     {
+      "id": "198909",
+      "date": "2026-01-22",
+      "to": "Ministra da Saúde",
+      "subject": "Transparência do processo negocial do Acordo Coletivo de Trabalho (ACT) da Enfermagem e disponibilização das cláusulas em discussão"
+     },
+     {
+      "id": "198920",
+      "date": "2026-01-22",
+      "to": "Ministra da Saúde",
+      "subject": "Alegadas Irregularidades na ULS da Guarda"
+     },
+     {
+      "id": "198945",
+      "date": "2026-01-28",
+      "to": "Ministra da Saúde",
+      "subject": "Acesso aos cuidados de saúde em oncologia e cumprimento dos Tempos Máximos de Resposta Garantidos (TMRG) em primeiras consultas e cirurgias"
+     },
+     {
+      "id": "209358",
+      "date": "2026-03-31",
+      "to": "Ministra da Saúde",
+      "subject": "Constrangimentos no Serviço de Neurologia/Neurologia Pediátrica da ULS Santa Maria"
+     },
+     {
+      "id": "209386",
+      "date": "2026-04-07",
+      "to": "Ministra da Saúde",
+      "subject": "Resposta insuficiente à Pergunta n.º 747/XVII/1.ª-CH sobre cirurgia da coluna na Unidade Local de Saúde da Arrábida (ULS Arrábida)"
+     },
+     {
+      "id": "209419",
+      "date": "2026-04-13",
+      "to": "Ministra do Trabalho, Solidariedade e Segurança Social",
+      "subject": "Escândalo na Carris: Reformas ilegais para dezenas de trabalhadores."
+     },
+     {
+      "id": "209434",
+      "date": "2026-04-13",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Estratégia nacional e distrital de apoio aos apicultores do Distrito de Coimbra, face aos incêndios florestais do verão de 2025 e às intempéries da Tempestade K"
+     },
+     {
+      "id": "209472",
+      "date": "2026-04-20",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Combate urgente à proliferação da vespa asiática em Portugal"
+     },
+     {
+      "id": "209508",
+      "date": "2026-04-24",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Degradação das comportas Maria da Mata e prejuízos na produção de arroz do Vale do Pranto"
+     },
+     {
+      "id": "209779",
+      "date": "2026-05-26",
+      "to": "Ministro Adjunto e da Reforma do Estado",
+      "subject": "Suplementos remuneratórios na Administração Pública, designadamente abonos para lavagem de viaturas do Estado, e necessidade de novo relatório público de transp"
+     },
+     {
+      "id": "210382",
+      "date": "2026-07-22",
+      "to": "Ministra da Saúde",
+      "subject": "Ausência de avaliação dos resultados dos Centros de Responsabilidade Integrada com equipas dedicadas ao serviço de urgência (CRI-SU)"
+     }
+    ]
+   },
+   "PS": {
+    "n": 728,
+    "perSeat": 12.6,
+    "toGov": 710,
+    "govAnsweredShare": 85.3,
+    "govOld": 625,
+    "medianDays": 30,
+    "topTo": [
+     [
+      "Ministra da Saúde",
+      111
+     ],
+     [
+      "Ministro das Infraestruturas e Habitação",
+      83
+     ],
+     [
+      "Ministro de Estado e das Finanças",
+      80
+     ],
+     [
+      "Ministro da Educação, Ciência e Inovação",
+      58
+     ],
+     [
+      "Ministra do Ambiente e Energia",
+      57
+     ],
+     [
+      "Ministro da Economia e da Coesão Territorial",
+      55
+     ],
+     [
+      "Ministra do Trabalho, Solidariedade e Segurança Social",
+      52
+     ],
+     [
+      "Ministra da Cultura, Juventude e Desporto",
+      33
+     ]
+    ],
+    "unanswered": [
+     {
+      "id": "187804",
+      "date": "2025-07-03",
+      "to": "Ministra da Administração Interna",
+      "subject": "Retirada de meios aéreos de combate a incêndios a Arcos de Valdevez"
+     },
+     {
+      "id": "187992",
+      "date": "2025-07-25",
+      "to": "Ministra da Administração Interna",
+      "subject": "Projetos de segurança contra incêndios"
+     },
+     {
+      "id": "187995",
+      "date": "2025-07-25",
+      "to": "Ministro de Estado e dos Negócios Estrangeiros",
+      "subject": "Condições dos Leitores do Camões, I.P. no estrangeiro"
+     },
+     {
+      "id": "188047",
+      "date": "2025-07-30",
+      "to": "Ministro Adjunto e da Reforma do Estado",
+      "subject": "Adoção e fiscalização do Código de Conduta Europeu para Sistemas de Inteligência Artificial de Uso Geral"
+     },
+     {
+      "id": "188185",
+      "date": "2025-09-10",
+      "to": "Ministro de Estado e das Finanças",
+      "subject": "Processos de autorização de contratações na Administração Pública"
+     },
+     {
+      "id": "188586",
+      "date": "2025-11-10",
+      "to": "Ministra da Administração Interna",
+      "subject": "Apoios excecionais aos incêndios de 2025 - Concelho de Sabrosa"
+     },
+     {
+      "id": "188615",
+      "date": "2025-11-17",
+      "to": "Ministra da Saúde",
+      "subject": "Menopausa| Implementação efetiva de medidas previstas no Orçamento do Estado para 2025"
+     },
+     {
+      "id": "188628",
+      "date": "2025-11-19",
+      "to": "Ministra da Saúde",
+      "subject": "Classificação das unidades pediátricas das ULS de Gaia/Espinho, Matosinhos e Tâmega e Sousa para nível IIa na proposta da Rede de Referenciação Hospitalar em Pe"
+     },
+     {
+      "id": "188631",
+      "date": "2025-11-19",
+      "to": "Ministra da Saúde",
+      "subject": "Comissão Nacional de Cuidados Paliativos"
+     },
+     {
+      "id": "198844",
+      "date": "2026-01-08",
+      "to": "Ministro de Estado e das Finanças",
+      "subject": "Redução da despesa em aquisição de bens e serviços na saúde prevista no Orçamento do Estado para 2026"
+     },
+     {
+      "id": "198848",
+      "date": "2026-01-08",
+      "to": "Ministro de Estado e das Finanças",
+      "subject": "Incumprimento da lei por parte do Governo relativamente ao prémio salarial de valorização das qualificações no mercado de trabalho"
+     },
+     {
+      "id": "198893",
+      "date": "2026-01-20",
+      "to": "Ministro de Estado e das Finanças",
+      "subject": "Contradições do Governo sobre o novo regime do Subsídio Social de Mobilidade"
+     },
+     {
+      "id": "209048",
+      "date": "2026-02-11",
+      "to": "Ministro de Estado e das Finanças",
+      "subject": "Redução dos procedimentos de contratação pública com critérios ambientais"
+     },
+     {
+      "id": "209175",
+      "date": "2026-03-05",
+      "to": "Ministra da Saúde",
+      "subject": "Regime excecional de comparticipação dos medicamentos para a obesidade"
+     },
+     {
+      "id": "209194",
+      "date": "2026-03-10",
+      "to": "Ministra da Saúde",
+      "subject": "Acesso a medicamentos inovadores"
+     }
+    ]
+   },
+   "IL": {
+    "n": 95,
+    "perSeat": 10.6,
+    "toGov": 96,
+    "govAnsweredShare": 92.1,
+    "govOld": 89,
+    "medianDays": 29,
+    "topTo": [
+     [
+      "Ministro da Educação, Ciência e Inovação",
+      24
+     ],
+     [
+      "Ministro das Infraestruturas e Habitação",
+      18
+     ],
+     [
+      "Ministra do Ambiente e Energia",
+      11
+     ],
+     [
+      "Ministro de Estado e das Finanças",
+      8
+     ],
+     [
+      "Ministra da Saúde",
+      6
+     ],
+     [
+      "Ministro da Agricultura e Mar",
+      5
+     ],
+     [
+      "Ministro de Estado e dos Negócios Estrangeiros",
+      5
+     ],
+     [
+      "Ministro da Economia e da Coesão Territorial",
+      4
+     ]
+    ],
+    "unanswered": [
+     {
+      "id": "209282",
+      "date": "2026-03-23",
+      "to": "Ministro das Infraestruturas e Habitação",
+      "subject": "Envolvimento do Laboratório Nacional de Engenharia Civil (LNEC) na identificação das infraestruturas nacionais de dupla utilização (civis e militares)"
+     },
+     {
+      "id": "188011",
+      "date": "2025-07-25",
+      "to": "Ministro de Estado e das Finanças",
+      "subject": "Resolução para os Lesados do BANIF"
+     },
+     {
+      "id": "188580",
+      "date": "2025-11-10",
+      "to": "Ministro de Estado e das Finanças",
+      "subject": "Resolução para os Lesados do BANIF [II]"
+     },
+     {
+      "id": "230864",
+      "date": "2026-08-07",
+      "to": "Ministra da Saúde",
+      "subject": "Acesso à canábis para fins medicinais"
+     },
+     {
+      "id": "231211",
+      "date": "2026-08-14",
+      "to": "Ministro das Infraestruturas e Habitação",
+      "subject": "Nível de serviço do Longo Curso (Alfa Pendular e Intercidades): pontualidade por linha e serviço"
+     },
+     {
+      "id": "209114",
+      "date": "2026-02-23",
+      "to": "Ministra da Administração Interna",
+      "subject": "Proibição de coreografia no Estádio Municipal de Braga pela PSP e enquadramento legal da decisão"
+     },
+     {
+      "id": "230865",
+      "date": "2026-08-07",
+      "to": "Ministro da Administração Interna",
+      "subject": "Operações realizadas no âmbito do “Portugal sempre seguro”"
+     }
+    ]
+   },
+   "L": {
+    "n": 180,
+    "perSeat": 30,
+    "toGov": 178,
+    "govAnsweredShare": 89.4,
+    "govOld": 161,
+    "medianDays": 30,
+    "topTo": [
+     [
+      "Ministro da Educação, Ciência e Inovação",
+      29
+     ],
+     [
+      "Ministra do Ambiente e Energia",
+      24
+     ],
+     [
+      "Ministro de Estado e dos Negócios Estrangeiros",
+      21
+     ],
+     [
+      "Ministro da Presidência",
+      19
+     ],
+     [
+      "Ministra do Trabalho, Solidariedade e Segurança Social",
+      17
+     ],
+     [
+      "Ministro das Infraestruturas e Habitação",
+      11
+     ],
+     [
+      "Ministra da Cultura, Juventude e Desporto",
+      11
+     ],
+     [
+      "Ministra da Justiça",
+      8
+     ]
+    ],
+    "unanswered": [
+     {
+      "id": "210180",
+      "date": "2026-07-06",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Ação de fiscalização ao bem-estar animal em Amarante e capacidade de resposta das associações zoófilas"
+     },
+     {
+      "id": "230868",
+      "date": "2026-08-07",
+      "to": "Secretária de Estado da Administração Pública",
+      "subject": "Negociação da criação da carreira de Operador de Telecomunicações de Emergência da Autoridade Nacional de Emergência e Proteção Civil"
+     },
+     {
+      "id": "231221",
+      "date": "2026-08-19",
+      "to": "Ministro da Defesa Nacional",
+      "subject": "Custo, contrapartidas e transparência da aquisição de três fragatas FREMM EVO"
+     },
+     {
+      "id": "231309",
+      "date": "2026-09-03",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Abate de veados em Bragança"
+     },
+     {
+      "id": "208999",
+      "date": "2026-02-06",
+      "to": "Ministra da Saúde",
+      "subject": "Protocolos com organizações de base comunitária que atuam no domínio da prevenção da infeção por VIH."
+     },
+     {
+      "id": "230473",
+      "date": "2026-07-29",
+      "to": "Ministro de Estado e dos Negócios Estrangeiros",
+      "subject": "Desigualdades na proteção social de trabalhadores migrantes decorrentes da atual rede de acordos bilaterais"
+     },
+     {
+      "id": "230882",
+      "date": "2026-08-13",
+      "to": "Ministro de Estado e das Finanças",
+      "subject": "Fiscalização de contratos de arrendamento não declarados e respetiva tributação"
+     },
+     {
+      "id": "208967",
+      "date": "2026-02-03",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Estudo do Instituto dos Vinhos do Douro e do Porto"
+     },
+     {
+      "id": "209290",
+      "date": "2026-03-25",
+      "to": "Ministro da Administração Interna",
+      "subject": "Encerramento do atendimento ao público da esquadra de Cedofeita (Porto) da Polícia de Segurança Pública"
+     },
+     {
+      "id": "209597",
+      "date": "2026-05-04",
+      "to": "Ministra da Saúde",
+      "subject": "Distribuição gratuita de produtos menstruais nos estabelecimentos de ensino e alargamento da distribuição"
+     },
+     {
+      "id": "209658",
+      "date": "2026-05-12",
+      "to": "Ministra da Saúde",
+      "subject": "Execução das medidas relativas à menopausa previstas no Orçamento do Estado para 2025 e desenvolvimento da Estratégia Nacional para os Direitos na Menopausa"
+     },
+     {
+      "id": "208997",
+      "date": "2026-02-06",
+      "to": "Ministra da Administração Interna",
+      "subject": "Condições de acesso ao ato eleitoral nas zonas afetadas pelos recentes fenómenos climáticos extremos"
+     },
+     {
+      "id": "209040",
+      "date": "2026-02-10",
+      "to": "Ministra do Trabalho, Solidariedade e Segurança Social",
+      "subject": "Dificuldades no acesso ao Subsídio de Educação Especial"
+     },
+     {
+      "id": "231269",
+      "date": "2026-08-28",
+      "to": "Ministro da Educação, Ciência e Inovação",
+      "subject": "Reposições salariais exigidas aos técnicos superiores das escolas integrados pelo PREVPAP"
+     },
+     {
+      "id": "231273",
+      "date": "2026-08-28",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Atrasos nos pagamentos referentes a trabalho suplementar e ajudas de custo da Força de Sapadores Bombeiros Florestais do Instituto da Conservação da Natureza e "
+     }
+    ]
+   },
+   "PCP": {
+    "n": 730,
+    "perSeat": 243.3,
+    "toGov": 720,
+    "govAnsweredShare": 90.2,
+    "govOld": 643,
+    "medianDays": 29,
+    "topTo": [
+     [
+      "Ministro das Infraestruturas e Habitação",
+      109
+     ],
+     [
+      "Ministro da Educação, Ciência e Inovação",
+      91
+     ],
+     [
+      "Ministra do Trabalho, Solidariedade e Segurança Social",
+      89
+     ],
+     [
+      "Ministra da Saúde",
+      88
+     ],
+     [
+      "Ministra do Ambiente e Energia",
+      70
+     ],
+     [
+      "Ministro da Agricultura e Mar",
+      45
+     ],
+     [
+      "Ministro de Estado e das Finanças",
+      36
+     ],
+     [
+      "Ministra da Justiça",
+      35
+     ]
+    ],
+    "unanswered": [
+     {
+      "id": "209367",
+      "date": "2026-04-07",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Documentação relativamente à instalação e possível expansão das Torres Eólicas offshore, no distrito de Viana de Castelo"
+     },
+     {
+      "id": "187854",
+      "date": "2025-07-09",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Pesca Ludica e marisqueio"
+     },
+     {
+      "id": "187924",
+      "date": "2025-07-18",
+      "to": "Ministra do Trabalho, Solidariedade e Segurança Social",
+      "subject": "Reabilitação do Edifício do Centro Educativo da Madeira"
+     },
+     {
+      "id": "188213",
+      "date": "2025-09-18",
+      "to": "Ministro da Presidência",
+      "subject": "Estratégia Nacional para Integração das Cuidados Ciganas em Portugal (2022-2030)"
+     },
+     {
+      "id": "198877",
+      "date": "2026-01-16",
+      "to": "Ministro de Estado e das Finanças",
+      "subject": "Sobre a situação dos trabalhadores da Inspeção-Geral da Agricultura, do Mar, do Ambiente e do Ordenamento do Território (IGAMAOT)"
+     },
+     {
+      "id": "209307",
+      "date": "2026-03-25",
+      "to": "Ministra da Saúde",
+      "subject": "Direitos dos trabalhadores na ULS Lisboa Ocidental"
+     },
+     {
+      "id": "209309",
+      "date": "2026-03-25",
+      "to": "Ministra da Saúde",
+      "subject": "Aplicação da Orientação n.º 20 da Comissão Nacional de Farmácia e Terapêutica"
+     },
+     {
+      "id": "209343",
+      "date": "2026-03-30",
+      "to": "Ministro da Economia e da Coesão Territorial",
+      "subject": "Despedimento coletivo na CaetanoBus"
+     },
+     {
+      "id": "209348",
+      "date": "2026-03-31",
+      "to": "Ministra da Saúde",
+      "subject": "Surto de sarna na Santa Casa da Misericórdia da Póvoa de Varzim"
+     },
+     {
+      "id": "209437",
+      "date": "2026-04-13",
+      "to": "Ministra da Saúde",
+      "subject": "Situação do Hospital de Santo Tirso – Construção de novas instalações e garantia de gestão pública"
+     },
+     {
+      "id": "209824",
+      "date": "2026-06-02",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Sobre o futuro das Escolas Profissionais Agrícolas Públicas num contexto da sua transferência forçada para as Comissões de Coordenação das Direções Regionais"
+     },
+     {
+      "id": "209825",
+      "date": "2026-06-02",
+      "to": "Ministro da Educação, Ciência e Inovação",
+      "subject": "Sobre o futuro das Escolas Profissionais Agrícolas Públicas num contexto da sua transferência forçada para as Comissões de Coordenação das Direções Regionais"
+     },
+     {
+      "id": "209993",
+      "date": "2026-06-11",
+      "to": "Ministra da Saúde",
+      "subject": "Contabilização dos pontos dos Técnicos Superiores de Diagnóstico e Terapêutica na Unidade Local de Saúde de Santo António"
+     },
+     {
+      "id": "210208",
+      "date": "2026-07-07",
+      "to": "Ministra do Trabalho, Solidariedade e Segurança Social",
+      "subject": "Integração dos trabalhadores contratados pelo PRR na Segurança Social"
+     },
+     {
+      "id": "210304",
+      "date": "2026-07-15",
+      "to": "Ministra da Saúde",
+      "subject": "Alterações dos critérios para a atribuição do médico de família, inscrição nas Unidades de Cuidados de Saúde Primários e cobrança de cuidados de saúde"
+     }
+    ]
+   },
+   "BE": {
+    "n": 620,
+    "perSeat": 620,
+    "toGov": 612,
+    "govAnsweredShare": 86.7,
+    "govOld": 487,
+    "medianDays": 30,
+    "topTo": [
+     [
+      "Ministro da Educação, Ciência e Inovação",
+      97
+     ],
+     [
+      "Ministra do Ambiente e Energia",
+      74
+     ],
+     [
+      "Ministra do Trabalho, Solidariedade e Segurança Social",
+      65
+     ],
+     [
+      "Ministra da Saúde",
+      62
+     ],
+     [
+      "Ministro das Infraestruturas e Habitação",
+      51
+     ],
+     [
+      "Ministro da Economia e da Coesão Territorial",
+      38
+     ],
+     [
+      "Ministro de Estado e dos Negócios Estrangeiros",
+      35
+     ],
+     [
+      "Ministra da Justiça",
+      33
+     ]
+    ],
+    "unanswered": [
+     {
+      "id": "198858",
+      "date": "2026-01-12",
+      "to": "Ministra da Saúde",
+      "subject": "Falha crítica na emergência médica pré-hospitalar na Quinta do Conde (Sesimbra) e em Tavira"
+     },
+     {
+      "id": "198874",
+      "date": "2026-01-13",
+      "to": "Ministra da Saúde",
+      "subject": "Degradação dos indicadores de acesso e equidade no Serviço Nacional de Saúde, análise das barreiras financeiras à terapêutica, cobertura de Cuidados de Saúde Pr"
+     },
+     {
+      "id": "209035",
+      "date": "2026-02-10",
+      "to": "Ministra da Administração Interna",
+      "subject": "Obras urgentes no posto territorial de Vila Nova de Famalicão"
+     },
+     {
+      "id": "209245",
+      "date": "2026-03-19",
+      "to": "Ministra da Saúde",
+      "subject": "Atraso na publicação das normas clínicas para a endometriose e adenomiose"
+     },
+     {
+      "id": "209298",
+      "date": "2026-03-25",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Sobre a Provedoria do Animal"
+     },
+     {
+      "id": "210147",
+      "date": "2026-06-30",
+      "to": "Ministra da Saúde",
+      "subject": "Ausência de comparticipação das preparações e substâncias à base da planta da canábis para fins medicinais e inexistência de via pública para a iniciar"
+     },
+     {
+      "id": "210157",
+      "date": "2026-07-03",
+      "to": "Ministra da Saúde",
+      "subject": "Discriminação laboral e subordinação técnica dos farmacêuticos na Linha SNS 24 e riscos para a segurança dos utentes"
+     },
+     {
+      "id": "210187",
+      "date": "2026-07-06",
+      "to": "Ministra da Saúde",
+      "subject": "Ausência de monitorização sistemática de metais pesados e necessidade de estudo epidemiológico sobre a incidência oncológica na Praia da Vitória"
+     },
+     {
+      "id": "210299",
+      "date": "2026-07-14",
+      "to": "Ministro de Estado e das Finanças",
+      "subject": "Correção de problemas nas nomeações para altos cargos da Administração Pública e do Setor Empresarial do Estado"
+     },
+     {
+      "id": "210340",
+      "date": "2026-07-20",
+      "to": "Ministra da Saúde",
+      "subject": "Estágios profissionais obrigatórios de psicólogos e outros profissionais no Serviço Nacional de Saúde: vagas, financiamento e exclusão das entidades públicas do"
+     },
+     {
+      "id": "210338",
+      "date": "2026-07-20",
+      "to": "Ministra da Saúde",
+      "subject": "Condições de habitabilidade e salubridade no Bairro da Urbanização da Emboladoura, em Gondar (Guimarães), propriedade do IHRU, I. P., após a inauguração da resp"
+     },
+     {
+      "id": "231216",
+      "date": "2026-08-18",
+      "to": "Ministra da Saúde",
+      "subject": "Descontinuação da Interrupção Voluntária da Gravidez no Hospital Garcia de Orta (ULS Almada-Seixal)"
+     },
+     {
+      "id": "231264",
+      "date": "2026-08-28",
+      "to": "Ministra do Trabalho, Solidariedade e Segurança Social",
+      "subject": "Documentação relativa à designação de dirigentes em regime de substituição no Instituto do Emprego e da Formação Profissional, I. P., e no Instituto da Seguranç"
+     },
+     {
+      "id": "230822",
+      "date": "2026-08-04",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Elementos e informações relativos à coordenação, planeamento, execução física e financeira e avaliação do Sistema de Gestão Integrada de Fogos Rurais"
+     },
+     {
+      "id": "230823",
+      "date": "2026-08-04",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Elementos e informações relativos às estatísticas de incêndios, à execução das redes de gestão de combustível, ao fogo controlado, ao Programa de Sapadores Flor"
+     }
+    ]
+   },
+   "PAN": {
+    "n": 59,
+    "perSeat": 59,
+    "toGov": 53,
+    "govAnsweredShare": 85,
+    "govOld": 40,
+    "medianDays": 35,
+    "topTo": [
+     [
+      "Ministro da Agricultura e Mar",
+      22
+     ],
+     [
+      "Ministra do Ambiente e Energia",
+      16
+     ],
+     [
+      "Ministra do Trabalho, Solidariedade e Segurança Social",
+      3
+     ],
+     [
+      "Ministro da Educação, Ciência e Inovação",
+      2
+     ],
+     [
+      "",
+      2
+     ],
+     [
+      "Ministro de Estado e das Finanças",
+      2
+     ],
+     [
+      "Câmara Municipal de Cascais",
+      1
+     ],
+     [
+      "Câmara Municipal de Mafra",
+      1
+     ]
+    ],
+    "unanswered": [
+     {
+      "id": "188478",
+      "date": "2025-10-01",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Violações de normas de bem-estar animal na exploração da empresa Marinhave"
+     },
+     {
+      "id": "209170",
+      "date": "2026-03-05",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Navios de exportação de animais vivos para Israel recentemente expedidos e necessidade de suspensão preventiva"
+     },
+     {
+      "id": "209322",
+      "date": "2026-03-26",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Apoios aos agricultores do Perímetro Hidrográfico do Vale do Lis"
+     },
+     {
+      "id": "210246",
+      "date": "2026-07-09",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Que medidas estão a ser tomadas para evitar a extinção das aves estepárias em Portugal, designadamente do sisão, da abetarda e do tartaranhão-caçador?"
+     },
+     {
+      "id": "231254",
+      "date": "2026-08-26",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Alojamento ilegal de canídeos em Idanha-a-Nova"
+     },
+     {
+      "id": "209657",
+      "date": "2026-05-12",
+      "to": "Ministro da Agricultura e Mar",
+      "subject": "Animais detidos pela Coudelaria de Alter"
+     }
+    ]
+   },
+   "JPP": {
+    "n": 21,
+    "perSeat": 21,
+    "toGov": 21,
+    "govAnsweredShare": 100,
+    "govOld": 12,
+    "medianDays": 41,
+    "topTo": [
+     [
+      "Ministro das Infraestruturas e Habitação",
+      5
+     ],
+     [
+      "Ministro da Administração Interna",
+      4
+     ],
+     [
+      "Primeiro-Ministro",
+      3
+     ],
+     [
+      "Ministra da Justiça",
+      3
+     ],
+     [
+      "Ministro de Estado e dos Negócios Estrangeiros",
+      2
+     ],
+     [
+      "Ministra da Saúde",
+      1
+     ],
+     [
+      "Ministro da Economia e da Coesão Territorial",
+      1
+     ],
+     [
+      "Ministro da Agricultura e Mar",
+      1
+     ]
+    ],
+    "unanswered": []
+   }
+  },
+  "words": {
+   "AD": [
+    [
+     "acesso",
+     34.29,
+     314
+    ],
+    [
+     "equipamentos",
+     21.13,
+     308
+    ],
+    [
+     "municipais",
+     19,
+     308
+    ],
+    [
+     "antigos",
+     16.02,
+     308
+    ],
+    [
+     "combatentes",
+     13.88,
+     308
+    ],
+    [
+     "ministra",
+     4.56,
+     6
+    ],
+    [
+     "troia",
+     4.18,
+     5
+    ],
+    [
+     "perguntas",
+     4.1,
+     6
+    ],
+    [
+     "emprestimo",
+     3.57,
+     4
+    ],
+    [
+     "ctt",
+     3.24,
+     4
+    ],
+    [
+     "freguesia",
+     3.13,
+     5
+    ],
+    [
+     "genero",
+     3.03,
+     5
+    ],
+    [
+     "prestacao",
+     2.56,
+     5
+    ],
+    [
+     "ponto",
+     2.5,
+     6
+    ],
+    [
+     "reducao",
+     2.24,
+     5
+    ],
+    [
+     "sequencia",
+     2.22,
+     4
+    ],
+    [
+     "aumento",
+     2.13,
+     4
+    ],
+    [
+     "casa",
+     1.88,
+     4
+    ],
+    [
+     "comporta",
+     1.74,
+     5
+    ],
+    [
+     "beach",
+     1.74,
+     5
+    ],
+    [
+     "and",
+     1.74,
+     5
+    ],
+    [
+     "golf",
+     1.74,
+     5
+    ],
+    [
+     "resort",
+     1.74,
+     5
+    ],
+    [
+     "servicos",
+     1.28,
+     7
+    ],
+    [
+     "novas",
+     1.11,
+     4
+    ]
+   ],
+   "CH": [
+    [
+     "municipal",
+     22.59,
+     1185
+    ],
+    [
+     "publico",
+     18.97,
+     530
+    ],
+    [
+     "parque",
+     18.29,
+     512
+    ],
+    [
+     "pedido",
+     17.91,
+     520
+    ],
+    [
+     "informacao",
+     16.95,
+     518
+    ],
+    [
+     "camara",
+     15.92,
+     672
+    ],
+    [
+     "divida",
+     14.56,
+     512
+    ],
+    [
+     "ocupacao",
+     14.26,
+     512
+    ],
+    [
+     "centro",
+     13.81,
+     279
+    ],
+    [
+     "rendas",
+     13.58,
+     513
+    ],
+    [
+     "habitacional",
+     13.19,
+     514
+    ],
+    [
+     "animais",
+     12.55,
+     276
+    ],
+    [
+     "solicitacao",
+     12.47,
+     281
+    ],
+    [
+     "relativamente",
+     12.36,
+     274
+    ],
+    [
+     "relatorios",
+     12.34,
+     273
+    ],
+    [
+     "acumulada",
+     12.21,
+     511
+    ],
+    [
+     "registos",
+     11.55,
+     277
+    ],
+    [
+     "companhia",
+     10.1,
+     275
+    ],
+    [
+     "recolha",
+     9.55,
+     273
+    ],
+    [
+     "oficial",
+     9.55,
+     273
+    ],
+    [
+     "municipio",
+     8.76,
+     110
+    ],
+    [
+     "reiteracao",
+     8.39,
+     203
+    ],
+    [
+     "vila",
+     3.64,
+     53
+    ],
+    [
+     "eventual",
+     2.81,
+     20
+    ],
+    [
+     "alegadas",
+     2.41,
+     11
+    ]
+   ],
+   "PS": [
+    [
+     "prr",
+     7.79,
+     33
+    ],
+    [
+     "concelho",
+     6.14,
+     37
+    ],
+    [
+     "urgente",
+     5.95,
+     24
+    ],
+    [
+     "projetos",
+     5.84,
+     18
+    ],
+    [
+     "apanha",
+     5.4,
+     16
+    ],
+    [
+     "administracao",
+     5.03,
+     17
+    ],
+    [
+     "intervencao",
+     5.03,
+     19
+    ],
+    [
+     "investimento",
+     4.89,
+     14
+    ],
+    [
+     "financas",
+     4.59,
+     12
+    ],
+    [
+     "medicamentos",
+     4.59,
+     12
+    ],
+    [
+     "abrigo",
+     4.53,
+     13
+    ],
+    [
+     "encerramento",
+     4.32,
+     23
+    ],
+    [
+     "algarve",
+     4.26,
+     12
+    ],
+    [
+     "incendios",
+     4.18,
+     17
+    ],
+    [
+     "alto",
+     4.15,
+     10
+    ],
+    [
+     "leiria",
+     4.09,
+     13
+    ],
+    [
+     "aveiro",
+     4.08,
+     9
+    ],
+    [
+     "transferencia",
+     3.97,
+     11
+    ],
+    [
+     "ameijoa",
+     3.95,
+     8
+    ],
+    [
+     "acores",
+     3.92,
+     16
+    ],
+    [
+     "madeira",
+     3.91,
+     17
+    ],
+    [
+     "cinfaes",
+     3.89,
+     8
+    ],
+    [
+     "alentejo",
+     3.8,
+     12
+    ],
+    [
+     "alcochete",
+     3.79,
+     8
+    ],
+    [
+     "municipios",
+     3.79,
+     8
+    ]
+   ],
+   "IL": [
+    [
+     "relatorio",
+     5.56,
+     8
+    ],
+    [
+     "aluno",
+     5.04,
+     4
+    ],
+    [
+     "digital",
+     5.03,
+     6
+    ],
+    [
+     "militar",
+     4.85,
+     5
+    ],
+    [
+     "novos",
+     4.43,
+     4
+    ],
+    [
+     "decisao",
+     4.08,
+     4
+    ],
+    [
+     "comissao",
+     4.01,
+     6
+    ],
+    [
+     "fundo",
+     3.92,
+     4
+    ],
+    [
+     "nacionais",
+     3.68,
+     6
+    ],
+    [
+     "infraestruturas",
+     3.52,
+     4
+    ],
+    [
+     "exames",
+     3.24,
+     5
+    ],
+    [
+     "classificacao",
+     3.04,
+     4
+    ],
+    [
+     "portugal",
+     2.86,
+     9
+    ],
+    [
+     "educacao",
+     2.77,
+     5
+    ],
+    [
+     "habitacao",
+     2.74,
+     4
+    ],
+    [
+     "escolas",
+     2.74,
+     5
+    ],
+    [
+     "linha",
+     2.65,
+     5
+    ],
+    [
+     "ensino",
+     2.42,
+     5
+    ],
+    [
+     "estado",
+     0.64,
+     4
+    ],
+    [
+     "situacao",
+     0.41,
+     4
+    ],
+    [
+     "publico",
+     -1.39,
+     4
+    ]
+   ],
+   "L": [
+    [
+     "disponibilizacao",
+     5.79,
+     8
+    ],
+    [
+     "requerentes",
+     4.76,
+     5
+    ],
+    [
+     "acordos",
+     4.75,
+     5
+    ],
+    [
+     "aeroporto",
+     4.73,
+     8
+    ],
+    [
+     "irao",
+     4.6,
+     5
+    ],
+    [
+     "portuguesa",
+     4.56,
+     10
+    ],
+    [
+     "lisboa",
+     4.49,
+     13
+    ],
+    [
+     "permanencia",
+     4.25,
+     4
+    ],
+    [
+     "senhor",
+     4.22,
+     4
+    ],
+    [
+     "desigualdades",
+     4.22,
+     4
+    ],
+    [
+     "mae",
+     4.22,
+     4
+    ],
+    [
+     "organizacoes",
+     4.19,
+     4
+    ],
+    [
+     "marco",
+     4.18,
+     5
+    ],
+    [
+     "protecao",
+     4.16,
+     13
+    ],
+    [
+     "estudantes",
+     4.12,
+     6
+    ],
+    [
+     "recentes",
+     4.09,
+     4
+    ],
+    [
+     "retencao",
+     4.09,
+     4
+    ],
+    [
+     "requerimento",
+     4.07,
+     5
+    ],
+    [
+     "gaza",
+     4.07,
+     5
+    ],
+    [
+     "vida",
+     3.98,
+     4
+    ],
+    [
+     "reconhecimento",
+     3.98,
+     4
+    ],
+    [
+     "relativo",
+     3.98,
+     4
+    ],
+    [
+     "migrantes",
+     3.92,
+     4
+    ],
+    [
+     "atual",
+     3.86,
+     4
+    ],
+    [
+     "nacional",
+     3.84,
+     19
+    ]
+   ],
+   "PCP": [
+    [
+     "situacao",
+     9.07,
+     72
+    ],
+    [
+     "trabalhadores",
+     8.2,
+     49
+    ],
+    [
+     "porto",
+     8.13,
+     46
+    ],
+    [
+     "escola",
+     8.02,
+     36
+    ],
+    [
+     "hospital",
+     7.63,
+     37
+    ],
+    [
+     "construcao",
+     7.31,
+     31
+    ],
+    [
+     "requalificacao",
+     7.02,
+     26
+    ],
+    [
+     "basica",
+     6.46,
+     20
+    ],
+    [
+     "como",
+     6.27,
+     21
+    ],
+    [
+     "secundaria",
+     5.76,
+     16
+    ],
+    [
+     "concelho",
+     5.34,
+     32
+    ],
+    [
+     "direitos",
+     4.83,
+     17
+    ],
+    [
+     "pratica",
+     4.79,
+     11
+    ],
+    [
+     "futuro",
+     4.79,
+     12
+    ],
+    [
+     "dezembro",
+     4.75,
+     11
+    ],
+    [
+     "obras",
+     4.67,
+     16
+    ],
+    [
+     "despedimento",
+     4.62,
+     14
+    ],
+    [
+     "garantia",
+     4.62,
+     14
+    ],
+    [
+     "empresa",
+     4.56,
+     17
+    ],
+    [
+     "setubal",
+     4.52,
+     14
+    ],
+    [
+     "consequencias",
+     4.48,
+     12
+    ],
+    [
+     "familiar",
+     4.33,
+     9
+    ],
+    [
+     "rio",
+     4.31,
+     14
+    ],
+    [
+     "classificada",
+     4.24,
+     12
+    ],
+    [
+     "mar",
+     4.23,
+     9
+    ]
+   ],
+   "BE": [
+    [
+     "resposta",
+     7.18,
+     47
+    ],
+    [
+     "riscos",
+     6.88,
+     28
+    ],
+    [
+     "classificacao",
+     6.42,
+     25
+    ],
+    [
+     "exames",
+     5.68,
+     26
+    ],
+    [
+     "documentacao",
+     5.42,
+     20
+    ],
+    [
+     "portugues",
+     5.17,
+     26
+    ],
+    [
+     "revisao",
+     5.12,
+     18
+    ],
+    [
+     "institucional",
+     5.04,
+     15
+    ],
+    [
+     "inteligencia",
+     4.87,
+     14
+    ],
+    [
+     "artificial",
+     4.86,
+     14
+    ],
+    [
+     "comboio",
+     4.81,
+     14
+    ],
+    [
+     "provas",
+     4.7,
+     13
+    ],
+    [
+     "detencao",
+     4.61,
+     13
+    ],
+    [
+     "particular",
+     4.47,
+     12
+    ],
+    [
+     "contrato",
+     4.42,
+     13
+    ],
+    [
+     "fronteira",
+     4.31,
+     11
+    ],
+    [
+     "falta",
+     4.22,
+     35
+    ],
+    [
+     "verao",
+     4.21,
+     11
+    ],
+    [
+     "colocados",
+     4.21,
+     11
+    ],
+    [
+     "relativa",
+     4.15,
+     16
+    ],
+    [
+     "juridico",
+     4.15,
+     11
+    ],
+    [
+     "perante",
+     4.15,
+     11
+    ],
+    [
+     "plataforma",
+     4.07,
+     13
+    ],
+    [
+     "modelos",
+     4.06,
+     13
+    ],
+    [
+     "estado",
+     4.05,
+     48
+    ]
+   ],
+   "PAN": [
+    [
+     "animal",
+     7.87,
+     10
+    ],
+    [
+     "bem",
+     6.64,
+     7
+    ],
+    [
+     "estar",
+     6.25,
+     7
+    ],
+    [
+     "portugal",
+     4.71,
+     12
+    ],
+    [
+     "preparacao",
+     4.45,
+     4
+    ],
+    [
+     "contra",
+     4.06,
+     5
+    ],
+    [
+     "impactos",
+     3.71,
+     5
+    ],
+    [
+     "protecao",
+     3.62,
+     7
+    ],
+    [
+     "esclarecimentos",
+     3.06,
+     4
+    ],
+    [
+     "apoios",
+     2.84,
+     4
+    ],
+    [
+     "nino",
+     1.81,
+     4
+    ],
+    [
+     "publica",
+     1.77,
+     4
+    ],
+    [
+     "animais",
+     0.52,
+     5
+    ]
+   ],
+   "JPP": [
+    [
+     "madeira",
+     6.71,
+     8
+    ],
+    [
+     "regiao",
+     3.5,
+     4
+    ]
+   ]
+  }
+ },
+ "room": {
+  "AD": {
+   "contributions": 103,
+   "topOrgs": [
+    [
+     "Genspect Portugal",
+     4
+    ],
+    [
+     "LGB Alliance Portugal",
+     4
+    ],
+    [
+     "SALL - Associação de Defesa da Liberdade",
+     3
+    ],
+    [
+     "Plataforma Portuguesa para os Direitos das Mulheres",
+     2
+    ],
+    [
+     "APTAD - junho 2026",
+     2
+    ],
+    [
+     "APAV",
+     2
+    ],
+    [
+     "Confederação Nacional das Associações de Pais (CONFAP)",
+     2
+    ],
+    [
+     "Sociedade Portuguesa de Psicossomática",
+     2
+    ],
+    [
+     "Ricardo Gusmão, médico psiquiatra e Professor FM Universidade Porto",
+     2
+    ],
+    [
+     "Associação dos Juristas Católicos",
+     2
+    ],
+    [
+     "Teresa de Melo Ribeiro",
+     2
+    ],
+    [
+     "Francisca Silva - Coordenadora do Observatório da Ideologia de Género",
+     2
+    ]
+   ],
+   "specialOrgs": [
+    [
+     "APTAD - junho 2026",
+     2,
+     2,
+     4.86
+    ],
+    [
+     "_ movimento cívico Juventude em Transição",
+     2,
+     2,
+     4.86
+    ],
+    [
+     "SALL - Associação de Defesa da Liberdade",
+     3,
+     4,
+     3.65
+    ],
+    [
+     "Genspect Portugal",
+     4,
+     6,
+     3.24
+    ],
+    [
+     "LGB Alliance Portugal",
+     4,
+     6,
+     3.24
+    ],
+    [
+     "Plataforma Portuguesa para os Direitos das Mulheres",
+     2,
+     3,
+     3.24
+    ],
+    [
+     "Confederação Nacional das Associações de Pais (CONFAP)",
+     2,
+     3,
+     3.24
+    ],
+    [
+     "Sociedade Portuguesa de Psicossomática",
+     2,
+     3,
+     3.24
+    ],
+    [
+     "Ricardo Gusmão, médico psiquiatra e Professor FM Universidade Porto",
+     2,
+     3,
+     3.24
+    ],
+    [
+     "Associação dos Juristas Católicos",
+     2,
+     3,
+     3.24
+    ]
+   ],
+   "heard": []
+  },
+  "CH": {
+   "contributions": 61,
+   "topOrgs": [
+    [
+     "DECO",
+     2
+    ],
+    [
+     "Grupo de Investigação em Sexualidade e Género do Centro de Psicologia da Universidade do Porto",
+     2
+    ],
+    [
+     "Genspect Portugal",
+     2
+    ],
+    [
+     "LGB Alliance Portugal",
+     2
+    ],
+    [
+     "ADPC - Associação de Distribuidores de Propano Canalizado",
+     1
+    ],
+    [
+     "APMJ",
+     1
+    ],
+    [
+     "Amnistia Internacional",
+     1
+    ],
+    [
+     "ZERO",
+     1
+    ],
+    [
+     "AVA Musical Editions",
+     1
+    ],
+    [
+     "Confederação Musical Portuguesa",
+     1
+    ],
+    [
+     "CODEM",
+     1
+    ],
+    [
+     "Rizoma",
+     1
+    ]
+   ],
+   "specialOrgs": [
+    [
+     "Grupo de Investigação em Sexualidade e Género do Centro de Psicologia da Universidade do Porto",
+     2,
+     4,
+     4.11
+    ],
+    [
+     "Genspect Portugal",
+     2,
+     6,
+     2.74
+    ],
+    [
+     "LGB Alliance Portugal",
+     2,
+     6,
+     2.74
+    ],
+    [
+     "DECO",
+     2,
+     12,
+     1.37
+    ]
+   ],
+   "heard": []
+  },
+  "PS": {
+   "contributions": 61,
+   "topOrgs": [
+    [
+     "ANMP",
+     2
+    ],
+    [
+     "AUDIOGest",
+     1
+    ],
+    [
+     "APIT",
+     1
+    ],
+    [
+     "Fundação EDP",
+     1
+    ],
+    [
+     "ANIR",
+     1
+    ],
+    [
+     "PERFORMART",
+     1
+    ],
+    [
+     "Confederação Empresarial de Portugal",
+     1
+    ],
+    [
+     "DGARTES",
+     1
+    ],
+    [
+     "Gabinete de Estratégia, Planeamento e Avaliação Culturais",
+     1
+    ],
+    [
+     "Património Cultural",
+     1
+    ],
+    [
+     "Associação de Produtores de Cinema e Audiovisual",
+     1
+    ],
+    [
+     "Associação Espetáculo, Agentes e Produtores Portugueses",
+     1
+    ]
+   ],
+   "specialOrgs": [
+    [
+     "ANMP",
+     2,
+     9,
+     1.83
+    ]
+   ],
+   "heard": []
+  },
+  "IL": {
+   "contributions": 37,
+   "topOrgs": [
+    [
+     "ANMP",
+     2
+    ],
+    [
+     "AD EDIT",
+     1
+    ],
+    [
+     "Ava Musical Editions",
+     1
+    ],
+    [
+     "Confederação Musical Portuguesa",
+     1
+    ],
+    [
+     "CODEM",
+     1
+    ],
+    [
+     "DECO",
+     1
+    ],
+    [
+     "Rizoma",
+     1
+    ],
+    [
+     "Confederação Portuguesa das Coletividades de Cultura- Recreio e Desporto",
+     1
+    ],
+    [
+     "GDA",
+     1
+    ],
+    [
+     "APR",
+     1
+    ],
+    [
+     "AUDIOGEST",
+     1
+    ],
+    [
+     "Plataforma de Valorização e Proteção da Música em Portugal",
+     1
+    ]
+   ],
+   "specialOrgs": [
+    [
+     "ANMP",
+     2,
+     9,
+     3.01
+    ]
+   ],
+   "heard": []
+  },
+  "L": {
+   "contributions": 19,
+   "topOrgs": [
+    [
+     "ZERO",
+     1
+    ],
+    [
+     "Ordem das Médicos",
+     1
+    ],
+    [
+     "Ordem dos Enfermeiros",
+     1
+    ],
+    [
+     "Plataforma Portuguesa para os Direitos das Mulheres",
+     1
+    ],
+    [
+     "Doular ou Associação Portuguesa de Doulas",
+     1
+    ],
+    [
+     "Faculdade de Ciências da Nutrição e Alimentação da Universidade do Porto",
+     1
+    ],
+    [
+     "Associação Quebrar o Silêncio",
+     1
+    ],
+    [
+     "Direção-Geral de Reinserção e Serviços Prisionais (DGRSP)",
+     1
+    ],
+    [
+     "Ordem dos Psicólogos",
+     1
+    ],
+    [
+     "CGTP-IN",
+     1
+    ],
+    [
+     "Rui do Carmo",
+     1
+    ],
+    [
+     "Cruz Vermelha Portuguesa",
+     1
+    ]
+   ],
+   "specialOrgs": [],
+   "heard": []
+  },
+  "PCP": {
+   "contributions": 19,
+   "topOrgs": [
+    [
+     "DECO",
+     3
+    ],
+    [
+     "Associação Quebrar o Silêncio",
+     2
+    ],
+    [
+     "Direção-Geral de Reinserção e Serviços Prisionais (DGRSP)",
+     2
+    ],
+    [
+     "Ordem dos Psicólogos",
+     2
+    ],
+    [
+     "CGTP-IN",
+     2
+    ],
+    [
+     "Rui do Carmo",
+     2
+    ],
+    [
+     "Cruz Vermelha Portuguesa",
+     2
+    ],
+    [
+     "ANMP",
+     2
+    ],
+    [
+     "APAV",
+     1
+    ],
+    [
+     "APAV - Associação Portuguesa de Apoio à Vítima",
+     1
+    ]
+   ],
+   "specialOrgs": [
+    [
+     "DECO",
+     3,
+     12,
+     6.59
+    ],
+    [
+     "Direção-Geral de Reinserção e Serviços Prisionais (DGRSP)",
+     2,
+     8,
+     6.59
+    ],
+    [
+     "Ordem dos Psicólogos",
+     2,
+     9,
+     5.86
+    ],
+    [
+     "Rui do Carmo",
+     2,
+     9,
+     5.86
+    ],
+    [
+     "ANMP",
+     2,
+     9,
+     5.86
+    ],
+    [
+     "Associação Quebrar o Silêncio",
+     2,
+     10,
+     5.27
+    ],
+    [
+     "CGTP-IN",
+     2,
+     10,
+     5.27
+    ],
+    [
+     "Cruz Vermelha Portuguesa",
+     2,
+     10,
+     5.27
+    ]
+   ],
+   "heard": []
+  },
+  "BE": {
+   "contributions": 8,
+   "topOrgs": [
+    [
+     "APAV",
+     1
+    ],
+    [
+     "APMJ",
+     1
+    ],
+    [
+     "Associação Portuguesa de Mulheres Juristas",
+     1
+    ],
+    [
+     "à iniciativa - Anna Kuzmina",
+     1
+    ],
+    [
+     "ADPC - Associação de Distribuidores de Propano Canalizado",
+     1
+    ],
+    [
+     "União dos Sindicatos Independentes",
+     1
+    ],
+    [
+     "CGTP-IN",
+     1
+    ],
+    [
+     "Comissão de trabalhadores da Unidade Local de Saúde Loures-Odivelas",
+     1
+    ]
+   ],
+   "specialOrgs": [],
+   "heard": []
+  },
+  "PAN": {
+   "contributions": 27,
+   "topOrgs": [
+    [
+     "APAV",
+     2
+    ],
+    [
+     "APMJ",
+     2
+    ],
+    [
+     "Mauro Paulino - Psicólogo Clínico e Forense",
+     2
+    ],
+    [
+     "Associação Quebrar o Silêncio",
+     2
+    ],
+    [
+     "Direção-Geral de Reinserção e Serviços Prisionais (DGRSP)",
+     2
+    ],
+    [
+     "Ordem dos Psicólogos",
+     2
+    ],
+    [
+     "CGTP-IN",
+     2
+    ],
+    [
+     "Rui do Carmo",
+     2
+    ],
+    [
+     "Cruz Vermelha Portuguesa",
+     2
+    ],
+    [
+     "APR",
+     1
+    ],
+    [
+     "ERC",
+     1
+    ],
+    [
+     "DECO - Associação Portuguesa para a Defesa do Consumidor",
+     1
+    ]
+   ],
+   "specialOrgs": [
+    [
+     "Mauro Paulino - Psicólogo Clínico e Forense",
+     2,
+     4,
+     9.28
+    ],
+    [
+     "APMJ",
+     2,
+     6,
+     6.19
+    ],
+    [
+     "APAV",
+     2,
+     8,
+     4.64
+    ],
+    [
+     "Direção-Geral de Reinserção e Serviços Prisionais (DGRSP)",
+     2,
+     8,
+     4.64
+    ],
+    [
+     "Ordem dos Psicólogos",
+     2,
+     9,
+     4.12
+    ],
+    [
+     "Rui do Carmo",
+     2,
+     9,
+     4.12
+    ],
+    [
+     "Associação Quebrar o Silêncio",
+     2,
+     10,
+     3.71
+    ],
+    [
+     "CGTP-IN",
+     2,
+     10,
+     3.71
+    ],
+    [
+     "Cruz Vermelha Portuguesa",
+     2,
+     10,
+     3.71
+    ]
+   ],
+   "heard": []
+  },
+  "JPP": {
+   "contributions": 11,
+   "topOrgs": [
+    [
+     "DECO",
+     3
+    ],
+    [
+     "Arlindo Castro",
+     1
+    ],
+    [
+     "APPITAD-Associação de Agricultores de Portugal",
+     1
+    ],
+    [
+     "Cluster da Vinha e do Vinho (ADVID)",
+     1
+    ],
+    [
+     "Diamantino Jorge",
+     1
+    ],
+    [
+     "João Vieira",
+     1
+    ],
+    [
+     "ANAFRE",
+     1
+    ],
+    [
+     "ANMP",
+     1
+    ],
+    [
+     "Consulta Pública",
+     1
+    ]
+   ],
+   "specialOrgs": [
+    [
+     "DECO",
+     3,
+     12,
+     11.39
+    ]
+   ],
+   "heard": []
+  },
+  "GOV": {
+   "contributions": 155,
+   "topOrgs": [
+    [
+     "ACNUR",
+     3
+    ],
+    [
+     "SMMP",
+     3
+    ],
+    [
+     "Sindicato dos Funcionários Judiciais",
+     3
+    ],
+    [
+     "Conselho Português para os Refugiados",
+     3
+    ],
+    [
+     "Amnistia Internacional",
+     3
+    ],
+    [
+     "ASJP",
+     2
+    ],
+    [
+     "Domingos Mendes",
+     2
+    ],
+    [
+     "AIL",
+     2
+    ],
+    [
+     "CGTP-IN - Confederação Geral dos Trabalhadores Portugueses - Intersindical Nacional",
+     2
+    ],
+    [
+     "STI – Sindicato dos Trabalhadores dos Impostos",
+     2
+    ],
+    [
+     "SNESUP - Sindicato Nacional do Ensino Superior",
+     2
+    ],
+    [
+     "Ordem dos Nutricionistas",
+     2
+    ]
+   ],
+   "specialOrgs": [
+    [
+     "ACNUR",
+     3,
+     3,
+     3.23
+    ],
+    [
+     "SMMP",
+     3,
+     3,
+     3.23
+    ],
+    [
+     "Sindicato dos Funcionários Judiciais",
+     3,
+     3,
+     3.23
+    ],
+    [
+     "Conselho Português para os Refugiados",
+     3,
+     3,
+     3.23
+    ],
+    [
+     "ASJP",
+     2,
+     2,
+     3.23
+    ],
+    [
+     "Domingos Mendes",
+     2,
+     2,
+     3.23
+    ],
+    [
+     "AIL",
+     2,
+     2,
+     3.23
+    ],
+    [
+     "CGTP-IN - Confederação Geral dos Trabalhadores Portugueses - Intersindical Nacional",
+     2,
+     2,
+     3.23
+    ],
+    [
+     "STI – Sindicato dos Trabalhadores dos Impostos",
+     2,
+     2,
+     3.23
+    ],
+    [
+     "SNESUP - Sindicato Nacional do Ensino Superior",
+     2,
+     2,
+     3.23
+    ]
+   ],
+   "heard": []
+  }
+ }
+}

@@ -1,0 +1,2880 @@
+[
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 75,
+  "before": {
+   "leg": "XV",
+   "id": "172931",
+   "title": "Altera o Regime Jurídico que estabelece a atividade de transporte individual e remunerado de passageiros em veículos descaracterizados (TVDE)",
+   "authors": [
+    "CH"
+   ],
+   "date": "2023-05-26",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315770",
+   "title": "Aprova a primeira alteração à Lei n.º 45/2018, de 10 de agosto, que estabelece o regime jurídico da atividade de transporte individual e remunerado de passageiros em veículos descaracterizados a partir de plataforma eletrónica",
+   "plain": "Mudar a lei dos TVDE e permitir limites nos Açores e na Madeira",
+   "gist": "O acesso ao mercado dos serviços de TVDE seria, em regra, livre. Os Governos Regionais dos Açores e da Madeira poderiam restringir ou condicionar o acesso ao setor, mas só através da concessão de licenças com imposição de obrigações de serviço público, condições técnicas ou restrições de circulação ou de fixação de um contingente máximo de veículos TVDE. Poderiam ainda suspender temporariamente, p",
+   "authors": [],
+   "date": "2026-03-13",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "L",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 75,
+  "before": {
+   "leg": "XV",
+   "id": "172931",
+   "title": "Altera o Regime Jurídico que estabelece a atividade de transporte individual e remunerado de passageiros em veículos descaracterizados (TVDE)",
+   "authors": [
+    "CH"
+   ],
+   "date": "2023-05-26",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315770",
+   "title": "Aprova a primeira alteração à Lei n.º 45/2018, de 10 de agosto, que estabelece o regime jurídico da atividade de transporte individual e remunerado de passageiros em veículos descaracterizados a partir de plataforma eletrónica",
+   "plain": "Mudar a lei dos TVDE e permitir limites nos Açores e na Madeira",
+   "gist": "O acesso ao mercado dos serviços de TVDE seria, em regra, livre. Os Governos Regionais dos Açores e da Madeira poderiam restringir ou condicionar o acesso ao setor, mas só através da concessão de licenças com imposição de obrigações de serviço público, condições técnicas ou restrições de circulação ou de fixação de um contingente máximo de veículos TVDE. Poderiam ainda suspender temporariamente, p",
+   "authors": [],
+   "date": "2026-03-13",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "BE",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 75,
+  "before": {
+   "leg": "XV",
+   "id": "172931",
+   "title": "Altera o Regime Jurídico que estabelece a atividade de transporte individual e remunerado de passageiros em veículos descaracterizados (TVDE)",
+   "authors": [
+    "CH"
+   ],
+   "date": "2023-05-26",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315770",
+   "title": "Aprova a primeira alteração à Lei n.º 45/2018, de 10 de agosto, que estabelece o regime jurídico da atividade de transporte individual e remunerado de passageiros em veículos descaracterizados a partir de plataforma eletrónica",
+   "plain": "Mudar a lei dos TVDE e permitir limites nos Açores e na Madeira",
+   "gist": "O acesso ao mercado dos serviços de TVDE seria, em regra, livre. Os Governos Regionais dos Açores e da Madeira poderiam restringir ou condicionar o acesso ao setor, mas só através da concessão de licenças com imposição de obrigações de serviço público, condições técnicas ou restrições de circulação ou de fixação de um contingente máximo de veículos TVDE. Poderiam ainda suspender temporariamente, p",
+   "authors": [],
+   "date": "2026-03-13",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "314571",
+   "title": "Alteração ao Código do Direito de Autor e dos Direitos Conexos",
+   "authors": [],
+   "date": "2025-02-14",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315408",
+   "title": "Alteração ao código do direito de autor e dos direitos conexos",
+   "plain": "Reduzir a remuneração de direitos de autor paga por associações sem fins lucrativos",
+   "gist": "As associações e outras organizações sem fins lucrativos passariam a pagar apenas 10 % do valor previsto de remuneração aos autores. A mesma redução valeria para a remuneração pela execução pública de fonogramas e videogramas.",
+   "authors": [],
+   "date": "2026-01-23",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "L",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "314571",
+   "title": "Alteração ao Código do Direito de Autor e dos Direitos Conexos",
+   "authors": [],
+   "date": "2025-02-14",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315408",
+   "title": "Alteração ao código do direito de autor e dos direitos conexos",
+   "plain": "Reduzir a remuneração de direitos de autor paga por associações sem fins lucrativos",
+   "gist": "As associações e outras organizações sem fins lucrativos passariam a pagar apenas 10 % do valor previsto de remuneração aos autores. A mesma redução valeria para a remuneração pela execução pública de fonogramas e videogramas.",
+   "authors": [],
+   "date": "2026-01-23",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "BE",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "314571",
+   "title": "Alteração ao Código do Direito de Autor e dos Direitos Conexos",
+   "authors": [],
+   "date": "2025-02-14",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315408",
+   "title": "Alteração ao código do direito de autor e dos direitos conexos",
+   "plain": "Reduzir a remuneração de direitos de autor paga por associações sem fins lucrativos",
+   "gist": "As associações e outras organizações sem fins lucrativos passariam a pagar apenas 10 % do valor previsto de remuneração aos autores. A mesma redução valeria para a remuneração pela execução pública de fonogramas e videogramas.",
+   "authors": [],
+   "date": "2026-01-23",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "314880",
+   "title": "Pelo fim das desigualdades na contagem do tempo de serviço dos Professores",
+   "authors": [
+    "L"
+   ],
+   "date": "2025-03-06",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315476",
+   "title": "Pelo fim das desigualdades na contagem do tempo de serviço dos Professores",
+   "plain": "Pelo fim das desigualdades na contagem do tempo de serviço dos Professores",
+   "gist": "O Grupo Parlamentar do LIVRE propõe que a Assembleia recomende ao Governo que reveja, com urgência, os critérios de reposicionamento na carreira docente. Essa revisão deveria assegurar a contagem de todo o tempo de serviço em funções docentes de todos os profissionais. Deveria também eliminar as desigualdades resultantes dos processos de revisão das carreiras e corrigir ultrapassagens indevidas.",
+   "authors": [
+    "L"
+   ],
+   "date": "2025-10-28",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 84,
+  "before": {
+   "leg": "XV",
+   "id": "152757",
+   "title": "Recomenda o Apoio Extraordinário às Associações Humanitárias de Bombeiros",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2023-05-12",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315510",
+   "title": "Apoio extraordinário às Associações Humanitárias de Bombeiros Voluntários",
+   "plain": "Apoio extraordinário às Associações Humanitárias de Bombeiros Voluntários",
+   "gist": "Recomenda-se ao Governo que regularize as faturas em dívida no prazo de 30 dias. Deveria também repor as viaturas perdidas nos incêndios e aumentar em 100% o subsídio diário. Disponibilizaria 50 milhões de euros para apoio extraordinário.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2025-09-19",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 84,
+  "before": {
+   "leg": "XV",
+   "id": "152757",
+   "title": "Recomenda o Apoio Extraordinário às Associações Humanitárias de Bombeiros",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2023-05-12",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315510",
+   "title": "Apoio extraordinário às Associações Humanitárias de Bombeiros Voluntários",
+   "plain": "Apoio extraordinário às Associações Humanitárias de Bombeiros Voluntários",
+   "gist": "Recomenda-se ao Governo que regularize as faturas em dívida no prazo de 30 dias. Deveria também repor as viaturas perdidas nos incêndios e aumentar em 100% o subsídio diário. Disponibilizaria 50 milhões de euros para apoio extraordinário.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2025-09-19",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 76,
+  "before": {
+   "leg": "XV",
+   "id": "173068",
+   "title": "Reforça os direitos dos cuidadores informais",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-06-15",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "377490",
+   "title": "Pelo reforço do apoio aos Cuidadores Informais",
+   "plain": "Pelo reforço do apoio aos Cuidadores Informais",
+   "gist": "",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-12-18",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 76,
+  "before": {
+   "leg": "XV",
+   "id": "173068",
+   "title": "Reforça os direitos dos cuidadores informais",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-06-15",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "377490",
+   "title": "Pelo reforço do apoio aos Cuidadores Informais",
+   "plain": "Pelo reforço do apoio aos Cuidadores Informais",
+   "gist": "",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-12-18",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 87,
+  "before": {
+   "leg": "XV",
+   "id": "152539",
+   "title": "Pelo reforço de meios de combate à violência doméstica",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-04-28",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356141",
+   "title": "Reforço de meios para o combate ao crime de Violência Doméstica",
+   "plain": "Reforço de meios para o combate ao crime de Violência Doméstica",
+   "gist": "O Governo seria recomendado a contratar urgentemente meios humanos para os processos de violência doméstica. Teria de apresentar um relatório sobre prazos, medidas aplicadas aos arguidos e recursos em falta. Seriam pedidos relatórios trimestrais sobre a aplicação da legislação em vigor.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-02-20",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 87,
+  "before": {
+   "leg": "XV",
+   "id": "152539",
+   "title": "Pelo reforço de meios de combate à violência doméstica",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-04-28",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356141",
+   "title": "Reforço de meios para o combate ao crime de Violência Doméstica",
+   "plain": "Reforço de meios para o combate ao crime de Violência Doméstica",
+   "gist": "O Governo seria recomendado a contratar urgentemente meios humanos para os processos de violência doméstica. Teria de apresentar um relatório sobre prazos, medidas aplicadas aos arguidos e recursos em falta. Seriam pedidos relatórios trimestrais sobre a aplicação da legislação em vigor.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-02-20",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "173010",
+   "title": "Salvaguardar a zona húmida das Alagoas Brancas do concelho de Lagoa, no Algarve",
+   "authors": [
+    "CH"
+   ],
+   "date": "2023-06-23",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356211",
+   "title": "Salvaguardar a zona húmida das Alagoas Brancas do concelho de Lagoa, no Algarve",
+   "plain": "Salvaguardar a zona húmida das Alagoas Brancas do concelho de Lagoa, no Algarve",
+   "gist": "Promova as diligências necessárias, em articulação com o Instituto da Conservação da Natureza e das Florestas (ICNF), a Agência Portuguesa do Ambiente (APA) e a Câmara Municipal de Lagoa, para assegurar a proteção efetiva da zona húmida das Alagoas Brancas ao Governo. Garanta que seja definido e implementado um plano de gestão ambiental específico para a zona húmida das Alagoas Brancas, com medida",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-03-06",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 93,
+  "before": {
+   "leg": "XV",
+   "id": "233229",
+   "title": "Pela Prevenção do Suicídio nas Forças de Segurança",
+   "authors": [
+    "CH"
+   ],
+   "date": "2023-10-13",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356731",
+   "title": "Pela adoção de medidas de prevenção do suicídio nas forças de segurança",
+   "plain": "Pela adoção de medidas de prevenção do suicídio nas forças de segurança",
+   "gist": "A Assembleia recomendaria ao Governo medidas para prevenir o suicídio nas forças de segurança. Um grupo de trabalho analisaria os suicídios e o Governo faria um levantamento dos planos existentes. As linhas SOS passariam a ter também uma componente de prevenção.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-05-14",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "152557",
+   "title": "Aumento intercalar das reformas e pensões no ano de 2023",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2023-04-14",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356675",
+   "title": "Aumento intercalar das reformas e pensões no ano de 2026",
+   "plain": "Recomendar ao Governo um aumento de 50 euros nas pensões",
+   "gist": "Recomendar ao Governo que aumente as reformas e pensões em pelo menos 50 euros por pensionista, a partir de 1 de julho de 2026. O aumento valeria para todos os pensionistas e seria uma recomendação, não uma lei. Segundo o PCP, passaria a fazer parte do valor de cada pensão e contaria para as subidas futuras. O impacto não ultrapassaria os 1000 milhões de euros.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-06-12",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PCP",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 80,
+  "before": {
+   "leg": "XV",
+   "id": "152149",
+   "title": "Recomenda ao Governo que garanta mais policiamento de proximidade",
+   "authors": [
+    "IL"
+   ],
+   "date": "2022-12-15",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356735",
+   "title": "Recomenda o reforço do policiamento de proximidade",
+   "plain": "Recomenda o reforço do policiamento de proximidade",
+   "gist": "A Assembleia recomendaria ao Governo que identifique postos hoje ocupados por polícias que civis podem desempenhar, libertando-os para o policiamento de proximidade. Esses postos seriam descritos pelas carreiras gerais da Administração Pública, conforme as funções.",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-05-14",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "BE",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 80,
+  "before": {
+   "leg": "XV",
+   "id": "152149",
+   "title": "Recomenda ao Governo que garanta mais policiamento de proximidade",
+   "authors": [
+    "IL"
+   ],
+   "date": "2022-12-15",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356735",
+   "title": "Recomenda o reforço do policiamento de proximidade",
+   "plain": "Recomenda o reforço do policiamento de proximidade",
+   "gist": "A Assembleia recomendaria ao Governo que identifique postos hoje ocupados por polícias que civis podem desempenhar, libertando-os para o policiamento de proximidade. Esses postos seriam descritos pelas carreiras gerais da Administração Pública, conforme as funções.",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-05-14",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 86,
+  "before": {
+   "leg": "XV",
+   "id": "172992",
+   "title": "Garante o pagamento a 100% do subsídio de doença nas situações de doença oncológica e do subsídio para assistência a filhos menores na doença oncológica, alterando o Decreto-Lei n.º 28/2004, de 4 de fevereiro",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-06-07",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315048",
+   "title": "Garante o pagamento a 100% do subsídio de doença nas situações de doença oncológica, alterando o Decreto-Lei n.º 28/2004, de 4 de fevereiro",
+   "plain": "Pagar a 100% o subsídio de doença por doença oncológica ou tuberculose",
+   "gist": "Em caso de incapacidade para o trabalho por tuberculose ou doença oncológica, o subsídio de doença por dia seria de 100% da remuneração de referência do beneficiário. Não haveria período de espera na incapacidade temporária para o trabalho por doença oncológica, nem na assistência a filhos menores com doença oncológica. O subsídio por incapacidade devida a tuberculose ou a doença oncológica não fi",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-03-13",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 96,
+  "before": {
+   "leg": "XV",
+   "id": "152550",
+   "title": "Consagra a natureza pública dos crimes de violação e outros crimes contra a liberdade sexual, procedendo à alteração do Código Penal",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-07-07",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315047",
+   "title": "Consagra a natureza pública dos crimes de violação e outros crimes contra a liberdade sexual, procedendo à alteração do Código Penal e do Código do Processo Penal",
+   "plain": "Tornar públicos os crimes contra a liberdade sexual, exceto importunação sexual",
+   "gist": "Todos os crimes contra a liberdade sexual passariam a ser crimes públicos (o processo pode avançar sem a vítima apresentar queixa), à exceção da importunação sexual de pessoas maiores de idade. Quando o Ministério Público tivesse iniciado o processo por um destes crimes contra pessoa maior de idade, a vítima poderia pedir o arquivamento do processo a todo o tempo. O Ministério Público só poderia r",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-07-11",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "152627",
+   "title": "Reforça as medidas de proteção das vítimas de violência doméstica (10.ª alteração à Lei n.º 112/2009, de 16 de setembro)",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2023-04-28",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315090",
+   "title": "Reforça as medidas de proteção das vítimas de violência doméstica (10.ª alteração à Lei n.º 112/2009, de 16 de setembro)",
+   "plain": "Reforçar a proteção das vítimas de violência doméstica",
+   "gist": "A pessoa a quem fosse atribuído o estatuto de vítima teria de ter assistência de patrono em todos os atos do processo, desde a apresentação da denúncia inclusive, se não se opusesse a isso. A vítima ficaria isenta de custas, incluindo os encargos com os honorários do patrono nomeado. A vítima teria o direito de optar por se manter na sua habitação ou casa de morada de família, e seriam tomadas as ",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2025-09-19",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "152627",
+   "title": "Reforça as medidas de proteção das vítimas de violência doméstica (10.ª alteração à Lei n.º 112/2009, de 16 de setembro)",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2023-04-28",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315090",
+   "title": "Reforça as medidas de proteção das vítimas de violência doméstica (10.ª alteração à Lei n.º 112/2009, de 16 de setembro)",
+   "plain": "Reforçar a proteção das vítimas de violência doméstica",
+   "gist": "A pessoa a quem fosse atribuído o estatuto de vítima teria de ter assistência de patrono em todos os atos do processo, desde a apresentação da denúncia inclusive, se não se opusesse a isso. A vítima ficaria isenta de custas, incluindo os encargos com os honorários do patrono nomeado. A vítima teria o direito de optar por se manter na sua habitação ou casa de morada de família, e seriam tomadas as ",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2025-09-19",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 78,
+  "before": {
+   "leg": "XV",
+   "id": "131676",
+   "title": "Aprova as regras de transparência aplicáveis a entidades privadas que realizam representação legítima de Interesses (“Lobbying”) junto de entidades públicas, criando um registo de transparência da representação de interesses junto da Assembleia da República",
+   "authors": [
+    "CH"
+   ],
+   "date": "2023-12-21",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315315",
+   "title": "Regulamenta a actividade de representação legítima de Interesses (“Lobbying”) junto de entidades públicas e cria um registo de transparência da representação de interesses junto da Assembleia da República",
+   "plain": "Regular o lobbying e criar um registo público de representantes de interesses",
+   "gist": "Quem quisesse representar interesses junto da Assembleia da República, em nome próprio ou de terceiros, teria de se inscrever num registo público e gratuito. O registo incluiria, entre outros dados, os clientes, os interesses representados e os rendimentos anuais dessa atividade. Os titulares de cargos políticos e de altos cargos públicos ficariam impedidos, durante três anos após deixarem as funç",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-07-11",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PAN",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "263817",
+   "title": "Prevê o crime de ecocídio no Código Penal",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-01-31",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315189",
+   "title": "Prevê o crime de ecocídio no Código Penal",
+   "plain": "Criar o crime de ecocídio no Código Penal",
+   "gist": "Passaria a existir o crime de ecocídio. Quem, por ação ou omissão, emitisse para a atmosfera, descarregasse ou escoasse para águas uma ou mais substâncias que causem efeitos nocivos graves, de difícil reparação e duradouros sobre a saúde, a flora e a fauna, seria punido com pena de prisão até seis anos. Ficariam de fora as emissões dentro dos valores-limite fixados pela autoridade administrativa c",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-07-04",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "304178",
+   "title": "Altera a lei penal no sentido de atribuir maior proteção às vítimas de crimes sexuais e prevenir situações de revitimização em contexto judicial e de acesso à saúde",
+   "authors": [
+    "CH"
+   ],
+   "date": "2024-10-18",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315267",
+   "title": "Altera a lei penal no sentido de atribuir maior proteção às vítimas de crimes sexuais e prevenir situações de revitimização em contexto judicial e de acesso à saúde",
+   "plain": "Tornar a violação crime público e proteger vítimas de crimes sexuais",
+   "gist": "O crime de violação passaria a ser crime público (o processo pode avançar sem a vítima apresentar queixa). Nestes processos, o Ministério Público suspenderia o processo provisoriamente, se a vítima o pedisse de forma livre e esclarecida. A vítima poderia escolher o sexo da pessoa que lhe fará o exame ou as perícias.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-07-11",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "CDS-PP",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "304178",
+   "title": "Altera a lei penal no sentido de atribuir maior proteção às vítimas de crimes sexuais e prevenir situações de revitimização em contexto judicial e de acesso à saúde",
+   "authors": [
+    "CH"
+   ],
+   "date": "2024-10-18",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315267",
+   "title": "Altera a lei penal no sentido de atribuir maior proteção às vítimas de crimes sexuais e prevenir situações de revitimização em contexto judicial e de acesso à saúde",
+   "plain": "Tornar a violação crime público e proteger vítimas de crimes sexuais",
+   "gist": "O crime de violação passaria a ser crime público (o processo pode avançar sem a vítima apresentar queixa). Nestes processos, o Ministério Público suspenderia o processo provisoriamente, se a vítima o pedisse de forma livre e esclarecida. A vítima poderia escolher o sexo da pessoa que lhe fará o exame ou as perícias.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-07-11",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PAN",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "141838",
+   "title": "Determina a proibição da comercialização de madeira ardida resultante dos incêndios florestais",
+   "authors": [
+    "CH"
+   ],
+   "date": "2023-03-31",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315500",
+   "title": "Determina a proibição da comercialização de madeira ardida resultante dos incêndios florestais",
+   "plain": "Proibir a venda de madeira ardida dos incêndios florestais",
+   "gist": "Ficaria proibido comercializar, por qualquer meio, madeira ardida resultante de incêndios florestais, nos setores privado, público e cooperativo. A proibição não valeria para a utilização para fins científicos, académicos ou de investigação, desde que previamente autorizada pelo membro do Governo com tutela sobre a área do ambiente. Os proprietários seriam compensados pelo Estado, com base nos val",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-09-25",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "314789",
+   "title": "Altera o regime jurídico das instituições de ensino superior, procedendo à quarta alteração à Lei n.º 62/2007, de 10 de setembro",
+   "authors": [
+    "PS"
+   ],
+   "date": "2025-03-14",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315722",
+   "title": "Altera o regime jurídico das instituições de ensino superior, procedendo à quarta alteração à Lei n.º 62/2007, de 10 de setembro",
+   "plain": "Mudar o regime do ensino superior e criar universidades politécnicas",
+   "gist": "O ensino superior organizar-se-ia num sistema binário, universitário e politécnico. O ensino politécnico passaria a compreender as universidades politécnicas, os institutos politécnicos e outras instituições de ensino politécnico. As universidades politécnicas teriam de ministrar um ciclo de doutoramento em pelo menos duas áreas compatíveis com a missão do ensino politécnico. As universidades poli",
+   "authors": [
+    "PS"
+   ],
+   "date": "2025-12-05",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 73,
+  "before": {
+   "leg": "XV",
+   "id": "151913",
+   "title": "Altera a Lei nº60/2007, de 10 de setembro que estabelece o Regime Jurídico das Instituições do Ensino Superior, densificando a necessidade de avaliação do RJIES",
+   "authors": [
+    "CH"
+   ],
+   "date": "2022-10-07",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315700",
+   "title": "Altera o Regime Jurídico das Instituições de Ensino Superior (RJIES), aprovado pela Lei n.º 62/2007, de 10 de setembro",
+   "plain": "Mudar o regime jurídico das instituições de ensino superior",
+   "gist": "Os estudantes passariam a ter direitos e deveres reconhecidos pelas instituições, com estatutos especiais. A ação social escolar incluiria bolsas de estágio e apoios a equipamentos digitais. O Estado promoveria uma política nacional de alojamento para estudantes. Taxas e emolumentos teriam critérios claros e uniformes.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-12-05",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PAN",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 73,
+  "before": {
+   "leg": "XV",
+   "id": "151913",
+   "title": "Altera a Lei nº60/2007, de 10 de setembro que estabelece o Regime Jurídico das Instituições do Ensino Superior, densificando a necessidade de avaliação do RJIES",
+   "authors": [
+    "CH"
+   ],
+   "date": "2022-10-07",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315700",
+   "title": "Altera o Regime Jurídico das Instituições de Ensino Superior (RJIES), aprovado pela Lei n.º 62/2007, de 10 de setembro",
+   "plain": "Mudar o regime jurídico das instituições de ensino superior",
+   "gist": "Os estudantes passariam a ter direitos e deveres reconhecidos pelas instituições, com estatutos especiais. A ação social escolar incluiria bolsas de estágio e apoios a equipamentos digitais. O Estado promoveria uma política nacional de alojamento para estudantes. Taxas e emolumentos teriam critérios claros e uniformes.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-12-05",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 73,
+  "before": {
+   "leg": "XV",
+   "id": "151913",
+   "title": "Altera a Lei nº60/2007, de 10 de setembro que estabelece o Regime Jurídico das Instituições do Ensino Superior, densificando a necessidade de avaliação do RJIES",
+   "authors": [
+    "CH"
+   ],
+   "date": "2022-10-07",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315700",
+   "title": "Altera o Regime Jurídico das Instituições de Ensino Superior (RJIES), aprovado pela Lei n.º 62/2007, de 10 de setembro",
+   "plain": "Mudar o regime jurídico das instituições de ensino superior",
+   "gist": "Os estudantes passariam a ter direitos e deveres reconhecidos pelas instituições, com estatutos especiais. A ação social escolar incluiria bolsas de estágio e apoios a equipamentos digitais. O Estado promoveria uma política nacional de alojamento para estudantes. Taxas e emolumentos teriam critérios claros e uniformes.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-12-05",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 73,
+  "before": {
+   "leg": "XV",
+   "id": "151913",
+   "title": "Altera a Lei nº60/2007, de 10 de setembro que estabelece o Regime Jurídico das Instituições do Ensino Superior, densificando a necessidade de avaliação do RJIES",
+   "authors": [
+    "CH"
+   ],
+   "date": "2022-10-07",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315700",
+   "title": "Altera o Regime Jurídico das Instituições de Ensino Superior (RJIES), aprovado pela Lei n.º 62/2007, de 10 de setembro",
+   "plain": "Mudar o regime jurídico das instituições de ensino superior",
+   "gist": "Os estudantes passariam a ter direitos e deveres reconhecidos pelas instituições, com estatutos especiais. A ação social escolar incluiria bolsas de estágio e apoios a equipamentos digitais. O Estado promoveria uma política nacional de alojamento para estudantes. Taxas e emolumentos teriam critérios claros e uniformes.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-12-05",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "263814",
+   "title": "Inclusão das creches no sistema educativo",
+   "authors": [
+    "BE"
+   ],
+   "date": "2024-09-27",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "345975",
+   "title": "Inclusão das creches no sistema educativo",
+   "plain": "Incluir as creches no sistema educativo",
+   "gist": "O Estado teria de assegurar uma rede de educação para a infância, para as crianças desde o nascimento até à idade de ingresso no ensino básico. Esta educação passaria a fazer parte do sistema educativo, ao lado da educação escolar e da extra-escolar. A orientação e as atividades pedagógicas ficariam a cargo dos educadores de infância. A frequência continuaria a ser facultativa.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-04-10",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "152173",
+   "title": "Elimina os benefícios fiscais atribuídos no âmbito do SIFIDE a fundos de investimento e contribuições para fundos de investimento e capital de risco, ou na aquisição de participações sociais",
+   "authors": [
+    "BE"
+   ],
+   "date": "2023-01-06",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "345993",
+   "title": "Elimina os benefícios fiscais atribuídos no âmbito do SIFIDE a Fundos de Investimento e contribuições para fundos de investimento e capital de risco ou na aquisição de participações sociais",
+   "plain": "Acabar com benefícios fiscais do SIFIDE a fundos de investimento",
+   "gist": "O SIFIDE deixaria de conceder benefícios fiscais a fundos de investimento, a contribuições para fundos de capital de risco e à aquisição de participações sociais. Seriam revogadas partes de dois artigos do Código Fiscal do Investimento. A lei entraria em vigor no dia seguinte ao da publicação.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-01-23",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "152227",
+   "title": "Regula a contenção e treino de animais de companhia, vedando a comercialização e utilização de “coleiras de choque” e de “coleiras estranguladoras'', procedendo à décima alteração ao Decreto-Lei n.º 276/2001, de 17 de outubro",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-12-13",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356420",
+   "title": "Regula a contenção e treino de animais de companhia, vedando a comercialização e utilização de “coleiras de choque” e de “coleiras estranguladoras'', procedendo à décima alteração ao Decreto-Lei n.º 276/2001, de 17 de outubro",
+   "plain": "Proibir coleiras de choque e coleiras estranguladoras",
+   "gist": "Ficaria proibido, designadamente, comercializar, deter e/ou utilizar coleiras que impliquem ou possam causar dores, lesões ou sofrimento desnecessários aos animais, tais como coleiras com dispositivos eletrónicos destinados a provocar estímulos, choques e ou vibrações elétricas, bem como coleiras estranguladoras ou com picos interiores ou outros elementos perfurantes. A proibição de comercializaçã",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-10-28",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 95,
+  "before": {
+   "leg": "XV",
+   "id": "173005",
+   "title": "Determina as condições em que o Ministério Público e os órgãos de polícia criminal definem e executam as prioridades e orientações correspondentes aos objetivos da política criminal (Primeira alteração à Lei n.º 17/2006, de 23 de maio, que aprova a Lei-Quadro da Política Criminal)",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2023-06-07",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356280",
+   "title": "Determina as condições em que o Ministério Público e os órgãos de polícia criminal definem e executam as prioridades e orientações correspondentes aos objetivos da política criminal",
+   "plain": "Mudar como se definem as prioridades da política criminal",
+   "gist": "O Ministério Público e os órgãos de polícia criminal definiriam, por dois anos, as prioridades da política criminal. Deixaria de existir o processo de iniciativa, audição e aprovação. Teriam de apresentar à Assembleia, até 15 de março, um relatório sobre a execução.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-03-20",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 85,
+  "before": {
+   "leg": "XVI",
+   "id": "284077",
+   "title": "Recomenda ao Governo medidas de reforço no âmbito da ação social escolar no ensino superior",
+   "authors": [
+    "PS"
+   ],
+   "date": "2024-10-18",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356318",
+   "title": "Reforço da Ação Social Escolar do Ensino Superior (altera a Lei n.º 8/2025, de 5 de fevereiro)",
+   "plain": "Reforçar a ação social escolar no ensino superior",
+   "gist": "A partir de 2026/2027, os estudantes do ensino superior público receberiam um subsídio para material de uso obrigatório. O apoio à deslocação passaria a ser de 50 € por mês, com máximo anual de 500 €.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-03-20",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "L",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "121568",
+   "title": "Procede à alteração do regime de Arrendamento Urbano",
+   "authors": [
+    "CH"
+   ],
+   "date": "2022-06-17",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "377227",
+   "title": "Alteração ao Regime do Arrendamento Urbano",
+   "plain": "Dar dez anos de duração inicial aos contratos de arrendamento",
+   "gist": "Sem acordo das partes, os contratos de arrendamento passariam a ter dez anos de duração inicial, com renovações automáticas de pelo menos três anos. Seriam revogados os artigos do regime atual que criam o Balcão do Arrendamento. A notificação de despejo passaria a indicar serviços públicos de apoio. O despejo poderia ser suspenso em caso de fragilidade social.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-09-30",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PCP",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "121568",
+   "title": "Procede à alteração do regime de Arrendamento Urbano",
+   "authors": [
+    "CH"
+   ],
+   "date": "2022-06-17",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "377227",
+   "title": "Alteração ao Regime do Arrendamento Urbano",
+   "plain": "Dar dez anos de duração inicial aos contratos de arrendamento",
+   "gist": "Sem acordo das partes, os contratos de arrendamento passariam a ter dez anos de duração inicial, com renovações automáticas de pelo menos três anos. Seriam revogados os artigos do regime atual que criam o Balcão do Arrendamento. A notificação de despejo passaria a indicar serviços públicos de apoio. O despejo poderia ser suspenso em caso de fragilidade social.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-09-30",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "BE",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "121568",
+   "title": "Procede à alteração do regime de Arrendamento Urbano",
+   "authors": [
+    "CH"
+   ],
+   "date": "2022-06-17",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "377227",
+   "title": "Alteração ao Regime do Arrendamento Urbano",
+   "plain": "Dar dez anos de duração inicial aos contratos de arrendamento",
+   "gist": "Sem acordo das partes, os contratos de arrendamento passariam a ter dez anos de duração inicial, com renovações automáticas de pelo menos três anos. Seriam revogados os artigos do regime atual que criam o Balcão do Arrendamento. A notificação de despejo passaria a indicar serviços públicos de apoio. O despejo poderia ser suspenso em caso de fragilidade social.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-09-30",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "121568",
+   "title": "Procede à alteração do regime de Arrendamento Urbano",
+   "authors": [
+    "CH"
+   ],
+   "date": "2022-06-17",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "377227",
+   "title": "Alteração ao Regime do Arrendamento Urbano",
+   "plain": "Dar dez anos de duração inicial aos contratos de arrendamento",
+   "gist": "Sem acordo das partes, os contratos de arrendamento passariam a ter dez anos de duração inicial, com renovações automáticas de pelo menos três anos. Seriam revogados os artigos do regime atual que criam o Balcão do Arrendamento. A notificação de despejo passaria a indicar serviços públicos de apoio. O despejo poderia ser suspenso em caso de fragilidade social.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-09-30",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 90,
+  "before": {
+   "leg": "XVI",
+   "id": "304204",
+   "title": "Recomenda a regulamentação do Fundo de Emergência para a Habitação",
+   "authors": [
+    "L"
+   ],
+   "date": "2024-10-18",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315050",
+   "title": "Recomenda a regulamentação urgente do Fundo de Emergência para a Habitação",
+   "plain": "Recomenda a regulamentação urgente do Fundo de Emergência para a Habitação",
+   "gist": "o Grupo Parlamentar do LIVRE propõe à Assembleia da República que, através do presente Projeto de Resolução, delibere recomendar ao Governo que regulamente o Fundo de Emergência para a Habitação no prazo de 30 dias. Assegure que o regulamento do Fundo de Emergência para a Habitação prevê o financiamento dos programas 1º Direito - Programa de Apoio ao Acesso à Habitação e Bolsa Nacional de Alojamen",
+   "authors": [
+    "L"
+   ],
+   "date": "2025-07-11",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 89,
+  "before": {
+   "leg": "XV",
+   "id": "141815",
+   "title": "Recomenda ao Governo que proceda à aprovação da portaria de fixação de margens máximas de comercialização para os combustíveis simples",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2022-09-16",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356351",
+   "title": "Recomenda ao Governo que proteja os consumidores e proceda à aprovação da portaria de fixação de margens máximas de comercialização para os combustíveis simples",
+   "plain": "Recomenda ao Governo que proteja os consumidores e proceda à aprovação da portaria de fixação de margens máximas de comercialização para os combustíveis simples",
+   "gist": "A Assembleia da República recomendaria ao Governo que aprovasse e publicasse, com urgência, a portaria que fixa as margens máximas de comercialização dos combustíveis simples. Essa portaria regulamentaria uma lei de 2021 que já permite ao Governo fixar estas margens.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-07-17",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PCP",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 74,
+  "before": {
+   "leg": "XVI",
+   "id": "263573",
+   "title": "Garante o acesso dos trabalhadores-estudantes ao abono de família, a bolsas de ensino superior e a pensões de sobrevivência e a um regime especial de isenção contributiva, alterando o Decreto-Lei n.º 70/2010, de 16 de junho, e o Código dos Regimes Contributivos do Sistema Previdencial de Segurança Social",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-01-31",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315455",
+   "title": "Garante o acesso dos trabalhadores-estudantes ao abono de família, a bolsas de ensino superior e a pensões de sobrevivência, alterando o Decreto-Lei n.º 70/2010, de 16 de junho",
+   "plain": "Garantir abono de família e bolsas a trabalhadores-estudantes",
+   "gist": "Para os trabalhadores-estudantes com idade igual ou inferior a 27 anos, deixariam de ser considerados os rendimentos de trabalho independente, até ao limite de 14 vezes a retribuição mínima mensal garantida, para efeitos de abono de família, bolsas de ensino superior e pensões de sobrevivência. A lei entraria em vigor na data de entrada em vigor do Orçamento do Estado subsequente à sua publicação.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-03-20",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "141820",
+   "title": "Aprova um Programa Nacional de Deseucaliptização",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-02-10",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315469",
+   "title": "Aprova um Programa Nacional de Deseucaliptização",
+   "plain": "Criar um Programa Nacional de Deseucaliptização",
+   "gist": "Criar-se-ia um programa com prémios para quem arrancasse eucaliptos e com apoios para os substituir por espécies autóctones. O prémio seria de 2000 euros por hectare em zonas prioritárias e de 1000 nas restantes. Os beneficiários não poderiam voltar a plantar eucaliptos durante 15 anos.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-09-19",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "121415",
+   "title": "Consagra o complemento vitalício de pensão e a pensão mínima de dignidade para os antigos combatentes",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2022-06-09",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315637",
+   "title": "Consagra o complemento vitalício de pensão e a pensão mínima de dignidade para os antigos combatentes",
+   "plain": "Mais 100 euros por mês e pensão mínima para antigos combatentes",
+   "gist": "Os antigos combatentes que recebem o complemento especial de pensão ou o acréscimo vitalício de pensão passariam a receber mais 100 euros por mês, para toda a vida. Quem tivesse pensão abaixo do salário mínimo nacional veria a pensão recalculada até chegar a esse valor. Isso far-se-ia por fases: 80 % ao fim de um ano, 90 % ao fim de dois e o valor total ao fim de três.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-09-30",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "151915",
+   "title": "Medidas de apoio aos estudantes no ensino superior no âmbito da Ação Social Escolar",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2022-10-07",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315740",
+   "title": "Medidas de apoio aos estudantes no ensino superior no âmbito da Ação Social Escolar",
+   "plain": "Dar complemento de alojamento a bolseiros e apoio à deslocação a deslocados",
+   "gist": "Os estudantes bolseiros deslocados passariam a receber um complemento mensal de alojamento até 29,2% do indexante dos apoios sociais. Os estudantes deslocados teriam também direito a um apoio mensal à deslocação de 40 €, com o máximo anual de 400 €.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-03-20",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 80,
+  "before": {
+   "leg": "XV",
+   "id": "121337",
+   "title": "Aumenta o valor relativo ao Complemento Especial de Pensão dos Antigos Combatentes",
+   "authors": [
+    "CH"
+   ],
+   "date": "2022-06-09",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "377245",
+   "title": "Recomenda ao Governo o aumento do valor da pensão dos antigos combatentes e a revisão do complemento especial de pensão",
+   "plain": "Recomenda ao Governo o aumento do valor da pensão dos antigos combatentes e a revisão do complemento especial de pensão",
+   "gist": "Recomenda ao Governo que as pensões dos antigos combatentes com valor inferior ao salário mínimo nacional passem a corresponder, no mínimo, a 80 % do salário mínimo nacional. Apresente à Assembleia da República um calendário de aumento faseado que permita, até 2029, que as pensões dos antigos combatentes igualem pelo menos o salário mínimo nacional. Reveja a fórmula de cálculo do complemento espec",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-09-30",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 80,
+  "before": {
+   "leg": "XV",
+   "id": "121571",
+   "title": "Revoga o artigo 14.º da Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2024-01-05",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315160",
+   "title": "Altera a Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade",
+   "plain": "Mudar a Lei da Nacionalidade",
+   "gist": "A Lei da Nacionalidade seria alterada. Quem nascesse em Portugal, filho de estrangeiros que não estivessem ao serviço do respetivo Estado, passaria a ter nacionalidade originária se declarasse que quer ser português e se, no momento do nascimento, um dos pais residisse legalmente em Portugal há pelo menos três anos. Na naturalização, o Governo daria a nacionalidade portuguesa a quem cumprisse todo",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2025-10-28",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 80,
+  "before": {
+   "leg": "XV",
+   "id": "121571",
+   "title": "Revoga o artigo 14.º da Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2024-01-05",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315160",
+   "title": "Altera a Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade",
+   "plain": "Mudar a Lei da Nacionalidade",
+   "gist": "A Lei da Nacionalidade seria alterada. Quem nascesse em Portugal, filho de estrangeiros que não estivessem ao serviço do respetivo Estado, passaria a ter nacionalidade originária se declarasse que quer ser português e se, no momento do nascimento, um dos pais residisse legalmente em Portugal há pelo menos três anos. Na naturalização, o Governo daria a nacionalidade portuguesa a quem cumprisse todo",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2025-10-28",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "L",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 80,
+  "before": {
+   "leg": "XV",
+   "id": "121571",
+   "title": "Revoga o artigo 14.º da Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2024-01-05",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315160",
+   "title": "Altera a Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade",
+   "plain": "Mudar a Lei da Nacionalidade",
+   "gist": "A Lei da Nacionalidade seria alterada. Quem nascesse em Portugal, filho de estrangeiros que não estivessem ao serviço do respetivo Estado, passaria a ter nacionalidade originária se declarasse que quer ser português e se, no momento do nascimento, um dos pais residisse legalmente em Portugal há pelo menos três anos. Na naturalização, o Governo daria a nacionalidade portuguesa a quem cumprisse todo",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2025-10-28",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "BE",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 80,
+  "before": {
+   "leg": "XV",
+   "id": "121571",
+   "title": "Revoga o artigo 14.º da Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2024-01-05",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315160",
+   "title": "Altera a Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade",
+   "plain": "Mudar a Lei da Nacionalidade",
+   "gist": "A Lei da Nacionalidade seria alterada. Quem nascesse em Portugal, filho de estrangeiros que não estivessem ao serviço do respetivo Estado, passaria a ter nacionalidade originária se declarasse que quer ser português e se, no momento do nascimento, um dos pais residisse legalmente em Portugal há pelo menos três anos. Na naturalização, o Governo daria a nacionalidade portuguesa a quem cumprisse todo",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2025-10-28",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PAN",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 80,
+  "before": {
+   "leg": "XV",
+   "id": "121571",
+   "title": "Revoga o artigo 14.º da Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2024-01-05",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315160",
+   "title": "Altera a Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade",
+   "plain": "Mudar a Lei da Nacionalidade",
+   "gist": "A Lei da Nacionalidade seria alterada. Quem nascesse em Portugal, filho de estrangeiros que não estivessem ao serviço do respetivo Estado, passaria a ter nacionalidade originária se declarasse que quer ser português e se, no momento do nascimento, um dos pais residisse legalmente em Portugal há pelo menos três anos. Na naturalização, o Governo daria a nacionalidade portuguesa a quem cumprisse todo",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2025-10-28",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "L",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "284016",
+   "title": "Realização de um referendo sobre o estabelecimento de limites máximos para concessão de autorização de residência e sobre o estabelecimento de quotas de imigração",
+   "authors": [
+    "CH"
+   ],
+   "date": "2024-10-18",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356336",
+   "title": "Realização de um referendo sobre o estabelecimento de limites máximos para concessão de autorização de residência e sobre o estabelecimento de quotas de imigração",
+   "plain": "Realização de um referendo sobre o estabelecimento de limites máximos para concessão de autorização de residência e sobre o estabelecimento de quotas de imigração",
+   "gist": "Propõe-se ao Presidente da República um referendo com duas perguntas. Os eleitores decidiriam se a Assembleia deve fixar anualmente um limite máximo para autorizações de residência. A segunda pergunta trata de quotas de imigração revistas anualmente, segundo os interesses económicos e do mercado de trabalho.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-10-09",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 87,
+  "before": {
+   "leg": "XV",
+   "id": "152676",
+   "title": "Consagra os crimes de violação, de coação sexual e de abuso sexual de pessoa incapaz de resistência como crimes públicos",
+   "authors": [
+    "IL"
+   ],
+   "date": "2023-07-07",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315043",
+   "title": "Consagra os crimes de violação, de coação sexual e de abuso sexual de pessoa incapaz de resistência como crimes públicos  (altera o Código Penal, o Código de Processo Penal e o Estatuto da vítima)",
+   "plain": "Tornar a violação e a coação sexual crimes públicos",
+   "gist": "A violação, a coação sexual e o abuso sexual de pessoa incapaz de resistência passariam a ser crimes públicos (o processo pode avançar sem a vítima apresentar queixa). Nos processos por crime contra a liberdade sexual de pessoa maior de 18 anos, a vítima poderia pedir a suspensão provisória do processo.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2025-07-11",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "314621",
+   "title": "Pela promoção da inclusão dos jovens com necessidades educativas específicas no ensino superior",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-02-14",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315103",
+   "title": "Pela promoção da inclusão dos jovens com necessidades educativas específicas no ensino superior",
+   "plain": "Promover a inclusão de jovens com necessidades educativas específicas no ensino superior",
+   "gist": "Passaria a ser possível organizar a educação especial também no ensino superior. Os percursos curriculares para jovens com deficiência teriam de ser adaptados, com avaliações adequadas. As instituições de ensino superior teriam de assegurar apoios pedagógicos diferenciados aos alunos com necessidades específicas.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-12-18",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 86,
+  "before": {
+   "leg": "XV",
+   "id": "141825",
+   "title": "Regulamenta a atividade de lobbying e procede à criação de um Registo de Transparência e de um Mecanismo de Pegada Legislativa, procedendo à primeira alteração à Lei Orgânica n.º 4/2019, de 13 de setembro, e à décima sexta alteração à Lei n.º 7/93, de 1 de março",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2024-01-05",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315168",
+   "title": "Regulamenta a atividade de lobbying e procede à criação de um Registo de Transparência e de um Mecanismo de Pegada Legislativa, procedendo à segunda alteração ao Decreto-Lei n.º 109-E/2021, de 9 de dezembro, e à décima sétima alteração à Lei n.º 7/93, de 1 de março",
+   "plain": "Regular o lobbying e criar um Registo de Transparência",
+   "gist": "Quem representasse grupos de interesses ou lobbies junto de entidades públicas ficaria sujeito a regras de transparência. Seria criado o Registo de Transparência de Representação de Interesses e de Lobbies, público e gratuito, a funcionar junto do Mecanismo Nacional Anticorrupção. Quem quisesse representar interesses teria de se inscrever no Registo. Os titulares de cargos políticos ficariam imped",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-07-11",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "152685",
+   "title": "Reforça a proteção dos idosos que sejam vítimas de crimes",
+   "authors": [
+    "CH"
+   ],
+   "date": "2023-04-28",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315712",
+   "title": "Reforça a proteção dos idosos que sejam vítimas de crimes",
+   "plain": "Reforçar a proteção dos idosos vítimas de crimes",
+   "gist": "Quem fosse condenado por exposição, abandono ou violação da obrigação de alimentos contra o autor da sucessão perderia o direito a herdar, por indignidade. O crime de violação da obrigação de alimentos passaria a ser crime público (o processo pode avançar sem a vítima apresentar queixa). Qualquer pessoa poderia denunciá-lo, mas sem ser obrigada a fazê-lo.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-10-17",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 85,
+  "before": {
+   "leg": "XV",
+   "id": "131714",
+   "title": "Estatuto de Apátrida",
+   "authors": [
+    "L"
+   ],
+   "date": "2023-06-23",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "335927",
+   "title": "Procede à Regulamentação do Estatuto do Apátrida",
+   "plain": "Regulamentar o Estatuto do Apátrida",
+   "gist": "Passaria a existir um procedimento de reconhecimento do estatuto de apátrida. A instrução e a decisão sobre o pedido caberiam à Agência para a Integração, Migrações e Asilo (AIMA, I.P.). Os efeitos do reconhecimento estender-se-iam aos membros do agregado familiar do beneficiário. Quem fosse reconhecido como apátrida passaria a ter autorização de residência permanente. O Governo concederia a nacio",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-01-09",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 92,
+  "before": {
+   "leg": "XV",
+   "id": "151840",
+   "title": "Regula o acorrentamento e o alojamento em varandas e espaços afins dos animais de companhia e prevê a implementação de um Plano Nacional de Desacorrentamento",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-12-15",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356610",
+   "title": "Regula o acorrentamento e o alojamento permanente em varandas e espaços afins, e prevê a implementação do Plano Nacional de Desacorrentamento",
+   "plain": "Proibir acorrentar animais de forma permanente e mantê-los em varandas",
+   "gist": "Ficaria proibido manter animais de companhia acorrentados de forma permanente. Os animais não poderiam ser mantidos de forma habitual ou permanente em varandas abertas, alpendres e espaços afins. Quando o acorrentamento fosse indispensável para segurança, não poderia passar de três horas diárias. O Governo implementaria um Plano Nacional de Desacorrentamento.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-10-28",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 98,
+  "before": {
+   "leg": "XV",
+   "id": "152163",
+   "title": "Recomenda a adoção de medidas para efetivar o direito de todos os docentes ao posicionamento no escalão remuneratório que corresponda ao tempo de serviço efetivamente prestado",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2023-01-20",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356805",
+   "title": "Aprova medidas para efetivar o direito a todos os docentes ao posicionamento no escalão remuneratório que corresponda ao tempo de serviço efetivamente prestado",
+   "plain": "Colocar todos os docentes no escalão do seu tempo de serviço",
+   "gist": "Todos os docentes seriam colocados no escalão e na posição remuneratórios que correspondam ao tempo efetivamente prestado. No prazo de 30 dias após a publicação da lei, o Governo, através do Ministério da Educação, Ciência e Inovação, teria de fazer o levantamento de todos os docentes que não estejam no escalão correspondente ao tempo de serviço efetivamente prestado. Até ao final do ano letivo su",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-06-12",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "L",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 79,
+  "before": {
+   "leg": "XV",
+   "id": "152231",
+   "title": "Altera o Regulamento das Custas Processuais\n(Alteração ao Decreto-Lei n.º 34/2008, de 26 de fevereiro, que aprova o Regulamento das Custas Processuais)",
+   "authors": [
+    "BE"
+   ],
+   "date": "2023-03-03",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "345973",
+   "title": "Altera o Código de Processo Penal e o Regulamento das Custas Processuais",
+   "plain": "Acelerar o processo penal e punir atos para atrasar processos",
+   "gist": "O requerimento de recusa de juiz deixaria de suspender os ulteriores termos do processo. Em procedimento de excecional complexidade, vários prazos seriam aumentados em dobro. A acusação do Ministério Público descreveria os factos por artigos, com o máximo de 20 testemunhas, e ultrapassar esse limite exigiria requerimento fundamentado. O magistrado titular teria o dever de dirigir ativamente o proc",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2026-02-20",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PCP",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 79,
+  "before": {
+   "leg": "XV",
+   "id": "152231",
+   "title": "Altera o Regulamento das Custas Processuais\n(Alteração ao Decreto-Lei n.º 34/2008, de 26 de fevereiro, que aprova o Regulamento das Custas Processuais)",
+   "authors": [
+    "BE"
+   ],
+   "date": "2023-03-03",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "345973",
+   "title": "Altera o Código de Processo Penal e o Regulamento das Custas Processuais",
+   "plain": "Acelerar o processo penal e punir atos para atrasar processos",
+   "gist": "O requerimento de recusa de juiz deixaria de suspender os ulteriores termos do processo. Em procedimento de excecional complexidade, vários prazos seriam aumentados em dobro. A acusação do Ministério Público descreveria os factos por artigos, com o máximo de 20 testemunhas, e ultrapassar esse limite exigiria requerimento fundamentado. O magistrado titular teria o dever de dirigir ativamente o proc",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2026-02-20",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "BE",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 79,
+  "before": {
+   "leg": "XV",
+   "id": "152231",
+   "title": "Altera o Regulamento das Custas Processuais\n(Alteração ao Decreto-Lei n.º 34/2008, de 26 de fevereiro, que aprova o Regulamento das Custas Processuais)",
+   "authors": [
+    "BE"
+   ],
+   "date": "2023-03-03",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "345973",
+   "title": "Altera o Código de Processo Penal e o Regulamento das Custas Processuais",
+   "plain": "Acelerar o processo penal e punir atos para atrasar processos",
+   "gist": "O requerimento de recusa de juiz deixaria de suspender os ulteriores termos do processo. Em procedimento de excecional complexidade, vários prazos seriam aumentados em dobro. A acusação do Ministério Público descreveria os factos por artigos, com o máximo de 20 testemunhas, e ultrapassar esse limite exigiria requerimento fundamentado. O magistrado titular teria o dever de dirigir ativamente o proc",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2026-02-20",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PAN",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 79,
+  "before": {
+   "leg": "XV",
+   "id": "152231",
+   "title": "Altera o Regulamento das Custas Processuais\n(Alteração ao Decreto-Lei n.º 34/2008, de 26 de fevereiro, que aprova o Regulamento das Custas Processuais)",
+   "authors": [
+    "BE"
+   ],
+   "date": "2023-03-03",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "345973",
+   "title": "Altera o Código de Processo Penal e o Regulamento das Custas Processuais",
+   "plain": "Acelerar o processo penal e punir atos para atrasar processos",
+   "gist": "O requerimento de recusa de juiz deixaria de suspender os ulteriores termos do processo. Em procedimento de excecional complexidade, vários prazos seriam aumentados em dobro. A acusação do Ministério Público descreveria os factos por artigos, com o máximo de 20 testemunhas, e ultrapassar esse limite exigiria requerimento fundamentado. O magistrado titular teria o dever de dirigir ativamente o proc",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2026-02-20",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 88,
+  "before": {
+   "leg": "XV",
+   "id": "152265",
+   "title": "Cria o Programa de Apoio às Cooperativas de Habitação",
+   "authors": [
+    "L"
+   ],
+   "date": "2023-10-13",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315898",
+   "title": "Recomenda ao Governo a criação do Programa Nacional de Apoio às Cooperativas de Habitação",
+   "plain": "Recomenda ao Governo a criação do Programa Nacional de Apoio às Cooperativas de Habitação",
+   "gist": "A Assembleia da República recomenda ao Governo que crie, em 2026, um Programa Nacional de Apoio às Cooperativas de Habitação. O Estado, através do IHRU, poderia ceder gratuitamente terrenos públicos por um período não inferior a 75 anos e conceder financiamento bonificado até 80% do custo total das operações elegíveis. Os edifícios apoiados ficariam sob propriedade coletiva das cooperativas, sendo",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-01-09",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 80,
+  "before": {
+   "leg": "XV",
+   "id": "121571",
+   "title": "Revoga o artigo 14.º da Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2024-01-05",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315223",
+   "title": "Altera a Lei da nacionalidade (altera a Lei n.º 37/81, de 3 de outubro)",
+   "plain": "Dar nacionalidade portuguesa de origem a quem nasça em Portugal",
+   "gist": "Quem nascesse em território português passaria a ser português de origem, sem ser preciso que os pais fossem portugueses. Ficariam excluídos os filhos de estrangeiros ao serviço do respetivo Estado e os filhos de pais estrangeiros que declarem, em nome dos filhos, renúncia à nacionalidade portuguesa.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2025-07-04",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 80,
+  "before": {
+   "leg": "XV",
+   "id": "121571",
+   "title": "Revoga o artigo 14.º da Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2024-01-05",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315223",
+   "title": "Altera a Lei da nacionalidade (altera a Lei n.º 37/81, de 3 de outubro)",
+   "plain": "Dar nacionalidade portuguesa de origem a quem nasça em Portugal",
+   "gist": "Quem nascesse em território português passaria a ser português de origem, sem ser preciso que os pais fossem portugueses. Ficariam excluídos os filhos de estrangeiros ao serviço do respetivo Estado e os filhos de pais estrangeiros que declarem, em nome dos filhos, renúncia à nacionalidade portuguesa.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2025-07-04",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "233230",
+   "title": "Altera a Lei de Bases da Saúde, estabelecendo a obrigação do Estado referenciar os utentes do Serviço Nacional de Saúde (SNS) para atendimento nos setores privado ou social em caso de esgotamento dos tempos máximos de resposta garantidos",
+   "authors": [
+    "CH"
+   ],
+   "date": "2023-09-29",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315329",
+   "title": "Altera a Lei de Bases da Saúde, estabelecendo a obrigação do Estado referenciar os utentes do Serviço Nacional de Saúde (SNS) para atendimento nos setores privado ou social, em caso de esgotamento dos Tempos Máximos de Resposta Garantidos",
+   "plain": "Referenciar utentes do SNS para o privado ou social quando esgotarem os tempos máximos",
+   "gist": "O Estado teria de referenciar os utentes do Serviço Nacional de Saúde (SNS) para os setores privado ou social quando os tempos máximos de resposta garantidos se esgotassem. A referenciação deveria ser feita de forma célere, em tempo útil e perto da residência.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-01-30",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "294137",
+   "title": "Cria o Conselho Nacional para o Bem-estar e Proteção Animal",
+   "authors": [
+    "L"
+   ],
+   "date": "2024-10-04",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315309",
+   "title": "Cria o Conselho Nacional para o Bem-estar e Proteção Animal",
+   "plain": "Criar o Conselho Nacional para o Bem-estar e Proteção Animal",
+   "gist": "Seria criado, junto da Assembleia da República, o Conselho Nacional para o Bem-estar e Proteção Animal, um órgão consultivo e independente, formado por especialistas. Teria de incluir entidades do Governo, organizações não governamentais, associações do setor agropecuário e veterinário, centros de investigação e forças de segurança. A Assembleia da República pagaria os custos do Conselho. O Govern",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-10-21",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 76,
+  "before": {
+   "leg": "XV",
+   "id": "151941",
+   "title": "Aprova o regime de concessão de crédito bonificado à habitação para jovens",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2022-10-06",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315403",
+   "title": "Altera a Lei n.º 64/2014, de 26 de agosto, que aprova o regime de concessão de crédito bonificado à habitação a pessoas com deficiência",
+   "plain": "Alargar o crédito bonificado à habitação para pessoas com deficiência",
+   "gist": "O crédito bonificado à habitação passaria a poder ser pedido também por membros do agregado familiar da pessoa com deficiência, desde que a habitação se destine comprovadamente à residência própria e permanente da pessoa com deficiência. O valor máximo do empréstimo passaria a ser de 450.000,00 euros. Quem tivesse beneficiado do crédito bonificado durante pelo menos cinco anos e deixasse de reunir",
+   "authors": [
+    "PS"
+   ],
+   "date": "2025-09-26",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "121341",
+   "title": "Assegura a nomeação de patrono em escalas de prevenção para as vítimas violência doméstica",
+   "authors": [
+    "CH"
+   ],
+   "date": "2023-04-28",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315371",
+   "title": "Assegura a nomeação de patrono em escalas de prevenção para as vítimas violência doméstica",
+   "plain": "Nomear patrono a vítimas de violência doméstica em escalas de prevenção",
+   "gist": "O Estado asseguraria a nomeação de patrono em escalas de prevenção para as vítimas especialmente vulneráveis, nomeadamente as vítimas de violência doméstica. Asseguraria ainda a nomeação imediata de patrono quando se tratasse de vítima especialmente vulnerável. A nomeação viria depois de atribuído esse estatuto, e teriam de ser organizadas escalas de prevenção de advogados e advogados estagiários ",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-09-26",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 74,
+  "before": {
+   "leg": "XV",
+   "id": "172918",
+   "title": "Procede à criação da Comissão para a Igualdade e Contra a Discriminação Racial",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2023-07-07",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356814",
+   "title": "Lei da Promoção da Igualdade e do Combate à Discriminação Racial",
+   "plain": "Promover a igualdade e combater a discriminação racial",
+   "gist": "A partir do ano letivo de 2027/2028 seria criado um contingente especial para alunos de escolas do programa Territórios Educativos de Intervenção Prioritária, com acréscimo de 5% de vagas no concurso nacional de acesso ao ensino superior. O Ministério da Saúde seria responsável por garantir o acesso de todos aos cuidados de saúde, sem discriminação em razão da origem étnico-racial ou da nacionalid",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-06-12",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 95,
+  "before": {
+   "leg": "XV",
+   "id": "152584",
+   "title": "Procede à 11.ª alteração à Lei n.º 73/2013, de 3 de setembro que Estabelece o regime financeiro das autarquias locais e das entidades intermunicipais",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2023-03-24",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315409",
+   "title": "Altera o Regime financeiro das autarquias locais e das entidades intermunicipais, aprovado pela Lei n.º 73/2013, de 3 de setembro",
+   "plain": "Dar ao município do Corvo a dotação do Fundo de Financiamento das Freguesias",
+   "gist": "O município da ilha do Corvo, ao exercer as competências genéricas atribuídas às freguesias, teria direito a uma dotação anual do Fundo de Financiamento das Freguesias. A dotação seria calculada nos mesmos termos e critérios aplicáveis à freguesia correspondente. O município registaria os valores como receita própria e usá-los-ia nas funções que caberiam à freguesia.",
+   "authors": [],
+   "date": "2026-05-08",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 95,
+  "before": {
+   "leg": "XV",
+   "id": "152584",
+   "title": "Procede à 11.ª alteração à Lei n.º 73/2013, de 3 de setembro que Estabelece o regime financeiro das autarquias locais e das entidades intermunicipais",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2023-03-24",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315409",
+   "title": "Altera o Regime financeiro das autarquias locais e das entidades intermunicipais, aprovado pela Lei n.º 73/2013, de 3 de setembro",
+   "plain": "Dar ao município do Corvo a dotação do Fundo de Financiamento das Freguesias",
+   "gist": "O município da ilha do Corvo, ao exercer as competências genéricas atribuídas às freguesias, teria direito a uma dotação anual do Fundo de Financiamento das Freguesias. A dotação seria calculada nos mesmos termos e critérios aplicáveis à freguesia correspondente. O município registaria os valores como receita própria e usá-los-ia nas funções que caberiam à freguesia.",
+   "authors": [],
+   "date": "2026-05-08",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "152335",
+   "title": "Recomenda ao Governo que cumpra o disposto na Lei de Bases do Clima, aprovada pela Lei n.º 98/2021, de 31 de dezembro, e leve a cabo as diligências que nesse âmbito são colocadas sob sua competência",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-02-10",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315056",
+   "title": "Recomenda ao Governo que cumpra o disposto na Lei de Bases do Clima, aprovada pela Lei n.º 98/2021, de 31 de dezembro, e leve a cabo as diligências que nesse âmbito são colocadas sob sua competência",
+   "plain": "Recomenda ao Governo que cumpra o disposto na Lei de Bases do Clima, aprovada pela Lei n.º 98/2021, de 31 de dezembro, e leve a cabo as diligências que nesse âmbito são colocadas sob sua competência",
+   "gist": "A Assembleia da República recomendaria ao Governo que cumpra a Lei de Bases do Clima e leve a cabo as diligências que lhe competem, entre elas concluir e entregar o orçamento de carbono para 2026-2030 e restringir a produção e comercialização de combustíveis com óleo de palma. Também lhe recomendaria aprovar planos sectoriais de mitigação e de adaptação às alterações climáticas para os setores pri",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-01-30",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "314412",
+   "title": "Recomenda ao Governo a implementação urgente de um plano de ação e investimento para a prevenção e combate à violência doméstica e no namoro",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2024-12-18",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315089",
+   "title": "Recomenda ao Governo a implementação urgente de um plano de ação e investimento para a prevenção e combate à violência doméstica e no namoro",
+   "plain": "Recomenda ao Governo a implementação urgente de um plano de ação e investimento para a prevenção e combate à violência doméstica e no namoro",
+   "gist": "A Assembleia da República resolve recomendar ao Governo a implementação de um plano de ação e investimento para a prevenção e combate à violência doméstica e no namoro. Pede mais recursos para os serviços que atuam direta e indiretamente neste fenómeno e a educação sexual e relacional nas escolas. Pede também uma base de dados que funcione como repositório de materiais de informação, sensibilizaçã",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2025-09-26",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "314412",
+   "title": "Recomenda ao Governo a implementação urgente de um plano de ação e investimento para a prevenção e combate à violência doméstica e no namoro",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2024-12-18",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315089",
+   "title": "Recomenda ao Governo a implementação urgente de um plano de ação e investimento para a prevenção e combate à violência doméstica e no namoro",
+   "plain": "Recomenda ao Governo a implementação urgente de um plano de ação e investimento para a prevenção e combate à violência doméstica e no namoro",
+   "gist": "A Assembleia da República resolve recomendar ao Governo a implementação de um plano de ação e investimento para a prevenção e combate à violência doméstica e no namoro. Pede mais recursos para os serviços que atuam direta e indiretamente neste fenómeno e a educação sexual e relacional nas escolas. Pede também uma base de dados que funcione como repositório de materiais de informação, sensibilizaçã",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2025-09-26",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "263518",
+   "title": "Trazer a gestão pública das Unidades de Saúde EPE para o século XXI",
+   "authors": [
+    "IL"
+   ],
+   "date": "2025-01-24",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315115",
+   "title": "Trazer a gestão pública das Unidades de Saúde EPE para o século XXI",
+   "plain": "Trazer a gestão pública das Unidades de Saúde EPE para o século XXI",
+   "gist": "a Assembleia da República delibera recomendar ao Governo que promova a revisão das regras de designação e avaliação dos membros dos Conselhos de Administração das unidades do Serviço Nacional de Saúde, com critérios claros de qualificação e contratos de gestão com objetivos mensuráveis. Promova o reforço da autonomia de gestão das unidades do Serviço Nacional de Saúde, designadamente através da im",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-03-13",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "152158",
+   "title": "Recomenda ao Governo que proceda à criação de um Grupo de Trabalho para a alteração do enquadramento legal das profissões de desgaste rápido, que defina critérios para a atribuição desta qualificação e identifique um elenco exemplificativo de tais profissões",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-02-03",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315183",
+   "title": "Recomenda ao Governo que proceda à criação de um Grupo de Trabalho para a alteração do enquadramento legal das profissões de desgaste rápido, que defina critérios para a atribuição desta qualificação e identifique um elenco exemplificativo de tais profissões",
+   "plain": "Recomenda ao Governo que proceda à criação de um Grupo de Trabalho para a alteração do enquadramento legal das profissões de desgaste rápido, que defina critérios para a atribuição desta qualificação e identifique um elenco exemplificativo de tais profissões",
+   "gist": "A Assembleia da República recomendaria ao Governo a criação de um Grupo de Trabalho para rever o quadro legal das profissões de desgaste rápido. Esse grupo definiria critérios para atribuir esta qualificação e identificaria um elenco exemplificativo das profissões passíveis de serem assim classificadas.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-07-04",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "152158",
+   "title": "Recomenda ao Governo que proceda à criação de um Grupo de Trabalho para a alteração do enquadramento legal das profissões de desgaste rápido, que defina critérios para a atribuição desta qualificação e identifique um elenco exemplificativo de tais profissões",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-02-03",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315183",
+   "title": "Recomenda ao Governo que proceda à criação de um Grupo de Trabalho para a alteração do enquadramento legal das profissões de desgaste rápido, que defina critérios para a atribuição desta qualificação e identifique um elenco exemplificativo de tais profissões",
+   "plain": "Recomenda ao Governo que proceda à criação de um Grupo de Trabalho para a alteração do enquadramento legal das profissões de desgaste rápido, que defina critérios para a atribuição desta qualificação e identifique um elenco exemplificativo de tais profissões",
+   "gist": "A Assembleia da República recomendaria ao Governo a criação de um Grupo de Trabalho para rever o quadro legal das profissões de desgaste rápido. Esse grupo definiria critérios para atribuir esta qualificação e identificaria um elenco exemplificativo das profissões passíveis de serem assim classificadas.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-07-04",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "152158",
+   "title": "Recomenda ao Governo que proceda à criação de um Grupo de Trabalho para a alteração do enquadramento legal das profissões de desgaste rápido, que defina critérios para a atribuição desta qualificação e identifique um elenco exemplificativo de tais profissões",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-02-03",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315183",
+   "title": "Recomenda ao Governo que proceda à criação de um Grupo de Trabalho para a alteração do enquadramento legal das profissões de desgaste rápido, que defina critérios para a atribuição desta qualificação e identifique um elenco exemplificativo de tais profissões",
+   "plain": "Recomenda ao Governo que proceda à criação de um Grupo de Trabalho para a alteração do enquadramento legal das profissões de desgaste rápido, que defina critérios para a atribuição desta qualificação e identifique um elenco exemplificativo de tais profissões",
+   "gist": "A Assembleia da República recomendaria ao Governo a criação de um Grupo de Trabalho para rever o quadro legal das profissões de desgaste rápido. Esse grupo definiria critérios para atribuir esta qualificação e identificaria um elenco exemplificativo das profissões passíveis de serem assim classificadas.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-07-04",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 97,
+  "before": {
+   "leg": "XVI",
+   "id": "314570",
+   "title": "Recomenda ao Governo que promova a conservação e requalificação da Igreja de São Sebastião, em Lagos",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-02-20",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315274",
+   "title": "Recomenda ao Governo que promova a urgente conservação e requalificação da Igreja de São Sebastião, em Lagos",
+   "plain": "Recomenda ao Governo que promova a urgente conservação e requalificação da Igreja de São Sebastião, em Lagos",
+   "gist": "Recomendar-se-ia ao Governo que promovesse com máxima urgência a conservação e requalificação da Igreja de São Sebastião, em Lagos. A intervenção respeitaria a traça arquitetónica e o património artístico do edifício. Incluiria estudos técnicos sobre o estado do imóvel.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-10-28",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 79,
+  "before": {
+   "leg": "XVI",
+   "id": "314592",
+   "title": "Recomenda que o Governo promova uma solução pacífica e sustentável para o conflito israelo-palestiniano",
+   "authors": [
+    "IL"
+   ],
+   "date": "2025-01-31",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315296",
+   "title": "Recomenda ao Governo uma estratégia equilibrada e responsável para promover uma solução pacífica e sustentável para o conflito israelo-palestiniano",
+   "plain": "Recomenda ao Governo uma estratégia equilibrada e responsável para promover uma solução pacífica e sustentável para o conflito israelo-palestiniano",
+   "gist": "a Assembleia da República delibera recomendar ao Governo que: continue a defender, em todas as instâncias internacionais relevantes, a necessidade de uma solução justa e duradoura para o conflito, baseada nos princípios da solução de dois Estados. Promova, no âmbito da União Europeia, uma abordagem coordenada e consistente sobre o conflito israelo-palestiniano. Se abstenha de proceder ao reconheci",
+   "authors": [
+    "IL"
+   ],
+   "date": "2025-07-11",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "314789",
+   "title": "Altera o regime jurídico das instituições de ensino superior, procedendo à quarta alteração à Lei n.º 62/2007, de 10 de setembro",
+   "authors": [
+    "PS"
+   ],
+   "date": "2025-03-14",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315145",
+   "title": "Altera o regime jurídico das instituições de Ensino Superior, procedendo à quarta alteração à Lei n.º 62/2007, de 10 de setembro",
+   "plain": "Mudar o regime jurídico das instituições de Ensino Superior",
+   "gist": "O Ensino Superior passaria a organizar-se num sistema binário flexível, com dois subsistemas: o universitário e o politécnico. Os politécnicos poderiam usar a designação «Universidade Politécnica» e, na sua política de internacionalização, a designação inglesa «Polytechnic University». As Escolas Superiores ou os Institutos Superiores de Universidades Politécnicas poderiam assumir a natureza unive",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-12-05",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "314789",
+   "title": "Altera o regime jurídico das instituições de ensino superior, procedendo à quarta alteração à Lei n.º 62/2007, de 10 de setembro",
+   "authors": [
+    "PS"
+   ],
+   "date": "2025-03-14",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315145",
+   "title": "Altera o regime jurídico das instituições de Ensino Superior, procedendo à quarta alteração à Lei n.º 62/2007, de 10 de setembro",
+   "plain": "Mudar o regime jurídico das instituições de Ensino Superior",
+   "gist": "O Ensino Superior passaria a organizar-se num sistema binário flexível, com dois subsistemas: o universitário e o politécnico. Os politécnicos poderiam usar a designação «Universidade Politécnica» e, na sua política de internacionalização, a designação inglesa «Polytechnic University». As Escolas Superiores ou os Institutos Superiores de Universidades Politécnicas poderiam assumir a natureza unive",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-12-05",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "CDS-PP",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "314789",
+   "title": "Altera o regime jurídico das instituições de ensino superior, procedendo à quarta alteração à Lei n.º 62/2007, de 10 de setembro",
+   "authors": [
+    "PS"
+   ],
+   "date": "2025-03-14",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315145",
+   "title": "Altera o regime jurídico das instituições de Ensino Superior, procedendo à quarta alteração à Lei n.º 62/2007, de 10 de setembro",
+   "plain": "Mudar o regime jurídico das instituições de Ensino Superior",
+   "gist": "O Ensino Superior passaria a organizar-se num sistema binário flexível, com dois subsistemas: o universitário e o politécnico. Os politécnicos poderiam usar a designação «Universidade Politécnica» e, na sua política de internacionalização, a designação inglesa «Polytechnic University». As Escolas Superiores ou os Institutos Superiores de Universidades Politécnicas poderiam assumir a natureza unive",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-12-05",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 74,
+  "before": {
+   "leg": "XV",
+   "id": "151915",
+   "title": "Medidas de apoio aos estudantes no ensino superior no âmbito da Ação Social Escolar",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2022-10-07",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356312",
+   "title": "Reforça a ação social escolar para estudantes deslocados do ensino superior",
+   "plain": "Reforçar apoios a estudantes deslocados do ensino superior",
+   "gist": "Os estudantes deslocados que não tenham bolsa, de famílias até ao 6.º escalão do IRS (imposto sobre o rendimento das pessoas), passariam a ter também complemento de alojamento. Os estudantes bolseiros deslocados teriam transporte público gratuito para as aulas e, sem essa opção, 50 € por mês.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-03-20",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 74,
+  "before": {
+   "leg": "XVI",
+   "id": "304383",
+   "title": "Integração na Carreira de Investigação Científica",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2024-12-20",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356696",
+   "title": "Aprova um regime específico para a integração de investigadores na carreira de investigação científica",
+   "plain": "Integrar investigadores na carreira de investigação científica",
+   "gist": "Investigadores com doutoramento e três ou mais anos de investigação após o doutoramento poderiam entrar na Carreira de Investigação Científica. Os encargos resultantes destas contratações seriam suportados pelo Orçamento do Estado nos três anos seguintes à contratação. Esse tempo contaria integralmente para o período experimental.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-05-22",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PAN",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 95,
+  "before": {
+   "leg": "XV",
+   "id": "152389",
+   "title": "Proíbe o Estado de recorrer à arbitragem como forma de resolução de litígios em matéria administrativa e fiscal",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2023-02-17",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "356633",
+   "title": "Proíbe o Estado de recorrer à arbitragem para resolução de litígios em matéria administrativa e fiscal",
+   "plain": "Proibir o Estado de recorrer à arbitragem em litígios administrativos e fiscais",
+   "gist": "O Estado ficaria proibido de recorrer a tribunais arbitrais para resolver litígios de atos ou contratos regulados pelo direito administrativo e fiscal. Esses litígios passariam a ser da competência exclusiva dos tribunais. Seriam revogadas as normas que permitiam a arbitragem em matéria tributária. Os processos arbitrais em curso continuariam.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-09-18",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "173068",
+   "title": "Reforça os direitos dos cuidadores informais",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-06-15",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "377497",
+   "title": "Reforça os direitos dos cuidadores informais",
+   "plain": "Reforça os direitos dos cuidadores informais",
+   "gist": "",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-12-18",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "IL",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "173068",
+   "title": "Reforça os direitos dos cuidadores informais",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2023-06-15",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "377497",
+   "title": "Reforça os direitos dos cuidadores informais",
+   "plain": "Reforça os direitos dos cuidadores informais",
+   "gist": "",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-12-18",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "263608",
+   "title": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2024-04-24",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315164",
+   "title": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+   "plain": "Baixar as taxas de IRS das pessoas singulares",
+   "gist": "As taxas de IRS (imposto sobre o rendimento das pessoas) sobre os rendimentos das pessoas singulares passariam a ser mais baixas. As taxas normais iriam de 12,50 % a 48,00 %, conforme o rendimento coletável. A lei entraria em vigor no dia seguinte ao da sua publicação.",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2025-07-04",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "CDS-PP",
+  "from": "C",
+  "to": "F",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "263608",
+   "title": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2024-04-24",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315164",
+   "title": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+   "plain": "Baixar as taxas de IRS das pessoas singulares",
+   "gist": "As taxas de IRS (imposto sobre o rendimento das pessoas) sobre os rendimentos das pessoas singulares passariam a ser mais baixas. As taxas normais iriam de 12,50 % a 48,00 %, conforme o rendimento coletável. A lei entraria em vigor no dia seguinte ao da sua publicação.",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2025-07-04",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "L",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "263608",
+   "title": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2024-04-24",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315164",
+   "title": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+   "plain": "Baixar as taxas de IRS das pessoas singulares",
+   "gist": "As taxas de IRS (imposto sobre o rendimento das pessoas) sobre os rendimentos das pessoas singulares passariam a ser mais baixas. As taxas normais iriam de 12,50 % a 48,00 %, conforme o rendimento coletável. A lei entraria em vigor no dia seguinte ao da sua publicação.",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2025-07-04",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PCP",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "263608",
+   "title": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2024-04-24",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315164",
+   "title": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+   "plain": "Baixar as taxas de IRS das pessoas singulares",
+   "gist": "As taxas de IRS (imposto sobre o rendimento das pessoas) sobre os rendimentos das pessoas singulares passariam a ser mais baixas. As taxas normais iriam de 12,50 % a 48,00 %, conforme o rendimento coletável. A lei entraria em vigor no dia seguinte ao da sua publicação.",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2025-07-04",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "BE",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 100,
+  "before": {
+   "leg": "XVI",
+   "id": "263608",
+   "title": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2024-04-24",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315164",
+   "title": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+   "plain": "Baixar as taxas de IRS das pessoas singulares",
+   "gist": "As taxas de IRS (imposto sobre o rendimento das pessoas) sobre os rendimentos das pessoas singulares passariam a ser mais baixas. As taxas normais iriam de 12,50 % a 48,00 %, conforme o rendimento coletável. A lei entraria em vigor no dia seguinte ao da sua publicação.",
+   "authors": [
+    "Governo"
+   ],
+   "date": "2025-07-04",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "PS",
+  "from": "C",
+  "to": "F",
+  "roleChanged": true,
+  "sim": 77,
+  "before": {
+   "leg": "XV",
+   "id": "152757",
+   "title": "Recomenda o Apoio Extraordinário às Associações Humanitárias de Bombeiros",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2023-05-12",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315485",
+   "title": "Recomenda a valorização dos bombeiros das Associações Humanitárias de Bombeiros",
+   "plain": "Recomenda a valorização dos bombeiros das Associações Humanitárias de Bombeiros",
+   "gist": "Recomenda ao Governo que publique, com urgência, a composição do grupo de trabalho sobre a carreira e a formação dos bombeiros, e que implemente medidas para valorizar os bombeiros profissionais e voluntários das associações humanitárias. Essas medidas teriam como objetivo regulamentar a carreira dos bombeiros integrados de forma profissional e rever os benefícios e regalias dos bombeiros voluntár",
+   "authors": [
+    "L"
+   ],
+   "date": "2025-10-28",
+   "result": "Aprovado"
+  }
+ },
+ {
+  "group": "CH",
+  "from": "F",
+  "to": "C",
+  "roleChanged": false,
+  "sim": 88,
+  "before": {
+   "leg": "XVI",
+   "id": "314868",
+   "title": "Recomenda ao Governo a revisão e alteração do regime de mobilidade por doença",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-03-06",
+   "result": "Aprovado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "315412",
+   "title": "Alteração do regime de mobilidade por doença",
+   "plain": "Alteração do regime de mobilidade por doença",
+   "gist": "A Assembleia da República recomenda ao Governo que inicie, através dos mecanismos de negociação coletiva, a revisão do regime de mobilidade por doença. Pede que deixe de ter carácter de concurso e de vagas, e que deixem de existir limitações de quilómetros para a deslocação. Passaria também a considerar outras doenças incapacitantes, desde que comprovadas por relatório médico, junta médica e certi",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2025-09-19",
+   "result": "Rejeitado"
+  }
+ },
+ {
+  "group": "PSD",
+  "from": "F",
+  "to": "C",
+  "roleChanged": true,
+  "sim": 100,
+  "before": {
+   "leg": "XV",
+   "id": "152557",
+   "title": "Aumento intercalar das reformas e pensões no ano de 2023",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2023-04-14",
+   "result": "Rejeitado"
+  },
+  "now": {
+   "leg": "XVII",
+   "id": "377195",
+   "title": "Aumento intercalar das reformas e pensões no ano de 2026",
+   "plain": "Aumento intercalar das reformas e pensões no ano de 2026",
+   "gist": "A Assembleia da República resolve recomendar ao Governo o aumento intercalar das pensões e reformas no mínimo de 50 euros por pensionista, para todos os pensionistas com efeitos retroativos a 1 de julho de 2026. Ao contrário dos suplementos extraordinários que os governos têm decidido, o aumento ficaria consolidado no montante global de cada pensão e no cálculo da sua evolução futura.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-10-09",
+   "result": "Rejeitado"
+  }
+ }
+]

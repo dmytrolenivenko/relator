@@ -1,0 +1,2557 @@
+{
+ "support": {
+  "AD": {
+   "PS": {
+    "n": 200,
+    "F": 35,
+    "A": 57,
+    "C": 108,
+    "yes": 17.5
+   },
+   "JPP": {
+    "n": 68,
+    "F": 2,
+    "A": 14,
+    "C": 52,
+    "yes": 2.9
+   },
+   "PCP": {
+    "n": 159,
+    "F": 3,
+    "A": 27,
+    "C": 129,
+    "yes": 1.9
+   },
+   "L": {
+    "n": 268,
+    "F": 17,
+    "A": 53,
+    "C": 198,
+    "yes": 6.3
+   },
+   "GOV": {
+    "n": 149,
+    "F": 149,
+    "A": 0,
+    "C": 0,
+    "yes": 100
+   },
+   "BE": {
+    "n": 188,
+    "F": 7,
+    "A": 15,
+    "C": 166,
+    "yes": 3.7
+   },
+   "CH": {
+    "n": 362,
+    "F": 49,
+    "A": 92,
+    "C": 221,
+    "yes": 13.5
+   },
+   "PAN": {
+    "n": 259,
+    "F": 20,
+    "A": 57,
+    "C": 182,
+    "yes": 7.7
+   },
+   "IL": {
+    "n": 122,
+    "F": 29,
+    "A": 17,
+    "C": 76,
+    "yes": 23.8
+   }
+  },
+  "CH": {
+   "PS": {
+    "n": 200,
+    "F": 106,
+    "A": 60,
+    "C": 34,
+    "yes": 53
+   },
+   "JPP": {
+    "n": 68,
+    "F": 35,
+    "A": 26,
+    "C": 7,
+    "yes": 51.5
+   },
+   "PCP": {
+    "n": 159,
+    "F": 54,
+    "A": 53,
+    "C": 52,
+    "yes": 34
+   },
+   "L": {
+    "n": 268,
+    "F": 88,
+    "A": 95,
+    "C": 85,
+    "yes": 32.8
+   },
+   "GOV": {
+    "n": 149,
+    "F": 83,
+    "A": 45,
+    "C": 21,
+    "yes": 55.7
+   },
+   "BE": {
+    "n": 188,
+    "F": 54,
+    "A": 64,
+    "C": 70,
+    "yes": 28.7
+   },
+   "PAN": {
+    "n": 259,
+    "F": 144,
+    "A": 73,
+    "C": 42,
+    "yes": 55.6
+   },
+   "AD": {
+    "n": 126,
+    "F": 104,
+    "A": 16,
+    "C": 6,
+    "yes": 82.5
+   },
+   "IL": {
+    "n": 122,
+    "F": 82,
+    "A": 32,
+    "C": 8,
+    "yes": 67.2
+   }
+  },
+  "IL": {
+   "PS": {
+    "n": 200,
+    "F": 96,
+    "A": 60,
+    "C": 44,
+    "yes": 48
+   },
+   "JPP": {
+    "n": 68,
+    "F": 23,
+    "A": 24,
+    "C": 21,
+    "yes": 33.8
+   },
+   "PCP": {
+    "n": 159,
+    "F": 17,
+    "A": 44,
+    "C": 98,
+    "yes": 10.7
+   },
+   "L": {
+    "n": 268,
+    "F": 89,
+    "A": 91,
+    "C": 88,
+    "yes": 33.2
+   },
+   "GOV": {
+    "n": 149,
+    "F": 106,
+    "A": 28,
+    "C": 15,
+    "yes": 71.1
+   },
+   "BE": {
+    "n": 187,
+    "F": 37,
+    "A": 47,
+    "C": 103,
+    "yes": 19.8
+   },
+   "CH": {
+    "n": 362,
+    "F": 145,
+    "A": 124,
+    "C": 93,
+    "yes": 40.1
+   },
+   "PAN": {
+    "n": 259,
+    "F": 79,
+    "A": 99,
+    "C": 81,
+    "yes": 30.5
+   },
+   "AD": {
+    "n": 126,
+    "F": 84,
+    "A": 32,
+    "C": 10,
+    "yes": 66.7
+   }
+  },
+  "L": {
+   "PS": {
+    "n": 203,
+    "F": 190,
+    "A": 8,
+    "C": 5,
+    "yes": 93.6
+   },
+   "JPP": {
+    "n": 71,
+    "F": 61,
+    "A": 9,
+    "C": 1,
+    "yes": 85.9
+   },
+   "PCP": {
+    "n": 157,
+    "F": 147,
+    "A": 9,
+    "C": 1,
+    "yes": 93.6
+   },
+   "GOV": {
+    "n": 149,
+    "F": 65,
+    "A": 33,
+    "C": 51,
+    "yes": 43.6
+   },
+   "BE": {
+    "n": 186,
+    "F": 184,
+    "A": 2,
+    "C": 0,
+    "yes": 98.9
+   },
+   "CH": {
+    "n": 365,
+    "F": 22,
+    "A": 251,
+    "C": 92,
+    "yes": 6
+   },
+   "PAN": {
+    "n": 261,
+    "F": 243,
+    "A": 16,
+    "C": 2,
+    "yes": 93.1
+   },
+   "AD": {
+    "n": 129,
+    "F": 73,
+    "A": 28,
+    "C": 28,
+    "yes": 56.6
+   },
+   "IL": {
+    "n": 125,
+    "F": 56,
+    "A": 28,
+    "C": 41,
+    "yes": 44.8
+   }
+  },
+  "PCP": {
+   "PS": {
+    "n": 207,
+    "F": 126,
+    "A": 51,
+    "C": 30,
+    "yes": 60.9
+   },
+   "JPP": {
+    "n": 77,
+    "F": 44,
+    "A": 23,
+    "C": 10,
+    "yes": 57.1
+   },
+   "L": {
+    "n": 272,
+    "F": 188,
+    "A": 59,
+    "C": 25,
+    "yes": 69.1
+   },
+   "GOV": {
+    "n": 149,
+    "F": 12,
+    "A": 48,
+    "C": 89,
+    "yes": 8.1
+   },
+   "BE": {
+    "n": 186,
+    "F": 161,
+    "A": 22,
+    "C": 3,
+    "yes": 86.6
+   },
+   "CH": {
+    "n": 371,
+    "F": 12,
+    "A": 244,
+    "C": 115,
+    "yes": 3.2
+   },
+   "PAN": {
+    "n": 261,
+    "F": 146,
+    "A": 73,
+    "C": 42,
+    "yes": 55.9
+   },
+   "AD": {
+    "n": 135,
+    "F": 28,
+    "A": 45,
+    "C": 62,
+    "yes": 20.7
+   },
+   "IL": {
+    "n": 131,
+    "F": 23,
+    "A": 25,
+    "C": 83,
+    "yes": 17.6
+   }
+  },
+  "BE": {
+   "PS": {
+    "n": 201,
+    "F": 171,
+    "A": 22,
+    "C": 8,
+    "yes": 85.1
+   },
+   "JPP": {
+    "n": 76,
+    "F": 64,
+    "A": 11,
+    "C": 1,
+    "yes": 84.2
+   },
+   "PCP": {
+    "n": 149,
+    "F": 147,
+    "A": 2,
+    "C": 0,
+    "yes": 98.7
+   },
+   "L": {
+    "n": 260,
+    "F": 250,
+    "A": 8,
+    "C": 2,
+    "yes": 96.2
+   },
+   "GOV": {
+    "n": 132,
+    "F": 22,
+    "A": 48,
+    "C": 62,
+    "yes": 16.7
+   },
+   "CH": {
+    "n": 361,
+    "F": 188,
+    "A": 81,
+    "C": 92,
+    "yes": 52.1
+   },
+   "PAN": {
+    "n": 249,
+    "F": 222,
+    "A": 19,
+    "C": 8,
+    "yes": 89.2
+   },
+   "AD": {
+    "n": 127,
+    "F": 68,
+    "A": 21,
+    "C": 38,
+    "yes": 53.5
+   },
+   "IL": {
+    "n": 127,
+    "F": 51,
+    "A": 21,
+    "C": 55,
+    "yes": 40.2
+   }
+  },
+  "PAN": {
+   "PS": {
+    "n": 204,
+    "F": 184,
+    "A": 17,
+    "C": 3,
+    "yes": 90.2
+   },
+   "JPP": {
+    "n": 71,
+    "F": 68,
+    "A": 3,
+    "C": 0,
+    "yes": 95.8
+   },
+   "PCP": {
+    "n": 157,
+    "F": 132,
+    "A": 19,
+    "C": 6,
+    "yes": 84.1
+   },
+   "L": {
+    "n": 263,
+    "F": 249,
+    "A": 12,
+    "C": 2,
+    "yes": 94.7
+   },
+   "GOV": {
+    "n": 142,
+    "F": 67,
+    "A": 52,
+    "C": 23,
+    "yes": 47.2
+   },
+   "CH": {
+    "n": 355,
+    "F": 239,
+    "A": 61,
+    "C": 55,
+    "yes": 67.3
+   },
+   "BE": {
+    "n": 185,
+    "F": 178,
+    "A": 7,
+    "C": 0,
+    "yes": 96.2
+   },
+   "AD": {
+    "n": 128,
+    "F": 96,
+    "A": 17,
+    "C": 15,
+    "yes": 75
+   },
+   "IL": {
+    "n": 125,
+    "F": 77,
+    "A": 26,
+    "C": 22,
+    "yes": 61.6
+   }
+  },
+  "JPP": {
+   "PS": {
+    "n": 196,
+    "F": 191,
+    "A": 4,
+    "C": 1,
+    "yes": 97.4
+   },
+   "PCP": {
+    "n": 157,
+    "F": 136,
+    "A": 19,
+    "C": 2,
+    "yes": 86.6
+   },
+   "L": {
+    "n": 268,
+    "F": 261,
+    "A": 7,
+    "C": 0,
+    "yes": 97.4
+   },
+   "GOV": {
+    "n": 147,
+    "F": 92,
+    "A": 43,
+    "C": 12,
+    "yes": 62.6
+   },
+   "BE": {
+    "n": 187,
+    "F": 178,
+    "A": 9,
+    "C": 0,
+    "yes": 95.2
+   },
+   "CH": {
+    "n": 362,
+    "F": 290,
+    "A": 49,
+    "C": 23,
+    "yes": 80.1
+   },
+   "PAN": {
+    "n": 258,
+    "F": 250,
+    "A": 7,
+    "C": 1,
+    "yes": 96.9
+   },
+   "AD": {
+    "n": 125,
+    "F": 97,
+    "A": 21,
+    "C": 7,
+    "yes": 77.6
+   },
+   "IL": {
+    "n": 122,
+    "F": 80,
+    "A": 27,
+    "C": 15,
+    "yes": 65.6
+   }
+  },
+  "PS": {
+   "JPP": {
+    "n": 68,
+    "F": 38,
+    "A": 25,
+    "C": 5,
+    "yes": 55.9
+   },
+   "PCP": {
+    "n": 159,
+    "F": 61,
+    "A": 69,
+    "C": 29,
+    "yes": 38.4
+   },
+   "L": {
+    "n": 268,
+    "F": 169,
+    "A": 85,
+    "C": 14,
+    "yes": 63.1
+   },
+   "GOV": {
+    "n": 148,
+    "F": 76,
+    "A": 52,
+    "C": 20,
+    "yes": 51.4
+   },
+   "BE": {
+    "n": 187,
+    "F": 86,
+    "A": 83,
+    "C": 18,
+    "yes": 46
+   },
+   "CH": {
+    "n": 362,
+    "F": 138,
+    "A": 115,
+    "C": 109,
+    "yes": 38.1
+   },
+   "PAN": {
+    "n": 259,
+    "F": 148,
+    "A": 83,
+    "C": 28,
+    "yes": 57.1
+   },
+   "AD": {
+    "n": 126,
+    "F": 70,
+    "A": 40,
+    "C": 16,
+    "yes": 55.6
+   },
+   "IL": {
+    "n": 122,
+    "F": 45,
+    "A": 33,
+    "C": 44,
+    "yes": 36.9
+   }
+  }
+ },
+ "againstGov": {
+  "n": 214,
+  "coalitions": [
+   [
+    "CH+PS+L+PCP+BE+PAN+JPP",
+    65
+   ],
+   [
+    "CH+PS+IL+L+PCP+BE+PAN+JPP",
+    47
+   ],
+   [
+    "CH+PS+IL+BE+PAN+JPP",
+    19
+   ],
+   [
+    "CH+PS+L+BE+PAN+JPP",
+    15
+   ],
+   [
+    "CH+PS+BE+PAN+JPP",
+    12
+   ],
+   [
+    "CH+PS+IL+PAN+JPP",
+    7
+   ],
+   [
+    "CH+PS+IL+L+BE+PAN+JPP",
+    6
+   ],
+   [
+    "CH+PS+L+PAN+JPP",
+    5
+   ],
+   [
+    "CH+PS+PAN+JPP",
+    5
+   ],
+   [
+    "CH+PS+IL+L+PAN+JPP",
+    4
+   ],
+   [
+    "CH+PS+IL+L+PCP+PAN+JPP",
+    4
+   ],
+   [
+    "CH+PS+BE+JPP",
+    4
+   ],
+   [
+    "CH+PS+L+JPP",
+    2
+   ],
+   [
+    "CH+PS+L+PCP+PAN+JPP",
+    2
+   ],
+   [
+    "CH+PS+IL+L+PCP+BE+JPP",
+    2
+   ],
+   [
+    "CH+PS+IL+JPP",
+    2
+   ],
+   [
+    "CH+PS+IL+BE+JPP",
+    2
+   ],
+   [
+    "CH+PS+L+PCP+BE+PAN",
+    2
+   ],
+   [
+    "CH+PS+L+PCP+BE+JPP",
+    2
+   ],
+   [
+    "CH+PS+L+BE+PAN",
+    1
+   ],
+   [
+    "CH+PS+IL",
+    1
+   ],
+   [
+    "CH+PS+PCP+BE+PAN+JPP",
+    1
+   ],
+   [
+    "CH+PS+IL+L+BE+JPP",
+    1
+   ],
+   [
+    "CH+PS+IL+PCP+BE+PAN+JPP",
+    1
+   ],
+   [
+    "CH+PS+IL+L+PCP+BE+PAN",
+    1
+   ],
+   [
+    "CH+PS+IL+PCP+BE+JPP",
+    1
+   ]
+  ],
+  "byAuthor": {
+   "L": 27,
+   "CH": 51,
+   "IL": 10,
+   "PCP": 17,
+   "PS": 48,
+   "PAN": 34,
+   "BE": 14,
+   "JPP": 12
+  },
+  "chAndPs": 214,
+  "chPsExamples": [
+   {
+    "id": "193055",
+    "title": "Recomenda ao Governo o desenvolvimento de um modelo de reforma parcial, priorizando trabalhadores por turnos e com trabalho noturno",
+    "authors": [
+     "L"
+    ],
+    "tags": [
+     "outros"
+    ],
+    "date": "2026-10-09",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "A",
+     "L": "F",
+     "PCP": "C",
+     "BE": "A",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "193472",
+    "title": "Recomenda ao Governo o desenvolvimento de um modelo de reforma parcial, priorizando trabalhadores por turnos e com trabalho noturno",
+    "authors": [
+     "L"
+    ],
+    "tags": [
+     "outros"
+    ],
+    "date": "2026-12-10",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "A",
+     "L": "F",
+     "PCP": "C",
+     "BE": "A",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "193257",
+    "title": "Recomenda ao Governo que crie as condições necessárias para o cumprimento interno do regulamento europeu relativo à análise dos investimentos estrangeiros na União e que revoga o Regulamento (UE) 2019/452",
+    "authors": [
+     "CH"
+    ],
+    "tags": [
+     "imigracao"
+    ],
+    "date": "2026-10-28",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "F",
+     "L": "A",
+     "PCP": "C",
+     "BE": "A",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "140455",
+    "title": "Recomenda ao Governo que reponha a justiça e equidade na Carreira Docente",
+    "authors": [
+     "CH"
+    ],
+    "tags": [
+     "filhos"
+    ],
+    "date": "2026-01-09",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "A",
+     "L": "F",
+     "PCP": "F",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "139017",
+    "title": "Recomenda ao Governo a criação da Carreira Especial de Técnico Secretário Clínico",
+    "authors": [
+     "CH"
+    ],
+    "tags": [
+     "outros"
+    ],
+    "date": "2025-06-27",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "C",
+     "L": "A",
+     "PCP": "A",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "172258",
+    "title": "Recomenda ao Governo a criação da Carreira Especial de Técnico Secretário Clínico",
+    "authors": [
+     "CH"
+    ],
+    "tags": [
+     "outros"
+    ],
+    "date": "2026-06-19",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "C",
+     "L": "A",
+     "PCP": "A",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "139239",
+    "title": "Recomendar ao Governo estender IVA de 6% a equipamentos de energia renovável",
+    "authors": [
+     "IL"
+    ],
+    "tags": [
+     "impostos"
+    ],
+    "date": "2025-07-16",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "F",
+     "L": "F",
+     "PCP": "F",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "139235",
+    "title": "Garantir o funcionamento regular e permanente da Urgência Pediátrica da Unidade Local de Saúde Viseu Dão Lafões",
+    "authors": [
+     "PCP"
+    ],
+    "tags": [
+     "saude"
+    ],
+    "date": "2025-07-16",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "F",
+     "L": "F",
+     "PCP": "F",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "140017",
+    "title": "Pelo fim das desigualdades na contagem do tempo de serviço dos Professores",
+    "authors": [
+     "L"
+    ],
+    "tags": [
+     "filhos"
+    ],
+    "date": "2025-10-28",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "A",
+     "L": "F",
+     "PCP": "F",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "140457",
+    "title": "Pelo fim das desigualdades na contagem do tempo de serviço dos Professores",
+    "authors": [
+     "L"
+    ],
+    "tags": [
+     "filhos"
+    ],
+    "date": "2026-01-09",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "A",
+     "L": "F",
+     "PCP": "F",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "171913",
+    "title": "Recomenda ao Governo que promova a revisão do mecanismo de recuperação de créditos dos lesados do papel comercial do BES",
+    "authors": [
+     "PS"
+    ],
+    "tags": [
+     "outros"
+    ],
+    "date": "2026-05-22",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "F",
+     "L": "F",
+     "PCP": "C",
+     "BE": "A",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "139627",
+    "title": "Apoio extraordinário às Associações Humanitárias de Bombeiros Voluntários",
+    "authors": [
+     "PCP"
+    ],
+    "tags": [
+     "salario"
+    ],
+    "date": "2025-09-19",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "C",
+     "L": "F",
+     "PCP": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "139951",
+    "title": "Apoio extraordinário às Associações Humanitárias de Bombeiros Voluntários",
+    "authors": [
+     "PCP"
+    ],
+    "tags": [
+     "salario"
+    ],
+    "date": "2025-10-17",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "C",
+     "L": "F",
+     "PCP": "F",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "172653",
+    "title": "Pela valorização da carreira de vigilante da natureza e do respetivo estatuto profissional",
+    "authors": [
+     "PAN"
+    ],
+    "tags": [
+     "outros"
+    ],
+    "date": "2026-07-17",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "A",
+     "L": "F",
+     "PCP": "F",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "139637",
+    "title": "Recomenda a adoção e financiamento de medidas de estabilização de emergência dos solos em risco após os incêndios",
+    "authors": [
+     "L"
+    ],
+    "tags": [
+     "outros"
+    ],
+    "date": "2025-09-19",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "F",
+     "L": "F",
+     "PCP": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "139662",
+    "title": "Recomenda ao Governo o desenvolvimento de um projeto-piloto com vista à criação de Unidades de Cuidados na Maternidade",
+    "authors": [
+     "PAN"
+    ],
+    "tags": [
+     "filhos"
+    ],
+    "date": "2025-09-19",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "A",
+     "L": "F",
+     "PCP": "C",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "140118",
+    "title": "Recomenda ao Governo o desenvolvimento de um projeto-piloto com vista à criação de Unidades de Cuidados na Maternidade",
+    "authors": [
+     "PAN"
+    ],
+    "tags": [
+     "filhos"
+    ],
+    "date": "2025-12-05",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "A",
+     "L": "F",
+     "PCP": "C",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "172338",
+    "title": "Valorização da carreira de Bombeiro Sapador",
+    "authors": [
+     "PCP"
+    ],
+    "tags": [
+     "salario"
+    ],
+    "date": "2026-06-25",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "A",
+     "L": "F",
+     "PCP": "F",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "140278",
+    "title": "Recomenda ao Governo a inclusão da travessia fluvial Setúbal-Tróia no sistema tarifário da Área Metropolitana de Lisboa/Passe Navegante",
+    "authors": [
+     "CH"
+    ],
+    "tags": [
+     "outros"
+    ],
+    "date": "2025-12-19",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "A",
+     "L": "A",
+     "PCP": "A",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "139664",
+    "title": "Unidades de Cuidados na Maternidade no Serviço Nacional de Saúde",
+    "authors": [
+     "BE"
+    ],
+    "tags": [
+     "saude",
+     "filhos"
+    ],
+    "date": "2025-09-19",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "F",
+     "L": "F",
+     "PCP": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "139752",
+    "title": "Recomenda ao Governo a adoção de medidas reforçadas em matéria de proteção dos consumidores, combate ao jogo ilegal, modernização da regulação e mais investimento no interior",
+    "authors": [
+     "PS"
+    ],
+    "tags": [
+     "salario"
+    ],
+    "date": "2025-09-26",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "F",
+     "L": "F",
+     "PCP": "F",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "170715",
+    "title": "Recomenda ao Governo a definição de prazos justos, regras equitativas e maior transparência na gestão dos apoios ao bem-estar animal",
+    "authors": [
+     "PAN"
+    ],
+    "tags": [
+     "outros"
+    ],
+    "date": "2026-02-13",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "F",
+     "L": "F",
+     "PCP": "F",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "160604",
+    "title": "Recomenda ao Governo a revisão do valor do apoio financeiro dos contratos de cooperação, de associação e de patrocínio, bem como a atualização das tabelas dos valores anuais a atribuir aos cursos profissionais",
+    "authors": [
+     "PS"
+    ],
+    "tags": [
+     "outros"
+    ],
+    "date": "2026-01-30",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "C",
+     "L": "F",
+     "PCP": "C",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "160587",
+    "title": "Recomenda ao Governo que condene as ameaças de anexação da Gronelândia pela administração Trump e afirme a sua solidariedade com os governos da Gronelândia e do Reino da Dinamarca",
+    "authors": [
+     "BE"
+    ],
+    "tags": [
+     "outros"
+    ],
+    "date": "2026-01-30",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "F",
+     "L": "F",
+     "PCP": "F",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   },
+   {
+    "id": "170931",
+    "title": "Recomenda ao Governo a implementação urgente de um sistema de alerta por rádio com envio automático de SMS georreferenciadas em situações de emergência e catástrofe",
+    "authors": [
+     "L"
+    ],
+    "tags": [
+     "outros"
+    ],
+    "date": "2026-02-27",
+    "pos": {
+     "AD": "C",
+     "CH": "F",
+     "PS": "F",
+     "IL": "F",
+     "L": "F",
+     "PCP": "A",
+     "BE": "F",
+     "PAN": "F",
+     "JPP": "F"
+    }
+   }
+  ]
+ },
+ "budget": {
+  "AD": {
+   "n": 142,
+   "passed": 125,
+   "adYes": 139,
+   "chYes": 95,
+   "psYes": 77,
+   "neededAD": 0,
+   "neededCH": 6,
+   "neededPS": 1,
+   "examples": [
+    {
+     "y": 2026,
+     "id": "24234",
+     "about": "Incremento de Parcerias Público-Privadas no âmbito do Serviço Nacional de Saúde",
+     "needed": "CH",
+     "pos": {
+      "PSD": "F",
+      "CH": "F",
+      "PS": "C",
+      "IL": "F",
+      "L": "C",
+      "PCP": "C",
+      "CDS-PP": "F",
+      "BE": "C",
+      "PAN": "C"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24755",
+     "about": "Alargamento e sustentabilidade do Serviço de Apoio à Vida Independente",
+     "needed": "CH",
+     "pos": {
+      "PSD": "F",
+      "CH": "F",
+      "PS": "C",
+      "IL": "F",
+      "L": "F",
+      "PCP": "A",
+      "CDS-PP": "F",
+      "BE": "C",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24825",
+     "about": "Cabotagem marítima entre as Regiões Autónomas e o continente",
+     "needed": "CH",
+     "pos": {
+      "PSD": "F",
+      "CH": "F",
+      "PS": "C",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "F",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24921",
+     "about": "Rastreio e diagnóstico de doenças oculares",
+     "needed": "CH",
+     "pos": {
+      "PSD": "F",
+      "CH": "F",
+      "PS": "C",
+      "IL": "C",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "F",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2027,
+     "id": "27471",
+     "about": "Limites máximos para a concessão de garantias",
+     "needed": "PS",
+     "pos": {
+      "PSD": "F",
+      "CH": "C",
+      "PS": "F",
+      "IL": "C",
+      "L": "A",
+      "PCP": "F",
+      "CDS-PP": "F",
+      "BE": "F",
+      "PAN": "A"
+     }
+    },
+    {
+     "y": 2027,
+     "id": "27870",
+     "about": "Aditamento à Lei n.º 61/2013, de 23 de agosto",
+     "needed": "CH",
+     "pos": {
+      "PSD": "F",
+      "CH": "F",
+      "PS": "C",
+      "IL": "F",
+      "L": "C",
+      "PCP": "C",
+      "CDS-PP": "F",
+      "BE": "C",
+      "PAN": "C"
+     }
+    },
+    {
+     "y": 2027,
+     "id": "28171",
+     "about": "Prorrogação de efeitos e vigência",
+     "needed": "CH",
+     "pos": {
+      "PSD": "F",
+      "CH": "F",
+      "PS": "C",
+      "IL": "F",
+      "L": "C",
+      "PCP": "C",
+      "CDS-PP": "F",
+      "BE": "C",
+      "PAN": "C"
+     }
+    }
+   ],
+   "passRate": 88,
+   "adYesRate": 97.9,
+   "chYesRate": 66.9,
+   "psYesRate": 54.2
+  },
+  "CH": {
+   "n": 1299,
+   "passed": 76,
+   "adYes": 15,
+   "chYes": 1297,
+   "psYes": 42,
+   "neededAD": 14,
+   "neededCH": 0,
+   "neededPS": 39,
+   "examples": [
+    {
+     "y": 2026,
+     "id": "23320",
+     "about": "Alteração ao artigo 18.º do Código do Imposto sobre o Valor Acrescentado",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "A",
+      "PCP": "C",
+      "CDS-PP": "C",
+      "BE": "A",
+      "PAN": "C"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23382",
+     "about": "Expansão do regadio da Cova da Beira",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "C",
+      "PCP": "A",
+      "CDS-PP": "C",
+      "BE": "C",
+      "PAN": "C"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23404",
+     "about": "Reforço da dotação orçamental do Tribunal Constitucional, Entidade das Contas e Partidos Políticos e Entidade para a Transparência",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "A",
+      "PCP": "A",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23636",
+     "about": "Lançamento da obra de ligação do IC35 de Server do Vouga à A25",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "A",
+      "PCP": "A",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23759",
+     "about": "Expansão do Bloco de Rega de Alqueva - S. Bento",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "C",
+      "PCP": "A",
+      "CDS-PP": "C",
+      "BE": "C",
+      "PAN": "C"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24370",
+     "about": "Concluir a construção do IP3, com perfil de autoestrada, entre Santa Comba Dão e Coimbra",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "A",
+      "PCP": "A",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24375",
+     "about": "Construção da ligação rodoviária do IC31 em perfil de autoestrada entre Alcains-Castelo Branco e Termas de Monfortinho",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "A",
+      "PCP": "A",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24416",
+     "about": "Lançamento da obra do IC6 entre Tábua e o nó de Folhadosa",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "A",
+      "PCP": "A",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    }
+   ],
+   "passRate": 5.9,
+   "adYesRate": 1.2,
+   "chYesRate": 99.8,
+   "psYesRate": 3.2
+  },
+  "PS": {
+   "n": 325,
+   "passed": 153,
+   "adYes": 19,
+   "chYes": 129,
+   "psYes": 324,
+   "neededAD": 13,
+   "neededCH": 122,
+   "neededPS": 0,
+   "examples": [
+    {
+     "y": 2026,
+     "id": "24617",
+     "about": "Atualização do Suplemento Especial de Pensão dos Antigos Combatentes (Alteração à Lei n.º 3/2009, de 13 de janeiro)",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24631",
+     "about": "Acesso provisório aos cuidados de saúde primários por estudantes deslocados",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "C",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24643",
+     "about": "Limitação das propinas em todos os ciclos de estudo",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "C",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24647",
+     "about": "Alteração ao Código do Imposto sobre o Rendimento das Pessoas Coletivas",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "C",
+      "CDS-PP": "C",
+      "BE": "C",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24685",
+     "about": "Instalação do Tribunal Central Administrativo da Região Centro",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24692",
+     "about": "Alterações ao Código do IVA",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "C",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24713",
+     "about": "Investimentos estruturantes em infraestruturas e equipamentos do Serviço Nacional de Saúde",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24714",
+     "about": "Dragagens de manutenção dos portos de pesca do Algarve",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "C"
+     }
+    }
+   ],
+   "passRate": 47.1,
+   "adYesRate": 5.8,
+   "chYesRate": 39.7,
+   "psYesRate": 99.7
+  },
+  "IL": {
+   "n": 156,
+   "passed": 8,
+   "adYes": 6,
+   "chYes": 91,
+   "psYes": 7,
+   "neededAD": 3,
+   "neededCH": 3,
+   "neededPS": 2,
+   "examples": [
+    {
+     "y": 2026,
+     "id": "24956",
+     "about": "Sistema único de informação no SNS e Registo de Saúde Eletrônico Universal",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24956",
+     "about": "Sistema único de informação no SNS e Registo de Saúde Eletrônico Universal",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2027,
+     "id": "26982",
+     "about": "Alteração ao Código do Imposto do Selo",
+     "needed": "CH",
+     "pos": {
+      "PSD": "F",
+      "CH": "F",
+      "PS": "C",
+      "IL": "F",
+      "L": "C",
+      "PCP": "C",
+      "CDS-PP": "F",
+      "BE": "C",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2027,
+     "id": "28263",
+     "about": "Prorrogação de efeitos e vigência",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2027,
+     "id": "28263",
+     "about": "Prorrogação de efeitos e vigência",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    }
+   ],
+   "passRate": 5.1,
+   "adYesRate": 3.8,
+   "chYesRate": 58.3,
+   "psYesRate": 4.5
+  },
+  "L": {
+   "n": 830,
+   "passed": 38,
+   "adYes": 5,
+   "chYes": 239,
+   "psYes": 105,
+   "neededAD": 3,
+   "neededCH": 31,
+   "neededPS": 32,
+   "examples": [
+    {
+     "y": 2026,
+     "id": "23280",
+     "about": "Retoma dos comboios noturnos internacionais Portugal-Espanha",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23280",
+     "about": "Retoma dos comboios noturnos internacionais Portugal-Espanha",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24012",
+     "about": "Continuidade e alargamento da Distribuição Gratuita de Produtos de Higiene Menstrual",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24012",
+     "about": "Continuidade e alargamento da Distribuição Gratuita de Produtos de Higiene Menstrual",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24172",
+     "about": "Respostas de Apoio Psicológico para vítimas de assédio e violência sexual no Ensino Superior",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24172",
+     "about": "Respostas de Apoio Psicológico para vítimas de assédio e violência sexual no Ensino Superior",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24177",
+     "about": "Continuidade e financiamento das Equipas Comunitárias de Saúde Mental",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24177",
+     "about": "Continuidade e financiamento das Equipas Comunitárias de Saúde Mental",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    }
+   ],
+   "passRate": 4.6,
+   "adYesRate": 0.6,
+   "chYesRate": 28.8,
+   "psYesRate": 12.7
+  },
+  "PCP": {
+   "n": 1178,
+   "passed": 48,
+   "adYes": 1,
+   "chYes": 663,
+   "psYes": 79,
+   "neededAD": 0,
+   "neededCH": 45,
+   "neededPS": 44,
+   "examples": [
+    {
+     "y": 2026,
+     "id": "23292",
+     "about": "Obras de construção do circuito hidráulico de Vidigueira e respetivo bloco de rega",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "A",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23292",
+     "about": "Obras de construção do circuito hidráulico de Vidigueira e respetivo bloco de rega",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "A",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23927",
+     "about": "Construção do IC 31 com perfil de autoestrada e sem portagens",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23927",
+     "about": "Construção do IC 31 com perfil de autoestrada e sem portagens",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23938",
+     "about": "Plano de consolidação e valorização da Anta Grande do Zambujeiro",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23938",
+     "about": "Plano de consolidação e valorização da Anta Grande do Zambujeiro",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23946",
+     "about": "Requalificação do Porto de Mar de Vila Praia de Âncora",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23946",
+     "about": "Requalificação do Porto de Mar de Vila Praia de Âncora",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    }
+   ],
+   "passRate": 4.1,
+   "adYesRate": 0.1,
+   "chYesRate": 56.3,
+   "psYesRate": 6.7
+  },
+  "BE": {
+   "n": 536,
+   "passed": 41,
+   "adYes": 0,
+   "chYes": 290,
+   "psYes": 83,
+   "neededAD": 0,
+   "neededCH": 40,
+   "neededPS": 39,
+   "examples": [
+    {
+     "y": 2026,
+     "id": "24005",
+     "about": "Plano de investimento plurianual nas Regiões Autónomas",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24005",
+     "about": "Plano de investimento plurianual nas Regiões Autónomas",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24020",
+     "about": "Melhoria das condições do Comando Regional dos Açores da PSP",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24020",
+     "about": "Melhoria das condições do Comando Regional dos Açores da PSP",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24042",
+     "about": "Requalificação das instalações da Cadeia de Apoio da Horta",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24042",
+     "about": "Requalificação das instalações da Cadeia de Apoio da Horta",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24167",
+     "about": "Estratégia Nacional para os Direitos na Menopausa",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24167",
+     "about": "Estratégia Nacional para os Direitos na Menopausa",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    }
+   ],
+   "passRate": 7.6,
+   "adYesRate": 0,
+   "chYesRate": 54.1,
+   "psYesRate": 15.5
+  },
+  "PAN": {
+   "n": 289,
+   "passed": 32,
+   "adYes": 16,
+   "chYes": 146,
+   "psYes": 48,
+   "neededAD": 4,
+   "neededCH": 17,
+   "neededPS": 15,
+   "examples": [
+    {
+     "y": 2026,
+     "id": "23202",
+     "about": "Planos plurianuais de promoção do bem-estar dos animais de companhia nas freguesias",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "C",
+      "L": "F",
+      "PCP": "C",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23202",
+     "about": "Planos plurianuais de promoção do bem-estar dos animais de companhia nas freguesias",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "C",
+      "L": "F",
+      "PCP": "C",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23212",
+     "about": "Respostas de suporte habitacional a pessoas em situação de sem-abrigo",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23212",
+     "about": "Respostas de suporte habitacional a pessoas em situação de sem-abrigo",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23215",
+     "about": "Portal Queixa Eletrónica",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23215",
+     "about": "Portal Queixa Eletrónica",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23217",
+     "about": "Prevenção da corrupção na Administração Pública",
+     "needed": "CH",
+     "pos": {
+      "PSD": "A",
+      "CH": "F",
+      "PS": "A",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "A",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "23224",
+     "about": "Prevenção e combate da Mutilação Genital Feminina",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "A",
+      "BE": "F",
+      "PAN": "F"
+     }
+    }
+   ],
+   "passRate": 11.1,
+   "adYesRate": 5.5,
+   "chYesRate": 50.5,
+   "psYesRate": 16.6
+  },
+  "JPP": {
+   "n": 228,
+   "passed": 13,
+   "adYes": 5,
+   "chYes": 112,
+   "psYes": 15,
+   "neededAD": 3,
+   "neededCH": 8,
+   "neededPS": 7,
+   "examples": [
+    {
+     "y": 2026,
+     "id": "24339",
+     "about": "Edifícios judiciais na Região Autónoma da Madeira",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24339",
+     "about": "Edifícios judiciais na Região Autónoma da Madeira",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2026,
+     "id": "24555",
+     "about": "Bodycams e videovigilância em instalações policiais",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "C",
+      "IL": "A",
+      "L": "F",
+      "PCP": "A",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2027,
+     "id": "26474",
+     "about": "Plano operacional de contingência da mobilidade aérea da Madeira",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "X",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2027,
+     "id": "26474",
+     "about": "Plano operacional de contingência da mobilidade aérea da Madeira",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "A",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "X",
+      "PAN": "F"
+     }
+    },
+    {
+     "y": 2027,
+     "id": "26482",
+     "about": "Enquadramento europeu da pequena produção doméstica de bebidas de cana-de-açúcar",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "C",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    },
+    {
+     "y": 2027,
+     "id": "26482",
+     "about": "Enquadramento europeu da pequena produção doméstica de bebidas de cana-de-açúcar",
+     "needed": "PS",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "F",
+      "L": "C",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "F",
+      "PAN": "A"
+     }
+    },
+    {
+     "y": 2027,
+     "id": "26488",
+     "about": "Execução da modernização da aerogare e das infraestruturas do Aeroporto do Porto Santo",
+     "needed": "CH",
+     "pos": {
+      "PSD": "C",
+      "CH": "F",
+      "PS": "F",
+      "IL": "C",
+      "L": "F",
+      "PCP": "F",
+      "CDS-PP": "C",
+      "BE": "X",
+      "PAN": "F"
+     }
+    }
+   ],
+   "passRate": 5.7,
+   "adYesRate": 2.2,
+   "chYesRate": 49.1,
+   "psYesRate": 6.6
+  }
+ }
+}
