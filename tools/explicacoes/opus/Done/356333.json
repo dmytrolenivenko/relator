@@ -1,0 +1,30 @@
+{
+ "id": "356333",
+ "tituloSimples": "Recomendar ao Governo que mantenha o Estado na cooperativa pública da economia social",
+ "cardText": "A cooperativa CASES, que apoia a economia social, continuaria com participação maioritária e financiamento do Estado, e os direitos dos seus trabalhadores seriam salvaguardados. É uma recomendação ao Governo.",
+ "hoje": "A Cooperativa António Sérgio para a Economia Social (CASES) junta o Estado e entidades do setor. O Estado tem tido a maioria, com um mínimo legal de 60% do capital. A Resolução do Conselho de Ministros n.º 16/2026, de 3 de fevereiro, determina a saída do Estado e o fim das transferências regulares.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que anulasse a Resolução n.º 16/2026 e mantivesse a participação maioritária do Estado na CASES.",
+  "Recomendaria que garantisse o financiamento público necessário ao funcionamento da CASES e todos os direitos laborais dos seus trabalhadores.",
+  "Recomendaria um grupo de trabalho de vários ministérios, no prazo de 60 dias. Participariam organizações do setor e a Assembleia da República.",
+  "O grupo avaliaria a CASES e proporia o seu reforço. Apresentaria também uma estratégia nacional com metas e financiamento, e formas de reforçar estatísticas, formação técnica e apoio jurídico.",
+  "Recomendaria apoios públicos ao setor cooperativo e social equivalentes aos de outros setores económicos estratégicos."
+ ],
+ "quemSeriaAfetado": "A CASES e os seus trabalhadores, cerca de 30 segundo o texto. Também as cooperativas e outras entidades da economia social.",
+ "porque": "Quem propõe diz que a saída do Estado fragiliza um setor reconhecido na Constituição. Diz também que há receio de a CASES acabar na prática e de se perder o conhecimento dos trabalhadores.",
+ "quando": "O grupo de trabalho seria criado no prazo de 60 dias. A proposta não diz a partir de quando se conta, nem dá prazo para as outras medidas.",
+ "naPratica": "Uma pessoa trabalha na CASES.\nHoje: a decisão do Governo prevê que o Estado saia da cooperativa e acabe com as transferências regulares.\nSe o Governo seguir a recomendação: o Estado ficaria com a maioria, o financiamento continuaria e os direitos laborais seriam salvaguardados.\nDiferença: a cooperativa manteria o apoio do Estado, em vez de o perder.\nA recomendação não obriga o Governo.",
+ "sha256": "b9d97c805a3ad96fcad60ad2a36215400f06544403e828dc50647a38e68bf9d3",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "Clear resolution text; the resolution number 16/2026, all dates, figures and conditions are kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356299",
+ "tituloSimples": "Recomendar ao Governo que reveja as regras da atividade de ama",
+ "cardText": "As amas passariam a ter formação gratuita, remuneração adequada e fiscalização contínua do local onde acolhem crianças. A autorização para trabalhar deixaria de ser dada por falta de resposta. É uma recomendação ao Governo.",
+ "hoje": "Já existe uma lei com as condições para ser ama, para exercer a atividade e com as sanções aplicáveis. Quem propõe diz que faltam vagas nas creches e amas disponíveis, e que há pais que se despedem para cuidar dos filhos.",
+ "oQueMudaria": [
+  "O Governo seria aconselhado a rever as regras das amas que cuidam de crianças até aos três anos ou até à idade de entrar no pré-escolar, durante o trabalho ou impedimento da família.",
+  "A revisão deveria garantir a qualificação e a formação contínua das amas, com um sistema de avaliação. Deveria também assegurar mais recursos por zona geográfica, para responder à falta de vagas em creches.",
+  "A fiscalização seria contínua e olharia, por exemplo, para as condições de bem-estar do local onde a ama acolhe as crianças.",
+  "A autorização para ser ama deixaria de poder ser dada por deferimento tácito (aprovação automática quando não há resposta).",
+  "Quem cuida de crianças ao domicílio deveria ter remuneração adequada, formação gratuita e integração em redes de apoio e supervisão. Poderia ainda haver apoios para adaptar as casas às exigências legais."
+ ],
+ "quemSeriaAfetado": "As amas e outras pessoas que cuidam de crianças ao domicílio. Também as crianças até aos três anos, ou até à idade do pré-escolar, e as suas famílias.",
+ "porque": "Quem propõe diz que a falta de vagas nas creches leva pais a deixar o trabalho. Defende que rever as regras das amas complementaria a reestruturação da rede de creches e as políticas de apoio aos pais.",
+ "quando": "A proposta não dá um prazo ao Governo.",
+ "naPratica": "Uma pessoa quer ser ama e pede autorização.\nHoje: a autorização pode ser dada automaticamente, por falta de resposta.\nSe o Governo seguir a recomendação: a falta de resposta deixaria de valer como autorização. A ama teria formação gratuita e fiscalização contínua do local onde acolhe as crianças.\nDiferença: mais apoio e mais controlo da atividade. A recomendação não obriga o Governo.",
+ "sha256": "b8d6a3ab6be5b4e50dd8b66aa61638fbd3f938ce127231fe91b9b85817b829cb",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "The text recommends both continuous training (point 1.a) and free training (point 2), so both are kept; the decree-law number is replaced by the subject of the law.",
+  "lane": "source",
+  "strict": false
+ }
+}

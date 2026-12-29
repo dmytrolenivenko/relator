@@ -1,0 +1,28 @@
+{
+ "id": "356338",
+ "tituloSimples": "Permitir o voto por correspondência no estrangeiro nas eleições presidenciais",
+ "cardText": "Os portugueses residentes no estrangeiro poderiam votar por correspondência nas eleições presidenciais, além de presencialmente, com as mesmas regras das eleições para a Assembleia da República.",
+ "hoje": "Segundo o texto, a lei eleitoral do Presidente da República (Decreto-Lei n.º 319-A/76, de 3 de maio) só permite o voto presencial a quem vive no estrangeiro. Nas eleições legislativas e europeias já é admitido o voto por correspondência.",
+ "oQueMudaria": [
+  "O voto nas eleições presidenciais passaria a poder ser feito presencialmente ou por correspondência.",
+  "As regras e as circunstâncias seriam as mesmas da eleição para a Assembleia da República, reguladas pela Lei Orgânica n.º 3/2018, de 17 de agosto.",
+  "O voto eletrónico é referido nos motivos da proposta, mas não faz parte da alteração à lei."
+ ],
+ "quemSeriaAfetado": "Os portugueses residentes no estrangeiro que estejam inscritos para votar nas eleições presidenciais.",
+ "porque": "Quem propõe diz que votar presencialmente obriga a viagens longas e caras e à perda de dias de trabalho. Diz que isso aumenta a abstenção: nas presidenciais de 2021, votaram 1,88% dos emigrantes inscritos. Quer também aproximar as regras das várias eleições.",
+ "quando": "Começaria a valer no dia seguinte à publicação em Diário da República.",
+ "naPratica": "Uma portuguesa vive no estrangeiro, longe do posto consular, e quer votar nas presidenciais.\nHoje: tem de se deslocar para votar presencialmente.\nCom esta lei: poderia votar presencialmente ou por correspondência, com as regras das eleições para a Assembleia da República.\nDiferença: deixaria de ter o voto presencial como única opção.",
+ "sha256": "6710bbe5d21175906b288060ff0ebc994e20f2ba8dd680e7ee19a75de85256b9",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "Clear single-article change; the law numbers are kept once each because the check asked for them.",
+  "lane": "source",
+  "strict": false
+ }
+}

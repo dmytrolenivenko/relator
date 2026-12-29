@@ -1,0 +1,30 @@
+{
+ "id": "356319",
+ "tituloSimples": "Recomendar ao Governo que aplique em todo o SNS a entrega de medicamentos hospitalares perto de casa",
+ "cardText": "Os doentes poderiam receber certos medicamentos hospitalares mais perto de casa, por exemplo em farmácias comunitárias, em todas as unidades do SNS e de forma progressiva. É uma recomendação ao Governo.",
+ "hoje": "As regras atuais (Decreto-Lei n.º 138/2023) já permitem receber certos medicamentos hospitalares perto de casa, por exemplo em farmácias comunitárias. O hospital continua a receitar e a acompanhar o doente. Segundo quem propõe, a aplicação varia entre regiões e instituições do SNS.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que aplicasse plenamente estas regras, de forma progressiva e uniforme, em todas as unidades do SNS.",
+  "Recomendaria que unidades locais de saúde, farmácias hospitalares e farmácias comunitárias trabalhassem em conjunto. O percurso do medicamento teria de ser seguro, com qualidade e possível de seguir do início ao fim.",
+  "Recomendaria alargar aos poucos a entrega a outros tratamentos e doenças, sempre que clinicamente adequado. Seria o caso, por exemplo, de doenças crónicas, incapacitantes ou de longa duração.",
+  "Recomendaria avaliar regularmente a aplicação, com transparência sobre o número de doentes abrangidos, os medicamentos incluídos e as unidades de saúde participantes.",
+  "Recomendaria divulgar esta possibilidade junto dos profissionais de saúde e dos doentes."
+ ],
+ "quemSeriaAfetado": "Os doentes que tomam medicamentos dados pelos hospitais, como doentes crónicos, com mobilidade reduzida ou com doenças raras ou incapacitantes. Também as farmácias, os hospitais e as unidades locais de saúde.",
+ "porque": "Quem propõe diz que as idas frequentes ao hospital pesam a estes doentes, a nível físico, social e económico. Diz também que a entrega perto de casa melhora a qualidade de vida e a igualdade no acesso aos medicamentos.",
+ "quando": "A proposta não marca datas nem prazos. Por ser uma recomendação, caberia ao Governo decidir se e quando a seguia.",
+ "naPratica": "Um doente crónico com mobilidade reduzida toma um medicamento dado pelo hospital.\nHoje: pode ter de ir buscá-lo ao hospital, se a entrega perto de casa ainda não funcionar na sua unidade de saúde.\nSe o Governo seguir a recomendação: poderia recebê-lo perto de casa, desde que o medicamento estivesse abrangido.\nDiferença: menos deslocações, com o mesmo acompanhamento do hospital. A recomendação não obriga o Governo.",
+ "sha256": "dad731b50ab3c22dd56bfd2ed06ef0fd6446c19a70b9e4a3574a247918e83dd9",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "Clear recommendation to the Government with five points; the decree-law number 138/2023 is kept once, in «hoje».",
+  "lane": "source",
+  "strict": false
+ }
+}

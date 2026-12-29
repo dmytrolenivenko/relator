@@ -1,0 +1,29 @@
+{
+ "id": "356342",
+ "tituloSimples": "Impedir cortes automáticos de benefícios quando desce o grau de incapacidade",
+ "cardText": "As pessoas com deficiência deixariam de perder automaticamente direitos ou benefícios quando uma reavaliação baixa o grau de incapacidade. Qualquer decisão desfavorável teria de explicar as razões clínicas e jurídicas.",
+ "hoje": "Se a reavaliação der um grau mais baixo, com perda de direitos, mantém-se a avaliação anterior. Isso só vale para a mesma doença e se não prejudicar a pessoa. Nos benefícios fiscais, o fisco entendeu em 2022 que só se mantêm no ano da reavaliação.",
+ "oQueMudaria": [
+  "A descida do grau de incapacidade deixaria de cortar ou reduzir automaticamente direitos, apoios ou benefícios.",
+  "Uma decisão desfavorável continuaria a ser possível. Teria de indicar as razões clínicas e jurídicas para não aplicar a avaliação mais favorável.",
+  "A proteção abrangeria a doença original e também sequelas, recaídas, efeitos tardios, complicações, limitações permanentes ou duradouras e outras manifestações ligadas a ela.",
+  "As regras valeriam para todos os direitos e benefícios que dependem do grau de incapacidade, sejam fiscais, sociais, administrativos ou outros."
+ ],
+ "quemSeriaAfetado": "As pessoas com deficiência cujo grau de incapacidade é revisto ou reavaliado. Também os serviços públicos que decidem sobre os seus direitos e benefícios, incluindo o fisco.",
+ "porque": "Quem propõe diz que continuam a existir dúvidas na aplicação da lei. Refere que o Provedor de Justiça (que recebe queixas dos cidadãos) assinalou muitas queixas sobre estas reavaliações.",
+ "quando": "No dia seguinte à publicação. Abrangeria reavaliações ainda em curso e perdas ou reduções de direitos que ainda possam ser contestadas junto dos serviços ou em tribunal.",
+ "naPratica": "Uma pessoa tem um benefício fiscal e a reavaliação baixa-lhe o grau de incapacidade.\nHoje: segundo o entendimento do fisco de 2022, mantém o benefício nesse ano, mas não nos seguintes.\nCom esta lei: a descida do grau não bastaria para o perder. O fisco teria de justificar a decisão com razões clínicas e jurídicas.\nDiferença: o corte deixa de ser automático, mas continua a ser possível.",
+ "sha256": "7fd8d12db51f186a964c13b52b33b36199147e6b95a9606b3d794f0e6b740bc1",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "The text settles both doubts: the Provedor only reported complaints, and the more favourable assessment can be set aside only by a decision giving clinical and legal reasons.",
+  "lane": "source",
+  "strict": false
+ }
+}

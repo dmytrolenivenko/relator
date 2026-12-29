@@ -1,0 +1,29 @@
+{
+ "id": "356285",
+ "tituloSimples": "Recomendar ao Governo exames nacionais adaptados a estudantes com daltonismo",
+ "cardText": "Os estudantes com daltonismo teriam exames nacionais em que a informação dos gráficos, mapas e esquemas não dependesse só da cor. Haveria também regras para problemas durante a prova. É uma recomendação ao Governo.",
+ "hoje": "A lei da educação inclusiva, de 2018, já prevê adaptações na avaliação. O regulamento das provas também, em termos gerais. Mas, segundo quem propõe, não detalha como criar provas acessíveis a alunos com daltonismo nem como agir na sala de exame.",
+ "oQueMudaria": [
+  "Nos exames nacionais e noutras provas de avaliação externa, gráficos, mapas e esquemas não dependeriam só da cor para distinguir informação. Teriam também padrões, texturas, símbolos ou outros recursos acessíveis.",
+  "O Júri Nacional de Exames e a entidade responsável pelas provas fariam e adotariam orientações técnicas sobre daltonismo. Estas abrangeriam também os modelos de enunciados e os critérios para elaborar as questões.",
+  "O regulamento das provas teria um protocolo obrigatório. Seria usado quando, durante um exame, um aluno com daltonismo não tivesse toda a informação necessária para o fazer em igualdade com os colegas.",
+  "Professores, direções de escola e vigilantes teriam ações regulares de informação e formação sobre daltonismo e outras condições que afetam a perceção visual."
+ ],
+ "quemSeriaAfetado": "Os estudantes com daltonismo que fazem exames nacionais e outras provas externas. Também professores, direções de escola, vigilantes e as entidades que preparam as provas.",
+ "porque": "Quem propõe diz que a falta de normas claras cria incerteza e pode levar a tratamento desigual entre alunos. Refere uma petição de um estudante com daltonismo que relata ter sido prejudicado num exame nacional.",
+ "quando": "A proposta não dá um prazo ao Governo.",
+ "naPratica": "Um estudante com daltonismo faz um exame com um gráfico de linhas de várias cores.\nHoje: se as linhas só se distinguirem pela cor, pode não conseguir ler o gráfico. Não há um procedimento obrigatório para resolver o problema na sala.\nSe o Governo seguir a recomendação: as linhas teriam também padrões ou símbolos. Se faltasse informação, seria aplicado um protocolo.\nDiferença: o estudante poderia ler o gráfico sem depender da cor. A recomendação não obriga o Governo.",
+ "sha256": "c09faf6c489cff85de3be9801d0ec7a3e02ae76358855d4a4b718c56f0882d69",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "All four recommendations are covered; the year 2018 is kept, while 54 is only a decree-law number, which the v9 rules exclude.",
+  "lane": "source",
+  "strict": false
+ }
+}

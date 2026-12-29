@@ -1,0 +1,30 @@
+{
+ "id": "356327",
+ "tituloSimples": "Impedir candidatos seguidos do mesmo sexo nas listas e criar quotas nos partidos",
+ "cardText": "As listas de candidatos deixariam de poder ter duas pessoas do mesmo sexo seguidas. Quem saísse do cargo seria substituído por alguém do mesmo sexo, se houvesse na lista, e os partidos teriam quotas internas de 40%.",
+ "hoje": "A lei da paridade foi criada com um mínimo de 33% de cada sexo nas listas e já foi alterada duas vezes. A proposta não diz se esse mínimo se mantém. Quando um eleito sai, entra a pessoa imediatamente a seguir na lista.",
+ "oQueMudaria": [
+  "As listas para o Parlamento, o Parlamento Europeu e as autarquias não poderiam ter duas pessoas do mesmo sexo seguidas.",
+  "Um eleito que saísse seria substituído por um candidato do mesmo sexo da sua lista. Se não houvesse, entraria o primeiro candidato não eleito.",
+  "Cada partido ou grupo de cidadãos teria de apresentar primeiros candidatos de sexos diferentes à câmara e à assembleia municipal.",
+  "Seriam nulas (sem valor) as substituições que violassem estas regras. O mesmo valeria para a eleição de listas de vogais das juntas de freguesia ou das mesas das assembleias locais.",
+  "Os estatutos dos partidos teriam de assegurar pelo menos 40% de cada sexo nos órgãos internos, com arredondamento à unidade mais próxima. As listas internas não poderiam ter mais de dois candidatos seguidos do mesmo sexo."
+ ],
+ "quemSeriaAfetado": "Os candidatos e eleitos para o Parlamento, o Parlamento Europeu e as autarquias. Também os partidos e os grupos de cidadãos que apresentam listas.",
+ "porque": "Quem propõe diz que, após quase 20 anos da lei, a desigualdade continua. Refere que, em 2023, 4 dos 8 partidos no Parlamento não tinham 30% de mulheres nos seus órgãos. Aponta também falhas nas regras de substituição.",
+ "quando": "Começaria a valer a 1 de janeiro de 2027.",
+ "naPratica": "Uma mulher eleita deixa o cargo a meio do mandato. A seguir na lista está um homem e, depois dele, uma mulher.\nHoje: entra o homem, por ser a pessoa imediatamente a seguir.\nCom esta lei: entraria a mulher.\nDiferença: o lugar passaria a alguém do mesmo sexo. Se não houvesse mais mulheres na lista, entraria o primeiro candidato não eleito.",
+ "sha256": "b2369870a83f8db366553cb055c124a2e14c8882ac261f823bd54ad19ec5c39b",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "33% is given only as the law's original description and the gap about today's figure is stated; the example uses only the replacement rule, whose current form the text confirms.",
+  "lane": "source",
+  "strict": false
+ }
+}

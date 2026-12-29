@@ -1,0 +1,27 @@
+{
+ "id": "356343",
+ "tituloSimples": "Acabar com o decreto-lei que mudou as regras das contribuições para a Segurança Social",
+ "cardText": "O decreto-lei de 9 de dezembro de 2025 que altera as regras das contribuições para a Segurança Social deixaria de valer. A proposta não explica que alterações são essas.",
+ "hoje": "Um decreto-lei (uma lei feita pelo Governo) de 9 de dezembro de 2025 altera o código com as regras das contribuições para a Segurança Social. O Parlamento está a apreciar esse decreto-lei. A proposta não explica o que ele mudou.",
+ "oQueMudaria": [
+  "A Assembleia da República poria fim a esse decreto-lei, que deixaria de valer.",
+  "A proposta não cria regras novas para as contribuições. Também não diz que regras se aplicariam depois."
+ ],
+ "quemSeriaAfetado": "As pessoas e entidades a quem se aplicam as alterações feitas pelo decreto-lei. A proposta não diz quais são.",
+ "porque": "A proposta não apresenta razões. Quem propõe diz apenas que ela surge na apreciação do decreto-lei pelo Parlamento.",
+ "quando": "A proposta tem a data de 12 de março de 2026. Não indica o dia em que o decreto-lei deixaria de valer.",
+ "naPratica": "Uma empresa paga contribuições para a Segurança Social. Supomos que é abrangida pelas alterações do decreto-lei.\nHoje: tem de seguir as regras com essas alterações.\nCom esta proposta: o decreto-lei deixaria de valer.\nDiferença: as alterações deixariam de se aplicar à empresa. A proposta não permite saber se pagaria mais, menos ou o mesmo.",
+ "sha256": "0d82beb1b53aea1b96400dfcdf3d10b0e071cf57622a552d4b5f8a482afae8e4",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "The single operative provision is clear; the package says openly that the text does not describe the decree's changes, and makes no claim about earlier rules returning.",
+  "lane": "source",
+  "strict": false
+ }
+}

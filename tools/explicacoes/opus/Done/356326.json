@@ -1,0 +1,31 @@
+{
+ "id": "356326",
+ "tituloSimples": "Alargar as quotas de género a grandes empresas, bancos e seguradoras",
+ "cardText": "As grandes empresas, os bancos e as seguradoras passariam a ter quotas de género nas nomeações para a administração e a fiscalização: pelo menos 20% de cada sexo após 1 de janeiro de 2027 e 33,3% após 1 de janeiro de 2029.",
+ "hoje": "A lei exige pelo menos 33,3% de cada sexo na administração das empresas públicas e das cotadas em bolsa. As outras grandes empresas estão fora. Os planos para a igualdade são anuais.",
+ "oQueMudaria": [
+  "Nas grandes empresas, bancos e seguradoras, pelo menos 20% das pessoas nomeadas para a administração e a fiscalização teriam de ser de cada sexo. Nas eleições após 1 de janeiro de 2029, seriam 33,3%.",
+  "A quota valeria para novas nomeações, renovações e substituições, mas não para mandatos em curso.",
+  "Nestas empresas e nas cotadas, a quota teria de ser cumprida tanto nos administradores executivos como nos não executivos.",
+  "Nas empresas públicas, a quota de 33,3% passaria a abranger a mesa da assembleia geral, quando exista.",
+  "As novas empresas abrangidas teriam 90 dias para corrigir falhas. Passados mais de 360 dias da repreensão, pagariam até um mês de remunerações do órgão em causa, por semestre de incumprimento.",
+  "Todas teriam de fazer planos para a igualdade de três em três anos, publicados também nos sites das comissões públicas para a igualdade."
+ ],
+ "quemSeriaAfetado": "As empresas com 250 ou mais trabalhadores, ou com mais de 50 milhões de euros de negócios e mais de 43 milhões de ativo líquido. Também bancos, seguradoras, empresas públicas e cotadas.",
+ "porque": "Quem propõe diz que as quotas aumentaram a presença de mulheres na administração, mas que continuam poucas nos cargos executivos e nas grandes empresas.",
+ "quando": "Começaria a valer a 1 de janeiro de 2027. Para as mesas das assembleias gerais, o texto aponta para novos mandatos desde 1 de janeiro de 2026, data anterior.",
+ "naPratica": "Uma grande empresa privada não cotada elege 10 administradores executivos em 2027.\nHoje: não tem quota.\nCom esta lei: 20% × 10 = 2, logo pelo menos 2 mulheres e 2 homens.\nDiferença: passa a haver um mínimo para cada sexo.",
+ "sha256": "cb4c2f1853137bb0ae2cf9dfcbd61779f1bcfef19ccbb6351487c3571ab06297",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "The articles are clear: 20% and then 33.3% apply to new appointments, renewals and replacements, not to ongoing mandates; the earlier 2026 date for general-meeting boards is in the text and is flagged in «quando».",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356271",
+ "tituloSimples": "Levar ao Parlamento as garantias públicas dadas a empresas em situação de calamidade",
+ "cardText": "As garantias públicas a empresas afetadas por calamidades, incluindo as grandes, seriam discutidas no Parlamento. O objetivo é introduzir limites ao valor garantido e informação regular aos deputados.",
+ "hoje": "Um fundo público assume parte do risco das garantias dadas aos bancos a favor de empresas. Um decreto de 5 de fevereiro de 2026 abriu as garantias ligadas à calamidade também a grandes empresas. Esses valores não contam para os limites habituais do fundo.",
+ "oQueMudaria": [
+  "O Parlamento passaria a discutir este decreto do Governo. O pedido, só por si, não altera nem acaba com as garantias.",
+  "Quem propõe quer introduzir limites ao valor das garantias dadas neste regime de calamidade. O pedido não indica que valor teria esse limite.",
+  "Quem propõe quer também que o Parlamento receba informação regular sobre as garantias dadas. O pedido não diz de quanto em quanto tempo."
+ ],
+ "quemSeriaAfetado": "As micro, pequenas, médias e grandes empresas que usem as linhas de apoio à reconstrução ligadas à calamidade. Também o Estado, que assume parte do risco, e as sociedades que dão as garantias.",
+ "porque": "Quem propõe diz que concorda com o apoio às empresas afetadas. Mas diz que o decreto aumenta o risco financeiro do Estado sem fixar um teto, sem estimar o impacto e sem prever mais controlo.",
+ "quando": "O decreto foi publicado a 5 de fevereiro de 2026 e o pedido tem data de 3 de março de 2026. O pedido não indica data para eventuais alterações.",
+ "naPratica": "Uma grande empresa afetada pela calamidade pede um empréstimo ao banco através de uma linha de apoio à reconstrução.\nHoje: pode ter uma garantia com apoio do fundo público, e esse valor não conta para os limites habituais do fundo.\nSe o Parlamento introduzir as mudanças pedidas: essas garantias passariam a ter um limite de valor e os deputados receberiam informação regular sobre elas.\nDiferença: haveria um teto e mais controlo do Parlamento.",
+ "sha256": "3b6edfc8234dc29493fa1114b40fc00b95e0338136d0e65da4a29aef6e68c23b",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "The text is a clear request for parliamentary review; it states what the decree changed and that the aim is to add quantitative limits and periodic reporting.",
+  "lane": "source",
+  "strict": false
+ }
+}

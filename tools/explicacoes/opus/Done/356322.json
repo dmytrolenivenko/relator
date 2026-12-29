@@ -1,0 +1,29 @@
+{
+ "id": "356322",
+ "tituloSimples": "Conceder honras de Panteão Nacional a Maria de Lourdes Pintasilgo",
+ "cardText": "Maria de Lourdes Pintasilgo, primeira mulher a chefiar um Governo em Portugal, passaria a ter honras de Panteão Nacional, com uma lápide sobre a sua vida e obra. Um grupo de trabalho marcaria a data.",
+ "hoje": "As honras de Panteão Nacional são uma das mais altas distinções do Estado. Destinam-se a pessoas que prestaram serviços excecionais ao país. Maria de Lourdes Pintasilgo, que chefiou o Governo em 1979 e morreu em 2004, ainda não as tem.",
+ "oQueMudaria": [
+  "A Assembleia da República concederia honras de Panteão Nacional a Maria de Lourdes Pintasilgo. Seria uma decisão da própria Assembleia, não uma recomendação ao Governo.",
+  "A homenagem seria feita com uma lápide no Panteão Nacional sobre a sua vida e obra.",
+  "Seria criado um grupo de trabalho com um representante de cada grupo parlamentar e os deputados únicos representantes de um partido.",
+  "O grupo marcaria a data e definiria o programa. Trabalharia em articulação com as entidades públicas envolvidas, um representante da família e um representante da Fundação Cuidar o Futuro."
+ ],
+ "quemSeriaAfetado": "A homenagem dirige-se à memória de Maria de Lourdes Pintasilgo. Envolveria também a Assembleia da República, a família, a Fundação Cuidar o Futuro e as entidades públicas ligadas à cerimónia.",
+ "porque": "Quem propõe diz que ela deu um contributo excecional para a democracia, o Estado social, a igualdade entre mulheres e homens e o pensamento político. Lembra também que foi a primeira mulher no cargo de Primeira-Ministra de Portugal.",
+ "quando": "Não há data marcada para a cerimónia. Seria o grupo de trabalho a escolhê-la, e a proposta não lhe dá um prazo.",
+ "naPratica": "Uma pessoa visita o Panteão Nacional.\nHoje: Maria de Lourdes Pintasilgo não tem ali honras concedidas.\nCom esta resolução: depois de feita a homenagem, haveria uma lápide sobre a sua vida e obra.\nDiferença: passaria a ser lembrada no Panteão, a partir de uma data ainda por marcar.",
+ "sha256": "7d83deeb1b53e1921699cb8fc8e26ef480b3b7d830f1cb969aa5d7cb04cd1f59",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "The operative text itself grants the honours (a decision of the Assembly, not a recommendation) and sets up a working group; no ambiguous number matters.",
+  "lane": "source",
+  "strict": false
+ }
+}

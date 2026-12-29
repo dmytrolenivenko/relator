@@ -1,0 +1,31 @@
+{
+ "id": "356341",
+ "tituloSimples": "Fixar tarifa mínima, limite de carros e horário máximo nos TVDE",
+ "cardText": "As viagens TVDE teriam uma tarifa mínima de 0,95 € por quilómetro e as plataformas cobrariam no máximo 10%. As câmaras limitariam o número de carros e os motoristas teriam um horário máximo.",
+ "hoje": "Os TVDE (carros com motorista pedidos por aplicação) já têm lei própria. Quem propõe diz que há motoristas a trabalhar até 16 horas por dia.",
+ "oQueMudaria": [
+  "As câmaras ou entidades intermunicipais licenciariam os carros e limitariam o seu número. Usar carros sem licença daria multa de 1000 a 2000 € (pessoas) ou 5000 a 15 000 € (empresas).",
+  "Os carros teriam de ter menos de dez anos. Operariam na sua zona, em viagens dela para fora e em serviços no regresso.",
+  "Seria proibido cedê-los à atividade por comodato (empréstimo) ou usufruto (direito de uso). Poderiam ter publicidade, exceto a plataformas TVDE.",
+  "Os motoristas precisariam de contrato de trabalho escrito. Estariam ao serviço até dez horas em 24 e cinco dias em sete, contando esperas, salvo limites legais menores. As plataformas pagariam as multas por excesso.",
+  "A tarifa mínima seria de 0,95 € por quilómetro, atualizada anualmente pela inflação. Subiria 25% entre as 22h00 e as 07h00, domingos e feriados. A plataforma cobraria até 10% do valor sem IVA, sem outras taxas.",
+  "Descontar devoluções ao utilizador exigiria o seu consentimento ou decisão arbitral. Haveria um tribunal arbitral eletrónico para conflitos com plataformas. Uma entidade independente fiscalizaria os algoritmos em janeiro de cada ano."
+ ],
+ "quemSeriaAfetado": "Os motoristas, as empresas com carros TVDE, as plataformas, os passageiros e as câmaras.",
+ "porque": "Quem propõe diz que quer tornar o negócio sustentável para todos e impedir a sobre-exploração dos motoristas.",
+ "quando": "No dia seguinte à publicação. O instituto dos transportes teria um mês para orientar os municípios. Estes teriam 180 dias para aprovar limites e iniciar o licenciamento.",
+ "naPratica": "Uma viagem de 20 km, numa tarde de dia útil.\nHoje: não há esta tarifa mínima.\nCom esta lei: pelo menos 20 × 0,95 € = 19 €.\nÀs 23h00: 19 € + 25% = 23,75 €.\nDiferença: passa a haver um preço mínimo.",
+ "sha256": "4baf1e59962d1ca4089380a51db881a04cc43a7952e1276aca6586de5a57cee6",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "The text is clear: advertising is allowed inside and outside the car except for TVDE platforms, and comodato and usufruto are banned as a separate rule.",
+  "lane": "source",
+  "strict": false
+ }
+}

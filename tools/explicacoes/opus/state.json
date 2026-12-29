@@ -139,6 +139,11 @@
    "n": 2,
    "sha256": "843a19761feefb9b9409f133b8f1f07dd438804badf7d43b6641242bfec9ecff",
    "last": "number(s) dropped from the whole package: 103, 7, 81. Keep every number, date and condition"
+  },
+  "356340": {
+   "n": 1,
+   "sha256": "99ed439c05f3523d93993e9fc2672f5433e087323fcb75c6b0f92c3afcdc7348",
+   "last": "number(s) the text does not support: 2024. Use figures that are in the text (rounded naturally is fine, with «cerca de»); an invented figure is only allowed in the «Na prática» example"
   }
  },
  "runs": [
@@ -708,6 +713,22 @@
    "cost": 2.815,
    "tokensIn": 299882,
    "tokensOut": 95072,
+   "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-29T08:12:16.224Z",
+   "event": "schedule",
+   "lane": "source",
+   "ok": 0,
+   "fixed": 0,
+   "todo": 0,
+   "written": 14,
+   "human": 1,
+   "retry": 1,
+   "calls": 8,
+   "cost": 1.109,
+   "tokensIn": 146815,
+   "tokensOut": 24186,
    "stopped": "queue ended"
   }
  ]

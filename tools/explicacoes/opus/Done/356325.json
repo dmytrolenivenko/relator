@@ -1,0 +1,30 @@
+{
+ "id": "356325",
+ "tituloSimples": "Mudar as regras de nomeação para a administração das entidades reguladoras",
+ "cardText": "Quem trabalhou em empresas de um setor regulado nos últimos três anos não poderia ser nomeado para a administração do seu regulador. Entre os vogais, cada género teria pelo menos 40% dos lugares.",
+ "hoje": "As entidades reguladoras fiscalizam setores de atividade. A lei prevê um mínimo de 33% de cada género na sua administração. Depois de saírem, os administradores já não podem ter vínculos com as empresas reguladas durante dois anos.",
+ "oQueMudaria": [
+  "Antes da nomeação: ficaria excluído quem, nos três anos anteriores, dirigiu, trabalhou ou prestou serviços em empresas reguladas, ou teve 2% ou mais do seu capital. O mesmo valeria para empresas que as controlam ou são controladas por elas.",
+  "A mesma exclusão de três anos valeria para empresas de auditoria ou consultoria que prestem ou tenham prestado serviços às entidades reguladas.",
+  "Depois do mandato: a proibição de dois anos passaria a incluir empresas que controlam as reguladas ou são controladas por elas. O texto prevê, nesse período, uma compensação de metade do vencimento mensal.",
+  "O cargo de presidente teria de alternar entre géneros. Entre os vogais (os outros membros), haveria pelo menos 40% de cada género, com arredondamento à unidade mais próxima.",
+  "As conclusões do parecer da comissão que avalia candidatos a cargos públicos (CReSAP), quando exista, seriam publicadas no Diário da República com a nomeação."
+ ],
+ "quemSeriaAfetado": "Os candidatos e os membros dos conselhos de administração das entidades reguladoras. Também quem os nomeia, que teria de cumprir as novas regras.",
+ "porque": "Quem propõe diz que quer nomeações mais transparentes, mais independência face ao poder político e às empresas reguladas e mais igualdade de género. Quer também aproximar estas regras das do Banco de Portugal.",
+ "quando": "Começaria a valer a 1 de janeiro de 2027.",
+ "naPratica": "Uma pessoa deixou há dois anos uma empresa regulada e é proposta para a administração do regulador desse setor.\nHoje: a lei não prevê esta exclusão de três anos.\nCom esta lei: não poderia ser nomeada, porque ainda não passaram três anos.\nDiferença: teria de esperar mais um ano.",
+ "sha256": "2bbf32f8f7a468a7bd50888d70a7b9ab0c3f25e0e29d466d978836351d2e570e",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-29"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-29",
+  "reason": "No contradiction in the articles: the three years apply before appointment, and the two years apply after the mandate ends.",
+  "lane": "source",
+  "strict": false
+ }
+}
