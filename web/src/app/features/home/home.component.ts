@@ -7,6 +7,7 @@ import { REGISTER_URL } from '../../core/provenance/party-receipts';
 import { SummaryService } from '../../core/data/summary.service';
 import { HemicycleComponent } from './hemicycle.component';
 import { HomeDistritoComponent } from './home-distrito.component';
+import { HomeAgendaComponent } from './home-agenda.component';
 import { HomeExplainerComponent } from './home-explainer.component';
 import { HomeLayersComponent } from './home-layers.component';
 import { HomeNowComponent } from './home-now.component';
@@ -23,7 +24,7 @@ import { HomeVotaTuComponent } from './home-votatu.component';
 @Component({
   selector: 'vp-home',
   standalone: true,
-  imports: [RouterLink, CheckedTagComponent, HemicycleComponent, HomeDistritoComponent, HomeVoteComponent, HomeExplainerComponent, HomeNowComponent, HomeLayersComponent, HomeVotaTuComponent],
+  imports: [RouterLink, CheckedTagComponent, HemicycleComponent, HomeDistritoComponent, HomeAgendaComponent, HomeVoteComponent, HomeExplainerComponent, HomeNowComponent, HomeLayersComponent, HomeVotaTuComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
