@@ -1,0 +1,326 @@
+{
+  "generatedAt": "2026-12-29T17:56:05.797Z",
+  "legislature": "XVII",
+  "sources": [
+    {
+      "id": "ar-agenda:7233309aa727",
+      "name": "Assembleia da República · Agenda Parlamentar",
+      "page": "https://www.parlamento.pt/Cidadania/Paginas/DABoletimInformativo.aspx",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=00c7966f-1df5-4523-b857-5db37fa2c1be&fich=AgendaParlamentar_json.txt&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "AgendaParlamentar_json.txt",
+      "copy": "data/raw/7233309aa727-AgendaParlamentar_json.txt",
+      "bytes": 128484,
+      "sha256": "7233309aa7279fa9b88eeef57a45fd6a7e87aa03722a535b7074b4610630aeb3",
+      "fetchedAt": "2026-12-29T17:56:05.762Z"
+    }
+  ],
+  "src": {
+    "source": "ar-agenda:7233309aa727",
+    "field": "Agenda Parlamentar[] (SectionId 4: EventStartDate, EventStartTime, ReuNumero, InternetText)",
+    "rule": "Registos do ficheiro Agenda Parlamentar com SectionId 4 («Plenário»): dia (EventStartDate), hora (EventStartTime) e número da reunião (ReuNumero). Do texto da ordem do dia (InternetText) copiam-se, sem alterações, os pontos numerados e, em cada ponto, as iniciativas com ligação à página oficial (BID da ligação, a designação e o título no parágrafo seguinte). As tabelas de tempos e as notas ficam de fora. «Há votações» = um ponto cujo título começa por «Votações». Só os dias de hoje em diante aparecem no site."
+  },
+  "days": [
+    {
+      "id": "49025",
+      "date": "2027-01-06",
+      "time": "15:00",
+      "meeting": "32",
+      "points": [
+        {
+          "n": 1,
+          "heading": "Fixação da Ordem do Dia, requerida pelo BE",
+          "items": [
+            {
+              "bid": "377454",
+              "kind": "Projeto de Lei",
+              "number": "850/XVII",
+              "party": "BE",
+              "title": "Repõe em vigor a isenção temporária de IVA sobre produtos alimentares, dando cumprimento ao Orçamento do Estado para 2027 (terceira alteração à Lei n.º 17/2023, de 14 de abril)",
+              "page": true
+            },
+            {
+              "bid": "377530",
+              "kind": "Projeto de Lei",
+              "number": "873/XVII",
+              "party": "BE",
+              "title": "Fixa margens máximas de comercialização dos bens essenciais do cabaz alimentar",
+              "page": false
+            },
+            {
+              "bid": "377531",
+              "kind": "Projeto de Lei",
+              "number": "874/XVII",
+              "party": "BE",
+              "title": "Fixa margens máximas de comercialização e o preço máximo de venda ao público da gasolina e do gasóleo",
+              "page": false
+            },
+            {
+              "bid": "377532",
+              "kind": "Projeto de Lei",
+              "number": "875/XVII",
+              "party": "BE",
+              "title": "Estabelece um regime excecional e temporário de preços máximos de venda ao público do gás de petróleo liquefeito engarrafado",
+              "page": false
+            },
+            {
+              "bid": "377533",
+              "kind": "Projeto de Lei",
+              "number": "876/XVII",
+              "party": "BE",
+              "title": "Limita a 1 % a atualização das rendas no ano de 2027",
+              "page": false
+            },
+            {
+              "bid": "377534",
+              "kind": "Projeto de Lei",
+              "number": "877/XVII",
+              "party": "BE",
+              "title": "Estabelece um regime excecional e temporário de estabilização das tarifas e dos preços dos serviços essenciais de água, eletricidade, gás canalizado e comunicações eletrónicas e de suspensão da atualização das portagens durante o ano de 2027",
+              "page": false
+            },
+            {
+              "bid": "377535",
+              "kind": "Projeto de Lei",
+              "number": "878/XVII",
+              "party": "BE",
+              "title": "Cria uma contribuição sobre os lucros extraordinários da banca, da grande distribuição, das elétricas e das petrolíferas",
+              "page": false
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "heading": "Votações",
+          "items": []
+        }
+      ],
+      "votes": true
+    },
+    {
+      "id": "49024",
+      "date": "2027-01-07",
+      "time": "15:00",
+      "meeting": "33",
+      "points": [
+        {
+          "n": null,
+          "heading": "Declarações Políticas",
+          "items": []
+        }
+      ],
+      "votes": false
+    },
+    {
+      "id": "49026",
+      "date": "2027-01-08",
+      "time": "10:00",
+      "meeting": "34",
+      "points": [
+        {
+          "n": 1,
+          "heading": null,
+          "items": [
+            {
+              "bid": "377388",
+              "kind": "Proposta de Lei",
+              "number": "113/XVII",
+              "party": "GOV",
+              "title": "Aprova o regime aplicável às entidades licenciadas na Zona Franca da Madeira a partir de 1 de janeiro de 2027, procedendo à alteração do Estatuto dos Benefícios Fiscais",
+              "page": true
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "heading": null,
+          "items": [
+            {
+              "bid": "377269",
+              "kind": "Proposta de Lei",
+              "number": "107/XVII",
+              "party": "GOV",
+              "title": "Autoriza o Governo a aprovar o regime jurídico da interoperabilidade de dados e documentos para a administração pública",
+              "page": true
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "heading": null,
+          "items": [
+            {
+              "bid": "356961",
+              "kind": "Proposta de Lei",
+              "number": "88/XVII",
+              "party": "GOV",
+              "title": "Autoriza o Governo a alterar a Lei das Comunicações Eletrónicas",
+              "page": true
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "heading": null,
+          "items": [
+            {
+              "bid": "377366",
+              "kind": "Proposta de Lei",
+              "number": "111/XVII",
+              "party": "GOV",
+              "title": "Densifica o conceito de atividades de elevado valor acrescentado para efeitos da aplicação do regime fiscal dos residentes não habituais",
+              "page": true
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "heading": "Votações regimentais",
+          "items": []
+        }
+      ],
+      "votes": true
+    },
+    {
+      "id": "49028",
+      "date": "2027-01-13",
+      "time": "15:00",
+      "meeting": "35",
+      "points": [
+        {
+          "n": null,
+          "heading": "Debate com o Primeiro-Ministro",
+          "items": []
+        }
+      ],
+      "votes": false
+    },
+    {
+      "id": "49032",
+      "date": "2027-01-14",
+      "time": "14:30",
+      "meeting": "36",
+      "points": [
+        {
+          "n": 1,
+          "heading": null,
+          "items": [
+            {
+              "bid": "356452",
+              "kind": "Projeto de Lei",
+              "number": "532/XVII",
+              "party": "CH",
+              "title": "Reforço dos critérios de prioridade na admissão às creches abrangidas por financiamento público",
+              "page": true
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "heading": null,
+          "items": [
+            {
+              "bid": "377458",
+              "kind": "Apreciação Parlamentar",
+              "number": "20/XVII",
+              "party": "PS",
+              "title": "Decreto-Lei n.º 210/2026, de 3 de novembro, que estabelece o regime jurídico do Sistema Nacional de Ciência, Tecnologia e Inovação",
+              "page": true
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "heading": null,
+          "items": [
+            {
+              "bid": "357058",
+              "kind": "Projeto de Lei",
+              "number": "714/XVII",
+              "party": "IL",
+              "title": "Reforma da Lei de Bases da Proteção Civil",
+              "page": true
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "heading": null,
+          "items": [
+            {
+              "bid": "377203",
+              "kind": "Projeto de Lei",
+              "number": "748/XVII",
+              "party": "L",
+              "title": "Determina a obrigatoriedade da inclusão de advertências sobre o potencial de adição em todos os jogos e apostas",
+              "page": true
+            },
+            {
+              "bid": "377207",
+              "kind": "Projeto de Lei",
+              "number": "752/XVII",
+              "party": "L",
+              "title": "Regula a publicidade e patrocínio a jogos e apostas, alterando o Código da Publicidade",
+              "page": true
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "heading": null,
+          "items": [
+            {
+              "bid": "315038",
+              "kind": "Projeto de Lei",
+              "number": "2/XVII",
+              "party": "PCP",
+              "title": "Valorização dos profissionais de Saúde",
+              "page": true
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "heading": null,
+          "items": [
+            {
+              "bid": "377512",
+              "kind": "Projeto de Resolução",
+              "number": "1409/XVII",
+              "party": "CDS-PP",
+              "title": "Recomenda ao Governo a avaliação dos impostos, taxas e tarifas pagos pelas famílias e da sua evolução em função da dimensão do agregado familiar, para reforçar a justiça tributária das famílias com mais filhos",
+              "page": false
+            }
+          ]
+        }
+      ],
+      "votes": false
+    },
+    {
+      "id": "49033",
+      "date": "2027-01-15",
+      "time": "10:00",
+      "meeting": "37",
+      "points": [
+        {
+          "n": 1,
+          "heading": "Eleições para Entidades Externas",
+          "items": []
+        },
+        {
+          "n": 2,
+          "heading": "Debate setorial com a presença da Ministra Justiça",
+          "items": []
+        },
+        {
+          "n": 3,
+          "heading": "Votações Regimentais",
+          "items": []
+        }
+      ],
+      "votes": true
+    }
+  ]
+}

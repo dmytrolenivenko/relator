@@ -40,6 +40,8 @@ export const STEPS = [
   { script: 'deputies-activity.mjs', args: BIG, required: true, outputs: ['deputados'], what: 'each deputy\'s activity (parlamento.pt: Atividade)' },
   { script: 'influence.mjs', args: BIG, outputs: ['influencia.json', 'plenario.json'], what: 'Influência: hearings, audiences, opinions, consultations; motions and elections (plenario.json)' },
   { script: 'eu-register.mjs', args: BIG, outputs: ['registo-ue.json'], what: 'EU transparency register' },
+  // Reads activity.json (votes.mjs) only to mark the initiatives the site has a page for; without it every item links parlamento.pt.
+  { script: 'ordem-do-dia.mjs', args: [], outputs: ['ordem-do-dia.json'], what: 'the next plenary sittings and what is on them (parlamento.pt: Agenda Parlamentar)' },
   // Reads only JSON of the steps above (deputados/respostas.json, influencia.json, votes.json), no raw/ copies: no `needs`.
   { script: 'governo.mjs', args: [], outputs: ['governo.json'], what: 'the Government: who holds each ministry, since when, before (portugal.gov.pt) + questions answered and hearings' },
   // The register of law texts (E3): every new text downloaded once and recorded, plus the AI summaries made before 2026-11-18 (no AI
