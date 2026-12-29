@@ -90,13 +90,13 @@ _Propostas conjuntas contam inteiras para cada autor; valores por pessoa, limite
 | Linha | lados | propõe | vota | pergunta / propõe (desde 2025) |
 |---|---|---|---|---|
 | 🌍 Imigração | mais aberta ↔ mais restritiva | ◄◄ -0,69 (7) | ◄◄ -0,71 (74) | 0% / 1% |
-| 🧾 Impostos | mais imposto ↔ menos imposto | ►► 0,83 (38) | ►► 0,52 (191) | 0% / 9% |
+| 🧾 Impostos | mais imposto ↔ mais alívio fiscal | ►► 0,83 (38) | ►► 0,52 (191) | 0% / 9% |
 | 🏠 Habitação | mais Estado e regras ↔ mais mercado | ◄◄ -0,67 (13) | ◄◄ -0,45 (137) | 0% / 12% |
 | 💶 Trabalho | mais proteção ↔ mais flexível | ◄◄ -1,00 (35) | ◄◄ -0,90 (199) | 2% / 24% |
 | 🛡️ Segurança e penas | mais garantias ↔ mais duro | ►► 1,00 (17) | ►► 0,37 (99) | 2% / 12% |
 | 🩺 Saúde | mais serviço público ↔ mais privado e social | ◄◄ -0,73 (40) | ◄◄ -0,81 (218) | 6% / 21% |
 | 🎒 Escola e filhos | mais serviço público ↔ mais privado e social | ◄◄ -0,60 (28) | ◄◄ -0,72 (179) | 8% / 22% |
-| 🌱 Clima e ambiente | mais ambição ↔ menos regras | ◄◄ -1,00 (26) | ◄◄ -0,89 (50) | 2% / 7% |
+| 🌱 Clima e ambiente | mais ambição ↔ mais flexível | ◄◄ -1,00 (26) | ◄◄ -0,89 (50) | 2% / 7% |
 | ⚖️ Costumes | mais liberal ↔ mais conservador | ◄◄ -1,00 (6) | ◄◄ -0,83 (31) | 0% / 0% |
 
 ## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
