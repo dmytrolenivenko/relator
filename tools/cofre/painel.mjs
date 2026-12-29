@@ -4,7 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { WORK, DOCS, readJson } from './lib.mjs';
+import { WORK, DOCS, readJson, loadLegislature } from './lib.mjs';
 
 const W = f => readJson(path.join(WORK, f));
 const P = W('pivo.json'), T = W('tempo.json'), X = W('extras.json'), Dd = W('dissidencia.json'), G = W('gaveta.json'), S = W('sala.json'), C = W('comissao.json');
@@ -25,6 +25,23 @@ for (const U of ['AD', 'PS', 'CH', 'IL', 'L', 'PCP', 'BE', 'PAN']) {
   PROM[U] = { coerente: rows.filter(r => r.verdict === 'coerente').length, meio: rows.filter(r => r.verdict === 'meio').length, contradiz: rows.filter(r => r.verdict === 'contradiz').length,
     list: rows.filter(r => r.verdict === 'contradiz').map(r => ({ p: r.x.promise.text, page: r.x.promise.page, pid: r.promise, v: r.vote, t: r.x.vote.plain || r.x.vote.title, me: r.x.vote.me, by: r.x.vote.authors, res: r.x.vote.result, why: r.why })) };
 }
+// promise delivered: best verdict per promise (cumpre > parcial > nao), the law, its authors and how each party voted on it
+const XVII = new Map(loadLegislature('XVII').map(i => [i.id, i]));
+const finalPos = id => { const i = XVII.get(String(id)); const v = i && ([...i.votes].reverse().find(v => /final global/.test(v.phase)) || i.votes.at(-1)); if (!v) return {};
+  const o = {}; for (const u of ['AD', 'CH', 'PS', 'IL', 'L', 'PCP', 'BE', 'PAN', 'JPP']) { const g = u === 'AD' ? 'PSD' : u; o[u] = v.unanimous ? 'F' : v.pos[g]; } return o; };
+const RANK = { cumpre: 3, parcial: 2, nao: 1, sem_relacao: 0 }, ENT = {};
+for (const U of ['AD', 'PS', 'CH', 'IL', 'L', 'PCP', 'BE', 'PAN']) {
+  const o = aiOut(`entregue-${U}.json`); if (!o) continue; const inp = aiIn(`entregue-${U}.json`); const best = {};
+  o.forEach((r, k) => { if (!best[r.promise] || RANK[r.verdict] > RANK[best[r.promise].verdict]) best[r.promise] = { ...r, x: inp[k] }; });
+  const B = Object.values(best), rel = B.filter(b => b.verdict !== 'sem_relacao');
+  ENT[U] = { n: B.length, cumpre: rel.filter(b => b.verdict === 'cumpre').length, parcial: rel.filter(b => b.verdict === 'parcial').length, nao: rel.filter(b => b.verdict === 'nao').length,
+    list: rel.sort((a, b) => RANK[b.verdict] - RANK[a.verdict]).map(b => ({ p: b.x.promise.text, page: b.x.promise.page, verdict: b.verdict, why: b.why, t: b.x.law.plain || b.x.law.title, law: b.law,
+      by: b.x.law.authors.filter(Boolean).length ? b.x.law.authors.filter(Boolean) : ['outro'], pos: finalPos(b.law), against: b.x.votedAgainstOpposition })) };
+}
+if (ENT.AD) { const m = ENT.AD.list.filter(x => x.against && x.verdict !== 'nao'); console.log('AD contradicted then delivered', m.length, 'cumpre', m.filter(x => x.verdict === 'cumpre').length, 'by', m.map(x => x.by.join('+') + ':' + x.pos.AD).join(' ')); }
+// topics (official theme + A tua vida tags + extra rules, religion included)
+const TM = W('temas.json');
+const TOPIC_ITEMS = TM.items.map(i => ({ l: i.leg, d: i.date, t: i.title, by: i.by, r: i.result, law: i.law, k: i.type, tp: i.topics, pos: i.pos, u: i.unanimous }));
 const ACH = fs.existsSync(path.join(DOCS, 'achados.json')) ? readJson(path.join(DOCS, 'achados.json')) : { secoes: [] };
 const UN = ['AD', 'CH', 'PS', 'IL', 'L', 'PCP', 'BE', 'PAN', 'JPP'];
 const D = {
@@ -37,7 +54,8 @@ const D = {
   gaveta: Object.fromEntries(Object.entries(G.units).map(([u, x]) => [u, { n: x.n, recShare: x.recShare, voted: x.voted, approved: x.approved, waiting: x.waiting, noVote: x.noVote.length, withdrawn: x.withdrawn.length, refiledShare: x.refiledShare, refiledAfterRejection: x.refiledAfterRejection, burst: x.bursts[0] }])),
   questions: Object.fromEntries(UN.map(u => [u, { n: S.questions.units[u].n, perSeat: S.questions.units[u].perSeat, answered: S.questions.units[u].govAnsweredShare, days: S.questions.units[u].medianDays, words: S.questions.words[u].slice(0, 12).map(w => w[0]) }])),
   committee: Object.fromEntries(Object.entries(C.legs).map(([l, x]) => [l, x.byGroup])),
-  same, turns, prom: PROM,
+  same, turns, prom: PROM, ent: ENT,
+  topics: TM.topics, tsum: TM.summary, gov: TM.gov, titems: TOPIC_ITEMS,
 };
 const COLORS = Object.fromEntries([...fs.readFileSync(path.resolve(WORK, '../../../relator/web/src/app/core/site/party-colors.ts'), 'utf8').matchAll(/'([A-Z-]+)':\s*'(#[0-9A-Fa-f]{6})'/g)].map(m => [m[1], m[2]]));
 const json = JSON.stringify({ ...D, COLORS, generatedAt: new Date().toISOString() }).replace(/</g, '\\u003c');
@@ -78,27 +96,32 @@ a{color:var(--s1)}.toc a{margin-right:12px;font-size:13px}
 </style></head><body>
 <div class="viz-root"><div class="wrap">
 <h1>O cofre</h1>
-<p class="sub">O que os partidos fazem e não dizem. Interno, privado. Três legislaturas (XV 2022–24, XVI 2024–25, XVII 2025–), votações nominais com deputados que rompem, perguntas ao Governo, Orçamento, programas. Gerado <span id="gen"></span>.</p>
+<p class="sub">O que os partidos fazem e não dizem. Interno, privado. De 2022 a hoje: três legislaturas (2022–24 com Governo PS de maioria, 2024–25 e desde 2025 com Governo AD), votações nominais com deputados que rompem, perguntas ao Governo, Orçamento, programas. Gerado <span id="gen"></span>.</p>
 <p class="sub"><span class="tag prova">prova</span> facto direto dos dados, verificável voto a voto. <span class="tag pista">pista</span> padrão que os números mostram mas pode ter outra explicação; está dito qual. Nada aqui é opinião sobre se um partido é bom ou mau.</p>
 <div class="bar" role="toolbar" aria-label="Partido"><span class="sub" style="margin:0">Partido:</span><span id="parties"></span><button class="chip" id="theme" aria-pressed="false" title="Modo claro/escuro">◐</button></div>
 <div class="card" id="achados"></div>
+<div class="card"><button class="tbtn" data-t="tem">Ver tabela</button><h2>Por tema: quem vota a favor, o que vira lei</h2><p class="sub">% de «a favor» nas votações não unânimes do tema, de todos os autores. Moldura = estava no Governo.</p><div id="tchips" style="margin:0 0 10px"></div><div class="grid2"><div id="tem"></div><div id="tem-own"></div></div><div id="tem-t"></div><div id="tem-list"></div></div>
 <div class="grid2">
- <div class="card"><button class="tbtn" data-t="role">Ver tabela</button><h2>A cadeira muda o voto</h2><p class="sub">% de «sim» às propostas dos outros, em cada legislatura. Azul cheio = no Governo; cinzento = na oposição.</p><div id="role"></div><div id="role-t"></div></div>
+ <div class="card"><button class="tbtn" data-t="role">Ver tabela</button><h2>A cadeira muda o voto</h2><p class="sub">% de «sim» às propostas dos outros, em cada período. Azul cheio = no Governo; cinzento = na oposição.</p><div id="role"></div><div id="role-t"></div></div>
  <div class="card"><button class="tbtn" data-t="piv">Ver tabela</button><h2>«Sim» quando não conta</h2><p class="sub">% de «sim» em propostas de outros: quando o voto do partido <b>não mudava</b> o resultado (cinzento) e quando <b>o decidia</b> (azul). Tema: <span id="pivtags"></span></p><div id="piv"></div><div id="piv-t"></div></div>
 </div>
-<div class="card"><button class="tbtn" data-t="sup">Ver tabela</button><h2>Quem apoia as propostas de quem</h2><p class="sub">Linha = quem vota; coluna = quem escreveu a proposta. % de votos «a favor». Mais escuro = apoia mais. XVII, votações não unânimes.</p><div id="sup"></div><div id="sup-t"></div></div>
+<div class="card"><button class="tbtn" data-t="sup">Ver tabela</button><h2>Quem apoia as propostas de quem</h2><p class="sub">Linha = quem vota; coluna = quem escreveu a proposta. % de votos «a favor». Mais escuro = apoia mais. Desde 2025, votações não unânimes.</p><div id="sup"></div><div id="sup-t"></div></div>
 <div class="grid2">
  <div class="card"><button class="tbtn" data-t="bud">Ver tabela</button><h2>Orçamento: quem precisou de quem</h2><p class="sub">Propostas de alteração aprovadas (2026 + 2027) e quantas só passaram com o voto a favor do CH, do PS ou da AD.</p><div id="bud"></div><div id="bud-t"></div></div>
  <div class="card"><button class="tbtn" data-t="mon">Ver tabela</button><h2>Ao longo do tempo</h2><p class="sub">% das votações divididas de cada mês em que os dois votaram igual. Linhas verticais: autárquicas (out 2025), presidenciais (jan 2026), votações finais dos Orçamentos.</p><div id="mon"></div><div id="mon-t"></div></div>
 </div>
 <div class="grid2">
- <div class="card"><button class="tbtn" data-t="gav">Ver tabela</button><h2>O que fazem às próprias propostas</h2><p class="sub">Iniciativas próprias na XVII: aprovadas, rejeitadas, à espera, retiradas ou mandadas para a comissão sem votação.</p><div id="gav"></div><div id="gav-t"></div></div>
- <div class="card"><button class="tbtn" data-t="dis">Ver tabela</button><h2>Quem rompe com o partido</h2><p class="sub">Votações em que pelo menos um deputado votou diferente do seu grupo, por legislatura.</p><div id="dis"></div><div id="dis-t"></div></div>
+ <div class="card"><button class="tbtn" data-t="gav">Ver tabela</button><h2>O que fazem às próprias propostas</h2><p class="sub">Iniciativas próprias desde 2025: aprovadas, rejeitadas, à espera, retiradas ou mandadas para a comissão sem votação.</p><div id="gav"></div><div id="gav-t"></div></div>
+ <div class="card"><button class="tbtn" data-t="dis">Ver tabela</button><h2>Quem rompe com o partido</h2><p class="sub">Votações em que pelo menos um deputado votou diferente do seu grupo, por período.</p><div id="dis"></div><div id="dis-t"></div></div>
 </div>
-<div class="card"><button class="tbtn" data-t="qs">Ver tabela</button><h2>O que perguntam ao Governo</h2><p class="sub">Perguntas e requerimentos escritos (XVII): por deputado, % respondidas pelo Governo (com mais de 60 dias) e as palavras que o partido usa muito mais do que os outros.</p><div id="qs"></div><div id="qs-t"></div></div>
+<div class="card"><button class="tbtn" data-t="qs">Ver tabela</button><h2>O que perguntam ao Governo</h2><p class="sub">Perguntas e requerimentos escritos (desde 2025): por deputado, % respondidas pelo Governo (com mais de 60 dias) e as palavras que o partido usa muito mais do que os outros.</p><div id="qs"></div><div id="qs-t"></div></div>
 <div class="card"><h2>Mesma ideia, outro autor</h2><p class="sub">Pares de propostas com a mesma medida, de autores diferentes, confirmados por leitura (IA) dos resumos. Compare a coluna de cada partido nas duas linhas.</p><div id="same"></div></div>
-<div class="card"><h2>Viragens: o mesmo, votado ao contrário</h2><p class="sub">Propostas iguais votadas numa legislatura anterior e na XVII, em que o partido passou de «a favor» a «contra» ou o inverso. Igualdade confirmada por leitura (IA).</p><div id="turns"></div></div>
-<div class="card"><h2>Promessa e voto</h2><p class="sub">Frases do programa eleitoral de 2025 emparelhadas com votações sobre o mesmo assunto (o emparelhamento é por texto; a leitura de cada par é IA). Só pares em que a votação trata mesmo do que a frase promete.</p><div id="prom"></div></div>
+<div class="card"><h2>Viragens: o mesmo, votado ao contrário</h2><p class="sub">Propostas iguais votadas antes de 2025 e de novo depois, em que o partido passou de «a favor» a «contra» ou o inverso. Igualdade confirmada por leitura (IA).</p><div id="turns"></div></div>
+<div class="grid2">
+ <div class="card"><h2>Promessa e voto</h2><p class="sub">Promessas do programa de 2025 com uma votação sobre o mesmo assunto: o partido votou em linha, a meio, ou contra.</p><div id="prom"></div></div>
+ <div class="card"><h2>Promessa entregue</h2><p class="sub">Promessas de 2025 com uma lei publicada desde 2025 sobre o mesmo assunto: a lei cumpre, cumpre em parte, ou faz outra coisa.</p><div id="ent"></div></div>
+</div>
+<div class="card"><h2>Promessa ao lado do que aconteceu</h2><p class="sub">Escolha um partido em cima para abrir a lista dele.</p><div id="plist"></div></div>
 <p class="sub">Fontes: Assembleia da República (Iniciativas XV, XVI, XVII; Requerimentos XVII; Orçamento 2026 e 2027), programas eleitorais de 2025. Cores dos partidos do Relator.pt; o nome do partido está sempre escrito ao lado.</p>
 </div><div class="tip" id="tip" role="tooltip"></div></div>
 <script>
@@ -154,10 +177,10 @@ function drawRole() {
     el('polyline', {points: pts.map(p => X(p.i) + ',' + Y(p.r.yes)).join(' '), fill: 'none', stroke: css('--muted'), 'stroke-width': 2}, gg);
     for (const p of pts) { const gov = p.r.k === 'governing'; const c = el('circle', {cx: X(p.i), cy: Y(p.r.yes), r: 5, fill: gov ? css('--s1') : css('--surface-1'), stroke: gov ? css('--s1') : css('--text-secondary'), 'stroke-width': 2}, gg);
       const v = el('text', {x: X(p.i), y: Y(p.r.yes) - 9, 'font-size': 10.5, 'text-anchor': 'middle'}, gg); v.textContent = Math.round(p.r.yes);
-      const lb = el('text', {x: X(p.i), y: y0 + ch - 4, 'font-size': 10, 'text-anchor': 'middle', class: 'sec'}, gg); lb.textContent = p.l;
+      const lb = el('text', {x: X(p.i), y: y0 + ch - 4, 'font-size': 9.5, 'text-anchor': 'middle', class: 'sec'}, gg); lb.textContent = {XV: '22–24', XVI: '24–25', XVII: '25–'}[p.l];
       const hit = el('rect', {x: X(p.i) - 14, y: y0 + 16, width: 28, height: ch - 24, fill: 'transparent'}, gg);
-      hover(hit, () => [g + ' · ' + p.l, (gov ? 'no Governo' : 'na oposição'), 'sim ' + fmt(p.r.yes) + ' · contra ' + fmt(p.r.no) + ' · ' + p.r.n + ' votações']); } });
-  table($('role-t'), ['Grupo', 'XV', 'XVI', 'XVII'], G.map(g => [g, ...['XV','XVI','XVII'].map(l => D.role[g]?.[l] ? fmt(D.role[g][l].yes) + (D.role[g][l].k === 'governing' ? ' (Gov)' : '') : '–')]));
+      hover(hit, () => [g + ' · ' + YRS[p.l], (gov ? 'no Governo' : 'na oposição'), 'sim ' + fmt(p.r.yes) + ' · contra ' + fmt(p.r.no) + ' · ' + p.r.n + ' votações']); } });
+  table($('role-t'), ['Grupo', '2022–24', '2024–25', 'desde 2025'], G.map(g => [g, ...['XV','XVI','XVII'].map(l => D.role[g]?.[l] ? fmt(D.role[g][l].yes) + (D.role[g][l].k === 'governing' ? ' (Gov)' : '') : '–')]));
 }
 // ---------- pivot ----------
 function drawPivot() {
@@ -243,11 +266,11 @@ function drawDissent() {
   const W = 540, rh = 26, L = 96, max = Math.max(...L3.flatMap(l => G.map(g => D.dissent[l][g] || 0))), X = v => (W - L - 60) * v / max;
   const svg = el('svg', {viewBox: '0 0 ' + W + ' ' + (G.length * (rh * 3 + 10)), width: '100%', role: 'img', 'aria-label': 'votações com deputados a romper'}, host);
   G.forEach((g, k) => { const y0 = k * (rh * 3 + 10), gg = el('g', {opacity: lit(g === 'PSD' || g === 'CDS-PP' ? 'AD' : g) ? 1 : .3}, svg); const t = el('text', {x: 4, y: y0 + 16, 'font-size': 12, 'font-weight': 700}, gg); t.textContent = g;
-    L3.forEach((l, i) => { const v = D.dissent[l][g] || 0, y = y0 + i * rh; const lb = el('text', {x: L - 6, y: y + 16, 'font-size': 10, 'text-anchor': 'end', class: 'sec'}, gg); lb.textContent = l;
+    L3.forEach((l, i) => { const v = D.dissent[l][g] || 0, y = y0 + i * rh; const lb = el('text', {x: L - 6, y: y + 16, 'font-size': 10, 'text-anchor': 'end', class: 'sec'}, gg); lb.textContent = YRS[l];
       el('rect', {x: L, y: y + 5, width: Math.max(1.5, X(v)), height: 15, rx: 2, fill: css('--s1')}, gg); const tx = el('text', {x: L + X(v) + 5, y: y + 16, 'font-size': 11}, gg); tx.textContent = v;
-      hover(el('rect', {x: 0, y, width: W, height: rh, fill: 'transparent'}, gg), () => [g + ' · ' + l, v + ' votações com pelo menos um deputado a votar diferente do grupo']); }); });
-  const p = h('p', {class: 'sub'}, host, 'CH, PCP, BE, L, PAN: zero nas três legislaturas. Deputados dos Açores e da Madeira: ' + D.islands.seatShare + '% dos lugares, ' + D.islands.share + '% das ruturas com nome (XVII).');
-  table($('dis-t'), ['Grupo', ...L3], G.map(g => [g, ...L3.map(l => D.dissent[l][g] || 0)]));
+      hover(el('rect', {x: 0, y, width: W, height: rh, fill: 'transparent'}, gg), () => [g + ' · ' + YRS[l], v + ' votações com pelo menos um deputado a votar diferente do grupo']); }); });
+  const p = h('p', {class: 'sub'}, host, 'CH, PCP, BE, L, PAN: zero nas três legislaturas. Deputados dos Açores e da Madeira: ' + D.islands.seatShare + '% dos lugares, ' + D.islands.share + '% das ruturas com nome (desde 2025).');
+  table($('dis-t'), ['Grupo', ...L3.map(l => YRS[l])], G.map(g => [g, ...L3.map(l => D.dissent[l][g] || 0)]));
 }
 // ---------- questions ----------
 function drawQuestions() {
@@ -273,17 +296,71 @@ function drawSame() {
 function drawTurns() {
   const host = $('turns'); host.replaceChildren(); const L = D.turns.filter(x => !S.party || x.g === S.party || (S.party === 'AD' && (x.g === 'PSD' || x.g === 'CDS-PP')));
   if (!L.length) { h('p', {class: 'sub'}, host, 'Nenhuma viragem confirmada para este partido.'); return; }
-  const t = h('table', {}, host); const hr = h('tr', {}, h('thead', {}, t)); ['Grupo', 'Antes', 'Agora (XVII)', 'Proposta', 'Mudou de lado?'].forEach(x => h('th', {}, hr, x)); const tb = h('tbody', {}, t);
-  for (const x of L) { const r = h('tr', {}, tb); h('td', {}, r, x.g); h('td', {}, r, POS[x.from] + ' (' + x.bLeg + ', ' + (x.bDate || '').slice(0, 7) + ', de ' + x.bBy.join('+') + ')'); h('td', {}, r, POS[x.to] + ' (' + (x.nDate || '').slice(0, 7) + ', de ' + x.nBy.join('+') + ')'); h('td', {}, r, x.nT + (x.note ? ' · ' + x.note : '')); h('td', {}, r, x.role ? 'sim: mudou entre Governo e oposição' : 'não'); }
+  const t = h('table', {}, host); const hr = h('tr', {}, h('thead', {}, t)); ['Grupo', 'Antes', 'Depois (desde 2025)', 'Proposta', 'Mudou de lugar?'].forEach(x => h('th', {}, hr, x)); const tb = h('tbody', {}, t);
+  for (const x of L) { const r = h('tr', {}, tb); h('td', {}, r, x.g); h('td', {}, r, POS[x.from] + ' (' + YRS[x.bLeg] + ', ' + (x.bDate || '').slice(0, 7) + ', de ' + x.bBy.join('+') + ')'); h('td', {}, r, POS[x.to] + ' (' + (x.nDate || '').slice(0, 7) + ', de ' + x.nBy.join('+') + ')'); h('td', {}, r, x.nT + (x.note ? ' · ' + x.note : '')); h('td', {}, r, x.role ? 'sim: mudou entre Governo e oposição' : 'não'); }
+}
+// ---------- shares: one bar per party, same layout for all ----------
+function stack100(host, rows, parts, unit) {
+  const W = 540, rh = 30, L = 46, BW = 330, svg = el('svg', {viewBox: '0 0 ' + W + ' ' + (rows.length * rh + 6), width: '100%', role: 'img'}, host);
+  rows.forEach((r, i) => { const y = i * rh + 4, g = el('g', {opacity: lit(r.u) ? 1 : .3}, svg); const tx = el('text', {x: 4, y: y + 16, 'font-size': 12, 'font-weight': 700}, g); tx.textContent = r.u;
+    let x = L; for (const [k, , c] of parts) { const w = r.tot ? BW * r.v[k] / r.tot : 0; if (w > 0) { el('rect', {x, y: y + 3, width: Math.max(1, w - 2), height: 18, rx: 2, fill: css(c)}, g);
+      if (w >= 30) { const s = el('text', {x: x + w / 2 - 1, y: y + 16, 'font-size': 10.5, 'text-anchor': 'middle'}, g); s.textContent = Math.round(100 * r.v[k] / r.tot) + '%'; s.style.fill = c === '--muted' || c === '--q2' || c === '--mid' ? css('--text-primary') : '#fff'; } x += w; } }
+    const n = el('text', {x: L + BW + 8, y: y + 16, 'font-size': 11, class: 'sec'}, g); n.textContent = 'de ' + r.tot + ' ' + unit;
+    hover(el('rect', {x: 0, y, width: W, height: rh, fill: 'transparent'}, g), () => [r.u + ' · ' + r.tot + ' ' + unit, ...parts.map(([k, l]) => l + ': ' + r.v[k] + ' (' + fmt(r.tot ? 100 * r.v[k] / r.tot : null) + ')')]); });
+  const lg = h('div', {class: 'legend'}, host); for (const [, l, c] of parts) { const s = h('span', {}, lg); h('i', {}, s).style.background = css(c); s.append(l); }
 }
 function drawProm() {
-  const host = $('prom'); host.replaceChildren(); const U = Object.keys(D.prom).filter(u => !S.party || u === S.party);
-  for (const u of U) { const P = D.prom[u], tot = P.coerente + P.meio + P.contradiz; const d = h('div', {}, host); d.style.margin = '0 0 14px';
-    const hd = h('h3', {}, d); const sw = h('span', {class: 'sw'}, hd); sw.style.background = col(u); hd.append(u + ': ' + P.coerente + ' coerentes · ' + P.meio + ' a meio · ' + P.contradiz + ' contradizem (de ' + tot + ' pares relacionados)');
-    if (P.list.length) { const t = h('table', {}, d); const hr = h('tr', {}, h('thead', {}, t)); ['Promessa (programa 2025)', 'Votação', 'Voto', 'Porquê'].forEach(x => h('th', {}, hr, x)); const tb = h('tbody', {}, t);
-      for (const x of P.list) { const r = h('tr', {}, tb); h('td', {}, r, '«' + x.p + '» (p. ' + x.page + ')'); h('td', {}, r, x.t + ' · de ' + x.by.join('+') + ' · ' + x.res + ' · v:' + x.v); h('td', {}, r, POS[x.me]); h('td', {}, r, x.why); } } }
+  const host = $('prom'); host.replaceChildren(); const P = [['coerente', 'em linha', '--s1'], ['meio', 'a meio', '--muted'], ['contradiz', 'contra', '--s2']];
+  stack100(host, Object.entries(D.prom).map(([u, x]) => ({u, v: x, tot: x.coerente + x.meio + x.contradiz})), P, 'promessas');
+  const E = $('ent'); E.replaceChildren(); const Q = [['cumpre', 'cumpre', '--s1'], ['parcial', 'em parte', '--q2'], ['nao', 'faz outra coisa', '--s2']];
+  stack100(E, Object.entries(D.ent).map(([u, x]) => ({u, v: x, tot: x.cumpre + x.parcial + x.nao})), Q, 'promessas');
+  const L = $('plist'); L.replaceChildren(); const u = S.party; if (!u || !D.prom[u]) { h('p', {class: 'sub'}, L, u ? 'Sem programa analisado para ' + u + '.' : 'Nenhum partido escolhido.'); return; }
+  const V = {cumpre: 'cumpre', parcial: 'em parte', nao: 'faz outra coisa'};
+  const tb = (head, rows) => { const t = h('table', {}, L); const hr = h('tr', {}, h('thead', {}, t)); head.forEach(x => h('th', {}, hr, x)); const b = h('tbody', {}, t); rows.forEach(cells => { const r = h('tr', {}, b); cells.forEach(c => typeof c === 'function' ? c(h('td', {}, r)) : h('td', {}, r, c)); }); };
+  h('h3', {}, L, u + ': votou contra a própria promessa (' + D.prom[u].list.length + ')');
+  if (D.prom[u].list.length) tb(['Promessa (programa 2025)', 'O que foi a votos', 'Voto de ' + u, 'Leitura'], D.prom[u].list.map(x => ['«' + x.p + '» (p. ' + x.page + ')', x.t + ' · proposta de ' + x.by.join('+') + ' · ' + x.res, POS[x.me], x.why]));
+  const e = D.ent[u]; if (!e) return; h('h3', {}, L, u + ': promessas com lei publicada (' + e.list.length + ')').style.marginTop = '14px';
+  tb(['Promessa (programa 2025)', 'Lei publicada', 'Leitura', 'Votos na lei', 'Porquê'], e.list.map(x => ['«' + x.p + '» (p. ' + x.page + ')', x.t + ' · de ' + x.by.map(b => b === 'GOV' ? 'Governo' : b).join('+'), V[x.verdict], td => posChips(td, x.pos), x.why]));
 }
-function render() { hideTip(); drawAchados(); drawRole(); drawPivot(); drawSupport(); drawBudget(); drawMonthly(); drawGaveta(); drawDissent(); drawQuestions(); drawSame(); drawTurns(); drawProm(); }
+// ---------- topics ----------
+const YRS = {XV: '2022–24', XVI: '2024–25', XVII: 'desde 2025'}, LEGS = ['XV', 'XVI', 'XVII'];
+S.topic = 'casa'; S.tlist = 'law'; S.tall = false;
+for (const tp of D.topics) { const b = h('button', {class: 'chip', 'aria-pressed': String(tp.id === S.topic)}, $('tchips'), tp.icon + ' ' + tp.label); b.style.margin = '2px';
+  b.addEventListener('click', () => { S.topic = tp.id; S.tall = false; document.querySelectorAll('#tchips .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); }); }
+function drawTopic() {
+  const host = $('tem'); host.replaceChildren(); const sm = D.tsum[S.topic], P = UN.filter(u => LEGS.some(l => sm[l]?.parties[u]?.votes));
+  const c = 104, L = 46, T = 34, rh = 30, svg = el('svg', {viewBox: '0 0 ' + (L + 3 * c + 4) + ' ' + (T + P.length * rh + 4), width: '100%', role: 'img', 'aria-label': '% a favor por tema e período'}, host); svg.style.maxWidth = '460px';
+  const ramp = ['--q1','--q2','--q3','--q4','--q5','--q6','--q7'].map(css);
+  LEGS.forEach((l, j) => { const a = el('text', {x: L + j * c + c / 2, y: 13, 'font-size': 11.5, 'text-anchor': 'middle', 'font-weight': 700}, svg); a.textContent = YRS[l];
+    const b = el('text', {x: L + j * c + c / 2, y: 27, 'font-size': 10, 'text-anchor': 'middle', class: 'sec'}, svg); b.textContent = 'Gov. ' + D.gov[l] + ' · ' + (sm[l]?.n || 0) + ' votações'; });
+  P.forEach((u, i) => { const tx = el('text', {x: 4, y: T + i * rh + 19, 'font-size': 12, 'font-weight': 700}, svg); tx.textContent = u;
+    LEGS.forEach((l, j) => { const x = sm[l]?.parties[u], ok = x && x.votes >= 3, gov = D.gov[l] === u, on = lit(u);
+      const r = el('rect', {x: L + j * c + 2, y: T + i * rh + 2, width: c - 4, height: rh - 4, rx: 3, fill: ok ? ramp[Math.min(6, Math.floor(x.yes / 100 * 7))] : css('--mid'), stroke: gov ? css('--text-primary') : 'none', 'stroke-width': gov ? 2.5 : 0, opacity: on ? 1 : .25}, svg);
+      if (ok) { const v = el('text', {x: L + j * c + c / 2, y: T + i * rh + 19, 'font-size': 11, 'text-anchor': 'middle'}, svg); v.textContent = Math.round(x.yes) + '%'; v.style.fill = x.yes >= 57 ? '#fff' : css('--text-primary'); if (!on) v.setAttribute('opacity', .3);
+        hover(r, () => [u + ' · ' + YRS[l] + (gov ? ' (no Governo)' : ''), 'a favor ' + fmt(x.yes) + ' · contra ' + fmt(x.no) + ' · abstenção ' + fmt(x.abst), x.votes + ' votações', 'leis publicadas: votou a favor de ' + x.backedLaws + ', contra ' + x.opposedLaws + ' (de ' + x.lawsVoted + ')']); } }); });
+  // own proposals on this topic, all periods
+  const O = $('tem-own'); O.replaceChildren(); h('h3', {}, O, 'Propostas próprias sobre o tema, 2022 a hoje');
+  const rows = [...P.map(u => [u, u, LEGS]), ['Gov. PS', 'GOV', ['XV']], ['Gov. AD', 'GOV', ['XVI', 'XVII']]].map(([u, k0, ls]) => { const s = {own: 0, ownApproved: 0, ownLaw: 0}; for (const l of ls) { const x = sm[l]?.parties[k0]; if (x) for (const k in s) s[k] += x[k] || 0; } return {u, ...s}; }).filter(r => r.own);
+  const W = 420, mx = Math.max(1, ...rows.map(r => r.own)), BW = 220, sv = el('svg', {viewBox: '0 0 ' + W + ' ' + (rows.length * 28 + 6), width: '100%', role: 'img'}, O); sv.style.maxWidth = '420px';
+  rows.forEach((r, i) => { const y = i * 28 + 4, g = el('g', {opacity: lit(r.u === 'Gov. AD' ? 'AD' : r.u === 'Gov. PS' ? 'PS' : r.u) ? 1 : .3}, sv); const tx = el('text', {x: 4, y: y + 15, 'font-size': 12, 'font-weight': 700}, g); tx.textContent = r.u;
+    el('rect', {x: 62, y: y + 3, width: Math.max(2, BW * r.own / mx), height: 16, rx: 3, fill: css('--mid')}, g);
+    if (r.ownApproved) el('rect', {x: 62, y: y + 3, width: Math.max(2, BW * r.ownApproved / mx), height: 16, rx: 3, fill: css('--q3')}, g);
+    if (r.ownLaw) el('rect', {x: 62, y: y + 3, width: Math.max(2, BW * r.ownLaw / mx), height: 16, rx: 3, fill: css('--q6')}, g);
+    const n = el('text', {x: 62 + BW * r.own / mx + 6, y: y + 15, 'font-size': 11}, g); n.textContent = r.own + ' · ' + r.ownApproved + ' aprov. · ' + r.ownLaw + ' lei';
+    hover(el('rect', {x: 0, y, width: W, height: 28, fill: 'transparent'}, g), () => [r.u, r.own + ' propostas votadas', r.ownApproved + ' aprovadas', r.ownLaw + ' publicadas como lei']); });
+  const lg = h('div', {class: 'legend'}, O); for (const [l, c] of [['votadas', '--mid'], ['aprovadas', '--q3'], ['viraram lei', '--q6']]) { const s = h('span', {}, lg); h('i', {}, s).style.background = css(c); s.append(l); }
+  table($('tem-t'), ['Partido', ...LEGS.map(l => YRS[l] + ' a favor'), ...LEGS.map(l => YRS[l] + ' votações')], P.map(u => [u, ...LEGS.map(l => sm[l]?.parties[u] ? fmt(sm[l].parties[u].yes) : '–'), ...LEGS.map(l => sm[l]?.parties[u]?.votes || 0)]));
+  // the list
+  const H = $('tem-list'); H.replaceChildren(); const bar = h('div', {}, H); bar.style.margin = '12px 0 4px';
+  const F = {law: ['Viraram lei', i => i.law], ok: ['Aprovadas', i => /^Aprovad/.test(i.r)], no: ['Chumbadas', i => /^Rejeitad/.test(i.r)]};
+  const all = D.titems.filter(i => i.tp.includes(S.topic));
+  for (const [k, [l, fn]] of Object.entries(F)) { const b = h('button', {class: 'chip', 'aria-pressed': String(S.tlist === k)}, bar, l + ' · ' + all.filter(fn).length); b.style.margin = '2px'; b.addEventListener('click', () => { S.tlist = k; S.tall = false; render(); }); }
+  const L2 = all.filter(F[S.tlist][1]).sort((a, b) => (b.d || '').localeCompare(a.d || '')), show = S.tall ? L2 : L2.slice(0, 25);
+  const t = h('table', {}, H); const hr = h('tr', {}, h('thead', {}, t)); ['Quando', 'Proposta', 'De', 'Votos'].forEach(x => h('th', {}, hr, x)); const tb = h('tbody', {}, t);
+  for (const i of show) { const r = h('tr', {}, tb); h('td', {}, r, (i.d || '').slice(0, 7)); h('td', {}, r, i.t + (i.k === 'recomendação' ? ' (recomendação)' : '')); h('td', {}, r, i.by.map(b => b === 'GOV' ? 'Governo' : b).join('+')); const c = h('td', {}, r); if (i.u) h('span', {class: 'pos F'}, c, 'unânime'); else posChips(c, i.pos); }
+  if (L2.length > show.length) { const b = h('button', {class: 'tbtn'}, H, 'Mostrar todas (' + L2.length + ')'); b.style.float = 'none'; b.style.marginTop = '6px'; b.addEventListener('click', () => { S.tall = true; render(); }); }
+}
+function render() { hideTip(); drawAchados(); drawTopic(); drawRole(); drawPivot(); drawSupport(); drawBudget(); drawMonthly(); drawGaveta(); drawDissent(); drawQuestions(); drawSame(); drawTurns(); drawProm(); }
 render(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
 </script></body></html>`;
 fs.writeFileSync(path.join(DOCS, 'cofre.html'), html);

@@ -1,24 +1,42 @@
 # JPP: o retrato que os dados fazem
+
 _Interno. Gerado por tools/cofre/retratos.mjs. «prova» = facto direto; «pista» = padrão com outra explicação possível._
 
 ## O que se descobriu
 
 - **Quem pergunta mais ao Governo, e sobre quê?** _(prova)_ O deputado único do BE fez 620 perguntas escritas; os 3 do PCP 730 (243 cada); o CH 1 374 (23 por deputado); a AD 444 (5 por deputado). O Governo responde a todos por igual (85% a 92%), em cerca de 30 dias. Palavras próprias: CH câmaras municipais, dívidas, ocupação, rendas; PS fundos do PRR, concelhos, urgências, incêndios, Algarve; JPP quase só Madeira; PAN animais e bem-estar.
-- **Quem muda de voto entre a primeira e a última votação da mesma lei?** _(prova)_ O PS a governar com maioria (XV) mudou 29 vezes, todas para «a favor» no fim. Na XVII, o JPP mudou 11 vezes em propostas do Governo, 8 delas para menos apoio: da abstenção na generalidade ao contra no Orçamento de 2026 e na triagem na fronteira, e de a favor para abstenção na descida do IRS.
+- **Quem muda de voto entre a primeira e a última votação da mesma lei?** _(prova)_ O PS a governar com maioria (2022–24) mudou 29 vezes, todas para «a favor» no fim. Na 2025–26, o JPP mudou 11 vezes em propostas do Governo, 8 delas para menos apoio: da abstenção na generalidade ao contra no Orçamento de 2026 e na triagem na fronteira, e de a favor para abstenção na descida do IRS.
 
 ## Em números
 
-- **Nas propostas dos outros (XVII):** apoia mais as de PS (97,4%), L (97,4%), PAN (96,9%); menos as de Governo (62,6%), IL (65,6%), AD (77,6%).
-- **Ao longo das legislaturas** («sim» às propostas dos outros): XVI 100% (oposição) · XVII 86,4% (oposição).
+- **Nas propostas dos outros (desde 2025):** apoia mais as de PS (97,4%), L (97,4%), PAN (96,9%); menos as de Governo (62,6%), IL (65,6%), AD (77,6%).
+- **Ao longo das legislaturas** («sim» às propostas dos outros): 2024–25 100% (oposição) · desde 2025 86,4% (oposição).
 - **Quando o voto decide:** nas propostas do Governo, «sim» 69,4% quando não conta e 100% quando decide (1 votações); nas da oposição, 89,2% e 66,7% (3). A sua abstenção deixou passar 1 votações; um «sim» seu teria aprovado 0; um «não» teria chumbado 4.
 - **Próprias iniciativas:** 104 (67,3% recomendações) · votadas 66, aprovadas 27 · à espera 34 (mediana 173 dias) · retiradas 4 · para a comissão sem votação 2 · repetidas de legislaturas anteriores 0% (0 depois de chumbadas) · dia com mais entradas 2026-06-08 (6)
-- **Orçamento 2026 + 2027:** 13 de 228 propostas de alteração aprovadas (5,7%); só passaram com o CH 8, com o PS 7, com a AD 3.
+- **Orçamento 2026 + 2027:** 13 de 228 propostas de alteração aprovadas (5,7%); só passaram com o voto do CH 8, o voto do PS 7, o voto da AD 3.
 - **Perguntas ao Governo:** 21 (21 por deputado), respondidas 100% (mediana 41 dias). Palavras próprias: madeira, regiao.
-- **Deputados que rompem:** XV 0 · XVI 0 · XVII 0 votações.
-- **Entre a 1.ª e a última votação da mesma lei (XVII):** +11 para mais apoio, −16 para menos.
+- **Deputados que rompem:** 2022–24 0 · 2024–25 0 · desde 2025 0 votações.
+- **Entre a 1.ª e a última votação da mesma lei (desde 2025):** 11 para mais apoio, 16 para menos.
 - **O Governo precisou do seu voto** para aprovar 1 propostas suas (de 282); por tema: salario 1.
 
 ## Mesma ideia, outro autor (votou diferente consoante quem propôs)
 
 - «Alargar apoios dos incêndios rurais a outros fenómenos naturais extremos» de L: **abstenção** (v:171957) · «Alargar os apoios dos incêndios a outros fenómenos naturais extremos» de PAN: **a favor** (v:171158)
 - «Alargar a dedução dos juros do crédito à habitação em IRS» de PAN: **a favor** (v:139094) · «Alargar a dedução de juros do crédito à habitação no IRS» de BE: **abstenção** (v:139088)
+
+## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
+
+
+| Tema | 2022–24 | 2024–25 | desde 2025 | próprias | lei |
+|---|---|---|---|---|---|
+| 🏠 Casa | – | – | 80,9% | 5 | 0 |
+| 🩺 Saúde | – | – | 89,7% | 3 | 0 |
+| 💶 Trabalho e custo de vida | – | – | 93,6% | 7 | 0 |
+| 🧾 Impostos | – | – | 81,2% | 5 | 0 |
+| 👵 Reforma e idosos | – | – | 94,4% | 2 | 0 |
+| 👶 Filhos e escola | – | – | 92,1% | 10 | 0 |
+| 🛡️ Segurança e justiça | – | – | 82,5% | 5 | 0 |
+| 🌍 Imigração | – | – | 60% | 1 | 0 |
+| 🌱 Clima e ambiente | – | – | 92,6% | 0 | 0 |
+| 🔎 Corrupção e transparência | – | – | 82,4% | 2 | 1 |
+| ⛪ Religião | – | – | 69,2% | 0 | 0 |

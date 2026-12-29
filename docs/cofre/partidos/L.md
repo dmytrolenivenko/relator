@@ -1,23 +1,25 @@
 # Livre: o retrato que os dados fazem
+
 _Interno. Gerado por tools/cofre/retratos.mjs. «prova» = facto direto; «pista» = padrão com outra explicação possível._
 
 ## O que se descobriu
 
+- **Das promessas, quantas já são lei?** _(pista)_ Promessas de 2025 com uma lei publicada desde 2025 sobre o mesmo assunto, lidas por IA: a AD tem 24 cumpridas por inteiro ou em parte (9 por inteiro), 15 por leis do Governo ou suas. O PS tem 21 (8 por inteiro), 8 por leis próprias. O CH 17, só 3 por lei própria; e em 5 promessas a lei que saiu faz outra coisa. O PAN 17, 6 por leis próprias. O PCP tem 9, mas votou contra 4 das leis que as cumprem; o L votou contra 3 das suas 12. _Ressalva: Só entra a lei mais parecida com cada promessa (por texto), e «em parte» quer dizer que a lei vai no mesmo sentido mas fica aquém. Quem governa aprova mais leis, por isso a AD parte com vantagem._
 - **Quem vota contra uma ideia só por causa de quem a propõe?** _(prova)_ Em 28 pares de propostas iguais (confirmados por leitura), o L e o PCP votam a favor quando o autor é de esquerda e abstêm-se quando a mesma medida vem do CH: subsídio de doença a 100% para doentes oncológicos (a favor na do PAN e na do BE, abstenção na do CH), transportes gratuitos para antigos combatentes, isenção de IRS para vítimas de abusos na Igreja, reabertura da linha do Corgo. O CH faz o mesmo ao contrário: contra o subsídio de funeral do PCP, a favor do do PS, igual; abstenção nos transportes para antigos combatentes do BE, a favor nos seus. A AD vota a favor dos cuidados paliativos pediátricos que propôs e abstém-se nas versões do CH e do PAN. (v:171071, v:171068, v:171066, v:171893, v:171895, v:172086, v:172087, v:172639, v:172637, v:171361, v:171362, v:170904, v:170908, v:170909)
-- **O L e o PCP têm um cordão em torno do CH?** _(prova)_ Sim, nos números. O L vota a favor de 6% das propostas do CH e o PCP de 3%. O BE, também de esquerda, vota a favor de 52% (sobretudo recomendações sobre carreiras e saúde, em que o L e o PCP se abstêm). O PS vota a favor de 38%. O CH, ao contrário, vota a favor de 34% das propostas do PCP, 33% das do L e 29% das do BE. (v:139906, v:139005, v:172258)
-- **Quem nunca rompe com o partido?** _(prova)_ CH, PCP, BE, L e PAN: nenhum deputado votou diferente do grupo em nenhuma votação das três legislaturas (XV, XVI, XVII). Ruturas só há no PS, no PSD e, duas vezes, na IL.
-- **Quem perde votações de propósito para não perder?** _(pista)_ Mandar a própria iniciativa para a comissão sem votação evita uma derrota no plenário. O PAN fê-lo 16 vezes, o L 14, o PS 11, o CH 8 (incluindo restringir a nacionalidade e quotas para estrangeiros) e o Governo 6 (incluindo restringir vistos e mudar a Lei da Nacionalidade). _Ressalva: Também se usa para negociar o texto em comissão, não só para fugir ao chumbo._
+- **O L e o PCP votam contra o que vem do CH, mesmo quando concordam?** _(prova)_ Sim, nos números. O L vota a favor de 6% das propostas do CH e o PCP de 3%. O BE, também de esquerda, vota a favor de 52% (sobretudo recomendações sobre carreiras e saúde, em que o L e o PCP se abstêm). O PS vota a favor de 38%. O CH, ao contrário, vota a favor de 34% das propostas do PCP, 33% das do L e 29% das do BE. (v:139906, v:139005, v:172258)
+- **Quem nunca rompe com o partido?** _(prova)_ CH, PCP, BE, L e PAN: nenhum deputado votou diferente do grupo em nenhuma votação das três legislaturas (2022 a 2026). Ruturas só há no PS, no PSD e, duas vezes, na IL.
+- **Quem manda propostas para a comissão em vez de as votar?** _(pista)_ Mandar a própria iniciativa para a comissão sem votação evita uma derrota no plenário. O PAN fê-lo 16 vezes, o L 14, o PS 11, o CH 8 (incluindo restringir a nacionalidade e quotas para estrangeiros) e o Governo 6 (incluindo restringir vistos e mudar a Lei da Nacionalidade). _Ressalva: Também se usa para negociar o texto em comissão, não só para fugir ao chumbo._
 
 ## Em números
 
-- **Nas propostas dos outros (XVII):** apoia mais as de BE (98,9%), PS (93,6%), PCP (93,6%); menos as de CH (6%), Governo (43,6%), IL (44,8%).
-- **Ao longo das legislaturas** («sim» às propostas dos outros): XV 62% (oposição) · XVI 69% (oposição) · XVII 63,6% (oposição).
+- **Nas propostas dos outros (desde 2025):** apoia mais as de BE (98,9%), PS (93,6%), PCP (93,6%); menos as de CH (6%), Governo (43,6%), IL (44,8%).
+- **Ao longo das legislaturas** («sim» às propostas dos outros): 2022–24 62% (oposição) · 2024–25 69% (oposição) · desde 2025 63,6% (oposição).
 - **Quando o voto decide:** nas propostas do Governo, «sim» 49,5% quando não conta e 100% quando decide (1 votações); nas da oposição, 66,5% e 73,9% (23). A sua abstenção deixou passar 0 votações; um «sim» seu teria aprovado 6; um «não» teria chumbado 18.
 - **Próprias iniciativas:** 317 (61,5% recomendações) · votadas 248, aprovadas 79 · à espera 65 (mediana 271 dias) · retiradas 4 · para a comissão sem votação 14 · repetidas de legislaturas anteriores 12,6% (11 depois de chumbadas) · dia com mais entradas 2025-07-04 (11)
-- **Orçamento 2026 + 2027:** 38 de 830 propostas de alteração aprovadas (4,6%); só passaram com o CH 31, com o PS 32, com a AD 3.
+- **Orçamento 2026 + 2027:** 38 de 830 propostas de alteração aprovadas (4,6%); só passaram com o voto do CH 31, o voto do PS 32, o voto da AD 3.
 - **Perguntas ao Governo:** 180 (30 por deputado), respondidas 89,4% (mediana 30 dias). Palavras próprias: disponibilizacao, requerentes, acordos, aeroporto, irao, portuguesa, lisboa, permanencia, senhor, desigualdades, mae, organizacoes, marco, protecao.
-- **Deputados que rompem:** XV 0 · XVI 0 · XVII 0 votações.
-- **Entre a 1.ª e a última votação da mesma lei (XVII):** +29 para mais apoio, −14 para menos.
+- **Deputados que rompem:** 2022–24 0 · 2024–25 0 · desde 2025 0 votações.
+- **Entre a 1.ª e a última votação da mesma lei (desde 2025):** 29 para mais apoio, 14 para menos.
 - **O Governo precisou do seu voto** para aprovar 1 propostas suas (de 282); por tema: salario 1.
 
 ## Mesma ideia, outro autor (votou diferente consoante quem propôs)
@@ -40,9 +42,46 @@ _Interno. Gerado por tools/cofre/retratos.mjs. «prova» = facto direto; «pista
 
 ## Viragens confirmadas (a mesma proposta, votada ao contrário)
 
-- L: **contra** em XVI (2024-10) → **a favor** na XVII (2026-10): «Realização de um referendo sobre o estabelecimento de limites máximos para concessão de autorização de residência e sobre o estabelecimento de quotas de imigração» (de CH, i:356336)
+- L: **contra** em 2024–25 (2024-10) → **a favor** depois (2026-10): «Realização de um referendo sobre o estabelecimento de limites máximos para concessão de autorização de residência e sobre o estabelecimento de quotas de imigração» (de CH, i:356336)
 
 ## Promessa e voto (programa eleitoral de 2025)
 
-Dos 123 pares em que a votação trata do que a frase promete: 80 coerentes, 42 a meio, 1 contradizem.
+Das 123 promessas com uma votação sobre o mesmo assunto: em linha 80 (65%), a meio 42 (34,1%), contra 1 (0,8%).
 - «continuando a revisão das carreiras do regime especial e dos corpos especiais e criando as carreiras especiais cujos conteúdos funcionais são diferenciados» (programa, p. 167) → votou **contra** em «Obrigar o Governo a rever as carreiras da Administração Pública» de IL (Rejeitado, v:140175). _A iniciativa obriga a rever as carreiras da Administração Pública, incluindo regimes especiais, como a promessa; o L votou contra._
+
+## Promessa entregue (leis publicadas desde 2025)
+
+Das 16 promessas com uma lei publicada sobre o mesmo assunto: cumpre 5, em parte 7, faz outra coisa 4.
+- «incluindo através de uma carreira especial de medicina dentária no Serviço Nacional de Saúde» (p. 49) → **cumpre**: «Criar a carreira de médico dentista no Serviço Nacional de Saúde» (de PAN, i:356473). _Cria a carreira de médico dentista no SNS._
+- «Regulamentar o estatuto do apátrida, assegurando que as pessoas que não têm qualquer nacionalidade são reconhecidas e têm acesso a direitos» (p. 26) → **cumpre**: «Regulamentar o Estatuto do Apátrida» (de BE, i:335927). _Regulamenta o estatuto do apátrida._
+- «através da alteração da designação das instituições de ensino superior politécnico para uma denominação comum europeia com universidade politécnica ou universidade de ciências aplicadas» (p. 80) → **cumpre**: «Mudar o regime jurídico das instituições de Ensino Superior» (de CH, i:315145). _Permite a designação «Universidade Politécnica» para os politécnicos._
+- «Registo obrigatório de todas as pessoas lobistas, assim como das reuniões, formais ou informais, mantidas com titulares de cargos políticos e altos cargos públicos» (p. 180) → **cumpre**: «Regular o lobbying e criar um registo público de representantes de interesses» (de CH, i:315315). _Registo público de lobistas e divulgação das reuniões com entidades registadas._
+- «do incentivo à repartição da licença parental entre os progenitores, nomeadamente prevendo períodos mais longos de tempo licença conjunta e o aumento do período mínimo obrigatório de gozo de licença por cada um dos progenitores» (p. 34) → **cumpre**: «Alargar a licença parental inicial para 180 dias» (de outro, i:315518). _Períodos obrigatórios exclusivos de 56 dias por progenitor e partilha da licença._
+- «Promover a transparência da representação de interesses em nome de países terceiros» (p. 176) → **em parte**: «Criar registo de transparência para representação de interesses na Assembleia» (de AD, i:315165). _Cria registo de transparência que abrange entidades estrangeiras; não visa só países terceiros._
+- «criar uma Comissão Nacional para a Prevenção da Violência Obstétrica» (p. 44) → **em parte**: «Prevenir e proteger contra a violência obstétrica» (de L, i:315307). _Lei sobre violência obstétrica; o resumo não mostra a criação de uma Comissão Nacional._
+- «do aumento progressivo da licença parental para 16 meses» (p. 34) → **em parte**: «Alargar a licença parental inicial para 180 dias» (de outro, i:315518). _Licença inicial sobe para 180 dias, não 16 meses._
+- «apostar na investigação e combate ao crime organizado que alimenta o tráfico e exploração de seres humanos, nomeadamente a exploração sexual» (p. 17) → **em parte**: «Combater o tráfico de seres humanos e proteger as vítimas» (de Governo, i:356841). _Alarga o crime de tráfico e protege vítimas; não reforça a investigação._
+- «Combater o acorrentamento permanente de animais, promovendo uma campanha nacional de sensibilização e educação» (p. 153) → **em parte**: «Proibir acorrentar animais de forma permanente e mantê-los em varandas» (de PAN, i:356610). _Proíbe o acorrentamento permanente; campanha de sensibilização não aparece no resumo._
+- «estabelecer prazos para a realização das juntas médicas de reavaliação» (p. 59) → **em parte**: «Recuperar as pendências das juntas médicas de avaliação de incapacidade» (de PS, i:315819). _Cria recuperação extraordinária de pendências das juntas médicas; não fixa prazos._
+- «promoção da reabilitação urbana através de benefícios fiscais para obras em imóveis destinados ao arrendamento acessível, da definição de áreas de intervenção prioritária e da alocação de recursos públicos para esse fim» (p. 104) → **em parte**: «Autorizar o Governo a criar incentivos fiscais para a habitação» (de Governo, i:315797). _Incentivos fiscais à reabilitação e arrendamento; não define áreas prioritárias._
+- «revisão do Imposto sobre o Rendimento das Pessoas Coletivas (IRC), nomeadamente da taxa geral cuja redução privilegia sobretudo as grandes empresas» (p. 28) → **faz outra coisa**: «Baixar as taxas gerais de IRC» (de Governo, i:315386). _A lei baixa as taxas gerais de IRC em vez de as rever como proposto._
+- «da criação de uma sobretaxa extraordinária progressiva, em sede de Imposto sobre o Rendimento das Pessoas Coletivas (IRC), sobre o lucro de empresas dos setores da energia, banca, seguros, imobiliário, distribuição alimentar e armamento com um lucro igual ou superior a um milhão e quinhentos mil euros» (p. 7) → **faz outra coisa**: «Baixar as taxas gerais de IRC» (de Governo, i:315386). _A lei baixa o IRC em vez de criar sobretaxa sobre grandes lucros._
+- «da criação de um período de licença parental acrescida de até 14 semanas, paga na totalidade, para os pais cujos filhos necessitem internamento neonatal de mais de 7 dias» (p. 34) → **faz outra coisa**: «Alargar a licença parental inicial para 180 dias» (de outro, i:315518). _Lei sobre licença parental inicial; não prevê licença acrescida por internamento neonatal._
+- «reformular o Imposto Sobre Veículos e o Imposto Único de Circulação em função de critérios ambientais (com base na Avaliação do Ciclo de Vida), do uso do veículo e de eficiência energética» (p. 119) → **faz outra coisa**: «Autorizar o Governo a alterar o Código do Imposto Único de Circulação» (de Governo, i:335943). _Altera a liquidação do IUC; não o liga a critérios ambientais._
+
+## Por tema («a favor» nas votações não unânimes · propostas próprias, com as do Governo quando governava → viraram lei)
+
+
+| Tema | 2022–24 | 2024–25 | desde 2025 | próprias | lei |
+|---|---|---|---|---|---|
+| 🏠 Casa | 58,3% | 59,1% | 65,2% | 27 | 0 |
+| 🩺 Saúde | 66,4% | 72,6% | 77,2% | 54 | 4 |
+| 💶 Trabalho e custo de vida | 71,6% | 86,2% | 77,9% | 56 | 1 |
+| 🧾 Impostos | 51,1% | 64,9% | 52% | 27 | 1 |
+| 👵 Reforma e idosos | 66,7% | 85,7% | 72,2% | 18 | 1 |
+| 👶 Filhos e escola | 68,7% | 80,2% | 77,1% | 78 | 2 |
+| 🛡️ Segurança e justiça | 58,9% | 67,8% | 59,8% | 30 | 2 |
+| 🌍 Imigração | 62,9% | 61,3% | 50% | 20 | 4 |
+| 🌱 Clima e ambiente | 66,7% | 100% | 85,2% | 11 | 0 |
+| 🔎 Corrupção e transparência | 50% | 66,7% | 76,5% | 2 | 0 |
+| ⛪ Religião | – | 60% | 38,5% | 0 | 0 |

@@ -25,6 +25,19 @@ for (const U of ['AD', 'PS', 'CH', 'IL', 'L', 'PCP', 'BE', 'PAN']) {
     if (x && o.verdict === 'contradiz' && x.vote.me === 'A') bad(`${U} contradiz com abstenção ${k} (devia ser meio)`); });
   console.log('promessas', U, JSON.stringify(c));
 }
+// promise delivered: one verdict per pair, keys exact, labels allowed, law id is an XVII initiative with a published law
+{ const inis = new Set(loadLegislature('XVII').map(i => i.id));
+  for (const U of ['AD', 'PS', 'CH', 'IL', 'L', 'PCP', 'BE', 'PAN']) {
+    const f = path.join(WORK, 'ai-out', `entregue-${U}.json`); if (!fs.existsSync(f)) { bad(`entregue-${U} em falta`); continue; }
+    const I = inp(`entregue-${U}.json`), O = out(`entregue-${U}.json`); const c = {};
+    if (I.length !== O.length) bad(`entregue ${U}: contagem ${I.length}/${O.length}`);
+    O.forEach((o, k) => { const x = I[k]; c[o.verdict] = (c[o.verdict] || 0) + 1;
+      if (!x || o.promise !== x.promise.id || String(o.law) !== String(x.law.id)) bad(`entregue ${U} chave ${k}: ${o.promise}/${o.law}`);
+      if (!['cumpre', 'parcial', 'nao', 'sem_relacao'].includes(o.verdict)) bad(`entregue ${U} label ${k}`);
+      if (x && !inis.has(String(x.law.id))) bad(`entregue ${U} lei inexistente ${x.law.id}`);
+      if (o.verdict !== 'sem_relacao' && !(o.why || '').trim()) bad(`entregue ${U} sem porquê ${k}`); });
+    console.log('entregue', U, JSON.stringify(c));
+  } }
 // hand-written findings: every v:<id> cited must exist
 const A = path.join(DOCS, 'achados.json');
 if (fs.existsSync(A)) { const t = fs.readFileSync(A, 'utf8'); const cited = [...t.matchAll(/v:(\d+)/g)].map(m => m[1]); const miss = cited.filter(x => !ids.has(x));

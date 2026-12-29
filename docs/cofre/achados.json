@@ -8,65 +8,156 @@
           "pergunta": "Quem é que o Governo precisou, de verdade, para aprovar as suas leis?",
           "resposta": "Das 282 propostas do Governo e da AD aprovadas e não unânimes, 221 passavam sem depender de um só partido. Nas outras, o voto decisivo foi do CH 37 vezes e do PS 27. Por tema muda tudo: na imigração o Governo dependeu do CH 8 vezes e do PS 2; nos impostos, só do CH (4 vezes, PS nenhuma). Restringir vistos de trabalho e reagrupamento familiar, limitar o acesso de estrangeiros não residentes ao SNS e baixar o IRC só passaram porque o CH votou a favor.",
           "forca": "prova",
-          "partidos": ["AD", "CH", "PS"],
-          "provas": ["v:139244", "v:193137", "v:139604"]
+          "partidos": [
+            "AD",
+            "CH",
+            "PS"
+          ],
+          "provas": [
+            "v:139244",
+            "v:193137",
+            "v:139604"
+          ]
         },
         {
           "pergunta": "Que leis do Governo passaram só porque alguém se absteve?",
           "resposta": "A abstenção do PS deixou passar 33 votações; nas do Governo, o Orçamento de 2027 (na generalidade e na votação final), as Grandes Opções 2026-2029, a prestação social única e a política criminal 2025-2027. Se o PS tivesse votado contra, chumbavam. A abstenção do CH deixou passar 28; nas do Governo, a lei do asilo do novo Pacto europeu, a triagem e o regresso na fronteira, a autorização para mudar o arrendamento urbano e os incentivos fiscais à habitação.",
           "forca": "prova",
-          "partidos": ["PS", "CH", "AD"],
-          "provas": ["v:193246", "v:193320", "v:193272", "v:172316", "v:171115", "v:172084", "v:172578", "v:172083", "v:182960", "v:140382"]
+          "partidos": [
+            "PS",
+            "CH",
+            "AD"
+          ],
+          "provas": [
+            "v:193246",
+            "v:193320",
+            "v:193272",
+            "v:172316",
+            "v:171115",
+            "v:172084",
+            "v:172578",
+            "v:172083",
+            "v:182960",
+            "v:140382"
+          ]
         },
         {
           "pergunta": "Quantas leis passaram contra a vontade do Governo, e quem as fez passar?",
           "resposta": "214 votações aprovadas com a AD a votar contra. Em todas as 214, o CH e o PS votaram os dois a favor: sem os dois juntos nenhuma passa. As propostas vieram sobretudo do CH (51) e do PS (48), depois PAN (34), L (27), PCP (17), BE (14), JPP (12) e IL (10). A coligação mais frequente foi CH + PS + toda a esquerda + PAN + JPP (65 vezes).",
           "forca": "prova",
-          "partidos": ["CH", "PS", "AD"],
+          "partidos": [
+            "CH",
+            "PS",
+            "AD"
+          ],
           "provas": []
         },
         {
           "pergunta": "No Orçamento, quem ajudou quem?",
           "resposta": "O PS conseguiu aprovar 153 propostas de alteração (2026 e 2027); 122 só passaram porque o CH votou a favor. O CH votou a favor de 40% das propostas do PS, e o PS de 3% das do CH. O CH votou ainda a favor de 56% das propostas do PCP e de 54% das do BE; a AD votou a favor de 0,1% e 0%. Das propostas do próprio CH, 6% foram aprovadas (76 de 1299).",
           "forca": "prova",
-          "partidos": ["CH", "PS", "PCP", "BE", "AD"],
+          "partidos": [
+            "CH",
+            "PS",
+            "PCP",
+            "BE",
+            "AD"
+          ],
           "ressalva": "Contagem de votos por lugares; não diz porque o CH vota a favor (concordância, ou fazer passar despesa que o Governo não quer).",
           "provas": []
         }
       ]
     },
     {
-      "titulo": "Dizem uma coisa, votam outra",
+      "titulo": "Promessa, ideia e voto",
       "itens": [
         {
           "pergunta": "Quem vota contra as próprias promessas eleitorais?",
-          "resposta": "A AD, de longe: em 24 votações votou contra propostas que fazem o que o seu programa de 2025 promete. Exemplos: IRC a 17% com taxa menor para PME (proposta do CH), salário médio de 2 000 € (PAN), pré-escolar gratuito a partir dos 3 anos (PCP), pagar aos bombeiros em 30 dias (PAN), alargar a isenção de IMT na compra de casa (CH), reforçar a Creche Feliz (L), baixar o IRS (IL). Todas vinham da oposição. Nos outros partidos (votações distintas): CH 5, PS 3, PCP 2, L, IL e PAN 1, BE 0.",
+          "resposta": "A AD, de longe: em 27 de 109 promessas do seu programa de 2025 com uma votação sobre o mesmo assunto (25%), votou contra (24 votações distintas). Nos outros: CH 6% (7 de 117), PS 3%, PCP 3%, IL 2%, L 1%, PAN 1%, BE 0%. Exemplos da AD: IRC a 17% com taxa menor para PME (proposta do CH), pré-escolar gratuito a partir dos 3 anos (PCP), pagar aos bombeiros em 30 dias (PAN), alargar a isenção de IMT (CH), baixar o IRS (IL). Todas vinham da oposição. Das 27, 7 viraram lei depois, por inteiro ou em parte: 4 por leis do Governo (2 por inteiro: IRC a 17% e descida das taxas de IRS), 2 por leis do PS que a AD deixou passar com abstenção e 1 do PAN contra a qual a AD votou.",
           "forca": "prova",
-          "partidos": ["AD"],
-          "ressalva": "O par promessa-votação foi encontrado por texto e lido por IA; em alguns, a medida da oposição difere em calendário ou montante. Encaixa no padrão de quem governa: vota contra a versão da oposição e faz a sua.",
-          "provas": ["v:139608", "v:140190", "v:171383", "v:171347", "v:172022", "v:171248", "v:193038"]
+          "partidos": [
+            "AD"
+          ],
+          "ressalva": "Par promessa-votação encontrado por texto e lido por IA; em alguns a medida da oposição difere em calendário ou montante. É o padrão de quem governa: vota contra a versão da oposição e aprova a sua. Por isso a percentagem conta, não só o número.",
+          "provas": [
+            "v:139608",
+            "v:140190",
+            "v:171383",
+            "v:171347",
+            "v:172022",
+            "v:171248",
+            "v:193038"
+          ]
+        },
+        {
+          "pergunta": "Das promessas, quantas já são lei?",
+          "resposta": "Promessas de 2025 com uma lei publicada desde 2025 sobre o mesmo assunto, lidas por IA: a AD tem 24 cumpridas por inteiro ou em parte (9 por inteiro), 15 por leis do Governo ou suas. O PS tem 21 (8 por inteiro), 8 por leis próprias. O CH 17, só 3 por lei própria; e em 5 promessas a lei que saiu faz outra coisa. O PAN 17, 6 por leis próprias. O PCP tem 9, mas votou contra 4 das leis que as cumprem; o L votou contra 3 das suas 12.",
+          "forca": "pista",
+          "partidos": [
+            "AD",
+            "PS",
+            "CH",
+            "PAN",
+            "PCP",
+            "L"
+          ],
+          "ressalva": "Só entra a lei mais parecida com cada promessa (por texto), e «em parte» quer dizer que a lei vai no mesmo sentido mas fica aquém. Quem governa aprova mais leis, por isso a AD parte com vantagem.",
+          "provas": []
         },
         {
           "pergunta": "Quem vota «sim» só quando o voto não conta?",
           "resposta": "O PS. Nas propostas do Governo, vota a favor 56% das vezes quando o seu voto não muda o resultado e 31% quando o decide. O mesmo nas propostas da oposição: 56% contra 38%. Por tema, a diferença é maior nas pensões (27% contra 8%), no salário (39% contra 17%) e na segurança (56% contra 31%). O CH tem o mesmo padrão, mais fraco (49% contra 39% nas propostas da oposição; no salário 56% contra 38%).",
           "forca": "pista",
-          "partidos": ["PS", "CH"],
-          "ressalva": "As votações em que um partido decide não são iguais às outras (são as mais disputadas). A diferença é real nas contagens; a explicação «apoio de fachada» é uma de várias.",
+          "partidos": [
+            "PS",
+            "CH"
+          ],
+          "ressalva": "As votações em que um partido decide não são iguais às outras (são as mais disputadas). A diferença é real nas contagens; apoiar só quando não custa é uma explicação entre várias.",
           "provas": []
         },
         {
           "pergunta": "Quem vota contra uma ideia só por causa de quem a propõe?",
           "resposta": "Em 28 pares de propostas iguais (confirmados por leitura), o L e o PCP votam a favor quando o autor é de esquerda e abstêm-se quando a mesma medida vem do CH: subsídio de doença a 100% para doentes oncológicos (a favor na do PAN e na do BE, abstenção na do CH), transportes gratuitos para antigos combatentes, isenção de IRS para vítimas de abusos na Igreja, reabertura da linha do Corgo. O CH faz o mesmo ao contrário: contra o subsídio de funeral do PCP, a favor do do PS, igual; abstenção nos transportes para antigos combatentes do BE, a favor nos seus. A AD vota a favor dos cuidados paliativos pediátricos que propôs e abstém-se nas versões do CH e do PAN.",
           "forca": "prova",
-          "partidos": ["L", "PCP", "CH", "AD"],
-          "provas": ["v:171071", "v:171068", "v:171066", "v:171893", "v:171895", "v:172086", "v:172087", "v:172639", "v:172637", "v:171361", "v:171362", "v:170904", "v:170908", "v:170909"]
+          "partidos": [
+            "L",
+            "PCP",
+            "CH",
+            "AD"
+          ],
+          "provas": [
+            "v:171071",
+            "v:171068",
+            "v:171066",
+            "v:171893",
+            "v:171895",
+            "v:172086",
+            "v:172087",
+            "v:172639",
+            "v:172637",
+            "v:171361",
+            "v:171362",
+            "v:170904",
+            "v:170908",
+            "v:170909"
+          ]
         },
         {
-          "pergunta": "O L e o PCP têm um cordão em torno do CH?",
+          "pergunta": "O L e o PCP votam contra o que vem do CH, mesmo quando concordam?",
           "resposta": "Sim, nos números. O L vota a favor de 6% das propostas do CH e o PCP de 3%. O BE, também de esquerda, vota a favor de 52% (sobretudo recomendações sobre carreiras e saúde, em que o L e o PCP se abstêm). O PS vota a favor de 38%. O CH, ao contrário, vota a favor de 34% das propostas do PCP, 33% das do L e 29% das do BE.",
           "forca": "prova",
-          "partidos": ["L", "PCP", "BE", "CH", "PS"],
-          "provas": ["v:139906", "v:139005", "v:172258"]
+          "partidos": [
+            "L",
+            "PCP",
+            "BE",
+            "CH",
+            "PS"
+          ],
+          "provas": [
+            "v:139906",
+            "v:139005",
+            "v:172258"
+          ]
         }
       ]
     },
@@ -75,31 +166,56 @@
       "itens": [
         {
           "pergunta": "O PS e o PSD votam diferente no Governo e na oposição?",
-          "resposta": "Muito. O PS, a governar com maioria (XV), votou a favor de 10% das propostas dos outros; na oposição, 39% (XVI) e 45% (XVII). O PSD na oposição (XV) votou a favor de 37%; no Governo, 15% (XVI) e 12% (XVII). Nenhum outro partido muda tanto entre legislaturas.",
+          "resposta": "Muito. O PS, a governar com maioria (2022–24), votou a favor de 10% das propostas dos outros; na oposição, 39% (2024–25) e 45% (desde 2025). O PSD na oposição (2022–24) votou a favor de 37%; no Governo, 15% (2024–25) e 12% (desde 2025). Nenhum outro partido muda tanto entre legislaturas.",
           "forca": "prova",
-          "partidos": ["PS", "AD"],
+          "partidos": [
+            "PS",
+            "AD"
+          ],
           "provas": []
         },
         {
           "pergunta": "Que propostas iguais votaram ao contrário quando mudaram de lugar?",
           "resposta": "O PSD, na oposição em 2022-2023, votou a favor de mais 100 € por mês para antigos combatentes, do apoio extraordinário aos bombeiros voluntários, de cumprir a Lei de Bases do Clima e de mandar utentes do SNS para o privado ou o social quando acaba o tempo de espera; agora, no Governo, votou contra as mesmas propostas. O PS fez o inverso: no Governo votou contra o apoio aos bombeiros, a proteção das vítimas de violência doméstica, o registo de lobbying e o Programa Nacional de Deseucaliptização; na oposição, votou a favor.",
           "forca": "prova",
-          "partidos": ["AD", "PS"],
+          "partidos": [
+            "AD",
+            "PS"
+          ],
           "ressalva": "Igualdade das propostas confirmada por leitura dos títulos e resumos (IA); a proposta antiga só tem título.",
-          "provas": ["i:315637", "i:315510", "i:315056", "i:315329", "i:315090", "i:315315", "i:315469"]
+          "provas": [
+            "i:315637",
+            "i:315510",
+            "i:315056",
+            "i:315329",
+            "i:315090",
+            "i:315315",
+            "i:315469"
+          ]
         },
         {
           "pergunta": "Quem mais mudou de ideias sem mudar de lugar?",
           "resposta": "A IL. Em propostas iguais votadas antes e agora, passou 6 vezes de «a favor» para «contra» e só 1 ao contrário (propostas confirmadas iguais), sempre na oposição. Exemplos: subsídio de doença a 100% na doença oncológica, proibir coleiras de choque, proteção de idosos vítimas de crimes, patrono para vítimas de violência doméstica.",
           "forca": "prova",
-          "partidos": ["IL"],
-          "provas": ["i:315048", "i:356420", "i:315712", "i:315371"]
+          "partidos": [
+            "IL"
+          ],
+          "provas": [
+            "i:315048",
+            "i:356420",
+            "i:315712",
+            "i:315371"
+          ]
         },
         {
           "pergunta": "A relação AD–CH muda com as eleições?",
           "resposta": "Nas votações divididas, a AD e o CH votaram igual 50% das vezes em julho de 2025 e 22% em fevereiro de 2026, o mês mais baixo da legislatura. O CH e o PS votaram igual entre 40% e 51% quase todos os meses, mais do que o CH com a AD; em dezembro de 2026 caiu para 29%.",
           "forca": "pista",
-          "partidos": ["AD", "CH", "PS"],
+          "partidos": [
+            "AD",
+            "CH",
+            "PS"
+          ],
           "ressalva": "Cada mês tem 100 a 190 votações divididas e o que se vota muda de mês para mês.",
           "provas": []
         }
@@ -110,49 +226,76 @@
       "itens": [
         {
           "pergunta": "Quem nunca rompe com o partido?",
-          "resposta": "CH, PCP, BE, L e PAN: nenhum deputado votou diferente do grupo em nenhuma votação das três legislaturas (XV, XVI, XVII). Ruturas só há no PS, no PSD e, duas vezes, na IL.",
+          "resposta": "CH, PCP, BE, L e PAN: nenhum deputado votou diferente do grupo em nenhuma votação das três legislaturas (2022 a 2026). Ruturas só há no PS, no PSD e, duas vezes, na IL.",
           "forca": "prova",
-          "partidos": ["CH", "PCP", "BE", "L", "PAN"],
+          "partidos": [
+            "CH",
+            "PCP",
+            "BE",
+            "L",
+            "PAN"
+          ],
           "provas": []
         },
         {
           "pergunta": "Quando o PS rompe, quem rompe e porquê?",
-          "resposta": "Quase sempre o mesmo grupo de 10 a 14 deputados, com o antigo líder Pedro Nuno Santos, a votar a favor quando o PS se abstém: tornar a violação e outros crimes sexuais crimes públicos (três votações) e reconhecer o Estado da Palestina (duas). As ruturas do PS foram 134 votações na XV (no Governo, com maioria), 36 na XVI e 43 na XVII.",
+          "resposta": "Quase sempre o mesmo grupo de 10 a 14 deputados, com o antigo líder Pedro Nuno Santos, a votar a favor quando o PS se abstém: tornar a violação e outros crimes sexuais crimes públicos (três votações) e reconhecer o Estado da Palestina (duas). As ruturas do PS foram 134 votações em 2022–24 (no Governo, com maioria), 36 em 2024–25 e 43 desde 2025.",
           "forca": "prova",
-          "partidos": ["PS"],
+          "partidos": [
+            "PS"
+          ],
           "provas": []
         },
         {
           "pergunta": "Quando o PSD rompe, quem rompe?",
           "resposta": "Os deputados dos Açores e da Madeira. Votam contra o próprio grupo no subsídio social de mobilidade aérea e na majoração das prestações sociais nas regiões. Os deputados das ilhas são 4,8% dos lugares e fazem 37% das ruturas com nome; em duas votações, deputados do PSD e do PS das ilhas votaram juntos contra os dois grupos.",
           "forca": "prova",
-          "partidos": ["AD", "PS"],
+          "partidos": [
+            "AD",
+            "PS"
+          ],
           "provas": []
         }
       ]
     },
     {
-      "titulo": "Trabalho ou montra",
+      "titulo": "O que fazem com o tempo",
       "itens": [
         {
           "pergunta": "Quanto do que propõem obriga a alguma coisa?",
           "resposta": "Dois terços das 491 iniciativas do CH são recomendações ao Governo, que não obrigam (67%); AD 69%, JPP 67%, PS 64%, L 62%, PAN 60%, PCP 51%, BE 52%, IL 47%. O CH tem 162 iniciativas à espera de votação; o PCP 115, com 284 dias de espera a meio da lista.",
           "forca": "prova",
-          "partidos": ["CH", "AD", "PCP", "IL"],
+          "partidos": [
+            "CH",
+            "AD",
+            "PCP",
+            "IL"
+          ],
           "provas": []
         },
         {
           "pergunta": "Quem repete propostas já chumbadas?",
-          "resposta": "O PCP: 37% das suas iniciativas na XVII são quase iguais a outras que já apresentou na XV ou XVI, e 46 dessas já tinham sido chumbadas. O CH repetiu 71 (30 chumbadas antes), o BE 50 (29) e o PAN 65 (24).",
+          "resposta": "O PCP: 37% das suas iniciativas desde 2025 são quase iguais a outras que já apresentou em 2022–25, e 46 dessas já tinham sido chumbadas. O CH repetiu 71 (30 chumbadas antes), o BE 50 (29) e o PAN 65 (24).",
           "forca": "prova",
-          "partidos": ["PCP", "CH", "BE", "PAN"],
+          "partidos": [
+            "PCP",
+            "CH",
+            "BE",
+            "PAN"
+          ],
           "provas": []
         },
         {
-          "pergunta": "Quem perde votações de propósito para não perder?",
+          "pergunta": "Quem manda propostas para a comissão em vez de as votar?",
           "resposta": "Mandar a própria iniciativa para a comissão sem votação evita uma derrota no plenário. O PAN fê-lo 16 vezes, o L 14, o PS 11, o CH 8 (incluindo restringir a nacionalidade e quotas para estrangeiros) e o Governo 6 (incluindo restringir vistos e mudar a Lei da Nacionalidade).",
           "forca": "pista",
-          "partidos": ["PAN", "L", "PS", "CH", "AD"],
+          "partidos": [
+            "PAN",
+            "L",
+            "PS",
+            "CH",
+            "AD"
+          ],
           "ressalva": "Também se usa para negociar o texto em comissão, não só para fugir ao chumbo.",
           "provas": []
         },
@@ -160,14 +303,25 @@
           "pergunta": "Quem pergunta mais ao Governo, e sobre quê?",
           "resposta": "O deputado único do BE fez 620 perguntas escritas; os 3 do PCP 730 (243 cada); o CH 1 374 (23 por deputado); a AD 444 (5 por deputado). O Governo responde a todos por igual (85% a 92%), em cerca de 30 dias. Palavras próprias: CH câmaras municipais, dívidas, ocupação, rendas; PS fundos do PRR, concelhos, urgências, incêndios, Algarve; JPP quase só Madeira; PAN animais e bem-estar.",
           "forca": "prova",
-          "partidos": ["BE", "PCP", "CH", "PS", "JPP", "PAN", "AD"],
+          "partidos": [
+            "BE",
+            "PCP",
+            "CH",
+            "PS",
+            "JPP",
+            "PAN",
+            "AD"
+          ],
           "provas": []
         },
         {
           "pergunta": "Quem muda de voto entre a primeira e a última votação da mesma lei?",
-          "resposta": "O PS a governar com maioria (XV) mudou 29 vezes, todas para «a favor» no fim. Na XVII, o JPP mudou 11 vezes em propostas do Governo, 8 delas para menos apoio: da abstenção na generalidade ao contra no Orçamento de 2026 e na triagem na fronteira, e de a favor para abstenção na descida do IRS.",
+          "resposta": "O PS a governar com maioria (2022–24) mudou 29 vezes, todas para «a favor» no fim. Na 2025–26, o JPP mudou 11 vezes em propostas do Governo, 8 delas para menos apoio: da abstenção na generalidade ao contra no Orçamento de 2026 e na triagem na fronteira, e de a favor para abstenção na descida do IRS.",
           "forca": "prova",
-          "partidos": ["PS", "JPP"],
+          "partidos": [
+            "PS",
+            "JPP"
+          ],
           "provas": []
         }
       ]
