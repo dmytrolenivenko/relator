@@ -112,7 +112,26 @@ export function weight(c: Cand, units: readonly string[], lead: [string, string]
 }
 
 /**
- * The next question: the heaviest one that is not a repeat. One per group; never two of the same `tema` in a row (unless nothing else is
+ * The deck balance (29-12-2026, docs/ToDo/plano-vota-tu-menos-e-melhor.md): the questions are mostly opposition bills (PSD voted for 13 %
+ * of them, JPP 97 %), so a plain count rewarded whoever votes «a favor» most when the reader says Sim a lot, and the government side when
+ * the reader says Não. Each new question is drawn only from the better-balanced half of what is left: the half that keeps every party's
+ * «for» and «against» votes in the questions asked so far closest to even. On the real votes this cuts the «Não» reader's AD-first rate
+ * from 49 % to about 24 % with nothing hidden: the score stays a plain «como tu − ao contrário». tools/test/vota-tu-mini.test.mjs.
+ */
+const dirOf = (m: number | null | undefined): number => m === null || m === undefined || m === 0 ? 0 : m > 0 ? 1 : -1;
+export function balanceCost(c: Cand, asked: readonly Cand[], units: readonly string[]): number {
+  let cost = 0;
+  for (const u of units) { const b = asked.reduce((t, a) => t + dirOf(a.moves[u]), 0) + dirOf(c.moves[u]); cost += b * b; }
+  return cost;
+}
+export function balancedHalf(ok: readonly Cand[], asked: readonly Cand[], units: readonly string[]): Cand[] {
+  if (ok.length < 2) return [...ok];
+  const costs = ok.map(c => balanceCost(c, asked, units)), sorted = [...costs].sort((a, b) => a - b), median = sorted[Math.floor((sorted.length - 1) / 2)];
+  return ok.filter((_, i) => costs[i] <= median);
+}
+
+/**
+ * The next question: the heaviest one that is not a repeat, from the better-balanced half (balancedHalf). One per group; never two of the same `tema` in a row (unless nothing else is
  * left); at most MAX_SMALL of `alcance` 1; the first one is of `alcance` 3 when there is one. Ties are drawn with `rnd` (0 ≤ x < 1).
  */
 export function pickNext(pool: readonly Cand[], asked: readonly Cand[], given: readonly Given[], units: readonly string[], rnd: () => number, seen: ReadonlySet<string> = new Set()): Cand | null {
@@ -136,6 +155,7 @@ export function pickNext(pool: readonly Cand[], asked: readonly Cand[], given: r
   ];
   for (const f of soft) { const r = ok.filter(f); if (r.length) ok = r; }
   if (!ok.length) return null;
+  ok = balancedHalf(ok, asked, units);
   const lead = leadersOf(given, units);
   let best: Cand[] = [], top = -Infinity;
   for (const c of ok) { const w = weight(c, units, lead); if (w > top) { top = w; best = [c]; } else if (w === top) best.push(c); }

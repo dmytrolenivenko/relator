@@ -272,15 +272,16 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const authorOf = (l: Law): string[] => authorUnits(l, unitOf, GOV_UNIT);
   const scoreOf = (answers: Answered[]): Record<string, Score> => scoring.scoreOf(UNITS, answers, authorOf);
   /** What one answer did to one unit on the signed scale, and why, for every screen that shows a point: «+1», «−1», «+1,25 · propôs a lei». null = nothing counted. */
-  const pointsWhy = (law: Law, p: string, a: Ans): { n: number; text: string } | null => { const v = scoring.pts(a, law.pos[p]); if (v === null) return null; const au = authorOf(law).includes(p), n = (v - 1) * (au ? scoring.AUTHOR_WEIGHT : 1); return { n, text: au && v !== 1 ? `${signed(n)} · autor ×${scoring.AUTHOR_WEIGHT}` : signed(n) }; };
+  // Universal score (29-12-2026): the author no longer counts more; one card is +1 / 0 / −1 before the habit weight, which the end screen applies.
+  const pointsWhy = (law: Law, p: string, a: Ans): { n: number; text: string } | null => { const v = scoring.pts(a, law.pos[p]); if (v === null) return null; const n = v - 1; return { n, text: signed(n) }; };
   const rankOf = (answers: Answered[]) => scoring.rankOf(UNITS, answers, authorOf);
   const FUNNEL = scoring.FUNNEL;
   const shortlist = (answers: Answered[]) => scoring.shortlist(UNITS, answers, scoring.FUNNEL, authorOf);
   const isTie = (s: { top: string[]; tied: string[] }) => scoring.isTie(s);
   /** The one sentence every game prints for its points (the Percurso says the same in points). */
-  const POINTS_RULE = 'Os pontos são os mesmos em todos os jogos e no Percurso: em cada lei a que respondes concordo ou discordo, quem a propôs conta 1,25 vezes (a iniciativa pesa um pouco mais, mas nunca vira um partido que votou menos como tu); cada outro partido conta uma vez: votou como tu = 2, absteve-se = 1, votou ao contrário = 0. «Abstenho-me» e «Não sei» não contam.';
+  const POINTS_RULE = 'A mesma regra em todos os jogos: em cada lei a que respondes Sim ou Não, um partido que votou como tu ganha, um que se absteve fica igual, um que votou ao contrário perde. Quem propôs a lei conta como qualquer voto. «Abstenho-me» e «Não sei» não contam.';
   const LINES_RULE = scoring.RULE_LINE_COST;
-  const RULE_SCORE = POINTS_RULE + ' Percentagem = pontos a dividir pelo máximo possível. Também não contam as leis em que o partido não tem uma posição clara no registo da votação. Entram no funil os 5 partidos com maior percentagem, mais os empatados com o 5.º; se o empate deixar mais de 5, aparecem até 2 cartas de desempate (leis que dividem os empatados).';
+  const RULE_SCORE = POINTS_RULE + ' A percentagem ao lado de cada partido é só quantas vezes votou como tu; a ordem é a dos pontos. Também não contam as leis em que o partido não tem uma posição clara no registo da votação. Entram no funil os 5 partidos com mais pontos, mais os empatados com o 5.º; se o empate deixar mais de 5, aparecem até 2 cartas de desempate (leis que dividem os empatados).';
   /** "Disseste concordo a 8 de 10" + each party's own counts in those same laws. */
   function countsLine(answers: Answered[], parties: string[], extra = ''): string {
     const said = answers.filter(x => x.a !== 'skip');
@@ -290,7 +291,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     const head = `<p class="ft-said"><b>${f}</b> concordo · <b>${a}</b> abstenho-me · <b>${c}</b> discordo${skipped ? ` · ${skipped} não sei` : ''}${esc(extra)}</p>`;
     if (!parties.length) return head;
     // A small table: party, how close to you, and its own votes on those same laws (one row on PC, two lines on a phone).
-    const rows = [...parties].sort((a, b) => (sc[b].pct ?? -1) - (sc[a].pct ?? -1)).map(p => {
+    const rows = [...parties].sort((a, b) => scoring.fitKey(sc[b]) - scoring.fitKey(sc[a])).map(p => {
       const v = sc[p].pct;
       return `<div class="ft-r" style="--pc:${colorOf(p)}"><span class="ft-p"><b>${esc(p)}</b><small>${esc(nameOf(p))}</small></span>
         <span class="ft-m"><span class="ft-bar"><i style="width:${v ?? 0}%"></i></span>${SHOW_POINTS ? `<b>${scoring.shownLine(sc[p])}</b>` : ''}</span>
@@ -678,10 +679,9 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     if (said.length < 4 || new Set(said.map(x => x.a)).size > 1) return '';
     return `<p class="note">Sempre «${ANS_LABEL[said[0].a]}»: diz pouco sobre ti.</p>`;
   };
-  /** The parties within 5 points of the first: said out loud, so a thin lead never reads as a verdict. */
+  /** The parties sharing first place (universal score, within TIE_FIT): said out loud, so a thin lead never reads as a verdict. */
   const closeNote = (ans: Answered[], ps: string[]): string => {
-    const sc = scoreOf(ans), lead = Math.max(...ps.map(p => sc[p].pct ?? -1));
-    const near = ps.filter(p => lead - (sc[p].pct ?? -100) <= 5);
+    const near = scoring.leadersOf(scoreOf(ans), ps);
     return near.length > 1 ? `<p class="note">Muito perto: ${list(near)}.</p>` : '';
   };
   const splits = (l: Law, ps: string[]) => ps.every(p => has(l.pos[p])) && new Set(ps.map(p => l.pos[p])).size > 1;

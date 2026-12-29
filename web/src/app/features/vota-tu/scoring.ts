@@ -70,32 +70,80 @@ export function surpriseOf(a: Ans, positions: readonly (Position | null | undefi
   return null;
 }
 
-/** `authorOf(law)`: the units that wrote the law; each counts it AUTHOR_WEIGHT times (its own vote on it is the same as the reader's or the opposite). Without it, every party counts once. */
-export function scoreOf(parties: string[], answers: Answered[], authorOf?: (law: Law) => readonly string[]): Record<string, Score> {
-  const r: Record<string, Score> = {};
-  const auth = new Map<Law, readonly string[]>();
-  const authors = (l: Law): readonly string[] => { if (!authorOf) return []; let a = auth.get(l); if (!a) { a = authorOf(l); auth.set(l, a); } return a; };
+/* ---------------------------------------------------------------------------------------------------------------------------------
+ * THE UNIVERSAL SCORE (docs/ToDo/plano-vota-tu-menos-e-melhor.md, 29-12-2026): one rule for every game that asks Sim / Não on laws.
+ *
+ * Score = «como tu» − «ao contrário» (an abstention 0; the author of a law counts like any vote, no bonus), the SAME in every game, so
+ * what the screen counts is exactly what orders the parties. First place is shared only on an equal score.
+ *
+ * The bias it does not fix by itself: parties say «a favor» to very different shares of the contested bills (AD 20 %, PAN 78 %, JPP 79 %;
+ * most bills are the opposition's). With a random deck, a reader who says Não a lot got AD first 49 % of the time. That is fixed where it
+ * starts, in the DECK: every game deals laws that keep each party's «for» and «against» votes close to even (balancedDeck here,
+ * mini-rules balancedHalf), which brings it to about 24 % with nothing hidden.
+ *
+ * Tried and dropped the same day: weighting each answer by how rare it is for the reader (a Sim 2·(1 − y), a Não 2·y). It removed the
+ * bias on paper but the panel (29-12-2026) showed what it costs: a party with 2 «como tu» and 4 «ao contrário» above one with 6 and 2
+ * (Mika), and a reader who honestly agreed with all ten laws got a four-way tie of PS (4 · 5) and Livre (8 · 1) (Magdalena). In the
+ * simulation 19 % of winners were beaten on both counts by another party. A rule the reader cannot see on the screen is not fair to them.
+ * ------------------------------------------------------------------------------------------------------------------------------- */
+
+/** First place is shared below this gap: with whole-number scores, only an equal score is a tie. */
+export const TIE_FIT = 0.5;
+
+/** Every unit's score: +1 per law it voted like the reader, 0 abstained (or a candidacy split), −1 the other way (×2 on a double card). */
+export function fitOf(parties: readonly string[], answers: readonly { law: Pick<Law, 'pos'>; a: Ans; double?: boolean }[]): Record<string, { fit: number | null; exp: null }> {
+  const r: Record<string, { fit: number | null; exp: null }> = {};
   for (const p of parties) {
-    let s = 0, m = 0;
-    // A candidacy of several groups counts ONCE per law, like every other party (pts: 2 when all its groups voted like the reader,
-    // 0 when all voted the other way, 1 when they split). Summing its groups (ptsSum) made the AD swing ±2 where a party swings ±1 (panel 2026-12-04).
-    for (const x of answers) { const v = pts(x.a, x.law.pos[p]); if (v === null) continue; const w = (x.double ? 2 : 1) * (authors(x.law).includes(p) ? AUTHOR_WEIGHT : 1); s += v * w; m += 2 * w; }
-    r[p] = { s, m, pct: m ? Math.round(100 * s / m) : null };
+    let fit = 0, any = false;
+    for (const x of answers) {
+      if (x.a !== 'F' && x.a !== 'C') continue;
+      const v = pts(x.a, x.law.pos[p]); if (v === null) continue;
+      any = true; fit += (v - 1) * (x.double ? 2 : 1);
+    }
+    r[p] = { fit: any ? fit : null, exp: null };
   }
   return r;
 }
 
-export function rankOf(parties: string[], answers: Answered[], authorOf?: (law: Law) => readonly string[]): ({ p: string; i: number } & Score)[] {
-  const sc = scoreOf(parties, answers, authorOf);
-  return parties.map((p, i) => ({ p, i, ...sc[p] })).sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1) || a.i - b.i);
+/**
+ * Each unit's Score: `s` of `m` points and `pct` say how often it voted like the reader (a fact, shown on screen); `fit` is the
+ * universal score (como tu − ao contrário) that ORDERS the units. The author of a law no longer counts more (29-12-2026: one rule, the vote decides); `authorOf`
+ * is accepted and ignored so older callers keep compiling.
+ */
+export function scoreOf(parties: string[], answers: Answered[], _authorOf?: (law: Law) => readonly string[]): Record<string, Score> {
+  const r: Record<string, Score> = {}, f = fitOf(parties, answers);
+  for (const p of parties) {
+    let s = 0, m = 0;
+    // A candidacy of several groups counts ONCE per law, like every other party (pts: 2 when all its groups voted like the reader,
+    // 0 when all voted the other way, 1 when they split). Summing its groups (ptsSum) made the AD swing ±2 where a party swings ±1 (panel 2026-12-04).
+    for (const x of answers) { const v = pts(x.a, x.law.pos[p]); if (v === null) continue; const w = x.double ? 2 : 1; s += v * w; m += 2 * w; }
+    r[p] = { s, m, pct: m ? Math.round(100 * s / m) : null, fit: f[p].fit, exp: f[p].exp };
+  }
+  return r;
 }
 
-/** Top 5, plus everyone tied with the 5th: never cut by seat order. */
+/** The order of every ranking: the universal score, then (equal) more agreement, then the given order. Not measured = last. */
+export const fitKey = (sc: Score | undefined): number => !sc || sc.pct === null ? -Infinity : (sc.fit ?? 0) * 1e4 + sc.pct;
+
+export function rankOf(parties: string[], answers: Answered[], authorOf?: (law: Law) => readonly string[]): ({ p: string; i: number } & Score)[] {
+  const sc = scoreOf(parties, answers, authorOf);
+  return parties.map((p, i) => ({ p, i, ...sc[p] })).sort((a, b) => fitKey(b) - fitKey(a) || a.i - b.i);
+}
+
+/** The units sharing first place: within TIE_FIT of the best score. Empty when nobody is measured. */
+export function leadersOf(sc: Record<string, Score>, parties: readonly string[]): string[] {
+  const m = parties.filter(p => sc[p] && sc[p].pct !== null);
+  if (!m.length) return [];
+  const best = Math.max(...m.map(p => sc[p].fit ?? 0));
+  return m.filter(p => best - (sc[p].fit ?? 0) < TIE_FIT);
+}
+
+/** Top 5, plus everyone tied with the 5th (same universal score): never cut by seat order. `pct` is the 5th's agreement, kept for older texts. */
 export function shortlist(parties: string[], answers: Answered[], funnel = FUNNEL, authorOf?: (law: Law) => readonly string[]): { top: string[]; tied: string[]; pct: number | null } {
   const r = rankOf(parties, answers, authorOf).filter(x => x.pct !== null);
   if (r.length <= funnel) return { top: r.map(x => x.p), tied: [], pct: null };
-  const p3 = r[funnel - 1].pct as number;
-  return { top: r.filter(x => (x.pct as number) > p3).map(x => x.p), tied: r.filter(x => x.pct === p3).map(x => x.p), pct: p3 };
+  const cut = fitKey(r[funnel - 1]);
+  return { top: r.filter(x => fitKey(x) > cut).map(x => x.p), tied: r.filter(x => fitKey(x) === cut).map(x => x.p), pct: r[funnel - 1].pct };
 }
 
 export const isTie = (s: { top: string[]; tied: string[] }, funnel = FUNNEL): boolean => s.top.length + s.tied.length > funnel;
@@ -167,7 +215,7 @@ export function linePenalty(lines: Line[], party: string, skipLawId?: string): n
   return 0 - lineCosts(lines.filter(l => l.law.id !== skipLawId), party).reduce((a, b) => a + b, 0) || 0;
 }
 /** A card tally on the signed scale (+1 like you, 0 abstained, −1 against, author ×AUTHOR_WEIGHT): s − m/2. */
-export const netOf = (sc: Score | undefined): number => sc ? sc.s - sc.m / 2 : 0;
+export const netOf = (sc: Score | undefined): number => !sc ? 0 : sc.fit !== undefined && sc.fit !== null ? sc.fit : sc.s - sc.m / 2;
 /**
  * The `n` units with the most points; everybody tied with the last of them goes too, and never fewer than `min` while that many exist.
  * Nobody leaves by a line: they leave only by points.
@@ -180,13 +228,12 @@ export function topByTotal(parties: readonly string[], total: Record<string, num
 }
 
 /** Every card scores each finalist 2 / 1 / 0 against the answer (the same rule as the first round); the totals decide. */
-export function finalWins(finalists: string[], items: FinalItem[], answers: FinalAns[], authorOf?: (law: Law) => readonly string[]): Record<string, number> {
+export function finalWins(finalists: string[], items: FinalItem[], answers: FinalAns[], _authorOf?: (law: Law) => readonly string[]): Record<string, number> {
   const w: Record<string, number> = Object.fromEntries(finalists.map(p => [p, 0]));
   answers.forEach((a, i) => {
     const it = items[i];
     if (a === 'skip' || isPair(it)) return;
-    const au = authorOf?.(it) ?? [];
-    for (const p of finalists) { const v = pts(a as Ans, it.pos[p]); if (v !== null) w[p] += v * (au.includes(p) ? AUTHOR_WEIGHT : 1); }
+    for (const p of finalists) { const v = pts(a as Ans, it.pos[p]); if (v !== null) w[p] += v; }
   });
   return w;
 }
@@ -197,14 +244,13 @@ export function finalState(finalists: string[], items: FinalItem[], answers: Fin
   return { w, sorted, leaders, winner: leaders.length === 1 ? leaders[0] : null };
 }
 
-/** The final's cards on the signed scale (+1 / 0 / −1 per card, author ×AUTHOR_WEIGHT): the same points the cards of round one give. */
-export function finalNet(finalists: string[], items: FinalItem[], answers: FinalAns[], authorOf?: (law: Law) => readonly string[]): Record<string, number> {
+/** The final's cards on the universal score (+1 / 0 / −1 per card, the author like any vote): the same points the cards of round one give. */
+export function finalNet(finalists: string[], items: FinalItem[], answers: FinalAns[], _authorOf?: (law: Law) => readonly string[]): Record<string, number> {
   const w: Record<string, number> = Object.fromEntries(finalists.map(p => [p, 0]));
   answers.forEach((a, i) => {
     const it = items[i];
-    if (!it || a === 'skip' || isPair(it)) return;
-    const au = authorOf?.(it) ?? [];
-    for (const p of finalists) { const v = pts(a as Ans, it.pos[p]); if (v !== null) w[p] += (v - 1) * (au.includes(p) ? AUTHOR_WEIGHT : 1); }
+    if (!it || isPair(it) || (a !== 'F' && a !== 'C')) return;
+    for (const p of finalists) { const v = pts(a, it.pos[p]); if (v !== null) w[p] += v - 1; }
   });
   return w;
 }
@@ -240,27 +286,30 @@ export function spread(law: Law, parties: string[]): number {
  * other party could reach (it scores 2 on every remaining card). Conservative: any tie at the limit says false.
  */
 export function fieldLocked(parties: string[], answers: Answered[], left: number, funnel = FUNNEL): boolean {
-  const sc = scoreOf(parties, answers), x = 2 * Math.max(0, left), s = shortlist(parties, answers, funnel);
+  // Universal score: one more card moves a unit by at most 1, so `left` cards move it by `left` either way.
+  const sc = scoreOf(parties, answers), x = Math.max(0, left), s = shortlist(parties, answers, funnel);
   const inside = [...s.top, ...s.tied];
   if (inside.length !== funnel || parties.length <= funnel) return false;
-  const lo = (p: string) => sc[p].m + x ? sc[p].s / (sc[p].m + x) : -1;
-  const hi = (p: string) => sc[p].m + x ? (sc[p].s + x) / (sc[p].m + x) : -1;
-  const loMin = Math.min(...inside.map(lo)), hiMax = Math.max(...parties.filter(p => !inside.includes(p)).map(hi), -1);
-  return (loMin - hiMax) * 100 >= 1;
+  const f = (p: string) => sc[p].pct === null ? null : sc[p].fit ?? 0;
+  const loMin = Math.min(...inside.map(p => (f(p) ?? -Infinity) - x));
+  const hiMax = Math.max(...parties.filter(p => !inside.includes(p)).map(p => (f(p) ?? -Infinity) + x), -Infinity);
+  return loMin - hiMax >= TIE_FIT;
 }
 
 export interface Seat { code: string | null; pct: number | null; n: number; measurable: boolean; reason: 'poucos' | 'empate' | 'curto' | null }
-/** Where the person sits: the party with the highest agreement over their whole record; not measurable with fewer than MIN_VOTES counted, on a tie, or with a lead under MIN_LEAD points of pct. */
+/** Where the person sits: the first by the universal score over their whole record; not measurable with fewer than MIN_VOTES counted, on a tie, or with a lead under MIN_LEAD % of the laws counted (at least TIE_FIT). */
 export const MIN_VOTES = 10, MIN_LEAD = 5;
 /** The seat rule as the reader sees it, word for word (record page and home caption). Change the rule above, change this. */
-export const RULE_SEAT = 'O teu lugar é ao lado do partido com maior percentagem de votos iguais aos teus em todo o teu registo, pela mesma regra dos jogos. Só conta a partir de 10 leis; com empate no primeiro lugar, ou com menos de 5 pontos de avanço, o lugar fica por decidir.';
+export const RULE_SEAT = 'O teu lugar é ao lado do partido que mais vota como tu em todo o teu registo, pela mesma regra dos jogos: votou como tu menos votou ao contrário. Só conta a partir de 10 leis; com empate no primeiro lugar, ou com um avanço menor do que 5 % das leis, o lugar fica por decidir.';
 export function seatOf(parties: string[], answers: Answered[]): Seat {
   const n = answers.filter(x => x.a !== 'skip').length;
   const ranked = rankOf(parties, answers).filter(x => x.pct !== null);
   const first = ranked[0], second = ranked[1];
   if (n < MIN_VOTES || !first) return { code: null, pct: null, n, measurable: false, reason: 'poucos' };
-  if (second && second.pct === first.pct) return { code: null, pct: null, n, measurable: false, reason: 'empate' };
-  if (second && (first.pct as number) - (second.pct as number) < MIN_LEAD) return { code: null, pct: null, n, measurable: false, reason: 'curto' };
+  const gap = second ? (first.fit ?? 0) - (second.fit ?? 0) : Infinity;
+  if (gap <= 0) return { code: null, pct: null, n, measurable: false, reason: 'empate' };
+  // One law more in agreement moves the signed score by 2 (at 50/50): a lead of MIN_LEAD % of the laws is 2·MIN_LEAD·n/100.
+  if (gap < Math.max(TIE_FIT, 2 * MIN_LEAD * n / 100)) return { code: null, pct: null, n, measurable: false, reason: 'curto' };
   return { code: first.p, pct: first.pct, n, measurable: true, reason: null };
 }
 
@@ -303,10 +352,10 @@ export function pooledOf(parties: string[], answers: Answered[], duels: Duel[]):
 }
 /** shortlist() for any score table: the top `funnel` by pct, plus everyone tied with the last of them. Parties with nothing counted are left out. */
 export function shortlistOf(parties: string[], sc: Record<string, Score>, funnel = FUNNEL): string[] {
-  const r = parties.map((p, i) => ({ p, i, pct: sc[p]?.pct ?? null })).filter(x => x.pct !== null).sort((a, b) => (b.pct as number) - (a.pct as number) || a.i - b.i);
+  const r = parties.map((p, i) => ({ p, i, k: fitKey(sc[p]) })).filter(x => x.k !== -Infinity).sort((a, b) => b.k - a.k || a.i - b.i);
   if (r.length <= funnel) return r.map(x => x.p);
-  const cut = r[funnel - 1].pct as number;
-  return r.filter(x => (x.pct as number) >= cut).map(x => x.p);
+  const cut = r[funnel - 1].k;
+  return r.filter(x => x.k >= cut).map(x => x.p);
 }
 /**
  * The funnel's filter after the cards and after the duels: the top `n` of `parties` by pct plus everyone tied with the last of
@@ -317,8 +366,11 @@ export function keepTop(parties: string[], sc: Record<string, Score>, n: number)
 }
 /** True when `party` is within MIN_LEAD points of the best pct in the table (the first itself included); null when it cannot be measured. */
 export function nearTop(sc: Record<string, Score>, party: string): boolean | null {
-  const v = sc[party]?.pct, best = Math.max(...Object.values(sc).map(x => x.pct ?? -1));
-  return v === null || v === undefined || best < 0 ? null : best - v <= MIN_LEAD;
+  const x = sc[party];
+  if (!x || x.pct === null) return null;
+  if (x.fit === undefined) { const best = Math.max(...Object.values(sc).map(y => y.pct ?? -1)); return best < 0 ? null : best - x.pct <= MIN_LEAD; }
+  const best = Math.max(...Object.values(sc).filter(y => y.pct !== null).map(y => y.fit ?? 0));
+  return best - (x.fit ?? 0) < TIE_FIT;
 }
 
 /** The four checks behind «Certeza», each true (agrees with the result), false (does not) or null (not measured). */
