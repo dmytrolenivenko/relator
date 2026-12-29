@@ -9,9 +9,9 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { importTs } from '../../relator/tools/test/lib/ts.mjs';
+import { importTs } from '../../tools/test/lib/ts.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '../../relator'); const HOME = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '../..'); const HOME = path.resolve(import.meta.dirname, '..');
 const DATA = path.join(ROOT, 'web/public/data');
 const OUT = path.join(HOME, '.work');
 const DOCS = path.join(HOME, 'docs');

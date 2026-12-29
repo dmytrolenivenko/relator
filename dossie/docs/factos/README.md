@@ -1,10 +1,10 @@
 # Factos interessantes (interno)
 
-Coincidences in public contracts, laws and people, 2022–2026: leads to check, not conclusions. Private repo only, never the public relator.
+Coincidences in public contracts, laws and people, 2022–2026: leads to check, not conclusions.
 
 - Page: `docs/factos/factos.html` (self-contained, opens from disk).
 - Text: `docs/factos/achados.json`, written by hand. Each item is a `prova`, `pista` or `ruido`, with a caveat and sources.
-- Numbers: `.work/factos/dados.json`, built by `tools/factos/analisa.mjs` from `../relator/web/public/data` (base.gov contracts and modifications, AR deputies, government and initiatives).
+- Numbers: `.work/factos/dados.json`, built by `tools/factos/analisa.mjs` from `web/public/data` (base.gov contracts and modifications, AR deputies, government and initiatives).
 
 Rebuild:
 

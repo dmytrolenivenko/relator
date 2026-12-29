@@ -35,7 +35,7 @@ node tools/cofre/build.mjs
 ```
 
 XV and XVI initiatives are downloaded once into `.work/raw/` (git-ignored, 160 MB) from the AR's open-data page
-(Cidadania › Dados Abertos › Iniciativas › XV / XVI Legislatura). XVII comes from the relator repo next door (`../relator`).
+(Cidadania › Dados Abertos › Iniciativas › XV / XVI Legislatura). XVII comes from the site's own data in this repo (`web/public/data`).
 
 ## Limits
 

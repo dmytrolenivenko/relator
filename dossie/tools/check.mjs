@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(import.meta.dirname, '../../relator'); const HOME = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '../..'); const HOME = path.resolve(import.meta.dirname, '..');
 const D = path.join(HOME, '.work');
 const DOCS = path.join(HOME, 'docs');
 const votes = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/votes.json'), 'utf8')).votes.map(v => [v.id, v]));

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const HOME = path.resolve(import.meta.dirname, '../..');
-export const SITE = path.resolve(HOME, '../relator');
+export const SITE = path.resolve(HOME, '..');
 export const DATA = path.join(SITE, 'web/public/data');
 export const WORK = path.join(HOME, '.work/cofre');
 export const DOCS = path.join(HOME, 'docs/cofre');
@@ -93,7 +93,7 @@ export const write = (name, obj) => fs.writeFileSync(path.join(WORK, name), JSON
 export const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 
 // ---------- «A tua vida» tags (the same rules as the games) ----------
-import { importTs } from '../../../relator/tools/test/lib/ts.mjs';
+import { importTs } from '../../../tools/test/lib/ts.mjs';
 const VIDA = await importTs('src/app/features/vota-tu/vida.ts');
 export const CARDS = [...VIDA.VIDA.map(v => ({ id: v.id, icon: v.icon, label: v.label })), { id: 'outros', icon: '📁', label: 'Tudo o resto' }];
 export const tagsOf = title => { const t = VIDA.tagsOfTitle(title || ''); return t.length ? t : ['outros']; };

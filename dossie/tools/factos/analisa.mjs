@@ -1,6 +1,6 @@
 /*
  * Factos interessantes: every number on docs/factos/factos.html comes from here.
- * Input: .work/factos/c<year>.ndjson (tools/factos/extrai.sh), ../relator/web/public/data (deputies, governo, iniciativas, modcontrats).
+ * Input: .work/factos/c<year>.ndjson (tools/factos/extrai.sh), ../web/public/data (deputies, governo, iniciativas, modcontrats).
  * Output: .work/factos/dados.json
  */
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ import readline from 'node:readline';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../..');
 const W = path.join(ROOT, '.work/factos');
-const D = path.join(ROOT, '../relator/web/public/data');
+const D = path.join(ROOT, '../web/public/data');
 const RAW = path.join(D, 'raw');
 const YEARS = [2022, 2023, 2024, 2025, 2026];
 const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();

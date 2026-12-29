@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(import.meta.dirname, '../../relator'); const HOME = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '../..'); const HOME = path.resolve(import.meta.dirname, '..');
 const DOCS = path.join(HOME, 'docs');
 const M = JSON.parse(fs.readFileSync(path.join(DOCS, 'metricas.json'), 'utf8'));
 const U = M.units, CARDS = M.scopes.filter(s => s.id !== 'tudo');

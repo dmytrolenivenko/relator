@@ -3,7 +3,7 @@
  * official opinion on an XVII initiative (.work/cofre/ai-out/lobby-<k>.json, brief tools/cofre/prompt-lobby.md) joined with the
  * initiative's decisive vote (final global vote, else the vote in general). Only clear stances count (a_favor, contra); unanimous
  * votes are left out of the party agreement shares (everyone agreed). Private persons are never named. Senders are matched to the
- * EU Transparency Register (../relator/web/public/data/registo-ue.json) by exact normalised name or acronym only.
+ * EU Transparency Register (../web/public/data/registo-ue.json) by exact normalised name or acronym only.
  * Output: .work/cofre/lobby.json
  */
 import fs from 'node:fs';

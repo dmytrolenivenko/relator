@@ -78,7 +78,7 @@ const D = {
   same, turns, prom: PROM, ent: ENT, lobby: LOBBY, oe: OE, rumo: RUMO, cal: CAL, calSaved: CALSAVED,
   topics: TM.topics, tsum: TM.summary, gov: TM.gov, titems: TOPIC_ITEMS,
 };
-const COLORS = Object.fromEntries([...fs.readFileSync(path.resolve(WORK, '../../../relator/web/src/app/core/site/party-colors.ts'), 'utf8').matchAll(/'([A-Z-]+)':\s*'(#[0-9A-Fa-f]{6})'/g)].map(m => [m[1], m[2]]));
+const COLORS = Object.fromEntries([...fs.readFileSync(path.resolve(WORK, '../../../web/src/app/core/site/party-colors.ts'), 'utf8').matchAll(/'([A-Z-]+)':\s*'(#[0-9A-Fa-f]{6})'/g)].map(m => [m[1], m[2]]));
 const json = JSON.stringify({ ...D, COLORS, generatedAt: new Date().toISOString() }).replace(/</g, '\\u003c');
 
 const html = String.raw`<!DOCTYPE html>

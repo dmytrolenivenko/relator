@@ -1,6 +1,6 @@
 # Cofre: where the work stopped (2026-12-29)
 
-Private repo only (dmytrolenivenko/relator-dossie). Never copy any of this into the public relator repo.
+Lives in relator under dossie/ (joined 2026-12-29). Not part of the site: nothing here is built or deployed.
 
 ## Done (committed and pushed in 2b29bc1, 2026-12-29)
 

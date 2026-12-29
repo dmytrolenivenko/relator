@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Unzips the newest base.gov contract file per year from ../relator/web/public/data/raw into .work/factos/c<year>.ndjson (compact rows).
+# Unzips the newest base.gov contract file per year from ../web/public/data/raw into .work/factos/c<year>.ndjson (compact rows).
 set -e
 cd "$(dirname "$0")/../.."
-R=../relator/web/public/data/raw
+R=../web/public/data/raw
 mkdir -p .work/factos
 for y in 2022 2023 2024 2025 2026; do
   f=$(ls -t $R/*contratos$y.zip | head -1)

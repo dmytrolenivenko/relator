@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(import.meta.dirname, '../../relator'); const HOME = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '../..'); const HOME = path.resolve(import.meta.dirname, '..');
 const B = JSON.parse(fs.readFileSync(path.join(HOME, '.work/base.json'), 'utf8'));
 const DOCS = path.join(HOME, 'docs');
 const U = B.units, S = B.seats, CARDS = B.cards;
