@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-25720",
+  "kind": "menos_receita",
+  "eur": 27000000,
+  "basis": "declarado",
+  "what": "Revoga o adicional de IUC dos veículos a gasóleo; receita de 2024 cerca de 27 M€."
+ },
+ {
+  "key": "2027-25728",
+  "kind": "despesa",
+  "eur": 109900000,
+  "basis": "declarado",
+  "what": "Início da construção do adutor do Pomarão para abastecer o Algarve; investimento previsto 109,9 M€."
+ },
+ {
+  "key": "2027-25729",
+  "kind": "despesa",
+  "eur": 109900000,
+  "basis": "declarado",
+  "what": "Início da construção do adutor do Pomarão para abastecer o Algarve; investimento previsto 109,9 M€."
+ },
+ {
+  "key": "2027-25748",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Encurta o prazo de pagamento dos acordos de dívidas das autarquias; sem valor próprio."
+ },
+ {
+  "key": "2027-25754",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Abertura de um serviço de atendimento permanente em Ourém; sem valor para o custo."
+ },
+ {
+  "key": "2027-25762",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Início da ampliação do Hospital de Beja, com 20 M€ reservados para 2027."
+ },
+ {
+  "key": "2027-25766",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Concursos para eletrificar a linha do Alentejo; os valores citados são do passado."
+ },
+ {
+  "key": "2027-25770",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Requalificação da EN17 entre Celorico da Beira e Coimbra; sem valor para esta proposta."
+ },
+ {
+  "key": "2027-25776",
+  "kind": "despesa",
+  "eur": 1750000,
+  "basis": "declarado",
+  "what": "Início da nova ala cirúrgica do Hospital de Braga, com investimento de 1,75 M€."
+ },
+ {
+  "key": "2027-25779",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Transfere 15 M€ da reserva para ampliar o estacionamento do Hospital de Braga."
+ },
+ {
+  "key": "2027-25780",
+  "kind": "despesa",
+  "eur": 4500000,
+  "basis": "declarado",
+  "what": "Transfere 4,5 M€ para projetos do Novo Hospital de Fafe (total estimado 150 M€)."
+ },
+ {
+  "key": "2027-25782",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Transfere 15 M€ para a IP construir o nó da A7 em Fradelos."
+ },
+ {
+  "key": "2027-25784",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Transfere 15 M€ para a IP construir o acesso à A11 nas Caldas das Taipas."
+ },
+ {
+  "key": "2027-25788",
+  "kind": "despesa",
+  "eur": 200000000,
+  "basis": "declarado",
+  "what": "Transfere 200 M€ para construir o Novo Hospital de Barcelos-Esposende."
+ },
+ {
+  "key": "2027-25798",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Estudos e projetos para a ligação ferroviária Fafe-Guimarães; sem valor próprio."
+ },
+ {
+  "key": "2027-25808",
+  "kind": "despesa",
+  "eur": 60000000,
+  "basis": "declarado",
+  "what": "Cria apoio plurianual de 60 M€ às coletividades de cultura, recreio e desporto."
+ },
+ {
+  "key": "2027-25809",
+  "kind": "despesa",
+  "eur": 100000000,
+  "basis": "declarado",
+  "what": "Cria apoio de 100 M€ à regularização dos edifícios associativos."
+ },
+ {
+  "key": "2027-25811",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Programa de 5 M€ para bibliotecas e arquivos do movimento associativo."
+ },
+ {
+  "key": "2027-25815",
+  "kind": "despesa",
+  "eur": 7000000,
+  "basis": "declarado",
+  "what": "Reforço de 7 M€ ao IPDJ para reabilitar instalações desportivas."
+ },
+ {
+  "key": "2027-25816",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Reforço de 10 M€ ao IPDJ para funcionamento e desporto de alto rendimento."
+ },
+ {
+  "key": "2027-25819",
+  "kind": "despesa",
+  "eur": 1800000,
+  "basis": "declarado",
+  "what": "Linha de 1,8 M€ para comprar veículos adaptados a coletividades desportivas."
+ },
+ {
+  "key": "2027-25821",
+  "kind": "despesa",
+  "eur": 6000000,
+  "basis": "declarado",
+  "what": "Programa com 6 M€ para veículos de transporte seguro de jovens no desporto."
+ },
+ {
+  "key": "2027-25822",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Transfere 2 M€ para estudos de requalificação dos centros de alto rendimento."
+ },
+ {
+  "key": "2027-25828",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Requalificação da EN125 no Algarve; o valor citado é de obras passadas."
+ },
+ {
+  "key": "2027-25833",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Início de nova ponte no Cartaxo e manutenção da atual; sem valor para esta proposta."
+ },
+ {
+  "key": "2027-25839",
+  "kind": "menos_receita",
+  "eur": 24500000,
+  "basis": "declarado",
+  "what": "Aumenta a dedução de IRS das famílias monoparentais; impacto máximo estimado 24,5 M€."
+ },
+ {
+  "key": "2027-25842",
+  "kind": "poupanca",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reversão das parcerias público-privadas e redução dos encargos; sem valor estimado."
+ },
+ {
+  "key": "2027-25848",
+  "kind": "mais_receita",
+  "eur": 500000000,
+  "basis": "declarado",
+  "what": "Cria imposto de 0,8% sobre património mobiliário acima de 1 M€; cerca de 500 M€."
+ },
+ {
+  "key": "2027-25849",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria escalão de 14% de derrama sobre lucros acima de 50 M€; sem valor estimado."
+ },
+ {
+  "key": "2027-25858",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Taxa de 35% de imposto de selo sobre envios para paraísos fiscais; sem valor estimado."
+ },
+ {
+  "key": "2027-25859",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Alarga o regime de IVA de caixa a micro e pequenas empresas; efeito de tesouraria, sem valor."
+ },
+ {
+  "key": "2027-25862",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Revoga benefícios fiscais de IRC e rendas moderadas; sem valor estimado para a medida."
+ },
+ {
+  "key": "2027-25865",
+  "kind": "despesa",
+  "eur": 6000000,
+  "basis": "declarado",
+  "what": "Atribui 6 M€ ao programa Floresta Ativa e aumenta os apoios por hectare."
+ },
+ {
+  "key": "2027-25871",
+  "kind": "despesa",
+  "eur": 1250000,
+  "basis": "declarado",
+  "what": "Cria programa de apoio ao jornalismo sem fins lucrativos, com 1,25 M€ em 2027."
+ },
+ {
+  "key": "2027-25873",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Sobe de 1% para 5% a taxa sobre operadores audiovisuais por subscrição; sem valor estimado."
+ },
+ {
+  "key": "2027-25874",
+  "kind": "despesa",
+  "eur": 1200000,
+  "basis": "declarado",
+  "what": "Cria fundo de 1,2 M€ para pagar licenças de partituras a bandas e coros."
+ },
+ {
+  "key": "2027-25875",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Cria linha de 2 M€ para arquivos das artes performativas."
+ },
+ {
+  "key": "2027-25876",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Linha de 1 M€ para alargar o Plano Nacional das Artes à saúde e bem-estar."
+ },
+ {
+  "key": "2027-25877",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Passa verba entre fundos, do Fundo Ambiental para o Fundo Azul; sem novo total."
+ },
+ {
+  "key": "2027-25887",
+  "kind": "despesa",
+  "eur": 100000000,
+  "basis": "declarado",
+  "what": "Apoio de 100 M€ às entidades gestoras de resíduos municipais."
+ }
+]

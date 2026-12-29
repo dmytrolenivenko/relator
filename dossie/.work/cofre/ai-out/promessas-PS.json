@@ -1,0 +1,962 @@
+[
+ {
+  "promise": "PS-p092-7",
+  "vote": "139003",
+  "why": "Recomenda bolsa de formação para médicos internos; PS absteve-se.",
+  "verdict": "meio"
+ },
+ {
+  "promise": "PS-p101-7",
+  "vote": "139898",
+  "verdict": "coerente",
+  "why": "Recomenda corrigir ultrapassagens na carreira docente; PS votou a favor."
+ },
+ {
+  "promise": "PS-p014-1",
+  "vote": "193388",
+  "verdict": "meio",
+  "why": "Aumento do salário mínimo sem montante conhecido; PS absteve-se."
+ },
+ {
+  "promise": "PS-p089-7",
+  "vote": "170909",
+  "verdict": "meio",
+  "why": "Reforço dos cuidados paliativos pediátricos, sem referir regiões; PS absteve-se."
+ },
+ {
+  "promise": "PS-p092-6",
+  "vote": "140425",
+  "verdict": "meio",
+  "why": "Integra o internato médico na carreira médica; PS absteve-se."
+ },
+ {
+  "promise": "PS-p180-4",
+  "vote": "139767",
+  "verdict": "sem_relacao",
+  "why": "Apoio à renda e jurídico a vítimas adultas; a promessa é um regime para crianças vítimas."
+ },
+ {
+  "promise": "PS-p089-4",
+  "vote": "170913",
+  "verdict": "coerente",
+  "why": "Recomenda reforçar as equipas comunitárias de cuidados paliativos; PS votou a favor."
+ },
+ {
+  "promise": "PS-p105-1",
+  "vote": "172143",
+  "verdict": "meio",
+  "why": "Revisão da lei contra discriminação em geral, não só nas escolas; PS votou a favor."
+ },
+ {
+  "promise": "PS-p101-9",
+  "vote": "139897",
+  "verdict": "coerente",
+  "why": "Recomenda reconhecer o tempo de serviço no ensino superior; PS votou a favor."
+ },
+ {
+  "promise": "PS-p035-5",
+  "vote": "171732",
+  "verdict": "coerente",
+  "why": "Recomenda transpor a diretiva da transparência salarial; PS votou a favor."
+ },
+ {
+  "promise": "PS-p182-5",
+  "vote": "172661",
+  "verdict": "coerente",
+  "why": "Recomenda estratégia para a integração das comunidades ciganas; PS votou a favor."
+ },
+ {
+  "promise": "PS-p084-5",
+  "vote": "139737",
+  "verdict": "coerente",
+  "why": "Alarga o acesso das pessoas com deficiência ao crédito bonificado; PS votou a favor."
+ },
+ {
+  "promise": "PS-p083-4",
+  "vote": "193631",
+  "verdict": "meio",
+  "why": "Revisão do estatuto do cuidador informal (só título); PS absteve-se."
+ },
+ {
+  "promise": "PS-p082-5",
+  "vote": "170885",
+  "verdict": "coerente",
+  "why": "Reforça articulação entre respostas sociais e cuidados continuados; PS votou a favor."
+ },
+ {
+  "promise": "PS-p085-4",
+  "vote": "171550",
+  "verdict": "coerente",
+  "why": "Reforça o serviço de assistência pessoal; PS votou a favor."
+ },
+ {
+  "promise": "PS-p068-2",
+  "vote": "139614",
+  "verdict": "meio",
+  "why": "Regime jurídico da cibersegurança; investimento não referido; PS votou a favor."
+ },
+ {
+  "promise": "PS-p031-1",
+  "vote": "140190",
+  "verdict": "meio",
+  "why": "Recomenda aumento do salário mínimo e médio em Concertação Social; PS absteve-se."
+ },
+ {
+  "promise": "PS-p187-4",
+  "vote": "172097",
+  "verdict": "coerente",
+  "why": "Recomenda reforço dos meios contra o tráfico de seres humanos; PS votou a favor."
+ },
+ {
+  "promise": "PS-p090-5",
+  "vote": "139018",
+  "verdict": "coerente",
+  "why": "Cria a carreira de técnico de secretariado clínico; PS votou a favor."
+ },
+ {
+  "promise": "PS-p042-6",
+  "vote": "171713",
+  "verdict": "coerente",
+  "why": "Recomenda integração tarifária e bilhética de transportes; PS votou a favor."
+ },
+ {
+  "promise": "PS-p083-5",
+  "vote": "193632",
+  "verdict": "meio",
+  "why": "Reforço do apoio aos cuidadores informais (só título); tarifas sociais não referidas; PS absteve-se."
+ },
+ {
+  "promise": "PS-p144-1",
+  "vote": "139642",
+  "verdict": "contradiz",
+  "why": "Recomenda aplicar o Plano Nacional de Qualificação do SGIFR; PS votou contra."
+ },
+ {
+  "promise": "PS-p223-4",
+  "vote": "193609",
+  "verdict": "coerente",
+  "why": "Medidas face ao reconhecimento do Estado da Palestina; PS votou a favor."
+ },
+ {
+  "promise": "PS-p117-11",
+  "vote": "170976",
+  "verdict": "contradiz",
+  "why": "Aprova o novo Estatuto do Mecenato Cultural; PS votou contra."
+ },
+ {
+  "promise": "PS-p015-11",
+  "vote": "171469",
+  "verdict": "meio",
+  "why": "Carreira de medicina dentária no SNS; saúde mental não referida; PS absteve-se."
+ },
+ {
+  "promise": "PS-p014-2",
+  "vote": "140190",
+  "verdict": "meio",
+  "why": "Recomenda subir salário médio 5% ao ano e 2000€ em 2029; PS absteve-se."
+ },
+ {
+  "promise": "PS-p081-5",
+  "vote": "171117",
+  "verdict": "coerente",
+  "why": "Equipara amas à Creche Feliz; PS votou a favor."
+ },
+ {
+  "promise": "PS-p235-1",
+  "vote": "171781",
+  "verdict": "sem_relacao",
+  "why": "Plano de saúde mental nas Forças Armadas; a promessa é a carreira dos militares."
+ },
+ {
+  "promise": "PS-p202-5",
+  "vote": "171152",
+  "verdict": "sem_relacao",
+  "why": "Ação social para estudantes deslocados; a promessa é apoio a profissionais deslocados."
+ },
+ {
+  "promise": "PS-p184-6",
+  "vote": "139086",
+  "verdict": "coerente",
+  "why": "Suspende o reagrupamento familiar; PS votou contra."
+ },
+ {
+  "promise": "PS-p031-3",
+  "vote": "193385",
+  "verdict": "sem_relacao",
+  "why": "Aumento faseado do salário mínimo; a promessa é rever o conceito de retribuição mínima."
+ },
+ {
+  "promise": "PS-p091-12",
+  "vote": "170885",
+  "verdict": "coerente",
+  "why": "Reforça a articulação entre cuidados continuados e respostas sociais; PS votou a favor."
+ },
+ {
+  "promise": "PS-p104-8",
+  "vote": "172143",
+  "verdict": "meio",
+  "why": "Revisão da lei contra discriminação em geral, não só nas escolas; PS votou a favor."
+ },
+ {
+  "promise": "PS-p197-6",
+  "vote": "139238",
+  "verdict": "meio",
+  "why": "Reforça meios de resolução alternativa de litígios financeiros; meios digitais não referidos; PS votou a favor."
+ },
+ {
+  "promise": "PS-p180-3",
+  "vote": "139767",
+  "verdict": "meio",
+  "why": "Apoio jurídico e à renda a vítimas (só título); PS absteve-se."
+ },
+ {
+  "promise": "PS-p058-2",
+  "vote": "139673",
+  "verdict": "coerente",
+  "why": "Recomenda criar condições para cumprir o regulamento MiCA; PS votou a favor."
+ },
+ {
+  "promise": "PS-p178-5",
+  "vote": "171726",
+  "verdict": "coerente",
+  "why": "Reforça a representação equilibrada em órgãos de administração; PS votou a favor."
+ },
+ {
+  "promise": "PS-p152-9",
+  "vote": "193396",
+  "verdict": "coerente",
+  "why": "Recomenda valorizar efluentes agropecuários; PS votou a favor."
+ },
+ {
+  "promise": "PS-p091-1",
+  "vote": "182959",
+  "verdict": "sem_relacao",
+  "why": "Cessação do decreto orgânico do INEM; a promessa são salas conjuntas INEM-ANEPC."
+ },
+ {
+  "promise": "PS-p170-1",
+  "vote": "139166",
+  "verdict": "coerente",
+  "why": "Regulamenta o lobbying com registo de transparência; PS votou a favor."
+ },
+ {
+  "promise": "PS-p100-6",
+  "vote": "139073",
+  "verdict": "meio",
+  "why": "Revisão do regime de educação inclusiva e formação; recursos não referidos; PS absteve-se."
+ },
+ {
+  "promise": "PS-p088-9",
+  "vote": "171803",
+  "verdict": "meio",
+  "why": "Prevenção do suicídio nas forças de segurança; a linha da promessa não é referida; PS votou a favor."
+ },
+ {
+  "promise": "PS-p015-3",
+  "vote": "172226",
+  "verdict": "meio",
+  "why": "Valorização do abono de família, sem o aumento de 50% dos 3 aos 6 anos; PS absteve-se."
+ },
+ {
+  "promise": "PS-p102-4",
+  "vote": "139896",
+  "verdict": "coerente",
+  "why": "Recomenda rever funções e rácios dos assistentes operacionais; PS votou a favor."
+ },
+ {
+  "promise": "PS-p174-5",
+  "vote": "182919",
+  "verdict": "sem_relacao",
+  "why": "Financiamento da RTP; a promessa é literacia para os media."
+ },
+ {
+  "promise": "PS-p152-7",
+  "vote": "193395",
+  "verdict": "sem_relacao",
+  "why": "Apoio a pecuárias; a promessa é energias renováveis nas explorações."
+ },
+ {
+  "promise": "PS-p189-7",
+  "vote": "193463",
+  "verdict": "meio",
+  "why": "Revisão da Lei de Finanças Regionais com custos de insularidade; ensino superior não referido; PS votou a favor."
+ },
+ {
+  "promise": "PS-p203-1",
+  "vote": "171808",
+  "verdict": "coerente",
+  "why": "Prevenção da saúde mental e do suicídio nas forças de segurança; PS votou a favor."
+ },
+ {
+  "promise": "PS-p090-1",
+  "vote": "171044",
+  "verdict": "meio",
+  "why": "Recomenda generalizar USF modelo B, junto de outras medidas; PS absteve-se."
+ },
+ {
+  "promise": "PS-p230-12",
+  "vote": "172427",
+  "verdict": "coerente",
+  "why": "Aprova o Programa Regressar 2.0; PS votou a favor."
+ },
+ {
+  "promise": "PS-p135-2",
+  "vote": "193396",
+  "verdict": "coerente",
+  "why": "Recomenda valorizar efluentes agropecuários para energia; PS votou a favor."
+ },
+ {
+  "promise": "PS-p064-2",
+  "vote": "193388",
+  "verdict": "sem_relacao",
+  "why": "Aumento do salário mínimo nacional; a promessa é atualizar salários da função pública."
+ },
+ {
+  "promise": "PS-p015-2",
+  "vote": "171383",
+  "verdict": "meio",
+  "why": "Pré-escolar gratuito e universal; PS absteve-se."
+ },
+ {
+  "promise": "PS-p182-1",
+  "vote": "172142",
+  "verdict": "sem_relacao",
+  "why": "Lei contra discriminação racial; a CICDR não é referida."
+ },
+ {
+  "promise": "PS-p179-5",
+  "vote": "172224",
+  "verdict": "meio",
+  "why": "Acesso ao abono para vítimas de violência doméstica; majoração de 25% não referida; PS absteve-se."
+ },
+ {
+  "promise": "PS-p205-3",
+  "vote": "139642",
+  "verdict": "meio",
+  "why": "Recomenda aplicar o plano de qualificação do SGIFR, não a articulação; PS votou contra."
+ },
+ {
+  "promise": "PS-p174-1",
+  "vote": "182919",
+  "verdict": "meio",
+  "why": "Financiamento e transparência da RTP; revisão do contrato não referida; PS votou a favor."
+ },
+ {
+  "promise": "PS-p107-3",
+  "vote": "140241",
+  "verdict": "coerente",
+  "why": "Estabelece o regime dos estudantes com necessidades específicas no superior; PS votou a favor."
+ },
+ {
+  "promise": "PS-p235-5",
+  "vote": "140106",
+  "verdict": "sem_relacao",
+  "why": "Conciliação na Concertação Social; a promessa é apoio às famílias militares."
+ },
+ {
+  "promise": "PS-p133-4",
+  "vote": "193382",
+  "verdict": "meio",
+  "why": "Reforça direitos de segurança e saúde no trabalho (só título); PS absteve-se."
+ },
+ {
+  "promise": "PS-p059-1",
+  "vote": "171153",
+  "verdict": "meio",
+  "why": "Reforça ação social no ensino superior; PS absteve-se."
+ },
+ {
+  "promise": "PS-p046-1",
+  "vote": "170719",
+  "verdict": "coerente",
+  "why": "Recomenda aprovar a Estratégia Industrial Verde; PS votou a favor."
+ },
+ {
+  "promise": "PS-p024-6",
+  "vote": "139238",
+  "verdict": "meio",
+  "why": "Reforça meios de resolução de litígios para investidores; só parte dos consumidores; PS votou a favor."
+ },
+ {
+  "promise": "PS-p057-7",
+  "vote": "140105",
+  "verdict": "sem_relacao",
+  "why": "Incentivos à conciliação; a promessa são incentivos à robótica."
+ },
+ {
+  "promise": "PS-p100-3",
+  "vote": "171383",
+  "verdict": "meio",
+  "why": "Pré-escolar gratuito e universal; PS absteve-se."
+ },
+ {
+  "promise": "PS-p179-3",
+  "vote": "139765",
+  "verdict": "meio",
+  "why": "Alarga a licença para 30 dias, acima dos 20 da promessa; PS absteve-se."
+ },
+ {
+  "promise": "PS-p136-4",
+  "vote": "171880",
+  "verdict": "coerente",
+  "why": "Recomenda incentivos à agricultura sustentável; PS votou a favor."
+ },
+ {
+  "promise": "PS-p155-3",
+  "vote": "193464",
+  "verdict": "meio",
+  "why": "Reformula e reforça a PARCA; PS absteve-se."
+ },
+ {
+  "promise": "PS-p089-8",
+  "vote": "170914",
+  "verdict": "meio",
+  "why": "Reforça a Rede de Cuidados Paliativos; avaliação da qualidade não referida; PS votou a favor."
+ },
+ {
+  "promise": "PS-p096-8",
+  "vote": "139746",
+  "verdict": "meio",
+  "why": "Programa para comportamentos aditivos sem substância; modelo da promessa não referido; PS votou a favor."
+ },
+ {
+  "promise": "PS-p106-3",
+  "vote": "140143",
+  "verdict": "meio",
+  "why": "Altera o RJIES em matéria de estudantes; conclusão da revisão não referida; PS votou a favor."
+ },
+ {
+  "promise": "PS-p207-6",
+  "vote": "193219",
+  "verdict": "meio",
+  "why": "Recomenda modelo nacional de financiamento dos bombeiros; PS absteve-se."
+ },
+ {
+  "promise": "PS-p235-6",
+  "vote": "171894",
+  "verdict": "coerente",
+  "why": "Recomenda efetivar o Passe do Antigo Combatente; PS votou a favor."
+ },
+ {
+  "promise": "PS-p083-3",
+  "vote": "139926",
+  "verdict": "coerente",
+  "why": "Regime de apoio com adaptação de habitações de idosos; PS votou a favor."
+ },
+ {
+  "promise": "PS-p206-1",
+  "vote": "193638",
+  "verdict": "sem_relacao",
+  "why": "Carreira dos bombeiros sapadores; a promessa é resposta de proteção civil."
+ },
+ {
+  "promise": "PS-p152-8",
+  "vote": "171055",
+  "verdict": "meio",
+  "why": "Estratégia para comunidades de energia; simplificação não referida; PS absteve-se."
+ },
+ {
+  "promise": "PS-p133-2",
+  "vote": "160623",
+  "verdict": "coerente",
+  "why": "Recomenda a execução plena da Lei de Bases do Clima; PS votou a favor."
+ },
+ {
+  "promise": "PS-p065-6",
+  "vote": "140145",
+  "verdict": "coerente",
+  "why": "Cria programa de semana de quatro dias incluindo a administração pública; PS votou a favor."
+ },
+ {
+  "promise": "PS-p232-2",
+  "vote": "171703",
+  "verdict": "meio",
+  "why": "Estratégia plurianual para efetivos, não lei de programação; PS votou a favor."
+ },
+ {
+  "promise": "PS-p015-7",
+  "vote": "171152",
+  "verdict": "sem_relacao",
+  "why": "Ação social para estudantes deslocados; a promessa é habitação pública."
+ },
+ {
+  "promise": "PS-p106-5",
+  "vote": "140101",
+  "verdict": "sem_relacao",
+  "why": "Revisão do RJIES; a promessa é regime do pessoal docente do superior privado."
+ },
+ {
+  "promise": "PS-p114-5",
+  "vote": "193605",
+  "verdict": "sem_relacao",
+  "why": "Direito à informação de pessoas com deficiência; a promessa é o Código da Construção."
+ },
+ {
+  "promise": "PS-p075-2",
+  "vote": "171891",
+  "verdict": "meio",
+  "why": "Integra investigadores bolseiros na carreira; PS absteve-se."
+ },
+ {
+  "promise": "PS-p083-8",
+  "vote": "170908",
+  "verdict": "sem_relacao",
+  "why": "Cuidados paliativos pediátricos; a promessa é cuidados continuados."
+ },
+ {
+  "promise": "PS-p068-7",
+  "vote": "139018",
+  "verdict": "sem_relacao",
+  "why": "Carreira de secretariado clínico; a promessa é assessoria à contratação pública."
+ },
+ {
+  "promise": "PS-p147-7",
+  "vote": "172652",
+  "verdict": "coerente",
+  "why": "Medidas contra a poluição luminosa; PS votou a favor."
+ },
+ {
+  "promise": "PS-p080-6",
+  "vote": "172314",
+  "verdict": "meio",
+  "why": "Recomenda reforçar o abono de família; aumento dos 3 aos 6 anos não referido; PS absteve-se."
+ },
+ {
+  "promise": "PS-p041-9",
+  "vote": "171959",
+  "verdict": "coerente",
+  "why": "Recomenda a ligação da Trofa ao Metro do Porto; PS votou a favor."
+ },
+ {
+  "promise": "PS-p153-5",
+  "vote": "171696",
+  "verdict": "coerente",
+  "why": "Recomenda mais apoios às raças autóctones; PS votou a favor."
+ },
+ {
+  "promise": "PS-p166-1",
+  "vote": "171466",
+  "verdict": "sem_relacao",
+  "why": "Direito de antena nas rádios locais; a promessa é voto antecipado em mobilidade."
+ },
+ {
+  "promise": "PS-p088-2",
+  "vote": "171472",
+  "verdict": "meio",
+  "why": "Carreira de médico dentista no SNS; gabinetes nos concelhos não referidos; PS absteve-se."
+ },
+ {
+  "promise": "PS-p084-7",
+  "vote": "140246",
+  "verdict": "meio",
+  "why": "Agiliza o atestado multiuso; PS absteve-se."
+ },
+ {
+  "promise": "PS-p180-1",
+  "vote": "172150",
+  "verdict": "meio",
+  "why": "Financiamento da Rede de Apoio a Vítimas; expansão territorial não referida; PS votou a favor."
+ },
+ {
+  "promise": "PS-p209-5",
+  "vote": "139614",
+  "verdict": "meio",
+  "why": "Regime jurídico da cibersegurança; lei de programação não referida; PS votou a favor."
+ },
+ {
+  "promise": "PS-p081-2",
+  "vote": "171388",
+  "verdict": "coerente",
+  "why": "Lança nova vaga de equipamentos PARES para a infância; PS votou a favor."
+ },
+ {
+  "promise": "PS-p113-4",
+  "vote": "171457",
+  "verdict": "coerente",
+  "why": "Isenta mais-valias na venda de segundas casas em zonas de pressão; PS votou a favor."
+ },
+ {
+  "promise": "PS-p033-1",
+  "vote": "140176",
+  "verdict": "meio",
+  "why": "Altera a composição da Concertação Social; reforço do órgão não é igual; PS votou contra."
+ },
+ {
+  "promise": "PS-p089-3",
+  "vote": "193133",
+  "verdict": "coerente",
+  "why": "Fixa metas de acesso à PMA no SNS; PS votou a favor."
+ },
+ {
+  "promise": "PS-p111-2",
+  "vote": "172025",
+  "verdict": "contradiz",
+  "why": "Recomenda regime de cedência de imóveis devolutos do Estado; PS votou contra."
+ },
+ {
+  "promise": "PS-p140-2",
+  "vote": "172642",
+  "verdict": "meio",
+  "why": "Regime de preço do gás de botija; papel da ERSE não referido; PS votou a favor."
+ },
+ {
+  "promise": "PS-p108-8",
+  "vote": "171153",
+  "verdict": "meio",
+  "why": "Reforça ação social no ensino superior; PS absteve-se."
+ },
+ {
+  "promise": "PS-p190-4",
+  "vote": "139177",
+  "verdict": "coerente",
+  "why": "Defende direitos no subsídio social de mobilidade; PS votou a favor."
+ },
+ {
+  "promise": "PS-p153-9",
+  "vote": "172669",
+  "verdict": "meio",
+  "why": "Apoios simplificados a pequenos agricultores afetados por intempéries; PS votou a favor."
+ },
+ {
+  "promise": "PS-p195-10",
+  "vote": "171116",
+  "verdict": "sem_relacao",
+  "why": "Prioridades de política criminal; a promessa são meios do Ministério Público."
+ },
+ {
+  "promise": "PS-p092-3",
+  "vote": "171470",
+  "verdict": "sem_relacao",
+  "why": "Carreira de médico dentista; a promessa são concursos para consultor sénior."
+ },
+ {
+  "promise": "PS-p041-12",
+  "vote": "171959",
+  "verdict": "meio",
+  "why": "Ligação da Trofa ao Metro; articulação com serviços ferroviários não referida; PS votou a favor."
+ },
+ {
+  "promise": "PS-p111-5",
+  "vote": "182963",
+  "verdict": "sem_relacao",
+  "why": "Limites às rendas; a promessa é isenção fiscal para rendas acessíveis."
+ },
+ {
+  "promise": "PS-p138-11",
+  "vote": "160620",
+  "verdict": "coerente",
+  "why": "Introduz justiça climática na Lei de Enquadramento Orçamental; PS votou a favor."
+ },
+ {
+  "promise": "PS-p015-5",
+  "vote": "150530",
+  "verdict": "coerente",
+  "why": "Alarga a licença parental inicial para 180 dias; PS votou a favor."
+ },
+ {
+  "promise": "PS-p197-7",
+  "vote": "172009",
+  "verdict": "meio",
+  "why": "Alarga os julgados de paz a inventários, não ao direito administrativo; PS votou contra."
+ },
+ {
+  "promise": "PS-p113-2",
+  "vote": "171556",
+  "verdict": "coerente",
+  "why": "Repõe medidas de regulação do alojamento local; PS votou a favor."
+ },
+ {
+  "promise": "PS-p077-10",
+  "vote": "172427",
+  "verdict": "coerente",
+  "why": "Aprova o Programa Regressar 2.0; PS votou a favor."
+ },
+ {
+  "promise": "PS-p048-2",
+  "vote": "172148",
+  "verdict": "meio",
+  "why": "Reforça comunidades de energia; licenciamento da produção não referido; PS absteve-se."
+ },
+ {
+  "promise": "PS-p082-3",
+  "vote": "139035",
+  "verdict": "coerente",
+  "why": "Recomenda PARES quarta geração para respostas sociais; PS votou a favor."
+ },
+ {
+  "promise": "PS-p207-3",
+  "vote": "193219",
+  "verdict": "meio",
+  "why": "Modelo nacional de financiamento dos bombeiros; contratos-programa não referidos; PS absteve-se."
+ },
+ {
+  "promise": "PS-p145-8",
+  "vote": "182837",
+  "verdict": "coerente",
+  "why": "Recomenda apoio e valorização do Montado; PS votou a favor."
+ },
+ {
+  "promise": "PS-p086-7",
+  "vote": "193605",
+  "verdict": "sem_relacao",
+  "why": "Direito de acesso à informação de pessoas com deficiência; a promessa é capacitação de ONG."
+ },
+ {
+  "promise": "PS-p174-3",
+  "vote": "182917",
+  "verdict": "sem_relacao",
+  "why": "Valorização regional do serviço público de media; a promessa é um centro de competências."
+ },
+ {
+  "promise": "PS-p198-4",
+  "vote": "171734",
+  "verdict": "sem_relacao",
+  "why": "Mecanismo de impacto em direitos humanos; a promessa são relatórios dos conselhos superiores."
+ },
+ {
+  "promise": "PS-p015-4",
+  "vote": "150533",
+  "verdict": "meio",
+  "why": "Fixa preço do gás de botija a 20€; papel da ERSE não referido; PS absteve-se."
+ },
+ {
+  "promise": "PS-p108-10",
+  "vote": "140438",
+  "verdict": "coerente",
+  "why": "Regulamenta taxas e emolumentos no ensino superior; PS votou a favor."
+ },
+ {
+  "promise": "PS-p207-7",
+  "vote": "193638",
+  "verdict": "meio",
+  "why": "Revisão da carreira dos bombeiros sapadores; carreira única não referida; PS absteve-se."
+ },
+ {
+  "promise": "PS-p090-6",
+  "vote": "171036",
+  "verdict": "sem_relacao",
+  "why": "Elimina a privatização dos cuidados primários; a promessa é rede de atendimento permanente."
+ },
+ {
+  "promise": "PS-p178-6",
+  "vote": "193393",
+  "verdict": "meio",
+  "why": "Medidas de igualdade em cargos de direção (só título); PS votou a favor."
+ },
+ {
+  "promise": "PS-p182-2",
+  "vote": "172140",
+  "verdict": "meio",
+  "why": "Reforça o combate penal à discriminação; princípio de não-referência não tratado; PS votou a favor."
+ },
+ {
+  "promise": "PS-p207-5",
+  "vote": "140106",
+  "verdict": "sem_relacao",
+  "why": "Conciliação na Concertação Social; a promessa é o Estatuto Social dos Bombeiros."
+ },
+ {
+  "promise": "PS-p232-1",
+  "vote": "171704",
+  "verdict": "coerente",
+  "why": "Recomenda atualizar o Conceito Estratégico de Defesa Nacional; PS votou a favor."
+ },
+ {
+  "promise": "PS-p113-3",
+  "vote": "172025",
+  "verdict": "sem_relacao",
+  "why": "Cedência de imóveis do Estado; a promessa são imóveis de alojamento local."
+ },
+ {
+  "promise": "PS-p024-8",
+  "vote": "139236",
+  "verdict": "coerente",
+  "why": "Duplica a garantia do Sistema de Indemnização aos Investidores para 50 mil euros; PS votou a favor."
+ },
+ {
+  "promise": "PS-p113-12",
+  "vote": "182965",
+  "verdict": "coerente",
+  "why": "Cria garantia pública para o arrendamento; PS votou a favor."
+ },
+ {
+  "promise": "PS-p026-7",
+  "vote": "193365",
+  "verdict": "sem_relacao",
+  "why": "Programas de consumo assistido; a promessa são centros de arbitragem de consumo."
+ },
+ {
+  "promise": "PS-p015-1",
+  "vote": "171384",
+  "verdict": "sem_relacao",
+  "why": "Gratuitidade do acompanhamento de atividades das crianças; a promessa são creches gratuitas."
+ },
+ {
+  "promise": "PS-p148-12",
+  "vote": "170719",
+  "verdict": "sem_relacao",
+  "why": "Estratégia Industrial Verde; a promessa é uma Lei de Bases da Biodiversidade."
+ },
+ {
+  "promise": "PS-p219-5",
+  "vote": "171055",
+  "verdict": "sem_relacao",
+  "why": "Estratégia de comunidades de energia; a promessa é a estratégia europeia de habitação."
+ },
+ {
+  "promise": "PS-p153-1",
+  "vote": "171696",
+  "verdict": "coerente",
+  "why": "Recomenda mais apoios às raças autóctones; PS votou a favor."
+ },
+ {
+  "promise": "PS-p086-2",
+  "vote": "140296",
+  "verdict": "coerente",
+  "why": "Recomenda avaliar o cumprimento da lei das acessibilidades; PS votou a favor."
+ },
+ {
+  "promise": "PS-p083-10",
+  "vote": "139036",
+  "verdict": "sem_relacao",
+  "why": "Mais vagas em estruturas residenciais; a promessa é uma via verde de profissionais."
+ },
+ {
+  "promise": "PS-p039-9",
+  "vote": "172638",
+  "verdict": "coerente",
+  "why": "Recomenda reabrir a Linha do Corgo e ligar Chaves; PS votou a favor."
+ },
+ {
+  "promise": "PS-p077-5",
+  "vote": "139035",
+  "verdict": "sem_relacao",
+  "why": "Programa de equipamentos PARES; a promessa é a Rede Social Local 2.0."
+ },
+ {
+  "promise": "PS-p113-8",
+  "vote": "139057",
+  "verdict": "sem_relacao",
+  "why": "Código Florestal; a promessa é um Código do Arrendamento."
+ },
+ {
+  "promise": "PS-p138-3",
+  "vote": "171716",
+  "verdict": "meio",
+  "why": "Passes intermodais com preço máximo; PS absteve-se."
+ },
+ {
+  "promise": "PS-p081-4",
+  "vote": "170991",
+  "verdict": "sem_relacao",
+  "why": "Canal de denúncias para creches e amas; a promessa é reforçar a oferta."
+ },
+ {
+  "promise": "PS-p149-5",
+  "vote": "193615",
+  "verdict": "sem_relacao",
+  "why": "Fiscalização dos Centros de Recolha Oficial; a promessa é um registo europeu de animais."
+ },
+ {
+  "promise": "PS-p101-2",
+  "vote": "139069",
+  "verdict": "sem_relacao",
+  "why": "Língua gestual nas escolas bilingues; a promessa é ensino bilingue português-inglês."
+ },
+ {
+  "promise": "PS-p223-3",
+  "vote": "171825",
+  "verdict": "coerente",
+  "why": "Recomenda cessar-fogo imediato no Líbano; PS votou a favor."
+ },
+ {
+  "promise": "PS-p045-2",
+  "vote": "172293",
+  "verdict": "meio",
+  "why": "Lei-Quadro das Regiões Administrativas; transportes não referidos; PS absteve-se."
+ },
+ {
+  "promise": "PS-p081-7",
+  "vote": "171388",
+  "verdict": "coerente",
+  "why": "Reforça respostas sociais na infância com novo PARES; PS votou a favor."
+ },
+ {
+  "promise": "PS-p066-3",
+  "vote": "182838",
+  "verdict": "meio",
+  "why": "Cria um Simplex Municipal; PS absteve-se."
+ },
+ {
+  "promise": "PS-p102-10",
+  "vote": "172142",
+  "verdict": "meio",
+  "why": "Lei da igualdade racial com medidas para escolas TEIP; PS votou a favor."
+ },
+ {
+  "promise": "PS-p227-4",
+  "vote": "171967",
+  "verdict": "sem_relacao",
+  "why": "Grupo de recrutamento de Português Língua Não Materna; a promessa é o português como língua curricular."
+ },
+ {
+  "promise": "PS-p133-6",
+  "vote": "170993",
+  "verdict": "sem_relacao",
+  "why": "Apoios sem exigência de situação regularizada; a promessa é o Fundo de Riscos Climáticos."
+ },
+ {
+  "promise": "PS-p200-4",
+  "vote": "171705",
+  "verdict": "sem_relacao",
+  "why": "Penas acessórias por crimes sexuais; a promessa são os Tribunais de Execução de Penas."
+ },
+ {
+  "promise": "PS-p138-4",
+  "vote": "171714",
+  "verdict": "coerente",
+  "why": "Implementa o sistema nacional único de bilhética integrada; PS votou a favor."
+ },
+ {
+  "promise": "PS-p048-5",
+  "vote": "171587",
+  "verdict": "meio",
+  "why": "Regime de contrato de aproveitamento energético renovável; estratégia de CER não referida; PS votou a favor."
+ },
+ {
+  "promise": "PS-p085-8",
+  "vote": "139073",
+  "verdict": "meio",
+  "why": "Revisão da educação inclusiva e da formação docente; PS absteve-se."
+ },
+ {
+  "promise": "PS-p090-7",
+  "vote": "139233",
+  "verdict": "sem_relacao",
+  "why": "Reforço dos cuidados pediátricos; a promessa é o programa para as urgências hospitalares."
+ },
+ {
+  "promise": "PS-p202-6",
+  "vote": "193146",
+  "verdict": "meio",
+  "why": "Valorização de carreiras das forças de segurança; plano de admissões não referido; PS votou a favor."
+ },
+ {
+  "promise": "PS-p092-5",
+  "vote": "171562",
+  "verdict": "sem_relacao",
+  "why": "Valorização salarial de enfermeiros; a promessa é negociar o internato de enfermagem."
+ },
+ {
+  "promise": "PS-p199-2",
+  "vote": "140175",
+  "verdict": "meio",
+  "why": "Revisão das carreiras da Administração Pública ainda não revistas; PS absteve-se."
+ },
+ {
+  "promise": "PS-p137-5",
+  "vote": "171738",
+  "verdict": "coerente",
+  "why": "Recomenda financiamento de veículos de emissões nulas; PS votou a favor."
+ }
+]

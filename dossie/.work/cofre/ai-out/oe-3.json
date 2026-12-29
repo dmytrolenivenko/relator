@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2026-23711",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga entidades públicas a pagar em 90 dias as dívidas às associações de bombeiros."
+ },
+ {
+  "key": "2026-23718",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Alarga o IVA de caixa a todas as micro e pequenas empresas; efeito não indicado."
+ },
+ {
+  "key": "2026-23737",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere verba dentro da Justiça para comprar 100 viaturas celulares prisionais."
+ },
+ {
+  "key": "2026-23751",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere receitas próprias do MAR2030 para o IPMA (viaturas, navios, pequena pesca)."
+ },
+ {
+  "key": "2026-23752",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Apoio de 2 milhões aos pescadores dos Açores pelas reservas marinhas protegidas."
+ },
+ {
+  "key": "2026-23756",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Transfere 3 milhões para a DGAV para bem-estar animal nas explorações pecuárias."
+ },
+ {
+  "key": "2026-23761",
+  "kind": "despesa",
+  "eur": 23000000,
+  "basis": "declarado",
+  "what": "Estende aos agricultores da Madeira e Açores apoios extraordinários, no valor de 23 milhões."
+ },
+ {
+  "key": "2026-23764",
+  "kind": "despesa",
+  "eur": 16000000,
+  "basis": "declarado",
+  "what": "Garante o pagamento de 16 milhões em rateios POSEI aos agricultores dos Açores."
+ },
+ {
+  "key": "2026-23767",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cruza dados da Segurança Social e Finanças para detetar baixas médicas fraudulentas."
+ },
+ {
+  "key": "2026-23772",
+  "kind": "despesa",
+  "eur": 3750000,
+  "basis": "declarado",
+  "what": "Comparticipa a 90% coletes e dispositivos de segurança para pescadores; reforça o IFAP."
+ },
+ {
+  "key": "2026-23773",
+  "kind": "despesa",
+  "eur": 4700000,
+  "basis": "declarado",
+  "what": "Reforça até 4,7 milhões o fundo de compensação salarial dos pescadores."
+ },
+ {
+  "key": "2026-23774",
+  "kind": "despesa",
+  "eur": 35000000,
+  "basis": "deduzido",
+  "what": "Cria empresa pública de dragagens; 5 milhões iniciais mais reforços de 10 e 20 milhões."
+ },
+ {
+  "key": "2026-23775",
+  "kind": "despesa",
+  "eur": 6000000,
+  "basis": "declarado",
+  "what": "Transfere 6 milhões para a DGRM e Autoridade Marítima reforçarem meios e formação."
+ },
+ {
+  "key": "2026-23776",
+  "kind": "despesa",
+  "eur": 200000000,
+  "basis": "declarado",
+  "what": "Autoriza 200 milhões em 2026 para arrancar investimentos do programa Água que Une."
+ },
+ {
+  "key": "2026-23777",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Transfere 2 milhões do Fundo Ambiental para indemnizar danos de animais selvagens."
+ },
+ {
+  "key": "2026-23778",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Cria linha de apoio de 5 milhões para segurança na condução de máquinas agrícolas."
+ },
+ {
+  "key": "2026-23779",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Linha de apoio de 15 milhões a agricultores atingidos por doenças e pragas."
+ },
+ {
+  "key": "2026-23781",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Transfere 5 milhões do Fundo Saúde Alimentar+ para bem-estar animal em explorações."
+ },
+ {
+  "key": "2026-23784",
+  "kind": "despesa",
+  "eur": 7500000,
+  "basis": "declarado",
+  "what": "Campanha nacional de esterilização de animais errantes, com até 7,5 milhões para municípios."
+ },
+ {
+  "key": "2026-23788",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Exclui o Instituto do Vinho do Douro e Porto das cativações de verbas."
+ },
+ {
+  "key": "2026-23789",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Verba suplementar de 5 milhões para o Fundo de Salvaguarda do Património Cultural."
+ },
+ {
+  "key": "2026-23790",
+  "kind": "despesa",
+  "eur": 100000000,
+  "basis": "declarado",
+  "what": "Cria fundo de apoio à agricultura familiar com dotação inicial de 100 milhões."
+ },
+ {
+  "key": "2026-23794",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Apoio até 10 milhões a cooperativas e associações agrícolas para capacitação técnica."
+ },
+ {
+  "key": "2026-23795",
+  "kind": "despesa",
+  "eur": 100000000,
+  "basis": "declarado",
+  "what": "Plano de defesa da floresta com dotação inicial de 100 milhões, do Fundo Ambiental."
+ },
+ {
+  "key": "2026-23796",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Programa de soberania alimentar; regime de apoio à produção nacional com 20 milhões."
+ },
+ {
+  "key": "2026-23798",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Mais 20% de pessoal no ICNF e 2 milhões para viaturas e material."
+ },
+ {
+  "key": "2026-23800",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria regime de controlo de preços e margens do cabaz alimentar essencial."
+ },
+ {
+  "key": "2026-23804",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Reforça em 2 milhões a Agência Portuguesa do Ambiente para monitorizar resíduos urbanos."
+ },
+ {
+  "key": "2026-23805",
+  "kind": "despesa",
+  "eur": 6000000,
+  "basis": "declarado",
+  "what": "Transfere 6 milhões do Fundo Ambiental para a APA monitorizar recursos hídricos."
+ },
+ {
+  "key": "2026-23806",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 3 milhões do Fundo Ambiental para o ICNF combater espécies invasoras."
+ },
+ {
+  "key": "2026-23807",
+  "kind": "despesa",
+  "eur": 1500000,
+  "basis": "declarado",
+  "what": "Programa de 1,5 milhões para valorizar a Serra da Estrela, mais apoios a pastores."
+ },
+ {
+  "key": "2026-23816",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Aumenta o teto da transferência do Fundo Ambiental para o ICNF."
+ },
+ {
+  "key": "2026-23817",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Garante 20 milhões para estabilização de emergência e recuperação de áreas ardidas."
+ },
+ {
+  "key": "2026-23820",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Atribui 20 milhões à requalificação da Praça do Comércio e à estrutura de missão."
+ },
+ {
+  "key": "2026-23824",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Cria linha de 2 milhões para arquivos das artes performativas."
+ },
+ {
+  "key": "2026-23827",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Linha de 1 milhão para levar o Plano Nacional das Artes à saúde e bem-estar."
+ },
+ {
+  "key": "2026-23829",
+  "kind": "despesa",
+  "eur": 27000000,
+  "basis": "deduzido",
+  "what": "Programas de equipamentos dos bombeiros: 5 e 22 milhões; garante transferências mínimas."
+ },
+ {
+  "key": "2026-23832",
+  "kind": "despesa",
+  "eur": 1500000,
+  "basis": "declarado",
+  "what": "Concurso do Fundo Ambiental até 1,5 milhões para projetos de biodiversidade."
+ },
+ {
+  "key": "2026-23834",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Atribui 1 milhão ao ICNF para gestão de combustível na Serra da Estrela."
+ },
+ {
+  "key": "2026-23845",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Sobe 5% e 3% a remuneração dos primeiros escalões docentes; custo só como «menos de 20 milhões»."
+ }
+]

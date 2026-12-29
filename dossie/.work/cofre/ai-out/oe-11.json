@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-25523",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria regime de preços máximos para o cabaz alimentar essencial."
+ },
+ {
+  "key": "2027-25525",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa preços de referência dos combustíveis com margem regulada."
+ },
+ {
+  "key": "2027-25527",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Atualiza todas as pensões em 5%, com mínimo de 80 € por pensionista."
+ },
+ {
+  "key": "2027-25532",
+  "kind": "despesa",
+  "eur": 3500000,
+  "basis": "declarado",
+  "what": "Transfere verba para intérpretes e docentes de Língua Gestual nas escolas de referência."
+ },
+ {
+  "key": "2027-25533",
+  "kind": "despesa",
+  "eur": 27915056,
+  "basis": "deduzido",
+  "what": "Eleva o financiamento dos bombeiros de 37,08 para 65 milhões e isenta combustíveis."
+ },
+ {
+  "key": "2027-25534",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria dedução no IRS das despesas com atividade física e desportiva."
+ },
+ {
+  "key": "2027-25536",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Cria fundo de reabilitação de conjuntos habitacionais de propriedade mista."
+ },
+ {
+  "key": "2027-25537",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Cria programa-piloto de habitação privada sem fins lucrativos."
+ },
+ {
+  "key": "2027-25540",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Verba para comprar os terrenos privados do Bairro da Cova da Moura."
+ },
+ {
+  "key": "2027-25545",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga plataformas de jogo online a permitir autoexclusão em todas."
+ },
+ {
+  "key": "2027-25550",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Verba para equipamentos de uso individual das forças de segurança."
+ },
+ {
+  "key": "2027-25551",
+  "kind": "despesa",
+  "eur": 35000000,
+  "basis": "declarado",
+  "what": "Verba para comprar 800 viaturas para PSP e GNR."
+ },
+ {
+  "key": "2027-25564",
+  "kind": "despesa",
+  "eur": 60000000,
+  "basis": "declarado",
+  "what": "Verba para comprar dois meios aéreos de proteção civil."
+ },
+ {
+  "key": "2027-25570",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere verbas do capítulo 60 para reparações nos corpos de bombeiros."
+ },
+ {
+  "key": "2027-25575",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere verbas do capítulo 60 para comprar o Hospital Terras do Infante."
+ },
+ {
+  "key": "2027-25580",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa preços de referência dos combustíveis com margem regulada."
+ },
+ {
+  "key": "2027-25583",
+  "kind": "despesa",
+  "eur": 44010804,
+  "basis": "declarado",
+  "what": "Eleva a participação das freguesias nos impostos do Estado de 2,50% para 2,75%."
+ },
+ {
+  "key": "2027-25586",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Aviso do Fundo Ambiental para projetos de biodiversidade do setor privado."
+ },
+ {
+  "key": "2027-25587",
+  "kind": "despesa",
+  "eur": 300000,
+  "basis": "declarado",
+  "what": "Campanha sobre reciclagem de resíduos eletrónicos e linha plurianual de investigação."
+ },
+ {
+  "key": "2027-25588",
+  "kind": "despesa",
+  "eur": 19900000,
+  "basis": "declarado",
+  "what": "Transfere receitas do Fundo Ambiental para planos municipais de ação climática."
+ },
+ {
+  "key": "2027-25589",
+  "kind": "despesa",
+  "eur": 4000000,
+  "basis": "declarado",
+  "what": "Cria linha do Fundo Ambiental para recolha seletiva de resíduos têxteis."
+ },
+ {
+  "key": "2027-25590",
+  "kind": "despesa",
+  "eur": 12000000,
+  "basis": "deduzido",
+  "what": "Aumenta a transferência do Fundo Ambiental para a APA de 13 para 25 milhões."
+ },
+ {
+  "key": "2027-25591",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda estudar um imposto sobre embaladores para pagar o recurso próprio do plástico."
+ },
+ {
+  "key": "2027-25593",
+  "kind": "despesa",
+  "eur": 16900000,
+  "basis": "deduzido",
+  "what": "Aumenta a transferência do Fundo Ambiental para o ICNF de 48,1 para 65 milhões."
+ },
+ {
+  "key": "2027-25599",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Cria a rede das Casas da Criação, com concursos de 3 milhões."
+ },
+ {
+  "key": "2027-25603",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Reforça a verba do Ensino de Português no Estrangeiro."
+ },
+ {
+  "key": "2027-25625",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Isenta de IRC as ajudas diretas do 1.º pilar da PAC."
+ },
+ {
+  "key": "2027-25639",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria plataforma nacional de registo de arrendatários de habitação municipal."
+ },
+ {
+  "key": "2027-25644",
+  "kind": "despesa",
+  "eur": 27915056,
+  "basis": "deduzido",
+  "what": "Eleva o financiamento dos bombeiros de 37,08 para 65 milhões e isenta combustíveis."
+ },
+ {
+  "key": "2027-25647",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Baixa em dois pontos as taxas da derrama estadual do IRC."
+ },
+ {
+  "key": "2027-25649",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda financiar o Campus da Saúde de Portalegre, sem fixar montante."
+ },
+ {
+  "key": "2027-25660",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Baixa o IVA para 6% nas entradas em espetáculos desportivos federados."
+ },
+ {
+  "key": "2027-25682",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Baixa o IVA para a taxa reduzida nos serviços de ginásio e desporto."
+ },
+ {
+  "key": "2027-25690",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda criar um sistema nacional de depósito e reembolso de resíduos elétricos."
+ },
+ {
+  "key": "2027-25691",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 3 milhões do Fundo Sanitário para a DGAV para bem-estar animal."
+ },
+ {
+  "key": "2027-25692",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Cria programa de remoção de amianto em habitações de famílias de baixo rendimento."
+ },
+ {
+  "key": "2027-25698",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Aumenta em 10% a contribuição sobre o setor bancário em 2027."
+ },
+ {
+  "key": "2027-25706",
+  "kind": "despesa",
+  "eur": 4000000,
+  "basis": "declarado",
+  "what": "Reforça a verba de sanidade animal para vacinação e rastreios."
+ },
+ {
+  "key": "2027-25712",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Muda a base do imposto sobre apostas desportivas online para a receita bruta, taxa de 25%."
+ },
+ {
+  "key": "2027-25713",
+  "kind": "despesa",
+  "eur": 7500000,
+  "basis": "declarado",
+  "what": "Cria o programa Bairro é Comunidade com verba do Portugal 2030."
+ }
+]

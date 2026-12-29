@@ -1,0 +1,302 @@
+[
+ {
+  "key": "2026-25261:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Obriga municípios em risco a fazer planos de adaptação à desertificação."
+ },
+ {
+  "key": "2026-25266:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Mantém e alarga incentivo nacional a veículos de emissões nulas, com 50 milhões."
+ },
+ {
+  "key": "2026-25270:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Verba do Fundo Ambiental para plano de proteção de uma área concreta."
+ },
+ {
+  "key": "2026-25275:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga um título de transporte a uma travessia fluvial; efeito local."
+ },
+ {
+  "key": "2026-25281:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Incentiva planos municipais com mobilidade pedonal, ciclável e transporte público."
+ },
+ {
+  "key": "2026-25282:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Financia redes de monitorização hidrometeorológica; sem regra ambiental nova."
+ },
+ {
+  "key": "2026-25287:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria programa nacional de planos de mobilidade urbana sustentável, com dotação."
+ },
+ {
+  "key": "2026-25292:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Programa nacional de bicicletas partilhadas com cinco milhões e metade elétricas."
+ },
+ {
+  "key": "2026-25295:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Planos de mobilidade em grandes empresas e complemento para transporte público."
+ },
+ {
+  "key": "2026-25298:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Estratégia para infraestrutura de carregamento elétrico e combustíveis alternativos."
+ },
+ {
+  "key": "2026-25299:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Dedução fiscal de despesas de gestão de combustível florestal; fora desta linha."
+ },
+ {
+  "key": "2026-25304:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Projeto-piloto de transporte escolar elétrico e a pedido num território."
+ },
+ {
+  "key": "2026-25306:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Programa nacional de cheque para reparar roupa e calçado, financiado pelo Fundo Ambiental."
+ },
+ {
+  "key": "2026-25309:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cada veículo elétrico público novo obriga ao abate de um muito antigo."
+ },
+ {
+  "key": "2026-25310:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Avalia e reformula um programa de formação; sem regra ambiental nova."
+ },
+ {
+  "key": "2026-25313:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas campanha de sensibilização sobre reciclagem de equipamentos eletrónicos."
+ },
+ {
+  "key": "2026-25317:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Exceção em regras de contratação para o plano de fogos rurais."
+ },
+ {
+  "key": "2026-25321:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Isenta da contribuição energética os ativos de produção de eletricidade renovável."
+ },
+ {
+  "key": "2026-25338:clima",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Fixa preços de referência dos combustíveis com margem regulada, pesando no preço."
+ },
+ {
+  "key": "2026-25353:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria dedução no IRS para despesas de reabilitação energética de edifícios."
+ },
+ {
+  "key": "2026-25369:clima",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Elimina contribuição extraordinária sobre o setor energético, incluindo fósseis."
+ },
+ {
+  "key": "2026-25387:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria programa nacional de planos de mobilidade urbana sustentável, com dotação."
+ },
+ {
+  "key": "2027-25391:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforço de autorização de despesa em calamidade; fora desta linha."
+ },
+ {
+  "key": "2027-25405:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Verba para programa de conservação de uma espécie ameaçada."
+ },
+ {
+  "key": "2027-25412:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Taxa plena de imposto e adicional de CO2 sobre gás na eletricidade."
+ },
+ {
+  "key": "2027-25438:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Estratégia de recuperação e reciclagem de minerais críticos com metas."
+ },
+ {
+  "key": "2027-25442:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Linha de financiamento para refúgios climáticos no espaço público."
+ },
+ {
+  "key": "2027-25443:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Rede nacional de cafés de reparação para economia circular."
+ },
+ {
+  "key": "2027-25444:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Retoma e alarga programa nacional de eficiência e conforto em edifícios, 45 milhões."
+ },
+ {
+  "key": "2027-25450:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Plano de ação de conservação da natureza e biodiversidade, com metas."
+ },
+ {
+  "key": "2027-25474:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia projetos agroflorestais de sequestro de carbono e florestação nativa."
+ },
+ {
+  "key": "2027-25524:clima",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Fixa preço máximo de 20 euros para o gás de botija."
+ },
+ {
+  "key": "2027-25525:clima",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Fixa preço de referência dos combustíveis com margem regulada, pesando no preço."
+ },
+ {
+  "key": "2027-25571:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Transferência de verbas para construir uma barragem num local."
+ },
+ {
+  "key": "2027-25580:clima",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Fixa preço de referência dos combustíveis com margem regulada, pesando no preço."
+ },
+ {
+  "key": "2027-25586:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Aviso de financiamento para valorizar biodiversidade e ecossistemas."
+ },
+ {
+  "key": "2027-25587:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas campanha de sensibilização sobre reciclagem de equipamentos eletrónicos."
+ },
+ {
+  "key": "2027-25588:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia municípios para planos municipais de ação climática."
+ },
+ {
+  "key": "2027-25589:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Linha de financiamento para recolha seletiva de resíduos têxteis."
+ },
+ {
+  "key": "2027-25590:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Aumenta a verba da agência do ambiente para projetos ambientais."
+ },
+ {
+  "key": "2027-25591:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas estuda um imposto sobre embalagens de plástico."
+ },
+ {
+  "key": "2027-25592:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Plano de ação com financiamento para reduzir capturas acidentais de fauna marinha."
+ },
+ {
+  "key": "2027-25593:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Aumenta financiamento a áreas protegidas e rede de áreas marinhas protegidas."
+ },
+ {
+  "key": "2027-25594:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Consignação de receitas ao Fundo Ambiental; questão orçamental técnica."
+ },
+ {
+  "key": "2027-25595:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas elaboração de uma lista vermelha de habitats; sem efeito imediato."
+ },
+ {
+  "key": "2027-25596:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa de investigação em bem-estar animal; fora desta linha."
+ },
+ {
+  "key": "2027-25624:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas estudo sobre energia nuclear civil."
+ },
+ {
+  "key": "2027-25667:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa de avaliação de autossuficiência energética em vilas históricas; vago."
+ },
+ {
+  "key": "2027-25671:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Incentivos a culturas de biocombustível em terrenos abandonados; efeito climático incerto."
+ },
+ {
+  "key": "2027-25674:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Obra de adutora de água para abastecimento no Algarve."
+ }
+]

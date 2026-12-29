@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-28208",
+  "kind": "poupanca",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Retira apoios públicos à tauromaquia e à criação de touros de lide"
+ },
+ {
+  "key": "2027-28213",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reafeta 40 milhões da dotação provisional para ligação marítima Madeira–continente; total mantém-se"
+ },
+ {
+  "key": "2027-28220",
+  "kind": "despesa",
+  "eur": 27000000,
+  "basis": "deduzido",
+  "what": "Transfere 5 e 22 milhões para bombeiros (equipamentos) e fixa orçamento de referência"
+ },
+ {
+  "key": "2027-28221",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Garante pagamento dos rateios POSEI aos agricultores dos Açores; montante de 2027 não fixado"
+ },
+ {
+  "key": "2027-28229",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Estado fomenta empreendedorismo jovem junto de instituições de ensino superior"
+ },
+ {
+  "key": "2027-28235",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Exige cumprimento do financiamento do programa de reabilitação de escolas; sem valor próprio"
+ },
+ {
+  "key": "2027-28243",
+  "kind": "despesa",
+  "eur": 14000000,
+  "basis": "declarado",
+  "what": "Financia a requalificação do Bloco Operatório do São João (preço base 14 milhões)"
+ },
+ {
+  "key": "2027-28256",
+  "kind": "despesa",
+  "eur": 6500000,
+  "basis": "declarado",
+  "what": "Afeta 6,5 milhões do IEFP a linha de empreendedorismo jovem no Interior"
+ },
+ {
+  "key": "2027-28257",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Inventário e plano de reabilitação das bibliotecas; texto diz sem despesa nova em 2027"
+ },
+ {
+  "key": "2027-28258",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cartas e plano plurianual de reabilitação das instalações desportivas; sem verba fixada"
+ },
+ {
+  "key": "2027-28260",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 300 mil para a Mata do Buçaco, compensados no limite de transferência do Fundo Ambiental"
+ },
+ {
+  "key": "2027-28261",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "SNS paga às regiões autónomas encargos em dívida; montante a certificar em 2027"
+ },
+ {
+  "key": "2027-28264",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Inscreve 20 milhões para esterilização e centros de recolha de animais"
+ },
+ {
+  "key": "2027-28274",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Proíbe comissões bancárias de manutenção de conta e levantamento ao balcão"
+ },
+ {
+  "key": "2027-28275",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Proíbe comissões bancárias e alarga acesso a serviços mínimos bancários"
+ },
+ {
+  "key": "2027-28279",
+  "kind": "despesa",
+  "eur": 45746525,
+  "basis": "deduzido",
+  "what": "Aumenta participação das freguesias nos impostos: 44,0 milhões mais 1,7 milhões"
+ },
+ {
+  "key": "2027-28282",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Duplica limite de empréstimos do IHRU a 3 mil milhões e exige dotação mínima de mil milhões; sem custo declarado"
+ },
+ {
+  "key": "2027-28283",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere imóveis do Estado para o IHRU para habitação pública"
+ },
+ {
+  "key": "2027-28284",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Tributa rendimentos e mais-valias imobiliárias dos fundos imobiliários; receita não estimada"
+ },
+ {
+  "key": "2027-28285",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Permite cruzar dados de justiça, finanças e segurança social contra pagamentos indevidos"
+ },
+ {
+  "key": "2027-28291",
+  "kind": "despesa",
+  "eur": 35423468,
+  "basis": "declarado",
+  "what": "Cria transferência de insularidade para municípios e freguesias, paga pela dotação provisional"
+ },
+ {
+  "key": "2027-28292",
+  "kind": "despesa",
+  "eur": 35423468,
+  "basis": "declarado",
+  "what": "Cria transferência de insularidade para municípios e freguesias, paga pela dotação provisional"
+ },
+ {
+  "key": "2027-28293",
+  "kind": "despesa",
+  "eur": 35423468,
+  "basis": "declarado",
+  "what": "Cria transferência de insularidade para municípios e freguesias, paga pela dotação provisional"
+ },
+ {
+  "key": "2027-28294",
+  "kind": "despesa",
+  "eur": 35423468,
+  "basis": "declarado",
+  "what": "Cria transferência de insularidade para municípios e freguesias, paga pela dotação provisional"
+ },
+ {
+  "key": "2027-28298",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Revoga a contribuição extraordinária sobre o setor energético (CESE)"
+ },
+ {
+  "key": "2027-28305",
+  "kind": "despesa",
+  "eur": 35000000,
+  "basis": "declarado",
+  "what": "Fixa em 35 milhões a autorização de despesa do Fundo de Emergência Municipal"
+ },
+ {
+  "key": "2027-28307",
+  "kind": "mais_receita",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Cria adicional ao IMT em compras de imóveis caros; receita estimada 15 milhões"
+ },
+ {
+  "key": "2027-28313",
+  "kind": "despesa",
+  "eur": 27000000,
+  "basis": "deduzido",
+  "what": "Transfere 5 e 22 milhões para bombeiros (equipamentos) e fixa orçamento de referência"
+ },
+ {
+  "key": "2027-28317",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Revoga vários benefícios fiscais de IRC; valor do efeito não indicado"
+ },
+ {
+  "key": "2027-28318",
+  "kind": "despesa",
+  "eur": 35423468,
+  "basis": "declarado",
+  "what": "Cria transferência de insularidade para municípios e freguesias, paga pela dotação provisional"
+ },
+ {
+  "key": "2027-28319",
+  "kind": "despesa",
+  "eur": 35423468,
+  "basis": "declarado",
+  "what": "Cria transferência de insularidade para municípios e freguesias, paga pela dotação provisional"
+ },
+ {
+  "key": "2027-28320",
+  "kind": "despesa",
+  "eur": 35423468,
+  "basis": "declarado",
+  "what": "Cria transferência de insularidade para municípios e freguesias, paga pela dotação provisional"
+ },
+ {
+  "key": "2027-28321",
+  "kind": "despesa",
+  "eur": 35423468,
+  "basis": "declarado",
+  "what": "Cria transferência de insularidade para municípios e freguesias, paga pela dotação provisional"
+ },
+ {
+  "key": "2027-28322",
+  "kind": "despesa",
+  "eur": 400000,
+  "basis": "deduzido",
+  "what": "Sobe verba de bem-estar animal de 14,6 para 15 milhões"
+ },
+ {
+  "key": "2027-28323",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reafeta 40 milhões entre rubricas dos mapas; total da despesa mantém-se"
+ },
+ {
+  "key": "2027-28324",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reafeta 40 milhões entre rubricas dos mapas; total da despesa mantém-se"
+ },
+ {
+  "key": "2027-28325",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Ajusta mapas para transferência de insularidade; reafeta 35,4 milhões, total da despesa mantém-se"
+ },
+ {
+  "key": "2027-28326",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Ajusta mapas para transferência de insularidade; reafeta 35,4 milhões, total da despesa mantém-se"
+ },
+ {
+  "key": "2027-28327",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Ajusta mapas para transferência de insularidade; reafeta 35,4 milhões, total da despesa mantém-se"
+ },
+ {
+  "key": "2027-28328",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Ajusta mapas para transferência de insularidade; reafeta 35,4 milhões, total da despesa mantém-se"
+ }
+]

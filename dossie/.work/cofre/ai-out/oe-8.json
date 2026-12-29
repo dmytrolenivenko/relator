@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2026-24981",
+  "kind": "despesa",
+  "eur": 8000000,
+  "basis": "declarado",
+  "what": "Reforça em 8 milhões a verba do ICAD (comportamentos aditivos)."
+ },
+ {
+  "key": "2026-24982",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda requalificar e construir troços rodoviários em Vila Real e Bragança, sem valor indicado."
+ },
+ {
+  "key": "2026-24983",
+  "kind": "despesa",
+  "eur": 3383686,
+  "basis": "declarado",
+  "what": "Reforça a verba do Instituto Nacional de Saúde Ricardo Jorge."
+ },
+ {
+  "key": "2026-24986",
+  "kind": "despesa",
+  "eur": 326093.84,
+  "basis": "declarado",
+  "what": "Reforça a verba do Instituto do Sangue e da Transplantação, acompanhando a inflação."
+ },
+ {
+  "key": "2026-24989",
+  "kind": "despesa",
+  "eur": 45000000,
+  "basis": "declarado",
+  "what": "Reforça em 45 milhões a verba para o Laboratório Nacional do Medicamento."
+ },
+ {
+  "key": "2026-24997",
+  "kind": "despesa",
+  "eur": 15500000,
+  "basis": "declarado",
+  "what": "Transfere 15,5 milhões para centros de recolha de animais, esterilização e bem-estar animal."
+ },
+ {
+  "key": "2026-25000",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforça apoio a pecuaristas afetados pela Língua Azul: 400 € por animal e vacinas pagas."
+ },
+ {
+  "key": "2026-25005",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Atribui até 2 milhões para o novo quartel dos bombeiros de Fátima."
+ },
+ {
+  "key": "2026-25032",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Cria programa de remoção de amianto em casas, financiado com 10 milhões."
+ },
+ {
+  "key": "2026-25038",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Atualiza a tabela de financiamento do ensino profissional pela inflação, sem custo indicado."
+ },
+ {
+  "key": "2026-25046",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Antecipa o alargamento da pista do aeroporto da Horta, sem valor indicado."
+ },
+ {
+  "key": "2026-25047",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Dotação extraordinária à agricultura dos Açores, sem montante no articulado."
+ },
+ {
+  "key": "2026-25048",
+  "kind": "despesa",
+  "eur": 531000,
+  "basis": "declarado",
+  "what": "Descontaminação de solos na Praia da Vitória; encargos até 531 mil euros em 2026."
+ },
+ {
+  "key": "2026-25053",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga o Governo a apresentar cronogramas da Linha Violeta do metro, sem verba."
+ },
+ {
+  "key": "2026-25065",
+  "kind": "poupanca",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Retira apoios públicos à tauromaquia; poupança não indicada."
+ },
+ {
+  "key": "2026-25070",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reabilita o antigo Centro Educativo da Madeira e cede-o à Região, sem valor."
+ },
+ {
+  "key": "2026-25084",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Aumenta em 3 milhões o orçamento da inspeção do ambiente e agricultura."
+ },
+ {
+  "key": "2026-25107",
+  "kind": "despesa",
+  "eur": 25000000,
+  "basis": "declarado",
+  "what": "Inscreve 25 milhões para requalificar recreios escolares."
+ },
+ {
+  "key": "2026-25108",
+  "kind": "despesa",
+  "eur": 42500000,
+  "basis": "declarado",
+  "what": "Alarga a educação pré-escolar pública com financiamento de 42,5 milhões."
+ },
+ {
+  "key": "2026-25118",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Consulta pública para novo plano contra a pobreza, sem verba."
+ },
+ {
+  "key": "2026-25125",
+  "kind": "despesa",
+  "eur": 12570000,
+  "basis": "declarado",
+  "what": "Transfere 12,57 milhões para a inclusão de alunos com necessidades específicas."
+ },
+ {
+  "key": "2026-25130",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Atribui 10 milhões à agência da ONU para refugiados palestinianos (UNRWA)."
+ },
+ {
+  "key": "2026-25133",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Reforça em 2 milhões o apoio às ONG de pessoas com deficiência."
+ },
+ {
+  "key": "2026-25134",
+  "kind": "despesa",
+  "eur": 1000000000,
+  "basis": "declarado",
+  "what": "Inscreve mil milhões para reabilitar escolas transferidas para os municípios."
+ },
+ {
+  "key": "2026-25135",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Reforça em 3 milhões o acolhimento de requerentes de asilo."
+ },
+ {
+  "key": "2026-25136",
+  "kind": "despesa",
+  "eur": 100000000,
+  "basis": "declarado",
+  "what": "Inscreve 100 milhões para pavilhões gimnodesportivos nas escolas."
+ },
+ {
+  "key": "2026-25137",
+  "kind": "despesa",
+  "eur": 150000000,
+  "basis": "deduzido",
+  "what": "Transfere 75 milhões para cada região autónoma para reduzir dívida."
+ },
+ {
+  "key": "2026-25162",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Taxa adicional de IMT de 7,5% em imóveis de 1.150.853 € ou mais."
+ },
+ {
+  "key": "2026-25163",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Suspende artigos da lei de finanças regionais sobre limites de dívida; efeito não indicado."
+ },
+ {
+  "key": "2026-25176",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Verba não inferior a 20 milhões para energia autónoma em infraestruturas críticas."
+ },
+ {
+  "key": "2026-25180",
+  "kind": "despesa",
+  "eur": 25000000,
+  "basis": "declarado",
+  "what": "Financiamento de 25 milhões para o Núcleo Documental de Partituras."
+ },
+ {
+  "key": "2026-25186",
+  "kind": "despesa",
+  "eur": 32650000,
+  "basis": "declarado",
+  "what": "Reforça em 32,65 milhões os apoios ao cinema."
+ },
+ {
+  "key": "2026-25188",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Verbas de 1,5 e 5 milhões vêm de outras entidades públicas; sem novo total claro."
+ },
+ {
+  "key": "2026-25190",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Autoriza reforçar em 2 milhões comunidades terapêuticas para dependências."
+ },
+ {
+  "key": "2026-25192",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria carreira de médico dentista no SNS e contratações, sem custo indicado."
+ },
+ {
+  "key": "2026-25194",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Reforça com 2 milhões as obras de um centro e lar para pessoas com deficiência."
+ },
+ {
+  "key": "2026-25207",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "O Governo avalia incentivos a obrigações verdes e azuis, sem verba."
+ },
+ {
+  "key": "2026-25208",
+  "kind": "despesa",
+  "eur": 12300000,
+  "basis": "declarado",
+  "what": "Apoio a farmácias em zonas de baixa densidade; custo anual estimado 12,3 milhões."
+ },
+ {
+  "key": "2026-25211",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Atribui 15 milhões ao projeto do Metro Sul do Tejo."
+ },
+ {
+  "key": "2026-25212",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "O Governo estuda emitir dívida pública verde e azul, sem valor."
+ }
+]

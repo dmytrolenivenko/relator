@@ -1,0 +1,272 @@
+[
+ {
+  "key": "315142:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "315119:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda construir hospital público e centro oncológico."
+ },
+ {
+  "key": "315290:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "315279:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "315280:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda financiar a recuperação de escolas públicas."
+ },
+ {
+  "key": "315304:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda médico de família e urgências pediátricas no SNS."
+ },
+ {
+  "key": "315287:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "315359:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "315448:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "315569:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "315590:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "356734:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "356763:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "356932:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "357064:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Texto sem conteúdo para decidir."
+ },
+ {
+  "key": "315145:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "356312:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "356591:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "356497:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria carreira de médico dentista no SNS."
+ },
+ {
+  "key": "356813:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reposiciona docentes da escola pública, corrigindo salários."
+ },
+ {
+  "key": "356752:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "356818:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "356802:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reposiciona professores da escola pública pelo tempo de serviço."
+ },
+ {
+  "key": "356947:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "377240:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda unidades de maternidade e enfermeiros no SNS."
+ },
+ {
+  "key": "377215:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda mais vagas de formação de professores para escolas."
+ },
+ {
+  "key": "377443:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Sem texto; só o título sobre administração hospitalar."
+ },
+ {
+  "key": "377229:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "377468:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Sem texto; título vago sobre respostas de saúde."
+ },
+ {
+  "key": "377496:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "377389:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "377451:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "377404:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Sem texto; título sobre gestão democrática do SNS."
+ },
+ {
+  "key": "377445:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "315083:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda atualizar o apoio financeiro a escolas privadas e cooperativas."
+ },
+ {
+  "key": "315120:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "315105:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda comparticipação especial no SNS para uma doença rara."
+ },
+ {
+  "key": "315109:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda lançar concurso do hospital público do Algarve."
+ },
+ {
+  "key": "315131:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda construir e equipar hospital público do Algarve."
+ },
+ {
+  "key": "315126:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "315179:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Não altera regras nesta linha."
+ },
+ {
+  "key": "315138:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda salários e integração de farmacêuticos precários no SNS."
+ },
+ {
+  "key": "315180:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda mais meios para inclusão na escola pública."
+ },
+ {
+  "key": "315202:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda menos alunos por turma e mais profissionais nas escolas."
+ },
+ {
+  "key": "315220:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar formação e inclusão na escola pública."
+ }
+]

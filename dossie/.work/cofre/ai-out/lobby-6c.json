@@ -1,0 +1,248 @@
+[
+ {
+  "n": 883,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Medidas fiscais podem ajudar, mas não substituem planeamento, gestão de solo e produção de habitação nas zonas de maior pressão."
+ },
+ {
+  "n": 885,
+  "type": "ordem",
+  "stance": "neutro",
+  "ask": "Matéria fiscal fora da engenharia; pede alargar o IVA reduzido a projetos de engenharia, fiscalização e segurança em obra."
+ },
+ {
+  "n": 886,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Reconhece aspetos positivos mas pede alterações e desburocratização dos benefícios fiscais; não dá parecer favorável."
+ },
+ {
+  "n": 887,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Pede tipologia de fundos imobiliários para arrendamento acessível, regime fiscal equivalente e prazo de vigência mais longo."
+ },
+ {
+  "n": 889,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Matéria fiscal fora das suas atribuições; pede clarificar a norma de atualização das rendas no NRAU."
+ },
+ {
+  "n": 890,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Congratula-se com o projeto e nada tem a opor ao reconhecimento de Vila Viçosa como Vila Histórica."
+ },
+ {
+  "n": 891,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Considera cumpridos os requisitos legais para reconhecer Vila Viçosa como vila histórica."
+ },
+ {
+  "n": 892,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Município concorda totalmente; nada a opor ao reconhecimento de Vila Viçosa como Vila Histórica."
+ },
+ {
+  "n": 893,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Mantém o parecer positivo anterior sobre a moratória da pirotecnia, com sugestões."
+ },
+ {
+  "n": 894,
+  "type": "autarquia",
+  "stance": "contra",
+  "ask": "Parecer desfavorável: pede estudos científicos e medidas graduais e calendarizadas antes de proibir a pirotecnia tradicional."
+ },
+ {
+  "n": 895,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Apoia elevar Vila Cova de Alva a Vila Histórica, pelo património e desenvolvimento do interior."
+ },
+ {
+  "n": 900,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Nada a opor às elevações a vila ou cidade; pede audição dos municípios respetivos."
+ },
+ {
+  "n": 901,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Congratula-se e nada tem a opor à elevação de Côja a vila."
+ },
+ {
+  "n": 904,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Nada a opor às elevações a vila ou cidade; pede audição dos municípios respetivos."
+ },
+ {
+  "n": 905,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Congratula-se e nada tem a opor à elevação de Vila Cova de Alva a vila."
+ },
+ {
+  "n": 906,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Apoia elevar Vila Cova de Alva, pelo valor patrimonial e desenvolvimento sustentável do interior."
+ },
+ {
+  "n": 909,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Nada a opor às elevações a vila ou cidade; pede audição dos municípios respetivos."
+ },
+ {
+  "n": 910,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Congratula-se e nada tem a opor à elevação de Barcouço a vila."
+ },
+ {
+  "n": 912,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Câmara Municipal da Mealhada emite parecer favorável, por unanimidade, à elevação de Barcouço a vila."
+ },
+ {
+  "n": 915,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Reencaminha contributos da DECO; outros membros não têm comentários sobre a execução do regulamento de criptoativos."
+ },
+ {
+  "n": 916,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Concorda e pede aprovação urgente da lei dos criptoativos, com ajustes na distribuição de competências e no período transitório."
+ },
+ {
+  "n": 917,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede supervisão única ou coordenação formal entre Banco de Portugal e CMVM, e nenhuma exigência além do regulamento europeu."
+ },
+ {
+  "n": 918,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Apreciação integrada no parecer do Conselho Nacional de Supervisores Financeiros; assinala necessidade de articular os dois diplomas."
+ },
+ {
+  "n": 919,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Concorda genericamente com a proposta, mas comenta alterações substanciais aos artigos 8.º, 19.º, 23.º e 24.º."
+ },
+ {
+  "n": 920,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Texto da PFA sobre a lei dos criptoativos: concorda, pede urgência e ajustes em competências e prazos."
+ },
+ {
+  "n": 921,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede execução célere do regulamento, supervisão única ou coordenada entre Banco de Portugal e CMVM, sem exigências adicionais."
+ },
+ {
+  "n": 922,
+  "type": "publico",
+  "stance": "a_favor",
+  "ask": "Aprecia a proposta em termos gerais; pede alinhar as datas com a lei dos criptoativos."
+ },
+ {
+  "n": 923,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Nada a opor às elevações a vila ou cidade; pede audição dos municípios respetivos."
+ },
+ {
+  "n": 926,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Congratula-se e nada tem a opor à elevação de Nogueira do Cravo a vila."
+ },
+ {
+  "n": 927,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Parecer favorável ao reconhecimento de Nogueira do Cravo como vila, com fundamentação histórica."
+ },
+ {
+  "n": 928,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Câmara Municipal de Oliveira do Hospital delibera em apoio à elevação de Nogueira do Cravo a vila."
+ },
+ {
+  "n": 929,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Nada a opor às elevações a vila ou cidade; pede audição dos municípios respetivos."
+ },
+ {
+  "n": 930,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Congratula-se e nada tem a opor à elevação de Semide a vila histórica."
+ },
+ {
+  "n": 932,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Parecer favorável ao reconhecimento de Semide como vila, com fundamentação histórica."
+ },
+ {
+  "n": 933,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Nada a opor às elevações a vila ou cidade; pede audição dos municípios respetivos."
+ },
+ {
+  "n": 934,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Congratula-se e nada tem a opor à elevação de Semide a vila."
+ },
+ {
+  "n": 936,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Parecer favorável ao reconhecimento de Semide como vila, com fundamentação histórica."
+ },
+ {
+  "n": 937,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Nada a opor: alterações são operacionais e a reposição das freguesias decorre da vontade das populações."
+ },
+ {
+  "n": 938,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Discorda de só uma freguesia reposta guardar o arquivo da extinta; pede repartir a documentação por todas."
+ },
+ {
+  "n": 939,
+  "type": "publico",
+  "stance": "a_favor",
+  "ask": "Concorda em termos gerais com o reforço das regras de corte de árvores; pede corrigir a numeração dos artigos."
+ },
+ {
+  "n": 940,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Concorda com a prova de propriedade para cortar árvores, mas alerta para a falta de cadastro nalguns territórios."
+ }
+]

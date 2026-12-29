@@ -1,0 +1,302 @@
+[
+ {
+  "key": "2027-27497:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Aumenta o limite de dedução para agregados com mais de quatro pessoas."
+ },
+ {
+  "key": "2027-27508:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga isenção de imposto automóvel a pessoas com dificuldade de locomoção."
+ },
+ {
+  "key": "2027-27518:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga isenção de imposto automóvel a veículos adaptados a cadeiras de rodas."
+ },
+ {
+  "key": "2027-27521:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga a definição de pessoa com deficiência para isenção do imposto automóvel."
+ },
+ {
+  "key": "2027-27524:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede reforço dos exames de condução; não altera nenhum imposto."
+ },
+ {
+  "key": "2027-27530:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Exclui de tributação rendimentos de residentes regressados, durante cinco anos."
+ },
+ {
+  "key": "2027-27537:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Taxa autónoma reduzida de 15% sobre trabalho suplementar."
+ },
+ {
+  "key": "2027-27556:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Ajusta retenção na fonte dos independentes; não muda o imposto devido."
+ },
+ {
+  "key": "2027-27560:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Fixa teto às taxas de imposto sobre combustíveis ao nível de 2026."
+ },
+ {
+  "key": "2027-27574:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas pede avaliação dos benefícios fiscais prorrogados."
+ },
+ {
+  "key": "2027-27582:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede atualização automática do limite do regime simplificado de IRS."
+ },
+ {
+  "key": "2027-27597:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga isenção de IRS e contribuições sobre rendas de habitação de trabalhadores."
+ },
+ {
+  "key": "2027-27626:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Aumenta transferências para freguesias; não mexe em taxas de imposto."
+ },
+ {
+  "key": "2027-27628:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga a taxa reduzida de IVA a empreitadas de entidades intermunicipais."
+ },
+ {
+  "key": "2027-27641:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga o prazo de reinvestimento de mais-valias da habitação."
+ },
+ {
+  "key": "2027-27645:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas exige relatório e classificação climática da despesa fiscal."
+ },
+ {
+  "key": "2027-27653:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Prorroga o regime fiscal reduzido da Zona Franca da Madeira."
+ },
+ {
+  "key": "2027-27661:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Exclui benefícios fiscais de arrendamento de um limite de deduções em IRC."
+ },
+ {
+  "key": "2027-27673:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Cria dedução de IRS para viagens aéreas de estudantes das regiões autónomas."
+ },
+ {
+  "key": "2027-27679:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Reduz imposto sobre aguardente de medronho em concelhos listados."
+ },
+ {
+  "key": "2027-27685:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Prorroga isenção de imposto do selo em créditos em moratória."
+ },
+ {
+  "key": "2027-27698:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Suspende limites mínimos de imposto sobre combustíveis nas regiões autónomas."
+ },
+ {
+  "key": "2027-27701:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas transfere verba para mobilidade ativa; sem alteração de impostos."
+ },
+ {
+  "key": "2027-27711:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Sobe a taxa de IRC para 21% nas empresas com mais de 50 milhões."
+ },
+ {
+  "key": "2027-27727:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Prorroga o regime fiscal reduzido da Zona Franca da Madeira."
+ },
+ {
+  "key": "2027-27753:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria imposto sobre a exploração de minérios metálicos."
+ },
+ {
+  "key": "2027-27755:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a isenção temporária de IMI da habitação própria para cinco anos."
+ },
+ {
+  "key": "2027-27797:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Isenta de IRS prestações complementares de pensão de um grupo restrito."
+ },
+ {
+  "key": "2027-27799:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aplica a taxa reduzida de IVA aos bens em segunda mão."
+ },
+ {
+  "key": "2027-27803:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Aplica IVA reduzido a pneus recauchutados."
+ },
+ {
+  "key": "2027-27812:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga a contribuição extraordinária sobre o setor energético."
+ },
+ {
+  "key": "2027-27836:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Cria dedução de IRS para dependentes com incapacidade e rendimentos próprios."
+ },
+ {
+  "key": "2027-27844:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Retira o IVA reduzido dos bilhetes de espetáculos tauromáquicos."
+ },
+ {
+  "key": "2027-27869:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aumenta limites de dedução à coleta das rendas de habitação."
+ },
+ {
+  "key": "2027-27878:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Acaba a isenção de imposto sobre combustível da aviação privada de recreio."
+ },
+ {
+  "key": "2027-27880:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga a isenção do imposto sobre bebidas açucaradas a mais bebidas vegetais."
+ },
+ {
+  "key": "2027-27898:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mantém a tabela de IMT; apenas explicita a continuidade do regime."
+ },
+ {
+  "key": "2027-27900:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Torna progressiva a tributação autónoma das despesas de representação."
+ },
+ {
+  "key": "2027-27902:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Sem texto; não é possível perceber o que propõe."
+ },
+ {
+  "key": "2027-27911:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de IRS os juros de pequena poupança até 200 euros."
+ },
+ {
+  "key": "2027-27912:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria adicional de IMT sobre compras de imóveis de valor elevado."
+ },
+ {
+  "key": "2027-27916:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas pede um estudo sobre IMI e imóveis devolutos."
+ },
+ {
+  "key": "2027-27921:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Atualiza anualmente com a inflação os limites das deduções de IRS."
+ },
+ {
+  "key": "2027-27926:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria mecanismo que baixa o imposto sobre combustíveis quando o preço sobe."
+ },
+ {
+  "key": "2027-27946:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Exclui a extração de minérios metálicos dos benefícios fiscais ao investimento."
+ },
+ {
+  "key": "2027-27954:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Exclui projetos de minérios metálicos dos benefícios fiscais ao investimento."
+ },
+ {
+  "key": "2027-27962:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga o IVA reduzido a empreitadas de instituições sociais e coletividades."
+ },
+ {
+  "key": "2027-28044:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Eleva para 25% a dedução à coleta das rendas de habitação."
+ },
+ {
+  "key": "2027-28046:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Isenta de IRS os pagamentos diretos da PAC aos agricultores."
+ },
+ {
+  "key": "2027-28136:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede pacote de benefícios fiscais para empresas de defesa."
+ }
+]

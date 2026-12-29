@@ -1,0 +1,3358 @@
+[
+ {
+  "score": 91,
+  "promise": {
+   "id": "AD-p203-2",
+   "page": 203,
+   "text": "aumento do salário mínimo para 1.100€ até 2028"
+  },
+  "vote": {
+   "id": "193388",
+   "ini": "377447",
+   "title": "Aumento do Salário Mínimo Nacional",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-12-04",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 80,
+  "promise": {
+   "id": "AD-p017-2",
+   "page": 17,
+   "text": "Salário Mínimo de 1.100€ e salário médio 2.000€"
+  },
+  "vote": {
+   "id": "193386",
+   "ini": "377411",
+   "title": "Pelo reforço dos rendimentos, com enfoque no salário mínimo e no salário médio",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "AD"
+   ],
+   "date": "2026-12-04",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 76,
+  "promise": {
+   "id": "AD-p076-10",
+   "page": 76,
+   "text": "Melhorar a inclusão de pais e encarregados de educação dos alunos com necessidades educativas especiais nos processos de decisão e escolha do percurso escolar dos seus educandos"
+  },
+  "vote": {
+   "id": "139072",
+   "ini": "315215",
+   "title": "Recomenda ao Governo a revisão das políticas de inclusão em meio escolar resultante da avaliação em curso",
+   "plain": null,
+   "gist": "a Assembleia da República resolve recomendar ao Governo: a) Atualizar o Regime Jurídico da Educação Inclusiva; b) Melhorar a inclusão de pais e encarregados de educação dos alunos com necessidades educativas nos processos de decisão e escolha do percurso escolar dos seus educandos. Ou, em versão simples:\n\nRecomenda-se ao Governo que atualize o regime da educação inclusiva. Também se pede que os pais e encarregados de educação dos alunos com necessidades educativas sejam mais incluídos nas decisõ",
+   "authors": [
+    "AD"
+   ],
+   "date": "2025-07-04",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 67,
+  "promise": {
+   "id": "AD-p134-1",
+   "page": 134,
+   "text": "Aumentar o salário mínimo nacional para cerca de 1.100 euros, em 2029"
+  },
+  "vote": {
+   "id": "140187",
+   "ini": "315784",
+   "title": "Aumento do Salário Mínimo Nacional",
+   "plain": "Aumentar o salário mínimo nacional para 1020 euros",
+   "gist": "A Assembleia da República recomendaria ao Governo que aumentasse o Salário Mínimo Nacional para 1020 euros. Com efeitos a 1 de janeiro de 2026.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2025-12-12",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 66,
+  "promise": {
+   "id": "AD-p208-2",
+   "page": 208,
+   "text": "salário mínimo de cerca de 1.100 euros em 2029, e evolução do salário médio para 2.200 euros"
+  },
+  "vote": {
+   "id": "193387",
+   "ini": "377416",
+   "title": "Aumento do Salário Mínimo Nacional para 1010 euros",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-12-04",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 66,
+  "promise": {
+   "id": "AD-p267-3",
+   "page": 267,
+   "text": "Introdução de mecanismos de reforma a tempo parcial que permitam prolongar a vida ativa, continuar a trabalhar e a acumular rendimentos do trabalho e de pensões"
+  },
+  "vote": {
+   "id": "193053",
+   "ini": "357077",
+   "title": "Recomenda ao Governo que introduza mecanismos de reforma a tempo parcial que permitam prolongar a vida ativa, continuar a trabalhar e a acumular rendimentos do trabalho e de pensões",
+   "plain": null,
+   "gist": "A Assembleia recomendaria ao Governo mecanismos de reforma a tempo parcial. Quem os usasse continuaria a trabalhar e receberia uma parte proporcional da pensão. Isso daria mais flexibilidade à idade de acesso à pensão completa.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2026-10-09",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 66,
+  "promise": {
+   "id": "AD-p148-2",
+   "page": 148,
+   "text": "Criar a Bolsa de Cuidadores e fortalecer a rede de apoio dos cuidadores informais"
+  },
+  "vote": {
+   "id": "193632",
+   "ini": "377490",
+   "title": "Pelo reforço do apoio aos Cuidadores Informais",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-12-18",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 64,
+  "promise": {
+   "id": "AD-p124-9",
+   "page": 124,
+   "text": "Avaliar, com a Ordem dos Médicos, a criação da especialidade de Medicina Paliativa"
+  },
+  "vote": {
+   "id": "170905",
+   "ini": "356071",
+   "title": "Recomenda ao Governo que diligencie junto da Ordem dos Médicos para que seja criada a especialidade de Medicina Paliativa",
+   "plain": "Recomendar ao Governo a criação da especialidade de Medicina Paliativa",
+   "gist": "A Assembleia da República recomendaria ao Governo que tomasse diligências junto da Ordem dos Médicos para criar a especialidade de Medicina Paliativa. A Medicina Paliativa é a vertente médica dos cuidados paliativos, dados a pessoas com doenças avançadas e progressivas, de qualquer idade. Segundo uma associação de cuidados paliativos, em 2024 só 30% dos cerca de 100 mil doentes referenciados por ano recebem apoio especializado.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2026-02-27",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 58,
+  "promise": {
+   "id": "AD-p018-11",
+   "page": 18,
+   "text": "Criação da Unidade de Estrangeiros e Fronteiras na PSP."
+  },
+  "vote": {
+   "id": "139078",
+   "ini": "315161",
+   "title": "Cria a Unidade Nacional de Estrangeiros e Fronteiras, na Polícia de Segurança Pública",
+   "plain": "Criar a Unidade Nacional de Estrangeiros e Fronteiras na PSP",
+   "gist": "A PSP passaria a ter a Unidade Nacional de Estrangeiros e Fronteiras (UNEF), uma unidade especializada em estrangeiros, fronteiras e segurança aeroportuária. Caberia à UNEF vigiar, fiscalizar e controlar as fronteiras dos aeroportos, e executar os afastamentos coercivos e as expulsões a concretizar por via aérea. A lei entraria em vigor 30 dias após a sua publicação.",
+   "authors": [
+    "GOV"
+   ],
+   "date": "2025-07-04",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 52,
+  "promise": {
+   "id": "AD-p047-1",
+   "page": 47,
+   "text": "2025 e 2026: 56,58€ ou um mínimo de 2,15%"
+  },
+  "vote": {
+   "id": "193388",
+   "ini": "377447",
+   "title": "Aumento do Salário Mínimo Nacional",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-12-04",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 51,
+  "promise": {
+   "id": "AD-p140-3",
+   "page": 140,
+   "text": "Criação da Unidade Nacional de Estrangeiros e Fronteiras (UNEF) no seio da Polícia de Segurança Pública para garantir que Portugal tem uma unidade de polícia especializada no controlo de fronteiras, fiscalização de permanência em território nacional e retorno"
+  },
+  "vote": {
+   "id": "139078",
+   "ini": "315161",
+   "title": "Cria a Unidade Nacional de Estrangeiros e Fronteiras, na Polícia de Segurança Pública",
+   "plain": "Criar a Unidade Nacional de Estrangeiros e Fronteiras na PSP",
+   "gist": "A PSP passaria a ter a Unidade Nacional de Estrangeiros e Fronteiras (UNEF), uma unidade especializada em estrangeiros, fronteiras e segurança aeroportuária. Caberia à UNEF vigiar, fiscalizar e controlar as fronteiras dos aeroportos, e executar os afastamentos coercivos e as expulsões a concretizar por via aérea. A lei entraria em vigor 30 dias após a sua publicação.",
+   "authors": [
+    "GOV"
+   ],
+   "date": "2025-07-04",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 51,
+  "promise": {
+   "id": "AD-p146-9",
+   "page": 146,
+   "text": "Equacionar a criação de benefícios fiscais, no âmbito da revisão do respetivo regime, para empresas que criem programas de apoio à parentalidade, como creches no local de trabalho para filhos de colaboradores"
+  },
+  "vote": {
+   "id": "171387",
+   "ini": "356448",
+   "title": "Recomenda ao Governo que equacione a criação de benefícios fiscais para as empresas que criem creches para os filhos dos trabalhadores",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que reforçasse os benefícios fiscais para as empresas que criem creches para os filhos dos trabalhadores. Trata-se de uma recomendação ao Governo, sem medidas concretas definidas no texto.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2026-04-10",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 50,
+  "promise": {
+   "id": "AD-p097-11",
+   "page": 97,
+   "text": "Elaborar estratégia para redução da poluição luminosa"
+  },
+  "vote": {
+   "id": "172652",
+   "ini": "315426",
+   "title": "Por medidas nacionais e europeias de combate à poluição luminosa e aos seus impactos",
+   "plain": null,
+   "gist": "Recomendaria ao Governo que a Estratégia para a Redução da Poluição Luminosa fixe metas nacionais para atingir a poluição zero até 2030. Pediria uma lei que limite a emissão de luz da iluminação pública, da publicidade iluminada e da iluminação cénica. Estudaria ainda uma rede nacional de Zonas de Céu Noturno Limpo.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-07-17",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 50,
+  "promise": {
+   "id": "AD-p183-8",
+   "page": 183,
+   "text": "Conclusão da elaboração do Estatuto dos Corpos de Bombeiros assegurando a integração dos bombeiros voluntários nos quadros de pessoal das Associações Humanitárias de Bombeiros, com reforço dos seus direitos e benefícios"
+  },
+  "vote": {
+   "id": "140023",
+   "ini": "315485",
+   "title": "Recomenda a valorização dos bombeiros das Associações Humanitárias de Bombeiros",
+   "plain": null,
+   "gist": "Recomenda ao Governo que publique, com urgência, a composição do grupo de trabalho sobre a carreira e a formação dos bombeiros, e que implemente medidas para valorizar os bombeiros profissionais e voluntários das associações humanitárias. Essas medidas teriam como objetivo regulamentar a carreira dos bombeiros integrados de forma profissional e rever os benefícios e regalias dos bombeiros voluntários. Além disso, definiriam os requisitos e critérios de formação de todos os bombeiros integrados n",
+   "authors": [
+    "L"
+   ],
+   "date": "2025-10-28",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 49,
+  "promise": {
+   "id": "AD-p183-9",
+   "page": 183,
+   "text": "Proceder a uma reorganização estrutural do Sector Operacional dos Bombeiros"
+  },
+  "vote": {
+   "id": "139720",
+   "ini": "315623",
+   "title": "Recomenda ao Governo a criação de uma Unidade de Missão para a Reorganização Estrutural do Setor Operacional dos Bombeiros",
+   "plain": null,
+   "gist": "A Assembleia da República recomenda ao Governo a criação de uma Unidade de Missão para a Reorganização Estrutural do Setor Operacional de Bombeiros. Essa unidade serviria para preparar a reorganização deste setor, modernizando funções, estrutura e competências.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2025-09-25",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 47,
+  "promise": {
+   "id": "AD-p171-6",
+   "page": 171,
+   "text": "Elaborar uma Estratégia para o Património da Justiça com visão, objetivos, eixos estratégicos e prazos"
+  },
+  "vote": {
+   "id": "193064",
+   "ini": "357089",
+   "title": "Recomenda ao Governo a elaboração e implementação de uma Estratégia Nacional para o Património da Justiça",
+   "plain": null,
+   "gist": "O Governo é recomendado a elaborar uma estratégia para o património imobiliário da Justiça, com visão integrada, objetivos, eixos estratégicos, metas, indicadores e calendário de implementação. A estratégia deveria incluir o levantamento do estado dos imóveis, a identificação dos excedentes para venda ou reafetação, nomeadamente à habitação acessível, e a redução das despesas com imóveis arrendados. Também deveria prever uma política plurianual de recuperação e modernização dos edifícios, bem co",
+   "authors": [
+    "AD"
+   ],
+   "date": "2026-10-09",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 47,
+  "promise": {
+   "id": "AD-p122-6",
+   "page": 122,
+   "text": "Organizar uma resposta pública no SNS com vista ao aumento da natalidade e maior acesso às técnicas de Procriação Medicamente Assistida (PMA)"
+  },
+  "vote": {
+   "id": "193133",
+   "ini": "356395",
+   "title": "Recomenda ao Governo o reforço do acesso à Procriação Medicamente Assistida no SNS, o reforço do Banco Público de Gâmetas e a consolidação do estatuto e instrumentos de regulação do Conselho Nacional de Procriação Medicamente Assistida",
+   "plain": null,
+   "gist": "Fixe metas nacionais de acesso à Procriação Medicamente Assistida (PMA) no SNS, com tempo mediano até à primeira consulta igual ou inferior a 90 dias e até ao início do primeiro ciclo igual ou inferior a 180 dias. Crie dotação específica para o Banco Público de Gâmetas.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-10-16",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 47,
+  "promise": {
+   "id": "AD-p047-2",
+   "page": 47,
+   "text": "2027 e 2028: 60,52€ ou um mínimo de 2,30%"
+  },
+  "vote": {
+   "id": "193387",
+   "ini": "377416",
+   "title": "Aumento do Salário Mínimo Nacional para 1010 euros",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-12-04",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 46,
+  "promise": {
+   "id": "AD-p124-6",
+   "page": 124,
+   "text": "Reforçar e ampliar a formação, certificação e expansão da oferta de cuidadores informais"
+  },
+  "vote": {
+   "id": "193632",
+   "ini": "377490",
+   "title": "Pelo reforço do apoio aos Cuidadores Informais",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-12-18",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 45,
+  "promise": {
+   "id": "AD-p123-8",
+   "page": 123,
+   "text": "Criação de um programa nacional de vacinação para o adulto"
+  },
+  "vote": {
+   "id": "139011",
+   "ini": "315143",
+   "title": "Recomenda ao Governo a revisão e atualização do Plano Nacional de Vacinação no âmbito da vacinação do adulto",
+   "plain": null,
+   "gist": "A Assembleia da República recomenda ao Governo que promova junto da DGS a revisão e atualização do Plano Nacional de Vacinação para incluir mais vacinas dirigidas a adultos, com decisão baseada na evidência científica e nas correspondentes recomendações técnicas. Também se pede o reforço da sensibilização para a vacinação dirigida especificamente a este grupo populacional.",
+   "authors": [
+    "PS"
+   ],
+   "date": "2025-06-27",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 45,
+  "promise": {
+   "id": "AD-p124-7",
+   "page": 124,
+   "text": "Fortalecer a rede de cuidados paliativos pediátricos e de adultos"
+  },
+  "vote": {
+   "id": "170904",
+   "ini": "356064",
+   "title": "Recomenda o reforço da rede de cuidados paliativos pediátricos",
+   "plain": null,
+   "gist": "Propõe que a Assembleia da República recomende ao Governo o reforço efetivo da rede de cuidados paliativos pediátricos, através do aumento do número de camas disponíveis e do reforço das equipas especializadas. Esse reforço faria-se através do Serviço Nacional de Saúde e através de acordos com os setores privado e social.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2026-02-27",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 44,
+  "promise": {
+   "id": "AD-p119-5",
+   "page": 119,
+   "text": "Alargar e consolidar o programa de rastreios oncológicos. Particular destaque para os rastreios dos cancros da mama, útero, colorretal, pulmão e próstata"
+  },
+  "vote": {
+   "id": "171541",
+   "ini": "315085",
+   "title": "Recomenda ao Governo que implemente um programa alargado de rastreamento precoce de doenças oncológicas",
+   "plain": null,
+   "gist": "Propõe que a Assembleia da República recomende ao Governo que implemente um programa alargado de rastreamento precoce de doenças oncológicas no Serviço Nacional de Saúde, com acordos com os setores privado e social quando necessário. O programa alargaria os rastreios ao cancro do pulmão, da próstata e gástrico, e melhoraria o acesso aos rastreios já existentes para os cancros da mama, do colo do útero e colorretal.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2026-04-24",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 44,
+  "promise": {
+   "id": "AD-p076-12",
+   "page": 76,
+   "text": "Continuar o reforço de meios para o ensino do «Português Língua Não Materna»"
+  },
+  "vote": {
+   "id": "171967",
+   "ini": "356638",
+   "title": "Recomenda a criação de um grupo de recrutamento em Português Língua Não Materna",
+   "plain": null,
+   "gist": "Recomenda ao Governo a criação de um grupo de recrutamento de Português Língua Não Materna, aplicável ao ensino básico e secundário, definindo os respetivos requisitos de habilitação profissional e condições de acesso. Os mecanismos de certificação e equivalência deveriam permitir integrar docentes com competências adequadas em didática do Português Língua Não Materna, sem prejudicar a mobilidade de docentes de Português. Recomenda ainda formação inicial e contínua específica para estes docentes",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-05-29",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 43,
+  "promise": {
+   "id": "AD-p221-4",
+   "page": 221,
+   "text": "Deve, assim, caminhar-se no sentido de eliminar, de forma gradual, a progressividade da derrama estadual, e de eliminar a derrama municipal em sede de IRC"
+  },
+  "vote": {
+   "id": "139607",
+   "ini": "315559",
+   "title": "Reduz o IRC e elimina o primeiro escalão da Derrama Estadual",
+   "plain": "Baixar o IRC e eliminar o primeiro escalão da Derrama Estadual",
+   "gist": "A taxa do IRC (imposto sobre o lucro das empresas) seria de 15%, mas de 18% nos períodos de tributação que se iniciem durante o ano de 2026 e de 16% nos que se iniciem durante o ano de 2027. Seria revogada a alínea a) do n.º 2 do artigo 87.º-A do Código do IRC. A parte do lucro tributável que exceda 7 500 000 euros passaria a ser o limite de referência da Derrama Estadual.",
+   "authors": [
+    "IL"
+   ],
+   "date": "2025-09-19",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 43,
+  "promise": {
+   "id": "AD-p075-3",
+   "page": 75,
+   "text": "Assegurar o acesso universal e gratuito à Educação Pré-escolar a partir dos 3 anos, no ano letivo 2025/2026, alargando a oferta pública"
+  },
+  "vote": {
+   "id": "171383",
+   "ini": "315415",
+   "title": "Alargamento da rede pública de Educação Pré-Escolar",
+   "plain": "Alargar a rede pública de educação pré-escolar",
+   "gist": "A frequência da educação pré-escolar seria facultativa, mas o Estado teria de garantir uma oferta gratuita e universal. O Governo, em articulação com os municípios, planearia o alargamento da rede pública e garantiria, no ano letivo de 2026/2027, a abertura de, pelo menos, 150 novas salas. Cada sala teria no máximo 19 crianças, e as turmas homogéneas de três anos no máximo 15.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-04-10",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 43,
+  "promise": {
+   "id": "AD-p077-7",
+   "page": 77,
+   "text": "Fortalecer a rede de escolas de ensino artístico especializado de música, dança e teatro"
+  },
+  "vote": {
+   "id": "193599",
+   "ini": "377496",
+   "title": "Pela salvaguarda da Academia de Amadores de Música e pelo financiamento atempado do ensino artístico especializado",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-12-18",
+   "result": "Aprovado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 43,
+  "promise": {
+   "id": "AD-p170-5",
+   "page": 170,
+   "text": "Avançar com o processo de transição dos médicos da carreira médica de medicina legal para a carreira especial médica"
+  },
+  "vote": {
+   "id": "171469",
+   "ini": "356331",
+   "title": "Procede à segunda alteração ao Decreto-Lei n.º 176/2009, de 4 de agosto, e à quarta alteração ao Decreto-Lei n.º 177/2009, de 4 de agosto, integrando a medicina dentária na carreira especial médica do Serviço Nacional de Saúde",
+   "plain": "Integrar a medicina dentária na carreira médica do SNS",
+   "gist": "A medicina dentária passaria a fazer parte da carreira especial médica do Serviço Nacional de Saúde (SNS). A mudança abrangeria os médicos dentistas que trabalham no SNS, independentemente do vínculo, e a sua integração seria feita por concurso. Entraria em vigor com o Orçamento do Estado subsequente à sua publicação.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-04-17",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 42,
+  "promise": {
+   "id": "AD-p145-2",
+   "page": 145,
+   "text": "Aumentar a consignação em sede de IRS para as instituições do setor social para 1,5% até ao final da legislatura"
+  },
+  "vote": {
+   "id": "172238",
+   "ini": "356061",
+   "title": "Recomenda ao Governo que aumente a consignação do IRS de 1% para 1,5%",
+   "plain": null,
+   "gist": "Propõe-se que a Assembleia da República recomende ao Governo que aumente a consignação do IRS de 1% para 1,5%, logo que as condições financeiras do País o permitam. O aumento anterior foi de 0,5% para 1%. A subida para 1,5% faria parte de um compromisso eleitoral até ao final da legislatura.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2026-06-19",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 42,
+  "promise": {
+   "id": "AD-p102-6",
+   "page": 102,
+   "text": "Melhoria do Sistema de Gestão Integrada de Fogos Florestais"
+  },
+  "vote": {
+   "id": "139642",
+   "ini": "315486",
+   "title": "Recomenda a profissionalização e formação dos agentes do Sistema de Gestão Integrada de Fogos Rurais",
+   "plain": null,
+   "gist": "O Parlamento recomendaria ao Governo que implemente e aplique o Plano Nacional de Qualificação dos Agentes do Sistema de Gestão Integrada de Fogos Rurais, elaborado pela Agência de Gestão Integrada de Fogos Rurais, garantindo os meios necessários à sua concretização. Recomendaria também qualificar e capacitar os agentes, investindo no ensino e formação contínua de operacionais e pessoal especializado.",
+   "authors": [
+    "L"
+   ],
+   "date": "2025-09-19",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 42,
+  "promise": {
+   "id": "AD-p249-3",
+   "page": 249,
+   "text": "Lançar o processo de privatização do capital social da TAP"
+  },
+  "vote": {
+   "id": "139670",
+   "ini": "315614",
+   "title": "Cessação de vigência do Decreto-Lei n.º 92/2025, de 14 de agosto, que aprova o processo da primeira fase da reprivatização do capital social da TAP - Transportes Aéreos Portugueses, SA",
+   "plain": "Acabar com a primeira fase da privatização da TAP",
+   "gist": "A Assembleia da República determinaria que o decreto-lei que aprova a primeira fase da reprivatização da TAP (a passagem do capital social da empresa para mãos privadas) deixa de estar em vigor. A iniciativa é apresentada no âmbito da apreciação parlamentar desse decreto-lei.",
+   "authors": [
+    "L"
+   ],
+   "date": "2025-09-19",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 41,
+  "promise": {
+   "id": "AD-p147-8",
+   "page": 147,
+   "text": "Promover a aprovação do Estatuto para a Pessoa Idosa na Assembleia da República"
+  },
+  "vote": {
+   "id": "139920",
+   "ini": "315368",
+   "title": "Aprova o Estatuto da Pessoa Idosa",
+   "plain": "Aprovar o Estatuto da Pessoa Idosa",
+   "gist": "Seria aprovado o estatuto da pessoa idosa, que se aplicaria a todas as pessoas idosas residentes no território nacional. Seria pessoa idosa qualquer indivíduo com idade igual ou superior à idade normal de acesso à pensão de velhice. Violência contra a pessoa idosa seria qualquer ação ou omissão, única ou repetida, intencional ou não, que atentasse contra a sua vida, integridade física, psíquica, sexual, segurança económica ou liberdade. A pessoa idosa teria direito à autonomia: poderia decidir o",
+   "authors": [
+    "GOV"
+   ],
+   "date": "2025-10-17",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 41,
+  "promise": {
+   "id": "AD-p191-7",
+   "page": 191,
+   "text": "Manter a defesa do cessar-fogo e promover a solução de dois Estados, enquanto desfecho político indispensável à construção de uma paz justa e duradoura no contexto do conflito israelo-palestiniano"
+  },
+  "vote": {
+   "id": "139194",
+   "ini": "315296",
+   "title": "Recomenda ao Governo uma estratégia equilibrada e responsável para promover uma solução pacífica e sustentável para o conflito israelo-palestiniano",
+   "plain": null,
+   "gist": "a Assembleia da República delibera recomendar ao Governo que: continue a defender, em todas as instâncias internacionais relevantes, a necessidade de uma solução justa e duradoura para o conflito, baseada nos princípios da solução de dois Estados. Promova, no âmbito da União Europeia, uma abordagem coordenada e consistente sobre o conflito israelo-palestiniano. Se abstenha de proceder ao reconhecimento imediato do Estado da Palestina, que deve ocorrer através de diálogo e mediação internacional ",
+   "authors": [
+    "IL"
+   ],
+   "date": "2025-07-11",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 41,
+  "promise": {
+   "id": "AD-p159-5",
+   "page": 159,
+   "text": "Alterar o regime jurídico dos jogos e apostas online"
+  },
+  "vote": {
+   "id": "193374",
+   "ini": "377439",
+   "title": "Pela devida regulamentação do jogo e apostas online",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-12-04",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 41,
+  "promise": {
+   "id": "AD-p097-8",
+   "page": 97,
+   "text": "Reforçar os meios afetos à Inspeção-Geral da Agricultura, do Mar, do Ambiente e do Ordenamento do Território (IGAMAOT) melhorando a capacidade de ação"
+  },
+  "vote": {
+   "id": "172036",
+   "ini": "315882",
+   "title": "Recomenda a valorização da carreira de inspetor da Inspeção-Geral da Agricultura, do Mar, do Ambiente e do Ordenamento do Território",
+   "plain": null,
+   "gist": "O Governo seria recomendado a rever urgentemente a carreira dos inspetores da IGAMAOT, ajustando salários e reduzindo níveis. Seria pedida a avaliação de um suplemento de missão, pago em 14 meses, para compensar o risco e o desgaste.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-06-03",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 40,
+  "promise": {
+   "id": "AD-p077-9",
+   "page": 77,
+   "text": "revisitar e atualizar os modelos dos contratos de associação; contratos de patrocínio; contratos de cooperação e dos contratos simples e de desenvolvimento de apoio à família"
+  },
+  "vote": {
+   "id": "160602",
+   "ini": "315083",
+   "title": "Recomenda ao Governo a atualização do valor de apoio financeiro por turma e por ano para os contratos de associação, cooperação e patrocínio e a revisão do modelo de financiamento para o ensino profissional privado",
+   "plain": null,
+   "gist": "Recomendaria ao Governo atualizar o apoio financeiro por turma e por ano para contratos de associação, cooperação e patrocínio. Abrangeria também as escolas profissionais privadas da rede pública. Pediria ainda atualização anual automática, acompanhando o aumento dos custos.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2026-01-30",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 40,
+  "promise": {
+   "id": "AD-p170-6",
+   "page": 170,
+   "text": "Avançar com a transição dos trabalhadores integrados na carreira geral de assistente operacional pertencentes ao mapa de pessoal da Direção-Geral de Reinserção e Serviços Prisionais, que exerçam funções na área da prestação de cuidados de saúde, para a carreira especial de técnico auxiliar de saúde"
+  },
+  "vote": {
+   "id": "139903",
+   "ini": "315703",
+   "title": "Cria a carreira especial de técnico auxiliar de educação",
+   "plain": "Criar a carreira especial de técnico auxiliar de educação",
+   "gist": "Seria criada a carreira especial de técnico auxiliar de educação, com funções como apoiar alunos com necessidades educativas específicas e cuidar das instalações e do equipamento. Os trabalhadores da carreira geral de assistente operacional, com contrato de trabalho em funções públicas, que exerçam funções nas escolas passariam para esta carreira, como técnicos auxiliares de educação. No prazo máximo de seis meses após a publicação da lei, a estrutura da carreira seria negociada e acordada com a",
+   "authors": [
+    "BE"
+   ],
+   "date": "2025-10-16",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 40,
+  "promise": {
+   "id": "AD-p149-9",
+   "page": 149,
+   "text": "Ampliar e incentivar o acesso ao Estatuto do Cuidador Informal, reduzir a burocracia no processo"
+  },
+  "vote": {
+   "id": "193631",
+   "ini": "377480",
+   "title": "Pela revisão do Estatuto do Cuidador Informal e pelo reforço dos direitos e apoios aos cuidadores e ex-cuidadores informais",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-12-18",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 40,
+  "promise": {
+   "id": "AD-p082-6",
+   "page": 82,
+   "text": "Continuar o investimento público direto na criação e requalificação de alojamento para os estudantes do Ensino Superior, através da construção de novas residências"
+  },
+  "vote": {
+   "id": "139676",
+   "ini": "315279",
+   "title": "Recomenda ao Governo o reforço da oferta pública de residências para estudantes no distrito do Porto",
+   "plain": null,
+   "gist": "A Assembleia da República recomenda ao Governo que proceda à calendarização, planificação e garanta o financiamento da construção das residências públicas previstas pelo Plano Nacional para o Alojamento no Ensino Superior para o distrito até ao final de 2026, incluindo duas residências novas e a requalificação de quatro já existentes na Universidade do Porto. Também recomenda a construção até ao fim de 2026 das três residências públicas para os estudantes do Politécnico do Porto, que deveriam es",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2025-09-19",
+   "result": "Aprovado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 39,
+  "promise": {
+   "id": "AD-p119-3",
+   "page": 119,
+   "text": "Reforço sustentado da rede de cuidados continuados e paliativos, incluindo através de novas Parcerias Público-Sociais para unidades de Cuidados Paliativos e Unidades de Cuidados Continuados de 2ª Geração"
+  },
+  "vote": {
+   "id": "170885",
+   "ini": "356153",
+   "title": "Reduzir permanências hospitalares após alta clínica através do reforço das respostas sociais e dos cuidados continuados e domiciliários",
+   "plain": null,
+   "gist": "O Grupo Parlamentar do LIVRE propõe que a Assembleia recomende ao Governo que aumente o número de vagas em respostas sociais residenciais. Reforce a capacidade da Rede Nacional de Cuidados Continuados Integrados e da Rede Nacional de Cuidados Paliativos, através do aumento do número de unidades e equipas. Desenvolva e expanda respostas de cuidados domiciliários, com equipas multidisciplinares e articulação entre saúde e serviços sociais.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-02-27",
+   "result": "Aprovado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 39,
+  "promise": {
+   "id": "AD-p155-10",
+   "page": 155,
+   "text": "reforçar a fiscalização no cumprimento das normas de acessibilidades"
+  },
+  "vote": {
+   "id": "140296",
+   "ini": "315832",
+   "title": "Pelo cumprimento da legislação sobre acessibilidades e reforço dos direitos das pessoas com mobilidade reduzida",
+   "plain": null,
+   "gist": "A Assembleia da República resolve recomendar ao Governo que avalie o grau de cumprimento das recomendações do relatório de 2020 sobre acessibilidades e, com a Estrutura de Missão para a Promoção das Acessibilidades, atualize o diagnóstico da situação atual nos edifícios da administração central, local e institutos públicos. Deve também refletir sobre os pontos críticos da legislação sobre acessibilidades e sobre a necessidade de rever o Decreto-Lei 163/2006, para reforçar a proteção das pessoas ",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-12-19",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 39,
+  "promise": {
+   "id": "AD-p120-7",
+   "page": 120,
+   "text": "Concretizar a construção dos Novos Hospitais respetivamente, Hospital de Todos os Santos, Hospital Central do Algarve, Hospital do Oeste, Hospital Barcelos-Esposende, Hospital do Seixal, e garantir o terminus e a abertura do novo Hospital de Évora e de Sintra"
+  },
+  "vote": {
+   "id": "139025",
+   "ini": "315144",
+   "title": "Recomenda ao Governo a construção de um novo Hospital Central do Algarve",
+   "plain": null,
+   "gist": "O Governo deve concretizar a construção do novo Hospital Central do Algarve. A construção seguiria os termos já definidos pelo Governo da Aliança Democrática. O objetivo é atender às expetativas e necessidades da população.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2025-06-27",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 39,
+  "promise": {
+   "id": "AD-p123-9",
+   "page": 123,
+   "text": "Criação de programas de rastreio não oncológico"
+  },
+  "vote": {
+   "id": "171542",
+   "ini": "356435",
+   "title": "Recomenda ao Governo o reforço do rastreio oncológico, da resposta assistencial e da proteção dos doentes oncológicos",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que reforçasse os programas de rastreio oncológico, com mais cobertura e acesso equitativo entre regiões, e avaliasse o alargamento a outros cancros. Adotaria medidas para reduzir os tempos de espera até ao diagnóstico e ao início do tratamento. Avaliaria também a proteção social dos doentes em incapacidade temporária para o trabalho, com vista ao seu reforço. Promoveria ainda a simplificação administrativa no acesso aos apoios, designadamente do",
+   "authors": [
+    "JPP"
+   ],
+   "date": "2026-04-24",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 39,
+  "promise": {
+   "id": "AD-p175-1",
+   "page": 175,
+   "text": "Concluir o processo de revisão da Lei da Organização do Sistema Judiciário e dos Estatutos dos Magistrados"
+  },
+  "vote": {
+   "id": "139137",
+   "ini": "315260",
+   "title": "Altera os estatutos dos Magistrados Judiciais, do Ministério Público e dos Tribunais Administrativos e Fiscais, bem como a Lei da Organização do Sistema Judiciário",
+   "plain": "Mudar os estatutos dos magistrados e a organização dos tribunais",
+   "gist": "A presente lei procede à décima oitava alteração ao Estatuto dos Magistrados Judiciais, e a alterações ao Estatuto dos Tribunais Administrativos e Fiscais, à Lei da Organização do Sistema Judiciário e ao Estatuto do Ministério Público. Passaria a ser exigido que os juízes desembargadores da Relação no terço superior da lista de antiguidade concorram ao Supremo Tribunal de Justiça, salvo se não renunciarem à promoção. É aditado o capítulo V ao título II «Profissões Judiciárias» da Lei n.º 62/2013",
+   "authors": [
+    "GOV"
+   ],
+   "date": "2025-07-11",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 38,
+  "promise": {
+   "id": "AD-p113-4",
+   "page": 113,
+   "text": "Rever a Lei de Finanças das Regiões Autónomas"
+  },
+  "vote": {
+   "id": "193463",
+   "ini": "377398",
+   "title": "Recomenda ao Governo a apresentação de uma proposta de revisão da Lei das Finanças das Regiões Autónomas que tenha em conta os custos da insularidade e da dupla insularidade",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "JPP"
+   ],
+   "date": "2026-12-10",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 38,
+  "promise": {
+   "id": "AD-p093-11",
+   "page": 93,
+   "text": "Acelerar o autoconsumo e a instalação de Comunidades de Energia"
+  },
+  "vote": {
+   "id": "172148",
+   "ini": "315423",
+   "title": "Reforço da capacidade de produção das Comunidades de Energia Renovável",
+   "plain": "Aumentar a capacidade das Comunidades de Energia Renovável",
+   "gist": "As comunidades de cidadãos para a energia deixariam de ter limites de proximidade geográfica entre os participantes. O limite de potência para autoconsumo individual e coletivo passaria de 1 MW para 5 MW. O prazo para instalar contadores passaria de quatro para dois meses.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-06-12",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 38,
+  "promise": {
+   "id": "AD-p102-7",
+   "page": 102,
+   "text": "Melhoria do Programa de Sapadores Florestais"
+  },
+  "vote": {
+   "id": "193638",
+   "ini": "377494",
+   "title": "Pela revisão da carreira dos bombeiros sapadores",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-12-18",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 37,
+  "promise": {
+   "id": "AD-p081-12",
+   "page": 81,
+   "text": "Reforçar a autonomia das Instituições de Ensino Superior para a definição das suas estratégias de médio e longo prazo e na gestão dos seus recursos, através da revisão do Regime Jurídico das Instituições de Ensino Superior (RJIES)"
+  },
+  "vote": {
+   "id": "140101",
+   "ini": "315537",
+   "title": "Procede à revisão da Lei n.º 62/2007, de 10 de setembro, que estabelece o regime jurídico das instituições de ensino superior, alterando, ainda, a Lei n.º 46/86, de 14 de outubro, que estabelece a Lei de Bases do Sistema Educativo, a Lei n.º 37/2003, de 22 de agosto, que estabelece as bases do financiamento do ensino superior, e a Lei n.º 38/2007, de 16 de agosto, que aprova o regime jurídico da avaliação do ensino superior",
+   "plain": "Rever o regime jurídico das instituições de ensino superior",
+   "gist": "",
+   "authors": [
+    "GOV"
+   ],
+   "date": "2025-12-05",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 37,
+  "promise": {
+   "id": "AD-p230-4",
+   "page": 230,
+   "text": "Implementar, até ao final da legislatura, no âmbito de toda a Administração Pública, a Conta-Corrente de empresas com o Estado"
+  },
+  "vote": {
+   "id": "160617",
+   "ini": "346010",
+   "title": "Recomenda ao Governo a implementação urgente de uma conta-corrente entre o Estado e as empresas",
+   "plain": null,
+   "gist": "Recomendaria ao Governo uma conta-corrente entre Estado e empresas. As empresas poderiam pedir compensações e ver o saldo compensável em tempo real no Portal das Finanças. Todas as empresas seriam abrangidas até 31 de dezembro de 2026.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-01-30",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 37,
+  "promise": {
+   "id": "AD-p146-4",
+   "page": 146,
+   "text": "Continuar a desenvolver o programa Creche Feliz"
+  },
+  "vote": {
+   "id": "171248",
+   "ini": "356308",
+   "title": "Recomenda o reforço da oferta de vagas gratuitas para a primeira infância e a fiscalização dos serviços de Creche e Ama",
+   "plain": null,
+   "gist": "Reforce a oferta de serviços gratuitos para a primeira infância através da revisão do Programa \"Creche Feliz\", incluindo uma avaliação e um aumento gradual e progressivo do número de vagas nas áreas onde se verifique insuficiência de resposta. A integração de as amas credenciadas no programa \"Creche Feliz\" seria apenas avaliada quanto à viabilidade. Reforce a fiscalização às respostas sociais de creche, creche familiar e amas credenciadas, dotando o Instituto da Segurança Social, I.P. de mais me",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-03-26",
+   "result": "Aprovado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 37,
+  "promise": {
+   "id": "AD-p095-7",
+   "page": 95,
+   "text": "Aprovar o regime jurídico de partilha de infraestruturas"
+  },
+  "vote": {
+   "id": "139614",
+   "ini": "315577",
+   "title": "Aprova o regime jurídico da cibersegurança",
+   "plain": "Aprovar o regime jurídico da cibersegurança",
+   "gist": "",
+   "authors": [
+    "PS"
+   ],
+   "date": "2025-09-19",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 36,
+  "promise": {
+   "id": "AD-p018-6",
+   "page": 18,
+   "text": "No ensino superior, aumento da bolsa mínima de ação social."
+  },
+  "vote": {
+   "id": "171153",
+   "ini": "356318",
+   "title": "Reforço da Ação Social Escolar do Ensino Superior (altera a Lei n.º 8/2025, de 5 de fevereiro)",
+   "plain": "Reforçar a ação social escolar no ensino superior",
+   "gist": "A partir de 2026/2027, os estudantes do ensino superior público receberiam um subsídio para material de uso obrigatório. O apoio à deslocação passaria a ser de 50 € por mês, com máximo anual de 500 €.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-03-20",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 36,
+  "promise": {
+   "id": "AD-p195-11",
+   "page": 195,
+   "text": "Aplicar uma estratégia nacional para a Diplomacia Científica"
+  },
+  "vote": {
+   "id": "193361",
+   "ini": "377444",
+   "title": "Responder à nova geopolítica: por uma estratégia portuguesa de segurança e diplomacia para a Inteligência Artificial",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-12-04",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 36,
+  "promise": {
+   "id": "AD-p121-4",
+   "page": 121,
+   "text": "Reforçar as Equipas de Apoio Domiciliário"
+  },
+  "vote": {
+   "id": "170915",
+   "ini": "356169",
+   "title": "Reforço da resposta em cuidados paliativos pediátricos",
+   "plain": null,
+   "gist": "A Assembleia da República recomenda ao Governo que crie equipas de cuidados paliativos pediátricos, primeiro em todas as regiões do País e depois em todos os serviços de pediatria e maternidades. Também pede que garanta às equipas o número necessário de profissionais, com dedicação exclusiva nas equipas especializadas, e apoio domiciliário.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-02-27",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 36,
+  "promise": {
+   "id": "AD-p162-3",
+   "page": 162,
+   "text": "concretizar o reforço da capacidade de intervenção atuação coordenada da Inspeção-Geral de Finanças (IGF) e da Inspeção-Geral da Agricultura, do Mar, do Ambiente e do Ordenamento do Território (IGAMAOT) no controlo e fiscalização sobre as autarquias locais"
+  },
+  "vote": {
+   "id": "172036",
+   "ini": "315882",
+   "title": "Recomenda a valorização da carreira de inspetor da Inspeção-Geral da Agricultura, do Mar, do Ambiente e do Ordenamento do Território",
+   "plain": null,
+   "gist": "O Governo seria recomendado a rever urgentemente a carreira dos inspetores da IGAMAOT, ajustando salários e reduzindo níveis. Seria pedida a avaliação de um suplemento de missão, pago em 14 meses, para compensar o risco e o desgaste.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-06-03",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 36,
+  "promise": {
+   "id": "AD-p145-1",
+   "page": 145,
+   "text": "Aumentar o valor de referência do Complemento Solidário para Idosos (CSI) para um valor de 870 euros em 2029, tendo como objetivo a equiparação ao valor do salário mínimo nacional, na legislatura seguinte"
+  },
+  "vote": {
+   "id": "140187",
+   "ini": "315784",
+   "title": "Aumento do Salário Mínimo Nacional",
+   "plain": "Aumentar o salário mínimo nacional para 1020 euros",
+   "gist": "A Assembleia da República recomendaria ao Governo que aumentasse o Salário Mínimo Nacional para 1020 euros. Com efeitos a 1 de janeiro de 2026.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2025-12-12",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 35,
+  "promise": {
+   "id": "AD-p076-9",
+   "page": 76,
+   "text": "Avaliar e atualizar o Regime Jurídico da Educação Inclusiva"
+  },
+  "vote": {
+   "id": "139073",
+   "ini": "315220",
+   "title": "Recomenda ao Governo a revisão do Regime Jurídico da Educação Inclusiva e da formação dos professores de educação especial",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo a revisão e atualização do Regime Jurídico da Educação Inclusiva. Reveria e reforçaria a formação específica dos professores, técnicos e assistentes operacionais que trabalham com alunos com necessidades de saúde especiais. Melhoraria também a inclusão de pais e encarregados de educação nos processos de decisão e escolha do percurso escolar dos seus educandos.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2025-07-04",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 35,
+  "promise": {
+   "id": "AD-p192-12",
+   "page": 192,
+   "text": "Aplicar a estratégia digital da UE, designadamente no domínio da Inteligência Artificial"
+  },
+  "vote": {
+   "id": "193361",
+   "ini": "377444",
+   "title": "Responder à nova geopolítica: por uma estratégia portuguesa de segurança e diplomacia para a Inteligência Artificial",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-12-04",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 35,
+  "promise": {
+   "id": "AD-p130-7",
+   "page": 130,
+   "text": "Injeção no mercado, quase-automática, dos imóveis e solos públicos devolutos ou subutilizados"
+  },
+  "vote": {
+   "id": "172025",
+   "ini": "356785",
+   "title": "Recomenda a criação de um regime de cedência de imóveis devolutos do Estado para valorização e arrendamento",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que concluísse o inventário dos imóveis públicos. Em 3 meses, criaria um regime para ceder imóveis públicos devolutos ou subutilizados a projetos de habitação. Os imóveis seriam atribuídos por concurso, apenas para arrendamento.",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-06-03",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 35,
+  "promise": {
+   "id": "AD-p195-5",
+   "page": 195,
+   "text": "Novos Estatutos do Camões – Instituto da Cooperação e da Língua, I.P."
+  },
+  "vote": {
+   "id": "140398",
+   "ini": "315675",
+   "title": "Recomenda ao Governo a abertura de uma Representação em Taiwan",
+   "plain": null,
+   "gist": "Inicie os procedimentos necessários para a abertura de uma Representação da AICEP (Agência para o Investimento e Comércio Externo de Portugal) – ou do Instituto Camões (Instituto da Cooperação e da Língua) – em Taiwan, com sede em Taipé, para promover os interesses de Portugal na região do Indo-Pacífico. A representação seria mais virada para a economia e tecnologia, no caso da AICEP, ou para o intercâmbio académico, cultural e linguístico, no caso do Instituto Camões.",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-01-09",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 34,
+  "promise": {
+   "id": "AD-p155-9",
+   "page": 155,
+   "text": "Aprovar a revisão do regime jurídico das acessibilidades"
+  },
+  "vote": {
+   "id": "139614",
+   "ini": "315577",
+   "title": "Aprova o regime jurídico da cibersegurança",
+   "plain": "Aprovar o regime jurídico da cibersegurança",
+   "gist": "",
+   "authors": [
+    "PS"
+   ],
+   "date": "2025-09-19",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 34,
+  "promise": {
+   "id": "AD-p188-2",
+   "page": 188,
+   "text": "Ampliar a Formação e Educação Estratégica para a Segurança e Defesa Nacional"
+  },
+  "vote": {
+   "id": "140124",
+   "ini": "315649",
+   "title": "Pela autonomia estratégica da Europa na defesa e segurança face a ameaças externas",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que defenda, junto das instituições europeias e organismos internacionais competentes, a criação de um mecanismo eficaz de defesa e segurança europeia. Esse mecanismo garantiria a proteção do espaço europeu e o fomento da autonomia estratégica da União Europeia.",
+   "authors": [
+    "L"
+   ],
+   "date": "2025-12-05",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 34,
+  "promise": {
+   "id": "AD-p195-4",
+   "page": 195,
+   "text": "Nova Lei Orgânica do Camões – Instituto da Cooperação e da Língua, I.P."
+  },
+  "vote": {
+   "id": "140398",
+   "ini": "315675",
+   "title": "Recomenda ao Governo a abertura de uma Representação em Taiwan",
+   "plain": null,
+   "gist": "Inicie os procedimentos necessários para a abertura de uma Representação da AICEP (Agência para o Investimento e Comércio Externo de Portugal) – ou do Instituto Camões (Instituto da Cooperação e da Língua) – em Taiwan, com sede em Taipé, para promover os interesses de Portugal na região do Indo-Pacífico. A representação seria mais virada para a economia e tecnologia, no caso da AICEP, ou para o intercâmbio académico, cultural e linguístico, no caso do Instituto Camões.",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-01-09",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 34,
+  "promise": {
+   "id": "AD-p124-8",
+   "page": 124,
+   "text": "Promover a articulação clínica na gestão dos doentes da rede de cuidados continuados ou paliativos com os centros de saúde e USF"
+  },
+  "vote": {
+   "id": "170885",
+   "ini": "356153",
+   "title": "Reduzir permanências hospitalares após alta clínica através do reforço das respostas sociais e dos cuidados continuados e domiciliários",
+   "plain": null,
+   "gist": "O Grupo Parlamentar do LIVRE propõe que a Assembleia recomende ao Governo que aumente o número de vagas em respostas sociais residenciais. Reforce a capacidade da Rede Nacional de Cuidados Continuados Integrados e da Rede Nacional de Cuidados Paliativos, através do aumento do número de unidades e equipas. Desenvolva e expanda respostas de cuidados domiciliários, com equipas multidisciplinares e articulação entre saúde e serviços sociais.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-02-27",
+   "result": "Aprovado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 34,
+  "promise": {
+   "id": "AD-p179-2",
+   "page": 179,
+   "text": "Implementar a Unidade Nacional de Estrangeiros e Fronteiras (UNEF) da Polícia de Segurança Pública como garante da eficácia e humanismo da política de retorno e asilo"
+  },
+  "vote": {
+   "id": "171794",
+   "ini": "346036",
+   "title": "Cria o suplemento especial de serviço por funções operacionais na Unidade Nacional de Estrangeiros e Fronteiras da Polícia de Segurança Pública",
+   "plain": "Criar suplemento para a PSP na Unidade Nacional de Estrangeiros e Fronteiras",
+   "gist": "O pessoal com funções policiais da PSP habilitado com cursos de especialidade para a UNEF passaria a receber um suplemento mensal. Enquanto não houvesse regulamentação, o valor seria igual ao de outro suplemento da PSP.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-05-14",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 34,
+  "promise": {
+   "id": "AD-p153-3",
+   "page": 153,
+   "text": "Transpor e implementar a diretiva europeia no contexto da transparência salarial"
+  },
+  "vote": {
+   "id": "139626",
+   "ini": "315261",
+   "title": "Autoriza o Governo a transpor a Diretiva (UE) 2022/2555, relativa a medidas destinadas a garantir um elevado nível comum de cibersegurança na União",
+   "plain": "Autorizar o Governo a transpor regras europeias de cibersegurança",
+   "gist": "",
+   "authors": [
+    "GOV"
+   ],
+   "date": "2025-09-19",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 33,
+  "promise": {
+   "id": "AD-p155-5",
+   "page": 155,
+   "text": "Combater a discriminação, a violência e os crimes de ódio contra todas as minorias, através de legislação específica e mecanismos de monitorização e intervenção"
+  },
+  "vote": {
+   "id": "172143",
+   "ini": "356790",
+   "title": "Pelo combate a todo o tipo de discriminação em Portugal",
+   "plain": null,
+   "gist": "A Assembleia da República resolve recomendar ao Governo que promova uma revisão da legislação em vigor sobre crimes de ódio e discriminação, avaliando a sua eficácia. Defenda o reforço da tutela criminal para todas as formas de discriminação. Promova uma campanha de formação para juízes e magistrados do Ministério Público sobre prevenção e combate à discriminação. Promova, com escolas e autarquias, campanhas de sensibilização sobre discurso de ódio e discriminação dirigidas à comunidade educativ",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-06-12",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 33,
+  "promise": {
+   "id": "AD-p239-7",
+   "page": 239,
+   "text": "Prosseguir a modernização e digitalização da administração pública e Implementar um Plano de Serviços Públicos Digitais"
+  },
+  "vote": {
+   "id": "193400",
+   "ini": "377419",
+   "title": "Recomenda o apoio à modernização e digitalização do sistema nacional de controlo e vigilância das pescas",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-12-04",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 33,
+  "promise": {
+   "id": "AD-p173-11",
+   "page": 173,
+   "text": "Avançar com a reforma da Jurisdição Administrativa e Fiscal"
+  },
+  "vote": {
+   "id": "170890",
+   "ini": "356150",
+   "title": "Recomenda ao Governo que adote um plano de emergência para a reforma estrutural da jurisdição administrativa e fiscal",
+   "plain": null,
+   "gist": "A Assembleia recomendaria ao Governo um plano de emergência para os tribunais administrativos e fiscais. Esse plano reforçaria juízes em 90 dias, sobretudo onde há mais pendências, como em Lisboa. Pediria concluir o diploma sobre a assessoria dos magistrados.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-02-27",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 33,
+  "promise": {
+   "id": "AD-p154-8",
+   "page": 154,
+   "text": "Concluir a revisão do Regulamento da base de dados de violência contra as mulheres e violência doméstica (BDVMVD)"
+  },
+  "vote": {
+   "id": "170717",
+   "ini": "315159",
+   "title": "Por mais transparência do RASI quanto aos dados relativos aos crimes de violência contra as mulheres e violência doméstica",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que, no Relatório Anual de Segurança Interna, os dados sobre violência contra as mulheres e violência doméstica passem a indicar, separadamente, o número de acusados na suspensão provisória do processo. Passariam também a incluir o número de situações em que ocorreu a suspensão de execução da pena de prisão ou a convolação do crime em crime distinto.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-02-13",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 33,
+  "promise": {
+   "id": "AD-p221-3",
+   "page": 221,
+   "text": "Redução das taxas de IRC, de forma gradual até aos 17% no final da legislatura, com uma redução até aos 15% no caso das PME nos primeiros 50 mil euros de lucro tributável"
+  },
+  "vote": {
+   "id": "139608",
+   "ini": "315560",
+   "title": "Prevê a redução das taxas do Imposto sobre o Rendimento das Pessoas Coletivas",
+   "plain": "Baixar as taxas do IRC (imposto sobre o lucro das empresas)",
+   "gist": "A taxa geral do IRC (imposto sobre o lucro das empresas) passaria a ser de 17 % a partir de 2027, e de 18 % nos períodos de tributação que se iniciem durante o ano de 2026. As pequenas e médias empresas pagariam 15 % sobre os primeiros 50 000 € de matéria coletável.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-09-19",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 33,
+  "promise": {
+   "id": "AD-p143-4",
+   "page": 143,
+   "text": "Prosseguir o trabalho, já em curso, de digitalização e modernização dos serviços prestados pela AIMA,I.P."
+  },
+  "vote": {
+   "id": "193400",
+   "ini": "377419",
+   "title": "Recomenda o apoio à modernização e digitalização do sistema nacional de controlo e vigilância das pescas",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-12-04",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 32,
+  "promise": {
+   "id": "AD-p149-10",
+   "page": 149,
+   "text": "reforçar as condições de apoio, descanso e acompanhamento aos cuidadores"
+  },
+  "vote": {
+   "id": "182924",
+   "ini": "357024",
+   "title": "Pelo reforço e alargamento das respostas de descanso do cuidador informal",
+   "plain": null,
+   "gist": "O Governo é recomendado a reforçar e alargar progressivamente a Bolsa de Cuidadores, aumentando a cobertura territorial para além dos concelhos do projeto-piloto. Pede-se também um levantamento nacional da procura e da capacidade disponível para descanso do cuidador informal. Deve ainda ser apresentada à Assembleia da República uma avaliação do projeto-piloto da Bolsa de Cuidadores.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-09-25",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 32,
+  "promise": {
+   "id": "AD-p153-6",
+   "page": 153,
+   "text": "Incrementar o funcionamento do sistema de teleassistência, enquanto ferramenta de apoio a vítimas de violência doméstica"
+  },
+  "vote": {
+   "id": "139767",
+   "ini": "315574",
+   "title": "Apoio à renda e apoio jurídico para vítimas de violência doméstica (alteração ao Decreto-Lei n.º 308/2007, de 3 de setembro)",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "BE"
+   ],
+   "date": "2025-09-26",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 32,
+  "promise": {
+   "id": "AD-p154-3",
+   "page": 154,
+   "text": "Rever o funcionamento da Comissão de Proteção às Vítimas de Crime, capacitando-a para melhor e mais célere resposta às vítimas, em particular às vítimas de violência doméstica"
+  },
+  "vote": {
+   "id": "139767",
+   "ini": "315574",
+   "title": "Apoio à renda e apoio jurídico para vítimas de violência doméstica (alteração ao Decreto-Lei n.º 308/2007, de 3 de setembro)",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "BE"
+   ],
+   "date": "2025-09-26",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 32,
+  "promise": {
+   "id": "AD-p093-13",
+   "page": 93,
+   "text": "Manter apoios à aquisição de botijas de gás engarrafado para famílias vulneráveis"
+  },
+  "vote": {
+   "id": "150541",
+   "ini": "346006",
+   "title": "Recomenda ao Governo que tornem o acesso ao “gás de botija” mais acessível para as famílias",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que mantivesse em vigor, durante o ano de 2026, o apoio «Botija de Gás Solidária» para famílias vulneráveis, simplificando o acesso e divulgando-o melhor. Recomendaria também aumentar a capacidade de armazenagem de botijas de gás pelos revendedores sem necessidade de licenciamento, de forma a que a poupança nos custos logísticos chegue ao preço pago pelos consumidores.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-01-23",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 32,
+  "promise": {
+   "id": "AD-p190-2",
+   "page": 190,
+   "text": "Cumprir os objetivos da política climática, transição energética e da transição digital da EU"
+  },
+  "vote": {
+   "id": "193454",
+   "ini": "377503",
+   "title": "Cria a contribuição de solidariedade climática sobre os lucros excedentários do setor energético, de caráter permanente, e afeta a respectiva receita à transição energética justa e ao combate à pobreza energética",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-12-10",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 31,
+  "promise": {
+   "id": "AD-p135-3",
+   "page": 135,
+   "text": "Alargar e reforçar o regime da segurança e saúde no trabalho, o regime da igualdade e o regime da parentalidade e da conciliação trabalho/família."
+  },
+  "vote": {
+   "id": "140105",
+   "ini": "315681",
+   "title": "Recomenda ao Governo que crie incentivos às empresas que adotem práticas amigas da conciliação do trabalho com a família",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que criasse incentivos. Estes seriam dirigidos às empresas que adotem práticas que promovam ativamente a conciliação do trabalho com a família.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2025-12-05",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 31,
+  "promise": {
+   "id": "AD-p104-4",
+   "page": 104,
+   "text": "Promover plataformas de partilha de informação e de dados entre os agricultores"
+  },
+  "vote": {
+   "id": "171559",
+   "ini": "356542",
+   "title": "Recomenda transparência na recolha e partilha de dados relativos aos serviços de alojamento local e o uso desta informação em políticas de habitação e turismo",
+   "plain": null,
+   "gist": "Recomenda-se ao Governo que garanta os meios para aplicar o regulamento europeu sobre dados do alojamento de curta duração. Deveria também integrar os dados das plataformas nas estatísticas oficiais do Instituto Nacional de Estatística.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-04-24",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 31,
+  "promise": {
+   "id": "AD-p097-12",
+   "page": 97,
+   "text": "Rever, clarificar e reforçar a legislação que penaliza o abandono e os maus- -tratos a animais de companhia"
+  },
+  "vote": {
+   "id": "139207",
+   "ini": "315313",
+   "title": "Altera vários diplomas no sentido de intensificar a proteção dos animais de companhia",
+   "plain": "Reforçar a proteção dos animais de companhia",
+   "gist": "Quem, sem motivo legítimo, matasse um animal de companhia seria punido com prisão de 1 a 2 anos ou com pena de multa de 240 a 360 dias. Quem causasse dor, sofrimento ou outros maus tratos físicos a um animal de companhia teria pena de prisão de 6 meses a 18 meses. Cada município teria de contratar pelo menos um Médico-Veterinário Municipal ou ter um nomeado pelo Ministério da Agricultura. O membro do Governo com tutela sobre a proteção e bem-estar animal criaria uma lista nacional de pessoas con",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-07-11",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 31,
+  "promise": {
+   "id": "AD-p171-5",
+   "page": 171,
+   "text": "Continuar o plano estabelecido de recrutamento de pessoal para as carreiras de investigação criminal, especialista de polícia científica e segurança da Polícia Judiciária"
+  },
+  "vote": {
+   "id": "170903",
+   "ini": "356131",
+   "title": "Revê o regime de atribuição das pensões de aposentação e de velhice do pessoal com funções policiais da Polícia de Segurança Pública, do pessoal da carreira de investigação criminal, da carreira de segurança e dos especialistas de polícia científica da Polícia Judiciária e do pessoal do Corpo da Guarda Prisional",
+   "plain": "Rever as pensões de aposentação de polícias e guardas prisionais",
+   "gist": "O complemento de pensão não poderia ser inferior à diferença entre o valor da pensão e o valor equivalente a 90% do montante da última remuneração. A CGA reveria, com efeitos retroativos, as pensões de quem se aposentou entre 2014 e 2015, eliminando o fator de sustentabilidade.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-02-27",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 31,
+  "promise": {
+   "id": "AD-p081-11",
+   "page": 81,
+   "text": "Concluir a revisão dos instrumentos legislativos fundamentais do Ensino Superior: Lei de Bases do Sistema Educativo; Regime Jurídico das IES; Estatutos da Carreira Docente Universitária e Politécnica (ECDU e ECDESP)"
+  },
+  "vote": {
+   "id": "140101",
+   "ini": "315537",
+   "title": "Procede à revisão da Lei n.º 62/2007, de 10 de setembro, que estabelece o regime jurídico das instituições de ensino superior, alterando, ainda, a Lei n.º 46/86, de 14 de outubro, que estabelece a Lei de Bases do Sistema Educativo, a Lei n.º 37/2003, de 22 de agosto, que estabelece as bases do financiamento do ensino superior, e a Lei n.º 38/2007, de 16 de agosto, que aprova o regime jurídico da avaliação do ensino superior",
+   "plain": "Rever o regime jurídico das instituições de ensino superior",
+   "gist": "",
+   "authors": [
+    "GOV"
+   ],
+   "date": "2025-12-05",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 31,
+  "promise": {
+   "id": "AD-p098-2",
+   "page": 98,
+   "text": "Reforçar as condições dos Centros de Recolha Oficiais (CRO) e dos programas que desenvolvem"
+  },
+  "vote": {
+   "id": "193251",
+   "ini": "377110",
+   "title": "Pela atualização do diagnóstico e reforço da rede de Centros de Recolha Oficial de animais de companhia",
+   "plain": null,
+   "gist": "Promova a realização de um novo levantamento nacional dos CRO, com vista à atualização do diagnóstico relativo à capacidade instalada, condições de funcionamento e necessidades da rede, apresentando os respetivos resultados no primeiro trimestre de 2027. Assegure a continuidade da monitorização anual da atividade dos CRO, promovendo a divulgação pública dos dados nacionais relativos à recolha, adoção, esterilização, vacinação e eutanásia de animais de companhia. Avalie, em função dos resultados ",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-10-28",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 31,
+  "promise": {
+   "id": "AD-p120-10",
+   "page": 120,
+   "text": "Estabelecer um novo Programa Nacional de Saúde Oral com recurso a unidades sociais e privadas de Medicina Dentária"
+  },
+  "vote": {
+   "id": "171469",
+   "ini": "356331",
+   "title": "Procede à segunda alteração ao Decreto-Lei n.º 176/2009, de 4 de agosto, e à quarta alteração ao Decreto-Lei n.º 177/2009, de 4 de agosto, integrando a medicina dentária na carreira especial médica do Serviço Nacional de Saúde",
+   "plain": "Integrar a medicina dentária na carreira médica do SNS",
+   "gist": "A medicina dentária passaria a fazer parte da carreira especial médica do Serviço Nacional de Saúde (SNS). A mudança abrangeria os médicos dentistas que trabalham no SNS, independentemente do vínculo, e a sua integração seria feita por concurso. Entraria em vigor com o Orçamento do Estado subsequente à sua publicação.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-04-17",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 31,
+  "promise": {
+   "id": "AD-p017-7",
+   "page": 17,
+   "text": "Isenção de IMT e de Imposto de Selo e garantia pública na compra da primeira casa"
+  },
+  "vote": {
+   "id": "172022",
+   "ini": "315331",
+   "title": "Procede ao alargamento da isenção de IMT prevista no Código do Imposto Municipal sobre as Transmissões Onerosas de Imóveis (CIMT)",
+   "plain": "Alargar a isenção de IMT na habitação própria e permanente",
+   "gist": "A isenção de IMT (imposto pago ao comprar um imóvel) para habitação própria e permanente passaria a abranger imóveis até ao valor máximo do quinto escalão. Seria também revogado o segundo número desse artigo. Entraria em vigor depois do Orçamento do Estado seguinte à aprovação.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-06-03",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 31,
+  "promise": {
+   "id": "AD-p204-2",
+   "page": 204,
+   "text": "No IRS baixar 2 mil milhões de euros até 2029, com uma redução de 500 milhões já em 2025 (adicional ao OE 2025)"
+  },
+  "vote": {
+   "id": "193038",
+   "ini": "377325",
+   "title": "Baixar o IRS: Apoiar a classe média em tempos de sufoco",
+   "plain": "Baixar o IRS com dedução específica de 6 mil euros",
+   "gist": "A dedução específica do IRS (imposto sobre o rendimento das pessoas) passaria a ser de 6 mil euros. Alguns números desse artigo seriam revogados. A tabela de taxas por escalões seria alterada, com novas taxas médias. Os efeitos aplicar-se-iam aos rendimentos de 2026.",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-10-09",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 31,
+  "promise": {
+   "id": "AD-p123-12",
+   "page": 123,
+   "text": "Reforçar os Gabinetes de Saúde Oral nos Cuidados Primários com mais profissionais, em especial Médicos Dentistas"
+  },
+  "vote": {
+   "id": "171478",
+   "ini": "356461",
+   "title": "Criação da carreira especial de médico dentista no SNS",
+   "plain": null,
+   "gist": "A Assembleia da República resolve recomendar ao Governo que inicie no prazo de 30 dias o processo de negociação coletiva com as organizações representativas dos trabalhadores para a criação da carreira especial de médico dentista. Também se recomenda que os médicos dentistas que já trabalham de forma permanente no SNS, independentemente do vínculo, fiquem integrados nessa carreira. Além disso, o Governo contrataria médicos dentistas e outros profissionais de saúde para abrir os gabinetes de medi",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-04-17",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 31,
+  "promise": {
+   "id": "AD-p171-4",
+   "page": 171,
+   "text": "Rever a estrutura orgânica da Direção-Geral de Reinserção e Serviços Prisionais, dimensionando-a e adequando-a à sua missão"
+  },
+  "vote": {
+   "id": "160597",
+   "ini": "345994",
+   "title": "Consagra a obrigatoriedade de pagamento de despesas de transporte ou de trasladação por parte da Direção-Geral de Reinserção e Serviços Prisionais",
+   "plain": "Obrigar a Direção-Geral de Reinserção e Serviços Prisionais a pagar trasladação e transporte",
+   "gist": "A Direção-Geral de Reinserção e Serviços Prisionais passaria a pagar a trasladação de recluso falecido fora da sua ilha de residência. Pagaria também o regresso à sua ilha de recluso detido. O mesmo valeria para crianças em centro educativo e para inimputáveis.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-01-30",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 31,
+  "promise": {
+   "id": "AD-p124-5",
+   "page": 124,
+   "text": "Introduzir, de forma progressiva e com apoios, a exigência de equipas médicas e multidisciplinares permanentes nas unidades de cuidados continuados"
+  },
+  "vote": {
+   "id": "170881",
+   "ini": "356069",
+   "title": "Recomenda ao Governo que atualize os valores dos apoios a pagar às Unidades de Cuidados Continuados Integrados no ano de 2026",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que atualizasse os valores dos apoios a pagar às Unidades de Cuidados Continuados Integrados. Essa atualização teria por base os valores calculados pela Associação Nacional dos Cuidados Continuados.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2026-02-27",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 30,
+  "promise": {
+   "id": "AD-p085-2",
+   "page": 85,
+   "text": "Atingir em 2028 um valor atribuído à cultura no Orçamento do Estado superior em 50% face a 2024"
+  },
+  "vote": {
+   "id": "193246",
+   "ini": "377352",
+   "title": "Orçamento do Estado para 2027",
+   "plain": "Aprovar o Orçamento do Estado para 2027",
+   "gist": "",
+   "authors": [
+    "GOV"
+   ],
+   "date": "2026-10-28",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 30,
+  "promise": {
+   "id": "AD-p175-13",
+   "page": 175,
+   "text": "Rever a Lei Tutelar Educativa e o Regulamento Geral e Disciplinar dos Centros Educativos"
+  },
+  "vote": {
+   "id": "160596",
+   "ini": "315378",
+   "title": "Procede à sexta alteração ao Código da Execução das Penas e Medidas Privativas da Liberdade, aprovado em anexo à Lei n.º 115/2009, de 12 de outubro, à quarta alteração ao Regulamento Geral dos Estabelecimentos Prisionais, aprovado em anexo ao Decreto-Lei n.º 51/2011, de 11 de abril, à segunda alteração à Lei Tutelar Educativa, aprovada em anexo à Lei n.º 166/99, de 14 de setembro, e à primeira alteração ao Regulamento Geral e Disciplinar dos Centros Educativos, aprovado em anexo ao Decreto-Lei n.º 323-d/2000, de 20 de dezembro",
+   "plain": "Pagar trasladação e regresso à ilha de reclusos detidos fora dela",
+   "gist": "Se um recluso morresse a cumprir prisão preventiva, pena ou medida privativa da liberdade num estabelecimento prisional fora da sua ilha de residência, a DGRSP pagaria a trasladação do corpo para essa ilha. Em caso de libertação, a DGRSP pagaria também o transporte de regresso à ilha de residência. O mesmo valeria, em caso de falecimento, para menores internados em centro educativo fora da sua ilha de residência.",
+   "authors": [
+    "AD"
+   ],
+   "date": "2026-01-30",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 30,
+  "promise": {
+   "id": "AD-p141-2",
+   "page": 141,
+   "text": "Construção de novos Centros de Instalação Temporária e Espaços Equiparados (centros de detenção), aumentando a capacidade média de alojamento, com alas autónomas de forma a garantir os procedimentos de asilo e retorno"
+  },
+  "vote": {
+   "id": "172105",
+   "ini": "356890",
+   "title": "Reforça as garantias processuais, as condições de detenção e a proteção das crianças em Centros de Instalação Temporária e Espaços Equiparados",
+   "plain": "Reforçar garantias de quem está em centros de instalação temporária",
+   "gist": "Ficaria proibida a pernoita de requerentes de asilo e de estrangeiros não admitidos na zona internacional de portos e aeroportos. As crianças acompanhadas por adultos sem parentesco comprovado não seriam separadas automaticamente. A detenção exigiria decisão individual do juiz e audição prévia do interessado.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-06-12",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 30,
+  "promise": {
+   "id": "AD-p076-14",
+   "page": 76,
+   "text": "Reforçar a dotação para a Ação Social Escolar (ASE)"
+  },
+  "vote": {
+   "id": "171153",
+   "ini": "356318",
+   "title": "Reforço da Ação Social Escolar do Ensino Superior (altera a Lei n.º 8/2025, de 5 de fevereiro)",
+   "plain": "Reforçar a ação social escolar no ensino superior",
+   "gist": "A partir de 2026/2027, os estudantes do ensino superior público receberiam um subsídio para material de uso obrigatório. O apoio à deslocação passaria a ser de 50 € por mês, com máximo anual de 500 €.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-03-20",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 30,
+  "promise": {
+   "id": "AD-p258-1",
+   "page": 258,
+   "text": "Continuar a reforma já iniciada do processo orçamental, melhorando a sua transparência, e reforçar o papel do Conselho de Finanças Públicas"
+  },
+  "vote": {
+   "id": "193041",
+   "ini": "377107",
+   "title": "Altera os Estatutos do Conselho das Finanças Públicas",
+   "plain": "Mudar os Estatutos do Conselho das Finanças Públicas",
+   "gist": "A missão do Conselho das Finanças Públicas passaria a ser avaliar as finanças públicas antes, durante e depois da execução orçamental. Todas as entidades públicas ficariam obrigadas a fornecer-lhe, a tempo, a informação necessária. O conselho superior teria dois membros não nacionais. O Conselho deixaria de precisar de autorização do Governo para contratar o seu pessoal.",
+   "authors": [
+    "GOV"
+   ],
+   "date": "2026-10-09",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 30,
+  "promise": {
+   "id": "AD-p131-5",
+   "page": 131,
+   "text": "Criação de um programa de financiamento para reabilitação de fogos devolutos para arrendamento acessível"
+  },
+  "vote": {
+   "id": "139163",
+   "ini": "315316",
+   "title": "Recomenda ao Governo que identifique e mobilize os fogos devolutos e disponíveis para habitação",
+   "plain": null,
+   "gist": "A Assembleia recomendaria ao Governo um regime especial para mobilizar casas vazias há mais de 5 anos. Seriam inscritas numa lista de arrendamento gerida pela Câmara Municipal. Também identificaria imóveis devolutos, prédios em ruínas e terrenos para construção.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2025-07-11",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 30,
+  "promise": {
+   "id": "AD-p159-8",
+   "page": 159,
+   "text": "Promoção de investimentos e requalificação de centros de alto rendimento desportivo e de infraestruturas desportivas"
+  },
+  "vote": {
+   "id": "193153",
+   "ini": "377304",
+   "title": "Reforça a proteção da maternidade das praticantes desportivas de alto rendimento e profissionais, alterando o Decreto-Lei n.º 272/2009, de 1 de outubro, e a Lei n.º 54/2017, de 14 de julho",
+   "plain": "Proteger a maternidade das desportistas de alto rendimento e profissionais",
+   "gist": "Uma desportista profissional grávida na última época do contrato teria direito a prorrogá-lo por uma época. Atletas de alto rendimento sem contrato desportivo poderiam receber a subvenção por mais 120 dias, no máximo. A ausência de competição por causa da maternidade não poderia, por si só, levar ao fim ou à redução das bolsas.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-10-16",
+   "result": "Aprovado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 30,
+  "promise": {
+   "id": "AD-p268-4",
+   "page": 268,
+   "text": "Reestruturação do serviço público de emprego, da responsabilidade do IEFP, e implementação de Sistemas de Emprego e Formação Regionais"
+  },
+  "vote": {
+   "id": "140142",
+   "ini": "315042",
+   "title": "Alarga a implementação do projeto-piloto da semana de 4 dias de trabalho",
+   "plain": null,
+   "gist": "a Assembleia da República recomende ao Governo que: 1. No terceiro trimestre de 2025, crie no Instituto do Emprego e da Formação Profissional (IEFP) um mecanismo e uma linha permanente de acompanhamento às empresas privadas e organizações do setor social que pretendam fazer a transição para a semana de 4 dias. Durante o ano de 2025, dê início ao processo de implementação do projeto-piloto da semana de 4 dias de trabalho na Administração Pública e no Setor Empresarial do Estado. Atribua à Direção",
+   "authors": [
+    "BE"
+   ],
+   "date": "2025-12-05",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 30,
+  "promise": {
+   "id": "AD-p267-5",
+   "page": 267,
+   "text": "Reforçar a convergência de direitos à proteção social dos trabalhadores independentes, eventualmente os cuidadores informais e ainda em novas formas de emprego (trabalhadores nas plataformas digitais e em trabalho remoto para empresas externas) com o regime dos trabalhadores por conta de outrem"
+  },
+  "vote": {
+   "id": "193623",
+   "ini": "377497",
+   "title": "Reforça os direitos dos cuidadores informais",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-12-18",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 30,
+  "promise": {
+   "id": "AD-p159-7",
+   "page": 159,
+   "text": "Reforço dos apoios aos atletas-estudantes e aos atletas de alto rendimento, numa ótica de desenvolvimento de uma carreira dual"
+  },
+  "vote": {
+   "id": "193152",
+   "ini": "356411",
+   "title": "Estabelece a subvenção complementar para atletas de alto rendimento, praticantes desportivos profissionais e praticantes que integram regularmente Seleções Nacionais",
+   "plain": "Subvenção mensal a atletas depois do nascimento de um filho",
+   "gist": "As atletas de alto rendimento, profissionais e das seleções nacionais teriam direito, após o nascimento de um filho, a uma subvenção mensal de um Indexante dos Apoios Sociais, durante 360 dias. Nesse período, manteriam o estatuto e o tempo contaria como tempo de carreira. O IPDJ decidiria em 20 dias úteis.",
+   "authors": [
+    "PS"
+   ],
+   "date": "2026-10-16",
+   "result": "Aprovado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 29,
+  "promise": {
+   "id": "AD-p204-1",
+   "page": 204,
+   "text": "Redução do IRS para todos, com redução das taxas, especialmente para a classe média"
+  },
+  "vote": {
+   "id": "193038",
+   "ini": "377325",
+   "title": "Baixar o IRS: Apoiar a classe média em tempos de sufoco",
+   "plain": "Baixar o IRS com dedução específica de 6 mil euros",
+   "gist": "A dedução específica do IRS (imposto sobre o rendimento das pessoas) passaria a ser de 6 mil euros. Alguns números desse artigo seriam revogados. A tabela de taxas por escalões seria alterada, com novas taxas médias. Os efeitos aplicar-se-iam aos rendimentos de 2026.",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-10-09",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 29,
+  "promise": {
+   "id": "AD-p130-5",
+   "page": 130,
+   "text": "Aplicação de regime de isenção de taxas urbanísticas"
+  },
+  "vote": {
+   "id": "140418",
+   "ini": "315923",
+   "title": "Estabelece o zonamento inclusivo para uma quota de habitação pública nas operações urbanísticas",
+   "plain": "Reservar quota de habitação pública nas operações urbanísticas",
+   "gist": "Nas operações urbanísticas que preencham algum dos critérios descritos no artigo anterior, é obrigatória a afetação de, no mínimo, 20% da área bruta de construção total e das frações destinadas a habitação, ao parque público de habitação ou aos programas municipais de habitação. As disposições da presente lei aplicam-se às operações urbanísticas com área bruta de construção total igual ou superior a 1.500 m² ou que resultem na constituição de 10 ou mais frações. Os promotores que cumpram estas r",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-01-09",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 29,
+  "promise": {
+   "id": "AD-p146-5",
+   "page": 146,
+   "text": "e assegurar a universalização do pré-escolar"
+  },
+  "vote": {
+   "id": "171867",
+   "ini": "356674",
+   "title": "Recomenda ao Governo a universalização progressiva do direito a refeições escolares gratuitas e de qualidade na creche, na educação pré-escolar e no ensino básico e secundário, com o correspondente reforço das transferências financeiras para os municípios",
+   "plain": null,
+   "gist": "a Assembleia da República delibera recomendar ao Governo que aprove e execute, em articulação com a Associação Nacional de Municípios Portugueses, um Programa Nacional de Gratuitidade Universal das Refeições Escolares, dirigido a todas as crianças e jovens que frequentem creches ao abrigo do programa Creche Feliz, a rede pública da educação pré-escolar e o ensino básico e secundário. Os alunos passariam a ter refeição gratuita em três fases, começando em 2026/2027 nas creches e no pré-escolar e ",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-05-22",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 29,
+  "promise": {
+   "id": "AD-p119-4",
+   "page": 119,
+   "text": "Garantir o cumprimento dos Tempos Máximos de Resposta Garantidos (TMRG) em todos os Hospitais portugueses, para os doentes oncológicos até final da legislatura"
+  },
+  "vote": {
+   "id": "160598",
+   "ini": "315329",
+   "title": "Altera a Lei de Bases da Saúde, estabelecendo a obrigação do Estado referenciar os utentes do Serviço Nacional de Saúde (SNS) para atendimento nos setores privado ou social, em caso de esgotamento dos Tempos Máximos de Resposta Garantidos",
+   "plain": "Referenciar utentes do SNS para o privado ou social quando esgotarem os tempos máximos",
+   "gist": "O Estado teria de referenciar os utentes do Serviço Nacional de Saúde (SNS) para os setores privado ou social quando os tempos máximos de resposta garantidos se esgotassem. A referenciação deveria ser feita de forma célere, em tempo útil e perto da residência.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-01-30",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 29,
+  "promise": {
+   "id": "AD-p179-1",
+   "page": 179,
+   "text": "Reforço do policiamento de visibilidade, de proximidade e comunitário como forma de reforçar a tranquilidade pública"
+  },
+  "vote": {
+   "id": "171806",
+   "ini": "356735",
+   "title": "Recomenda o reforço do policiamento de proximidade",
+   "plain": null,
+   "gist": "A Assembleia recomendaria ao Governo que identifique postos hoje ocupados por polícias que civis podem desempenhar, libertando-os para o policiamento de proximidade. Esses postos seriam descritos pelas carreiras gerais da Administração Pública, conforme as funções.",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-05-14",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 29,
+  "promise": {
+   "id": "AD-p083-6",
+   "page": 83,
+   "text": "Prosseguir o reforço do investimento em investigação nas escolas politécnicas, reforçando os programas de doutoramento em ambiente politécnico"
+  },
+  "vote": {
+   "id": "140104",
+   "ini": "315722",
+   "title": "Altera o regime jurídico das instituições de ensino superior, procedendo à quarta alteração à Lei n.º 62/2007, de 10 de setembro",
+   "plain": "Mudar o regime do ensino superior e criar universidades politécnicas",
+   "gist": "O ensino superior organizar-se-ia num sistema binário, universitário e politécnico. O ensino politécnico passaria a compreender as universidades politécnicas, os institutos politécnicos e outras instituições de ensino politécnico. As universidades politécnicas teriam de ministrar um ciclo de doutoramento em pelo menos duas áreas compatíveis com a missão do ensino politécnico. As universidades politécnicas e os institutos politécnicos passariam a ser governados por um conselho geral, um president",
+   "authors": [
+    "PS"
+   ],
+   "date": "2025-12-05",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 29,
+  "promise": {
+   "id": "AD-p097-5",
+   "page": 97,
+   "text": "Criar o Programa de Melhoria da Avaliação de Impacte Ambiental"
+  },
+  "vote": {
+   "id": "139046",
+   "ini": "315182",
+   "title": "Recomenda a suspensão das dragagens no estuário do Sado até à avaliação e cumprimento das medidas previstas na Declaração de Impacte Ambiental",
+   "plain": null,
+   "gist": "Suspenda o atual procedimento de atribuição do Título de Utilização Privativa do Espaço Marítimo (TUPEM) relativo à submersão de dragados no estuário do Sado, promovido pela Administração dos Portos de Setúbal e Sesimbra (APSS), até que sejam tornados públicos os resultados das medidas de monitorização e compensação previstas na Declaração de Impacte Ambiental emitida em 2017. Garanta que qualquer nova proposta de dragagem ou deposição de sedimentos no estuário do Sado seja antecedida de uma Ava",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-07-04",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 28,
+  "promise": {
+   "id": "AD-p146-11",
+   "page": 146,
+   "text": "incluindo vantagens fiscais para as famílias numerosas"
+  },
+  "vote": {
+   "id": "172122",
+   "ini": "356868",
+   "title": "Recomenda ao Governo que assegure uma ponderação reforçada das famílias monoparentais, das famílias com dependentes com deficiência ou incapacidade e das famílias numerosas no âmbito do quociente familiar em IRS",
+   "plain": null,
+   "gist": "A Assembleia recomendaria ao Governo que avalie dar maior peso aos dependentes no cálculo do IRS para famílias monoparentais, com dependentes com deficiência e numerosas. Os dependentes integrados em agregados monoparentais beneficiariam de coeficiente superior ao coeficiente geral aplicável aos restantes dependentes.",
+   "authors": [
+    "JPP"
+   ],
+   "date": "2026-06-12",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 28,
+  "promise": {
+   "id": "AD-p135-2",
+   "page": 135,
+   "text": "Criar condições para que o salário médio na economia portuguesa atinja pelo menos 2.000€ até 2029, com uma evolução baseada na soma da inflação à totalidade dos ganhos de produtividade"
+  },
+  "vote": {
+   "id": "140190",
+   "ini": "315793",
+   "title": "Pelo aumento do salário mínimo nacional e do salário médio",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que, em sede de Comissão Permanente de Concertação Social, garantisse um aumento anual do salário mínimo que acompanhe a inflação e a produtividade, com um suplemento anual de 25 euros, até atingir 1130 euros em 2029. Recomendaria também rever os referenciais para a valorização do salário médio, para assegurar um aumento de pelo menos 5% ao ano e atingir 2000 euros em 2029.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-12-12",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 28,
+  "promise": {
+   "id": "AD-p147-3",
+   "page": 147,
+   "text": "Garantir o acesso gratuito a cursos de preparação para o parto e parentalidade nas USF"
+  },
+  "vote": {
+   "id": "139663",
+   "ini": "315569",
+   "title": "Recomenda um conjunto de cuidados às mulheres durante e após a gravidez",
+   "plain": null,
+   "gist": "propõe que a Assembleia da República recomende ao Governo que garanta, em colaboração com as autarquias locais, que todas as famílias que esperam um filho tenham acesso a informação e preparação, através de cursos de preparação para o parto no Serviço Nacional de Saúde ou de protocolos com o setor privado. Recomenda ainda a criação de equipas especializadas em aleitamento materno para acompanhamento pós-parto presencial nas maternidades, durante o internamento. Pede também mais e melhores cuidad",
+   "authors": [
+    "AD"
+   ],
+   "date": "2025-09-19",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 28,
+  "promise": {
+   "id": "AD-p156-8",
+   "page": 156,
+   "text": "Criar contratos de emprego-formação para pessoas com deficiência"
+  },
+  "vote": {
+   "id": "193605",
+   "ini": "377492",
+   "title": "Recomenda ao Governo medidas para concretizar o direito ao acesso à informação e à comunicação das pessoas com deficiência",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-12-18",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 28,
+  "promise": {
+   "id": "AD-p162-6",
+   "page": 162,
+   "text": "Rever a legislação penal e processual penal em matéria de perda das vantagens de atividade criminosa - prevê-se a criação de um novo mecanismo de perda alargada de bens"
+  },
+  "vote": {
+   "id": "170698",
+   "ini": "356083",
+   "title": "Reforça o regime da perda de instrumentos, produtos e vantagens da atividade criminosa e da administração de bens apreendidos e perdidos",
+   "plain": "Reforçar a perda a favor do Estado de bens ligados ao crime",
+   "gist": "Os bens ligados a crime seriam sempre declarados perdidos a favor do Estado, mesmo que o processo termine por morte do agente, amnistia ou prescrição. Os bens cuja aquisição ou detenção fosse manifestamente desproporcionada face aos rendimentos e ao património lícitos do condenado presumir-se-iam de origem criminosa, e caberia ao condenado provar o contrário. O Ministério Público passaria a promover sempre a declaração de perda de bens, qualquer que fosse a natureza do procedimento criminal.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-02-13",
+   "result": "Rejeitado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 28,
+  "promise": {
+   "id": "AD-p170-2",
+   "page": 170,
+   "text": "Aumentar o recurso a meios alternativos de resolução de litígios"
+  },
+  "vote": {
+   "id": "139238",
+   "ini": "315308",
+   "title": "Recomenda o reforço da proteção de investidores não profissionais",
+   "plain": null,
+   "gist": "recomendar ao Governo que reforce os Meios de Resolução Alternativa de Litígios para mercados financeiros disponíveis para investidores não profissionais. Promova a formação especializada de Mediadores para a resolução de litígios relacionados com atividade financeira que envolvam investidores não profissionais.",
+   "authors": [
+    "L"
+   ],
+   "date": "2025-07-16",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 28,
+  "promise": {
+   "id": "AD-p253-9",
+   "page": 253,
+   "text": "Estimular o conceito de consumidor-produtor, desburocratizando e acelerando o licenciamento das formas de produção descentralizada, incluindo UPAC, UPP, Comunidades de Energia Renovável e Unidades de Autoconsumo coletivo"
+  },
+  "vote": {
+   "id": "172148",
+   "ini": "315423",
+   "title": "Reforço da capacidade de produção das Comunidades de Energia Renovável",
+   "plain": "Aumentar a capacidade das Comunidades de Energia Renovável",
+   "gist": "As comunidades de cidadãos para a energia deixariam de ter limites de proximidade geográfica entre os participantes. O limite de potência para autoconsumo individual e coletivo passaria de 1 MW para 5 MW. O prazo para instalar contadores passaria de quatro para dois meses.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-06-12",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 28,
+  "promise": {
+   "id": "AD-p188-14",
+   "page": 188,
+   "text": "O desenvolvimento de software e hardware para simulação (Capacitação das Forças Armadas)"
+  },
+  "vote": {
+   "id": "193130",
+   "ini": "377159",
+   "title": "Recomenda ao Governo a apresentação de um Plano de Desenvolvimento Nacional e de Capacitação da Defesa",
+   "plain": null,
+   "gist": "recomendar ao Governo que: apresente à Assembleia da República um Plano de Desenvolvimento Nacional e de Capacitação da Defesa, de horizonte plurianual, que trate das prioridades de modernização das Forças Armadas, da indústria de defesa e da investigação. Garanta que, no âmbito da sua execução, se assegure a sustentabilidade das finanças públicas e a preservação das funções sociais do Estado, com prestação regular de contas ao Parlamento.",
+   "authors": [
+    "PS"
+   ],
+   "date": "2026-10-16",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 28,
+  "promise": {
+   "id": "AD-p164-2",
+   "page": 164,
+   "text": "Introduzir o voto por correspondência nas eleições Presidenciais e Europeias para os eleitores das comunidades portuguesas"
+  },
+  "vote": {
+   "id": "171466",
+   "ini": "356475",
+   "title": "Altera diversos diplomas, procedendo ao alargamento da emissão do direito de antena nas rádios locais a todos os processos eleitorais, bem como ao alargamento do direito de voto antecipado e ao estabelecimento da obrigação de disponibilização de matriz em braille dos boletins de voto no âmbito das eleições para os órgãos das autarquias locais",
+   "plain": "Alargar direito de antena, voto antecipado e braille nas eleições",
+   "gist": "As rádios locais teriam de aplicar também às eleições presidenciais, às legislativas e aos referendos o regime já previsto para as eleições autárquicas, com 30 minutos diários. O voto antecipado seria alargado a todos os eleitores que queiram votar por essa via e estejam impedidos de se deslocar à assembleia de voto no dia da eleição, e deixaria de ser exigida a identificação do impedimento. Nas eleições para os órgãos das autarquias locais, passaria a ser obrigatório disponibilizar matriz em br",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-04-17",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p122-9",
+   "page": 122,
+   "text": "Garantir a autonomização funcional e financeira do Banco Público de Gâmetas"
+  },
+  "vote": {
+   "id": "193133",
+   "ini": "356395",
+   "title": "Recomenda ao Governo o reforço do acesso à Procriação Medicamente Assistida no SNS, o reforço do Banco Público de Gâmetas e a consolidação do estatuto e instrumentos de regulação do Conselho Nacional de Procriação Medicamente Assistida",
+   "plain": null,
+   "gist": "Fixe metas nacionais de acesso à Procriação Medicamente Assistida (PMA) no SNS, com tempo mediano até à primeira consulta igual ou inferior a 90 dias e até ao início do primeiro ciclo igual ou inferior a 180 dias. Crie dotação específica para o Banco Público de Gâmetas.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-10-16",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p017-9",
+   "page": 17,
+   "text": "Garantir médicos de família para todos, mais cuidados domiciliários"
+  },
+  "vote": {
+   "id": "170884",
+   "ini": "356152",
+   "title": "Recomenda ao Governo a melhoria da capacidade de resposta das consultas ao domicílio através da adoção de modelos inovadores de prestação de cuidados continuados",
+   "plain": null,
+   "gist": "Avalie e implemente técnicas organizacionais e de gestão inovadoras nas unidades de cuidados domiciliários, sugerindo ao Governo. Um projeto piloto integraria redes de apoio de vizinhança nas equipas multidisciplinares de cuidados domiciliários. Um relatório final sobre o progresso e resultados do projeto-piloto seria entregue à Assembleia.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-02-27",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p153-8",
+   "page": 153,
+   "text": "Reforçar a formação das forças de segurança, promovendo a existência de mais operacionais especializados no fenómeno da violência doméstica"
+  },
+  "vote": {
+   "id": "170769",
+   "ini": "356167",
+   "title": "Recomenda ao Governo o reforço de meios e instrumentos ao dispor das Forças de Segurança no domínio da Violência contra as Mulheres e Violência Doméstica",
+   "plain": null,
+   "gist": "Recomenda ao Governo que implemente projetos-piloto de avaliação do risco e reforço da atuação nas 72 horas após a denúncia de violência doméstica. Pede que prossiga a formação das Forças de Segurança e a qualificação dos espaços de atendimento às vítimas.",
+   "authors": [
+    "PS"
+   ],
+   "date": "2026-02-20",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p158-4",
+   "page": 158,
+   "text": "Desenvolver com as Federações Desportivas um programa de desporto para todos por modalidade"
+  },
+  "vote": {
+   "id": "193367",
+   "ini": "377371",
+   "title": "Regula as apostas desportivas online e o modelo de financiamento do desporto, alterando o Decreto-Lei n.º 66/2015, de 29 de abril, que aprova o Regime Jurídico dos Jogos e Apostas Online",
+   "plain": null,
+   "gist": "O Imposto Especial de Jogo Online (IEJO) é o imposto sobre as apostas online. A entidade de controlo, inspeção e regulação ficaria com 21,25%, o novo fundo com 7,5% e o Estado com o restante. Clubes ou praticantes e a federação que organiza o evento receberiam 37,5% para promover a modalidade e combater a corrupção desportiva. O Fundo apoiaria, sem devolução, federações com utilidade pública desportiva em desporto adaptado, competições femininas, obras em clubes e formação. O Governo teria de cr",
+   "authors": [
+    "PS"
+   ],
+   "date": "2026-12-04",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p074-8",
+   "page": 74,
+   "text": "acabando com as quotas no acesso aos 5.º e 7.º escalões, e atualizando em alta os primeiros escalões remuneratórios"
+  },
+  "vote": {
+   "id": "193020",
+   "ini": "377272",
+   "title": "Autoriza o Governo a alterar o Código do Imposto sobre o Rendimento das Pessoas Singulares, procedendo à redução das taxas gerais aplicáveis aos primeiros seis escalões de rendimento coletável",
+   "plain": "Autorizar o Governo a baixar o IRS nos seis primeiros escalões",
+   "gist": "O Parlamento autorizaria o Governo a alterar o Código do IRS (imposto sobre o rendimento das pessoas), baixando as taxas dos primeiros seis escalões de rendimento. Essas taxas passariam a ser 12,2 %, 15,2 %, 20,7 %, 23,6 %, 30,6 % e 34,6 %. A autorização duraria 180 dias.",
+   "authors": [
+    "GOV"
+   ],
+   "date": "2026-10-09",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p203-3",
+   "page": 203,
+   "text": "evolução do salário médio para 2.000€ nesta década, baseada na soma da inflação à totalidade dos ganhos de produtividade"
+  },
+  "vote": {
+   "id": "140190",
+   "ini": "315793",
+   "title": "Pelo aumento do salário mínimo nacional e do salário médio",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que, em sede de Comissão Permanente de Concertação Social, garantisse um aumento anual do salário mínimo que acompanhe a inflação e a produtividade, com um suplemento anual de 25 euros, até atingir 1130 euros em 2029. Recomendaria também rever os referenciais para a valorização do salário médio, para assegurar um aumento de pelo menos 5% ao ano e atingir 2000 euros em 2029.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-12-12",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p155-6",
+   "page": 155,
+   "text": "Alterar o sistema de atribuição de produtos de apoio"
+  },
+  "vote": {
+   "id": "171169",
+   "ini": "356296",
+   "title": "Recomenda ao Governo a adoção de medidas para melhorar o acesso a cuidados de saúde, produtos de apoio e respostas sociais para pessoas com Esclerose Lateral Amiotrófica",
+   "plain": null,
+   "gist": "A Assembleia da República resolve, nos termos do n.º 5 do artigo 166.º da Constituição da República Portuguesa, recomendar ao Governo que garanta o acesso das pessoas com Esclerose Lateral Amiotrófica a acompanhamento por equipas multidisciplinares especializadas. Simplifique e acelere os procedimentos de atribuição de produtos de apoio através do Sistema de Atribuição de Produtos de Apoio (SAPA), assegurando prioridade às pessoas com diagnóstico de ELA. Promova a criação ou reforço de um regist",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-03-20",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p165-3",
+   "page": 165,
+   "text": "Rever o modelo de governação dos Municípios no respeito pela participação democrática e dos cidadãos na gestão dos assuntos de interesse local"
+  },
+  "vote": {
+   "id": "193349",
+   "ini": "377404",
+   "title": "Consagra a gestão democrática do Serviço Nacional de Saúde",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-12-02",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p175-4",
+   "page": 175,
+   "text": "Promover a aproximação da jurisdição administrativa e fiscal à jurisdição comum"
+  },
+  "vote": {
+   "id": "170890",
+   "ini": "356150",
+   "title": "Recomenda ao Governo que adote um plano de emergência para a reforma estrutural da jurisdição administrativa e fiscal",
+   "plain": null,
+   "gist": "A Assembleia recomendaria ao Governo um plano de emergência para os tribunais administrativos e fiscais. Esse plano reforçaria juízes em 90 dias, sobretudo onde há mais pendências, como em Lisboa. Pediria concluir o diploma sobre a assessoria dos magistrados.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-02-27",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p098-1",
+   "page": 98,
+   "text": "Desenvolver uma campanha nacional de sensibilização contra o abandono de animais que seja mais eficaz na indução de comportamentos responsáveis"
+  },
+  "vote": {
+   "id": "193618",
+   "ini": "377493",
+   "title": "Pela prevenção do abandono e apoio a quem cuida dos animais",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-12-18",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p135-1",
+   "page": 135,
+   "text": "Continuar o processo de convergência dos direitos à proteção social dos trabalhadores independentes, cuidadores informais e ainda novas formas de emprego (trabalhadores nas plataformas digitais e em trabalho remoto para empresas externas) com regime dos trabalhadores por conta de outrem, no que diz respeito à proteção no desemprego, doença, parentalidade ou reforma."
+  },
+  "vote": {
+   "id": "193623",
+   "ini": "377497",
+   "title": "Reforça os direitos dos cuidadores informais",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-12-18",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p264-1",
+   "page": 264,
+   "text": "Prosseguir a modernização dos sistemas de avaliação e progressões das carreiras gerais (SIADAP e similares) criando-se o suplemento remuneratório de desempenho"
+  },
+  "vote": {
+   "id": "140136",
+   "ini": "315710",
+   "title": "Por uma justa progressão na Administração Pública",
+   "plain": null,
+   "gist": "a Assembleia da República recomende ao Governo que crie um mecanismo que promova a recuperação nas carreiras, em que a alteração do posicionamento remuneratório dependeria de pontos obtidos no SIADAP ou similares, relativos aos períodos de congelamento entre 2005-2007 e 2011-2017. O acelerador de carreiras desenhado antes da reposição total do tempo de serviço dos professores deverá, por este motivo, ser atualizado.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2025-12-05",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 27,
+  "promise": {
+   "id": "AD-p154-10",
+   "page": 154,
+   "text": "Atualização e aperfeiçoamento dos programas da Direção-Geral de Reinserção e Serviços Prisionais dirigidos a agressores, em meio prisional e em meio comunitário"
+  },
+  "vote": {
+   "id": "160597",
+   "ini": "345994",
+   "title": "Consagra a obrigatoriedade de pagamento de despesas de transporte ou de trasladação por parte da Direção-Geral de Reinserção e Serviços Prisionais",
+   "plain": "Obrigar a Direção-Geral de Reinserção e Serviços Prisionais a pagar trasladação e transporte",
+   "gist": "A Direção-Geral de Reinserção e Serviços Prisionais passaria a pagar a trasladação de recluso falecido fora da sua ilha de residência. Pagaria também o regresso à sua ilha de recluso detido. O mesmo valeria para crianças em centro educativo e para inimputáveis.",
+   "authors": [
+    "BE"
+   ],
+   "date": "2026-01-30",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 26,
+  "promise": {
+   "id": "AD-p184-2",
+   "page": 184,
+   "text": "Implementar um Plano de Regularização das dívidas aos Corpos de Bombeiros: garantir que todas as entidades efetuam os pagamentos devidos no prazo de 30 dias"
+  },
+  "vote": {
+   "id": "171347",
+   "ini": "356471",
+   "title": "Procede à alteração da Lei n.º 8/2012, de 21 de fevereiro, reduzindo os prazos de pagamento em atraso das entidades públicas e criando um regime especial aplicável às Associações Humanitárias de Bombeiros",
+   "plain": "Reduzir prazos de pagamento das entidades públicas às Associações Humanitárias de Bombeiros",
+   "gist": "As entidades públicas teriam de pagar às Associações Humanitárias de Bombeiros no prazo máximo de 30 dias. Em caso de atraso, haveria juros de mora. As dívidas vencidas teriam de ter um plano de regularização em 60 dias.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-04-10",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 26,
+  "promise": {
+   "id": "AD-p193-6",
+   "page": 193,
+   "text": "Apostar no relançamento da comunidade ibero-americana como um bloco com voz ativa no plano mundial, preparando a cimeira de Madrid de 2026"
+  },
+  "vote": {
+   "id": "193032",
+   "ini": "377349",
+   "title": "Deslocação do Presidente da República a Madrid",
+   "plain": null,
+   "gist": "A Assembleia da República daria assentimento à deslocação do Presidente da República a Madrid, entre os dias 4 e 5 de novembro, para participar numa cimeira de chefes de Estado e de Governo ibero-americanos. O Presidente da República requereu esse assentimento à Assembleia da República, a convite do seu homólogo.",
+   "authors": [],
+   "date": "2026-10-09",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 26,
+  "promise": {
+   "id": "AD-p262-1",
+   "page": 262,
+   "text": "Incentivar uma maior diversidade no Conselho de Administração, designadamente no que diz respeito à paridade entre homens e mulheres"
+  },
+  "vote": {
+   "id": "193392",
+   "ini": "377417",
+   "title": "Reforça a representação equilibrada entre mulheres e homens nos órgãos de gestão de empresas",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-12-04",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 26,
+  "promise": {
+   "id": "AD-p247-9",
+   "page": 247,
+   "text": "Avaliar a criação de incentivos à conversão energética para veículos de transporte de passageiros"
+  },
+  "vote": {
+   "id": "171738",
+   "ini": "315802",
+   "title": "Recomenda o financiamento para aquisição de viaturas de emissões nulas para o transporte coletivo de crianças",
+   "plain": null,
+   "gist": "O Parlamento recomendaria ao Governo que disponibilizasse financiamento para a compra de veículos de emissões nulas para o transporte de crianças até aos 16 anos, por parte de entidades públicas, IPSS, cooperativas, autoridades de transportes e autarquias. O apoio seria atribuído através do Fundo Ambiental, em incentivos não reembolsáveis, com uma dotação global de 10.000.000€. Os veículos ligeiros de lotação superior a 5 lugares receberiam 7.000€ por veículo, e os veículos pesados de passageiro",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-05-08",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 26,
+  "promise": {
+   "id": "AD-p100-5",
+   "page": 100,
+   "text": "aumentando as áreas arborizadas espécies autóctones"
+  },
+  "vote": {
+   "id": "139645",
+   "ini": "315499",
+   "title": "Recomenda ao Governo que promova a reflorestação de Portugal nas áreas ardidas, privilegiando as espécies autóctones",
+   "plain": null,
+   "gist": "Recomenda ao Governo um programa de reflorestação com espécies autóctones, financiado integralmente pelo Estado. Os perímetros de segurança florestal em torno das aldeias ficariam obrigatórios, plantados com carvalhos e castanheiros. Propõe apoios não reembolsáveis para pequenos e médios proprietários que reflorestem.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2025-09-19",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 26,
+  "promise": {
+   "id": "AD-p180-7",
+   "page": 180,
+   "text": "Reorganizar a distribuição dos polícias da PSP e militares da GNR para as tarefas mais adequadas, garantindo policiamento de proximidade e rápido tratamento de processos de investigação"
+  },
+  "vote": {
+   "id": "171806",
+   "ini": "356735",
+   "title": "Recomenda o reforço do policiamento de proximidade",
+   "plain": null,
+   "gist": "A Assembleia recomendaria ao Governo que identifique postos hoje ocupados por polícias que civis podem desempenhar, libertando-os para o policiamento de proximidade. Esses postos seriam descritos pelas carreiras gerais da Administração Pública, conforme as funções.",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-05-14",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 26,
+  "promise": {
+   "id": "AD-p141-1",
+   "page": 141,
+   "text": "Rever a lei de estrangeiros, a lei de asilo e a regulamentação dos centros de instalação temporária, e espaços equiparados, para implementar o novo processo de triagem dos migrantes nas fronteiras externas da União Europeia"
+  },
+  "vote": {
+   "id": "172105",
+   "ini": "356890",
+   "title": "Reforça as garantias processuais, as condições de detenção e a proteção das crianças em Centros de Instalação Temporária e Espaços Equiparados",
+   "plain": "Reforçar garantias de quem está em centros de instalação temporária",
+   "gist": "Ficaria proibida a pernoita de requerentes de asilo e de estrangeiros não admitidos na zona internacional de portos e aeroportos. As crianças acompanhadas por adultos sem parentesco comprovado não seriam separadas automaticamente. A detenção exigiria decisão individual do juiz e audição prévia do interessado.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-06-12",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 26,
+  "promise": {
+   "id": "AD-p100-8",
+   "page": 100,
+   "text": "Aumentar o número de produtos IGP, DOP e ETG"
+  },
+  "vote": {
+   "id": "171696",
+   "ini": "335951",
+   "title": "Recomenda ao Governo que aumente os apoios às fileiras das raças autóctones",
+   "plain": null,
+   "gist": "O Governo seria recomendado a reforçar os apoios financeiros aos criadores de raças autóctones. Deveria ainda criar condições para mais certificação DOP ou IGP e consumo destes produtos nas cantinas públicas, incluindo escolas. Deveria também investir em conservação genética.",
+   "authors": [
+    "PS"
+   ],
+   "date": "2026-05-08",
+   "result": "Aprovado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 26,
+  "promise": {
+   "id": "AD-p109-4",
+   "page": 109,
+   "text": "Criar circuitos curtos de comercialização de pescado, de proximidade"
+  },
+  "vote": {
+   "id": "171401",
+   "ini": "356393",
+   "title": "Pela mitigação do aumento dos preços dos bens alimentares e pelo reforço do apoio às famílias e da resiliência do sistema alimentar",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que reforçasse o valor do apoio do Programa Cartões Sociais e aumentasse o número de beneficiários, incluindo todos os agregados com rendimento igual ou inferior ao limiar da pobreza. Propõe-se ainda um reforço extraordinário do apoio \"garantia para a infância\". Também se recomenda a aprovação de um plano de emergência com medidas de incentivo a circuitos curtos, ao comércio de proximidade e a práticas agrícolas menos dependentes de combustíveis ",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-04-10",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 26,
+  "promise": {
+   "id": "AD-p194-5",
+   "page": 194,
+   "text": "Rever o Regime Jurídico do Ensino Português no Estrangeiro e, em especial, mitigar as dificuldades no recrutamento de docentes"
+  },
+  "vote": {
+   "id": "171967",
+   "ini": "356638",
+   "title": "Recomenda a criação de um grupo de recrutamento em Português Língua Não Materna",
+   "plain": null,
+   "gist": "Recomenda ao Governo a criação de um grupo de recrutamento de Português Língua Não Materna, aplicável ao ensino básico e secundário, definindo os respetivos requisitos de habilitação profissional e condições de acesso. Os mecanismos de certificação e equivalência deveriam permitir integrar docentes com competências adequadas em didática do Português Língua Não Materna, sem prejudicar a mobilidade de docentes de Português. Recomenda ainda formação inicial e contínua específica para estes docentes",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-05-29",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 26,
+  "promise": {
+   "id": "AD-p075-2",
+   "page": 75,
+   "text": "Integrar a faixa etária dos 0 aos 3 anos no sistema educativo tutelado pelo Ministério da Educação, Ciência e Inovação"
+  },
+  "vote": {
+   "id": "171386",
+   "ini": "356494",
+   "title": "Integra a educação na primeira infância no sistema educativo e incumbe o Estado de criar uma rede universal e gratuita",
+   "plain": "Integrar a educação na primeira infância no sistema educativo",
+   "gist": "A educação até aos 3 anos, destinada às crianças até essa idade, passaria a fazer parte do sistema educativo. O Estado teria de assegurar uma rede universal e gratuita de educação na primeira infância e pré-escolar. A frequência continuaria a ser facultativa.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-04-10",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 26,
+  "promise": {
+   "id": "AD-p161-1",
+   "page": 161,
+   "text": "definir os conceitos, os princípios, os procedimentos, e as sanções aplicáveis à atividade de influência junto dos decisores públicos, criando um registo obrigatório e público de lobistas e de entidades representadas"
+  },
+  "vote": {
+   "id": "139166",
+   "ini": "315257",
+   "title": "Regulamenta a atividade de Lobbying em Portugal e procede à criação do Sistema de Transparência dos Poderes Públicos",
+   "plain": "Regular o lobbying e criar o Sistema de Transparência dos Poderes Públicos",
+   "gist": "A lei fixaria as regras para as interações entre lobistas e entidades que, seja qual for a sua natureza jurídica, exercem poderes públicos. Seria criado o Registo de Transparência de Representação de Interesses ou Grupos de Interesses, público, gratuito e obrigatório. As entidades consideradas lobistas que quisessem representar interesses junto de entidades que exercem poderes públicos teriam de se inscrever nesse registo. Quem violasse os deveres previstos na lei cometeria uma infração, e a Ent",
+   "authors": [
+    "IL"
+   ],
+   "date": "2025-07-11",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p105-12",
+   "page": 105,
+   "text": "Promover o aumento do número de produtos IGP, DOP e ETG"
+  },
+  "vote": {
+   "id": "171696",
+   "ini": "335951",
+   "title": "Recomenda ao Governo que aumente os apoios às fileiras das raças autóctones",
+   "plain": null,
+   "gist": "O Governo seria recomendado a reforçar os apoios financeiros aos criadores de raças autóctones. Deveria ainda criar condições para mais certificação DOP ou IGP e consumo destes produtos nas cantinas públicas, incluindo escolas. Deveria também investir em conservação genética.",
+   "authors": [
+    "PS"
+   ],
+   "date": "2026-05-08",
+   "result": "Aprovado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p228-3",
+   "page": 228,
+   "text": "Fazer avaliações regulares da execução dos mecanismos de simplificação de licenciamento existentes (por exemplo licenciamento urbanístico) e futuros"
+  },
+  "vote": {
+   "id": "140414",
+   "ini": "315798",
+   "title": "Autoriza o Governo a rever o regime aplicável ao licenciamento de operações urbanísticas, e a alterar o regime jurídico da urbanização e da edificação, e o regime jurídico da reabilitação urbana",
+   "plain": "Autorizar o Governo a rever o licenciamento urbanístico e a reabilitação urbana",
+   "gist": "",
+   "authors": [
+    "GOV"
+   ],
+   "date": "2026-01-09",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p131-1",
+   "page": 131,
+   "text": "Redução substancial ou eliminação de taxas de urbanização, edificação, utilização e ocupação"
+  },
+  "vote": {
+   "id": "140414",
+   "ini": "315798",
+   "title": "Autoriza o Governo a rever o regime aplicável ao licenciamento de operações urbanísticas, e a alterar o regime jurídico da urbanização e da edificação, e o regime jurídico da reabilitação urbana",
+   "plain": "Autorizar o Governo a rever o licenciamento urbanístico e a reabilitação urbana",
+   "gist": "",
+   "authors": [
+    "GOV"
+   ],
+   "date": "2026-01-09",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p102-1",
+   "page": 102,
+   "text": "Aumento da resiliência aos incêndios através do reforço de ações de prevenção estrutural, com foco na redução de carga combustível"
+  },
+  "vote": {
+   "id": "171697",
+   "ini": "356344",
+   "title": "Recomenda a inclusão do gado asinino no Programa de Apoio à Redução da Carga Combustível Através do Pastoreio",
+   "plain": null,
+   "gist": "Inclua os equídeos, em particular o gado asinino, entre as espécies elegíveis no âmbito do Programa de Apoio à Redução da Carga Combustível através do Pastoreio Extensivo. Crie uma linha específica de apoio à utilização de asininos na gestão do território em áreas rurais de risco elevado de incêndio que financie ações de pastoreio extensivo, tração animal e iniciativas de sensibilização junto das comunidades locais.",
+   "authors": [
+    "L"
+   ],
+   "date": "2026-05-08",
+   "result": "Aprovado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p089-1",
+   "page": 89,
+   "text": "tendo como objetivo atingir a neutralidade carbónica em 2050"
+  },
+  "vote": {
+   "id": "160623",
+   "ini": "346017",
+   "title": "Recomenda ao Governo a execução plena da Lei de Bases do Clima, aprovada pela Lei n.º 98/2021, de 31 de dezembro",
+   "plain": null,
+   "gist": "A Assembleia da República resolve... recomendar ao Governo que reafirme a meta anteriormente assumida de atingir a neutralidade carbónica em 2045. Aprove, até ao final do ano de 2026, os orçamentos de carbono para o quinquénio 2026-2030, a nova Estratégia Nacional de Adaptação às Alterações Climáticas, a estratégia industrial verde e os planos setoriais de mitigação e adaptação. Elimine progressivamente até 2030 os subsídios fixados em legislação nacional, diretos ou concedidos através de benefí",
+   "authors": [
+    "PS"
+   ],
+   "date": "2026-01-30",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p077-5",
+   "page": 77,
+   "text": "Melhorar o sistema de apoio às famílias carenciadas que frequentam o ensino particular e cooperativo"
+  },
+  "vote": {
+   "id": "182986",
+   "ini": "377229",
+   "title": "Reforço dos direitos dos docentes do Ensino Particular e Cooperativo (2.º alteração ao Decreto-Lei n.º 152/2013, de 4 de novembro)",
+   "plain": "Procurar aproximar as condições dos docentes do ensino particular às do público",
+   "gist": "As condições de trabalho dos educadores e docentes do ensino particular e cooperativo passariam a ter em conta a importância da sua função para o interesse público, procurando aproximar carreiras, salários e condições de trabalho das do ensino público. Os acordos coletivos de trabalho deveriam procurar essa aproximação de forma progressiva. A lei entraria em vigor no dia seguinte à publicação.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-09-30",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p097-4",
+   "page": 97,
+   "text": "Criar um Portal Único do Licenciamento com vista a assegurar a total transparência e integridade dos processos de licenciamento, com a digitalização integral do processo de licenciamento"
+  },
+  "vote": {
+   "id": "182838",
+   "ini": "357012",
+   "title": "Recomenda ao Governo a criação de um Simplex Municipal",
+   "plain": "Recomendar ao Governo a criação de um Simplex Municipal",
+   "gist": "O Governo seria recomendado a criar um Simplex Municipal, um portal único para todos os processos de contratação pública das autarquias. Esse portal uniria os diferentes sistemas de gestão de contratação, projeto, licenciamento e fiscalização de obras, reunindo toda a documentação e tramitação.",
+   "authors": [
+    "CH"
+   ],
+   "date": "2026-09-18",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p094-2",
+   "page": 94,
+   "text": "Aprovar a Estratégia Industrial Verde em alinhamento com Pacto da Indústria Limpa apresentado pela Comissão Europeia"
+  },
+  "vote": {
+   "id": "170719",
+   "ini": "315057",
+   "title": "Pela aprovação de uma Estratégia Industrial Verde",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que elabore e apresente à Assembleia uma Estratégia Industrial Verde, cumprindo uma obrigação da Lei de Bases do Clima. O Governo deveria também garantir que a estratégia nacional para a reindustrialização sustentável e o programa Reforçar estão articulados com este instrumento e a referida Lei de Bases.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-02-13",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p231-2",
+   "page": 231,
+   "text": "Eliminar/minimizar custos relativos a comissões taxas, emolumentos, escrituras, etc"
+  },
+  "vote": {
+   "id": "140437",
+   "ini": "315741",
+   "title": "Eliminação das propinas, taxas e emolumentos no Ensino Superior Público",
+   "plain": "Eliminar propinas, taxas e emolumentos no Ensino Superior Público",
+   "gist": "Caberia ao Governo criar um plano estratégico de investimento no Ensino Superior Público que permita, no prazo de 2 anos, suprimir o pagamento de propinas, taxas e emolumentos. No ano letivo de 2025/2026 deixariam de ser cobrados, obrigatoriamente, as taxas e emolumentos para apresentar tese ou dissertação, nos mestrados e doutoramentos, e 50% do valor das propinas.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-01-09",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p183-10",
+   "page": 183,
+   "text": "Implementar, de forma progressiva, em todos os Corpos de Bombeiros, a profissionalização da primeira intervenção, garantindo o socorro e emergência 24h/365 dias"
+  },
+  "vote": {
+   "id": "193252",
+   "ini": "315384",
+   "title": "Recomenda ao Governo a criação de um programa que integre equipas de socorro e resgate animal, hospitais de campanha e demais meios de socorro animal em situação de emergência",
+   "plain": null,
+   "gist": "Proceda à criação de equipas de socorro e resgate animal integradas nos corpos de Bombeiros de todo o território nacional. Essas equipas seriam compostas por bombeiros formados em socorro animal, em articulação com a autoridade veterinária. Far-se-ia também o reforço da dotação orçamental necessária para a implementação das equipas, bem como para a formação dos seus membros.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-10-28",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p230-6",
+   "page": 230,
+   "text": "Garantir, até ao final da legislatura, nas entidades públicas pagamento a 30 dias."
+  },
+  "vote": {
+   "id": "171347",
+   "ini": "356471",
+   "title": "Procede à alteração da Lei n.º 8/2012, de 21 de fevereiro, reduzindo os prazos de pagamento em atraso das entidades públicas e criando um regime especial aplicável às Associações Humanitárias de Bombeiros",
+   "plain": "Reduzir prazos de pagamento das entidades públicas às Associações Humanitárias de Bombeiros",
+   "gist": "As entidades públicas teriam de pagar às Associações Humanitárias de Bombeiros no prazo máximo de 30 dias. Em caso de atraso, haveria juros de mora. As dívidas vencidas teriam de ter um plano de regularização em 60 dias.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2026-04-10",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p149-6",
+   "page": 149,
+   "text": "Continuar o alargamento do número de vagas comparticipadas nas respostas sociais dirigidas a idosos"
+  },
+  "vote": {
+   "id": "139038",
+   "ini": "315218",
+   "title": "Pelo aumento de vagas em respostas sociais destinadas a idosos, garantindo o cumprimento das metas do PRR e acelerando a sua execução",
+   "plain": null,
+   "gist": "A Assembleia da República resolve recomendar ao Governo que acelere a execução dos investimentos, designadamente do PRR, no âmbito das respostas sociais para pessoas idosas, garantindo o cumprimento atempado das metas. Deve também reforçar o número de respostas sociais, aumentando a abrangência territorial e melhorando os cuidados prestados à população idosa e suas famílias, conjugando para este objetivo a iniciativa e a capacidade dos setores público, social e privado.",
+   "authors": [
+    "PS"
+   ],
+   "date": "2025-07-04",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p149-4",
+   "page": 149,
+   "text": "Prosseguir o alargamento da cobertura territorial de serviços de teleassistência, dirigido a pessoas idosas, para serviços de emergência e apoio em serviços domésticos e pequenas reparações, com linha de combate à solidão"
+  },
+  "vote": {
+   "id": "139926",
+   "ini": "315725",
+   "title": "Estabelece o regime de apoio à autonomia, saúde e segurança das pessoas idosas",
+   "plain": "Criar apoios à autonomia, saúde e segurança das pessoas idosas",
+   "gist": "No regime de apoio e promoção da autonomia, saúde e segurança das pessoas idosas seriam criados três programas de apoio: adaptação de domicílios, Linha Telefónica 65+, e teleassistência e telemonitorização. As pessoas idosas em situação de maior vulnerabilidade económica e social teriam direito de acesso a programas de adaptação dos domicílios. As pessoas idosas teriam direito de acesso a uma Linha de Atendimento Telefónico 65+, para prestar informações e ativar apoios e respostas concretas. Ser",
+   "authors": [
+    "PS"
+   ],
+   "date": "2025-10-17",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p164-1",
+   "page": 164,
+   "text": "Promover o debate público sobre a proposta de redução da idade legal para o exercício do direito de voto para os 16 anos"
+  },
+  "vote": {
+   "id": "140279",
+   "ini": "315880",
+   "title": "Parecer sobre a proposta de reformulação da Diretiva 94/80/CE, que estabelece o sistema de exercício do direito de voto e de elegibilidade nas eleições autárquicas por cidadãos da União residentes num Estado-membro que não tenham nacionalidade (documento 9091/2/24 VER 2)",
+   "plain": null,
+   "gist": "A Assembleia da República decide recomendar ao Governo o voto favorável para efeitos da submissão da matéria em causa, nos termos apresentados, ao Conselho. A presente proposta diz respeito a uma reformulação da Diretiva 94/80/CE, que estabelece o sistema de exercício do direito de voto e de elegibilidade nas eleições autárquicas por cidadãos da União residentes num Estado-membro que não tenham nacionalidade. A Assembleia da República exprime um juízo favorável sobre o conteúdo geral da Proposta",
+   "authors": [],
+   "date": "2025-12-19",
+   "result": "Aprovado",
+   "me": "F"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p243-5",
+   "page": 243,
+   "text": "Aprovar uma Estratégia Nacional de Resolução Alternativa de Litígios que permita reforçar e simplificar os procedimentos de resolução alternativa de conflitos no âmbito de causas de pequeno valor e de grandes litigantes"
+  },
+  "vote": {
+   "id": "139238",
+   "ini": "315308",
+   "title": "Recomenda o reforço da proteção de investidores não profissionais",
+   "plain": null,
+   "gist": "recomendar ao Governo que reforce os Meios de Resolução Alternativa de Litígios para mercados financeiros disponíveis para investidores não profissionais. Promova a formação especializada de Mediadores para a resolução de litígios relacionados com atividade financeira que envolvam investidores não profissionais.",
+   "authors": [
+    "L"
+   ],
+   "date": "2025-07-16",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p123-5",
+   "page": 123,
+   "text": "Aprovar a regulamentação do trabalho em regime de prestação de serviços nas Unidades de Saúde do SNS"
+  },
+  "vote": {
+   "id": "139012",
+   "ini": "315113",
+   "title": "Valorização dos Farmacêuticos no Serviço Nacional de Saúde",
+   "plain": null,
+   "gist": "A Assembleia da República recomendaria ao Governo que valorizasse as condições de trabalho, a carreira e as remunerações dos farmacêuticos nas unidades do Serviço Nacional de Saúde. Pediria a abertura de procedimentos concursais para a contratação de farmacêuticos para as unidades do SNS, de acordo com as necessidades recenseadas pelos respetivos serviços. Regularizaria também todas as situações de contratação precária de farmacêuticos existentes nas unidades do Serviço Nacional de Saúde.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2025-06-27",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p172-4",
+   "page": 172,
+   "text": "Elaborar uma Estratégia Digital para a Justiça, dotando-a de um novo modelo de governo para as tecnologias de informação e comunicação"
+  },
+  "vote": {
+   "id": "193605",
+   "ini": "377492",
+   "title": "Recomenda ao Governo medidas para concretizar o direito ao acesso à informação e à comunicação das pessoas com deficiência",
+   "plain": null,
+   "gist": "",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-12-18",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 25,
+  "promise": {
+   "id": "AD-p123-6",
+   "page": 123,
+   "text": "Implementação do Regime Jurídico do Internato da Especialidade em Enfermagem"
+  },
+  "vote": {
+   "id": "140425",
+   "ini": "315584",
+   "title": "Integração do Internato Médico na Carreira Especial Médica e na Carreira Médica",
+   "plain": "Integrar o internato médico na carreira especial médica e na carreira médica",
+   "gist": "O internato médico passaria a estar integrado na carreira especial médica e na carreira médica. O grau de interno adquirir-se-ia com a entrada na formação geral do internato médico. O conteúdo funcional da categoria de interno seria definido pelos diplomas que regulam o regime jurídico do internato médico e pelo regulamento do internato médico.",
+   "authors": [
+    "PCP"
+   ],
+   "date": "2026-01-09",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 24,
+  "promise": {
+   "id": "AD-p248-7",
+   "page": 248,
+   "text": "Aprovar um regime legal de defesa dos direitos dos clientes/passageiros, efetivo e transversal a todo o transporte público (rodoviário, ferroviário e marítimo/fluvial)"
+  },
+  "vote": {
+   "id": "171713",
+   "ini": "356576",
+   "title": "Recomenda ao Governo a adoção de medidas de simplificação tarifária, integração da bilhética e a revisão dos mecanismos de financiamento aos serviços de transporte público de passageiros",
+   "plain": null,
+   "gist": "Promova a criação, em todas as regiões do país, de títulos de transporte intermodais que permitam a utilização de todos os serviços e modos de transporte urbano e regional, incluindo rodoviário, ferroviário e fluvial. A Assembleia recomendaria ao Governo que aprofunde a simplificação tarifária, com o princípio orientador de que uma viagem deve corresponder a um único título de transporte. Promova a revisão dos mecanismos de financiamento do transporte público de passageiros, com vista à consolid",
+   "authors": [
+    "PS"
+   ],
+   "date": "2026-05-08",
+   "result": "Aprovado",
+   "me": "A"
+  }
+ },
+ {
+  "score": 24,
+  "promise": {
+   "id": "AD-p096-2",
+   "page": 96,
+   "text": "Fomentar o aumento de espaços verdes nos centros urbanos"
+  },
+  "vote": {
+   "id": "139228",
+   "ini": "315283",
+   "title": "Pela preservação e salvaguarda da Quinta dos Ingleses e pela criação de um mecanismo destinado a apoiar os municípios na aquisição e preservação de espaços verdes de elevado valor ambiental e natural",
+   "plain": null,
+   "gist": "Ao Governo seria recomendado valorizar a Quinta dos Ingleses e preparar a sua classificação como paisagem protegida de âmbito local. Recomendaria um mecanismo, a funcionar no âmbito do Fundo Ambiental, destinado a apoiar financeiramente os municípios na aquisição e preservação de espaços verdes de elevado valor ambiental e natural, ainda que não classificados.",
+   "authors": [
+    "PAN"
+   ],
+   "date": "2025-07-16",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ },
+ {
+  "score": 24,
+  "promise": {
+   "id": "AD-p266-4",
+   "page": 266,
+   "text": "Maior flexibilidade no gozo de férias por iniciativa do trabalhador, com a possibilidade de aquisição de dias de férias"
+  },
+  "vote": {
+   "id": "171873",
+   "ini": "356708",
+   "title": "Valoriza a dádiva regular de sangue através da atribuição de dias adicionais de férias, alterando o Estatuto do Dador de Sangue, o Código do Trabalho e a Lei Geral do Trabalho em Funções Públicas",
+   "plain": "Dar dias de férias a quem dá sangue com regularidade",
+   "gist": "O trabalhador que tenha dado sangue de forma regular passaria a ter mais dias de férias: um dia, se tiver feito duas dádivas no ano a que as férias se reportam, e dois dias, se tiver feito três ou mais dádivas nesse ano. Contariam as dádivas feitas segundo os critérios definidos pelo organismo público responsável. Isto valeria para o Código do Trabalho e para a lei dos trabalhadores em funções públicas, com a duração das férias aumentada nestes casos.",
+   "authors": [
+    "IL"
+   ],
+   "date": "2026-05-22",
+   "result": "Rejeitado",
+   "me": "C"
+  }
+ }
+]

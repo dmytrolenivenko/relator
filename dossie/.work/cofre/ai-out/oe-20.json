@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-27525",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Campanha nacional de prevenção dos riscos do jogo, sem verba indicada"
+ },
+ {
+  "key": "2027-27526",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Reforça em 2 milhões o programa de rastreios de infeções sexualmente transmissíveis"
+ },
+ {
+  "key": "2027-27527",
+  "kind": "despesa",
+  "eur": 40000000,
+  "basis": "declarado",
+  "what": "Destina 40 milhões ao Sistema de Atribuição de Produtos de Apoio"
+ },
+ {
+  "key": "2027-27547",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Estado paga 100% da reparação de danos de eventos extremos nos municípios"
+ },
+ {
+  "key": "2027-27548",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere para o INEM saldos de gerência antes enviados a outras entidades"
+ },
+ {
+  "key": "2027-27553",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Substitui verba de transferência entre entidades da saúde para o centro de contacto SNS"
+ },
+ {
+  "key": "2027-27559",
+  "kind": "despesa",
+  "eur": 34000000,
+  "basis": "declarado",
+  "what": "Baixa por doença a 100% em tuberculose e cancro; impacto líquido citado 14 milhões"
+ },
+ {
+  "key": "2027-27565",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Corta ISP dos combustíveis e IVA alimentar no 1.º trimestre; suspende descida do IRC"
+ },
+ {
+  "key": "2027-27567",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manuais escolares gratuitos para alunos do ensino artístico com contrato de patrocínio"
+ },
+ {
+  "key": "2027-27574",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Pede avaliação dos benefícios fiscais prorrogados; sem custo próprio"
+ },
+ {
+  "key": "2027-27577",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Relatório anual sobre a execução do orçamento com perspetiva de género"
+ },
+ {
+  "key": "2027-27581",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Margens máximas em fertilizantes, linha de apoio às explorações e plano nacional"
+ },
+ {
+  "key": "2027-27583",
+  "kind": "despesa",
+  "eur": 18100000,
+  "basis": "declarado",
+  "what": "Lança concurso do sistema fixo de transposição sedimentar da Figueira da Foz, 18,1 milhões"
+ },
+ {
+  "key": "2027-27591",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforça seguro de créditos à exportação dentro do limite de garantias já previsto"
+ },
+ {
+  "key": "2027-27593",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Plano de reforço de transportes na transição da Linha Amarela do Metro de Lisboa"
+ },
+ {
+  "key": "2027-27601",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Dotação do Fundo Ambiental para o programa Condomínio de Aldeia, alargado"
+ },
+ {
+  "key": "2027-27602",
+  "kind": "despesa",
+  "eur": 2407020,
+  "basis": "declarado",
+  "what": "Reforça em 2,4 milhões a transferência para as freguesias de Lisboa"
+ },
+ {
+  "key": "2027-27604",
+  "kind": "despesa",
+  "eur": 2407020,
+  "basis": "declarado",
+  "what": "Atualiza por freguesia a transferência adicional, reforço de 2,4 milhões"
+ },
+ {
+  "key": "2027-27609",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Prossegue o programa da Serra da Estrela e publica plano de execução"
+ },
+ {
+  "key": "2027-27610",
+  "kind": "despesa",
+  "eur": 65000000,
+  "basis": "declarado",
+  "what": "Reforça em 65 milhões o financiamento do emprego científico"
+ },
+ {
+  "key": "2027-27616",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Estado compensa os aumentos de despesa das instituições de ensino superior e ciência"
+ },
+ {
+  "key": "2027-27621",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Comparticipação dos Açores no transporte interilhas atualizada pela inflação"
+ },
+ {
+  "key": "2027-27626",
+  "kind": "despesa",
+  "eur": 45746525,
+  "basis": "deduzido",
+  "what": "Aumenta a participação das freguesias nos impostos; 44,0 milhões mais 1,7 milhões"
+ },
+ {
+  "key": "2027-27631",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Publicação da conta consolidada da política climática"
+ },
+ {
+  "key": "2027-27634",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Avaliar o alargamento do horário noturno do aeroporto de Santa Maria"
+ },
+ {
+  "key": "2027-27636",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Concluir dragagens na Ria Formosa, com dotação necessária"
+ },
+ {
+  "key": "2027-27642",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manter e reforçar apoio às indústrias eletrointensivas e intensivas em gás"
+ },
+ {
+  "key": "2027-27646",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Dotação de 5 milhões para cofinanciar segurança rodoviária nos municípios"
+ },
+ {
+  "key": "2027-27654",
+  "kind": "despesa",
+  "eur": 2400000,
+  "basis": "declarado",
+  "what": "Dotação de 2,4 milhões para o suplemento do agente único de transportes"
+ },
+ {
+  "key": "2027-27657",
+  "kind": "despesa",
+  "eur": 750000000,
+  "basis": "declarado",
+  "what": "Programa de 750 milhões de apoio às autarquias atingidas pelas tempestades"
+ },
+ {
+  "key": "2027-27658",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Incentivo de 5 milhões à compra de bicicletas e veículos elétricos ligeiros"
+ },
+ {
+  "key": "2027-27662",
+  "kind": "despesa",
+  "eur": 500000000,
+  "basis": "deduzido",
+  "what": "Apoios de 420 milhões às empresas e 80 milhões à agricultura afetadas pelas intempéries"
+ },
+ {
+  "key": "2027-27665",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transparência salarial em anúncios de emprego e relatórios salariais"
+ },
+ {
+  "key": "2027-27667",
+  "kind": "despesa",
+  "eur": 35423468,
+  "basis": "declarado",
+  "what": "Transferência complementar de insularidade para municípios e freguesias, 35,4 milhões"
+ },
+ {
+  "key": "2027-27674",
+  "kind": "despesa",
+  "eur": 18000000,
+  "basis": "declarado",
+  "what": "Reforça em pelo menos 18 milhões o investimento na Mata Nacional de Leiria"
+ },
+ {
+  "key": "2027-27675",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforça apoio à programação dos teatros e cria linhas complementares"
+ },
+ {
+  "key": "2027-27676",
+  "kind": "despesa",
+  "eur": 35423468,
+  "basis": "declarado",
+  "what": "Transferência de insularidade para autarquias, paga com a reserva provisional"
+ },
+ {
+  "key": "2027-27682",
+  "kind": "despesa",
+  "eur": 200000000,
+  "basis": "declarado",
+  "what": "Transfere 200 milhões para a IP recuperar infraestruturas danificadas pelas intempéries"
+ },
+ {
+  "key": "2027-27691",
+  "kind": "despesa",
+  "eur": 4250000,
+  "basis": "declarado",
+  "what": "Transfere 4,25 milhões para compensar a pesca no Parque Marinho dos Açores"
+ },
+ {
+  "key": "2027-27700",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Margens máximas em fertilizantes, linha de apoio às explorações e plano nacional"
+ }
+]

@@ -1,0 +1,2152 @@
+{
+ "asOf": "2026-12-22",
+ "units": {
+  "AD": {
+   "n": 156,
+   "laws": 49,
+   "recs": 107,
+   "recShare": 68.6,
+   "solo": 147,
+   "voted": 110,
+   "votedShare": 70.5,
+   "approved": 109,
+   "approvedOfVoted": 99.1,
+   "lawsApproved": 32,
+   "published": 88,
+   "noVote": [
+    {
+     "id": "356103",
+     "title": "Constituição da Comissão Eventual de Prevenção e Combate às Catástrofes Naturais em Portugal",
+     "entry": "2026-02-10"
+    },
+    {
+     "id": "356618",
+     "title": "Recomenda ao Governo a autonomização dos crimes de ódio no Relatório Anual de Segurança Interna",
+     "entry": "2026-04-22"
+    },
+    {
+     "id": "357096",
+     "title": "Reforça a autonomia para a contratação de professores por estabelecimentos do ensino particular e cooperativo, alterando o Estatuto do Ensino Particular e Cooperativo de nível não superior",
+     "entry": "2026-07-23"
+    },
+    {
+     "id": "315095",
+     "title": "Revogar a lei que trouxe o conceito de violência obstétrica",
+     "entry": "2025-06-16"
+    },
+    {
+     "id": "356163",
+     "title": "Permitir arma de fogo para capturar suspeitos armados",
+     "entry": "2026-02-13"
+    },
+    {
+     "id": "315680",
+     "title": "Só permitir bandeiras oficiais em edifícios públicos",
+     "entry": "2025-10-10"
+    }
+   ],
+   "withdrawn": [
+    {
+     "id": "357067",
+     "title": "Recomenda ao Governo a simplificação do processo de renovação da carta de condução para portugueses residentes no estrangeiro",
+     "entry": "2026-07-14"
+    },
+    {
+     "id": "357091",
+     "title": "Recomenda ao Governo a elaboração de uma Estratégia Digital para a Justiça",
+     "entry": "2026-07-21"
+    },
+    {
+     "id": "315333",
+     "title": "Regulamenta a atividade de representação profissional de interesses (“Lobbying”)",
+     "entry": "2025-07-04"
+    }
+   ],
+   "waiting": 43,
+   "waitingMedianDays": 165,
+   "bursts": [
+    [
+     "2025-07-04",
+     8
+    ],
+    [
+     "2026-07-23",
+     5
+    ],
+    [
+     "2025-06-12",
+     4
+    ],
+    [
+     "2025-10-10",
+     4
+    ],
+    [
+     "2026-02-02",
+     4
+    ]
+   ],
+   "refiled": 29,
+   "refiledShare": 18.6,
+   "refiledExamples": [
+    {
+     "id": "315031",
+     "title": "Constituição de uma Comissão Eventual de Verificação de Poderes dos Deputados Eleitos",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "121322",
+      "title": "Constituição de uma Comissão Eventual de Verificação de Poderes dos Deputados Eleitos",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315092",
+     "title": "Recomenda ao Governo que aplique a taxa mínima de IVA de 6% nas obras e serviços de construção e reabilitação e alargue a dedutibilidade",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314989",
+      "title": "Recomenda ao Governo que aplique a taxa mínima de IVA de 6% nas obras e serviços de construção e reabilitação e alargue a dedutibilidade",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315338",
+     "title": "Recomenda ao Governo a criação de um Nó de Acesso à Autoestrada A1 entre Anadia e Oliveira do Bairro",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314776",
+      "title": "Recomenda ao Governo a criação de um Nó de Acesso à Autoestrada A1 entre Anadia e Oliveira do Bairro",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315720",
+     "title": "Recomenda ao Governo a correção de injustiças na Carreira Docente",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314852",
+      "title": "Recomenda ao Governo a correção de injustiças na Carreira Docente",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "346045",
+     "title": "Procede à alteração da Lei nº45/2018 de 10 de agosto que estabelece o regime jurídico da atividade de transporte individual e remunerado de passageiros em veículos descaracterizados a partir de plataforma eletrónica (TVDE)",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314544",
+      "title": "Procede à alteração da Lei nº45/2018 de 10 de agosto que estabelece o regime jurídico da atividade de transporte individual e remunerado de passageiros em veículos descaracterizados a partir de plataforma eletrónica (TVDE)",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "346057",
+     "title": "Recomenda ao Governo que desenvolva programas de incentivo ao investimento e à inovação agrícola no setor leiteiro",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314722",
+      "title": "Recomenda ao Governo que desenvolva programas de incentivo ao investimento e à inovação agrícola no setor leiteiro",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "356618",
+     "title": "Recomenda ao Governo a autonomização dos crimes de ódio no Relatório Anual de Segurança Interna",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "263857",
+      "title": "Recomenda ao Governo a autonomização dos crimes de ódio no Relatório Anual de Segurança Interna",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315165",
+     "title": "Aprova regras de transparência aplicáveis a entidades privadas nacionais ou estrangeiras que realizam representação legítima de interesses junto de entidades públicas e procede à criação de um registo de transparência da representação de interesses junto da Assembleia da República",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304295",
+      "title": "Aprova regras de transparência aplicáveis a entidades privadas nacionais ou estrangeiras que realizam representação legítima de interesses junto de entidades públicas e procede à criação de um registo de transparência da representação de interesses junto da Assembleia da República",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315247",
+     "title": "Procede à primeira alteração ao Decreto-Lei n.º 53/2009, de 2 de março, que define as regras aplicáveis aos serviços de radiocomunicações de amador e de amador por satélite, bem como o regime de atribuição de certificados e autorizações especiais aos amadores e de licenciamento das estações de uso comum",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304380",
+      "title": "Procede à primeira alteração ao Decreto-Lei n.º 53/2009, de 2 de março, que define as regras aplicáveis aos serviços de radiocomunicações de amador e de amador por satélite, bem como o regime de atribuição de certificados e autorizações especiais aos amadores e de licenciamento das estações de uso comum",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "377296",
+     "title": "Acesso de estrangeiros não residentes em Portugal ao Serviço Nacional de Saúde",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314413",
+      "title": "Acesso de estrangeiros não residentes em Portugal ao Serviço Nacional de Saúde",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315634",
+     "title": "Recomenda ao Governo que promova a melhoria das condições de vida das pessoas portadoras de deficiência auditiva",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314679",
+      "title": "Recomenda ao Governo que promova a melhoria das condições de vida das pessoas portadoras de deficiência auditiva",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315727",
+     "title": "Elevação da Povoação Vila Cova de Alva à Categoria de Vila Histórica",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314708",
+      "title": "Elevação da Povoação Vila Cova de Alva à Categoria de Vila Histórica",
+      "fate": "publicada"
+     }
+    }
+   ],
+   "refiledAfterRejection": 0
+  },
+  "CH": {
+   "n": 491,
+   "laws": 163,
+   "recs": 328,
+   "recShare": 66.8,
+   "solo": 482,
+   "voted": 322,
+   "votedShare": 65.6,
+   "approved": 144,
+   "approvedOfVoted": 44.7,
+   "lawsApproved": 28,
+   "published": 173,
+   "noVote": [
+    {
+     "id": "315073",
+     "title": "Restringir a nacionalidade portuguesa e prever a sua perda em certos casos",
+     "entry": "2025-06-11"
+    },
+    {
+     "id": "315067",
+     "title": "Baixar o IVA das garrafas de gás butano e propano",
+     "entry": "2025-06-09"
+    },
+    {
+     "id": "356965",
+     "title": "Prevê a isenção de 50% dos rendimentos em sede de IRS sobre os rendimentos da Categoria A, B e H, referentes a emigrantes portugueses que regressem e se tornem residentes em Portugal",
+     "entry": "2026-06-23"
+    },
+    {
+     "id": "356671",
+     "title": "Recomenda ao Governo que assegure a independência editorial, a autonomia institucional, a transparência financeira e o escrutínio parlamentar da Lusa – Agência de Notícias de Portugal, S.A.",
+     "entry": "2026-05-05"
+    },
+    {
+     "id": "315669",
+     "title": "Alterar o regime de asilo e proteção subsidiária",
+     "entry": "2025-10-08"
+    },
+    {
+     "id": "315209",
+     "title": "Restringir a entrada e permanência de estrangeiros, com quotas anuais",
+     "entry": "2025-06-27"
+    },
+    {
+     "id": "356320",
+     "title": "Criar a Ordem do Mérito dos Bombeiros Portugueses",
+     "entry": "2026-03-06"
+    },
+    {
+     "id": "356808",
+     "title": "Proteger a liberdade de expressão no Código Penal",
+     "entry": "2026-05-22"
+    }
+   ],
+   "withdrawn": [
+    {
+     "id": "377153",
+     "title": "Assegura a prioridade das crianças portuguesas no acesso às creches",
+     "entry": "2026-08-26"
+    },
+    {
+     "id": "356728",
+     "title": "Recomenda ao Governo a implementação de uma Estratégia Integrada de Conectividade Aérea das Regiões Autónomas (EICARA)",
+     "entry": "2026-05-08"
+    },
+    {
+     "id": "315217",
+     "title": "Alargar a dedução de despesas com habitação no IRS",
+     "entry": "2025-06-27"
+    },
+    {
+     "id": "315440",
+     "title": "Nomear patrono a vítimas especialmente vulneráveis em escalas de prevenção",
+     "entry": "2025-08-01"
+    },
+    {
+     "id": "315669",
+     "title": "Alterar o regime de asilo e proteção subsidiária",
+     "entry": "2025-10-08"
+    },
+    {
+     "id": "377116",
+     "title": "Recomenda ao Governo que reforme o Programa Escola Segura, reforçando a prevenção, a autoridade e o combate à criminalidade em contexto escolar",
+     "entry": "2026-07-31"
+    },
+    {
+     "id": "315216",
+     "title": "Atualizar os escalões e taxas de IRS",
+     "entry": "2025-06-27"
+    }
+   ],
+   "waiting": 162,
+   "waitingMedianDays": 231,
+   "bursts": [
+    [
+     "2025-07-04",
+     15
+    ],
+    [
+     "2026-06-30",
+     13
+    ],
+    [
+     "2025-09-08",
+     12
+    ],
+    [
+     "2026-05-05",
+     11
+    ],
+    [
+     "2026-06-08",
+     10
+    ]
+   ],
+   "refiled": 71,
+   "refiledShare": 14.5,
+   "refiledExamples": [
+    {
+     "id": "315140",
+     "title": "Recomenda ao Governo que reponha a justiça e equidade na Carreira Docente",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "294111",
+      "title": "Recomenda ao governo que reponha a justiça e equidade na Carreira Docente",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315031",
+     "title": "Constituição de uma Comissão Eventual de Verificação de Poderes dos Deputados Eleitos",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "121322",
+      "title": "Constituição de uma Comissão Eventual de Verificação de Poderes dos Deputados Eleitos",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315106",
+     "title": "Recomenda ao Governo a criação da Carreira Especial de Técnico Secretário Clínico",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314822",
+      "title": "Recomenda ao Governo a criação da Carreira Especial de Técnico Secretário Clínico",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315101",
+     "title": "Pelo reforço do Combate ao Bullying e Ciberbullying nomeadamente a pessoas portadoras de deficiência em contexto escolar",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314936",
+      "title": "Pelo reforço do Combate ao Bullying e Ciberbullying nomeadamente a pessoas portadoras de deficiência em contexto escolar",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315265",
+     "title": "Promove a otimização do serviço prestado pelos Enfermeiros Especialistas em Saúde Materna e Obstétrica no Serviço Nacional de Saúde",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304280",
+      "title": "Promove a otimização do serviço prestado pelos Enfermeiros Especialistas em Saúde Materna e Obstétrica no Serviço Nacional de Saúde",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315380",
+     "title": "Recomenda ao Governo a criação de uma Rede de Postos de Atendimento nas cidades de maior densidade de emigração portuguesa",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "284078",
+      "title": "Recomenda ao Governo a criação de uma Rede de Postos de Atendimento nas cidades de maior densidade de emigração portuguesa",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "315444",
+     "title": "Recomenda ao Governo a implementação de sistemas de deteção de incêndios nas explorações pecuárias",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314889",
+      "title": "Recomenda a implementação de sistemas de deteção de incêndios nas explorações pecuárias",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315067",
+     "title": "Prevê a redução da taxa de IVA aplicável às garrafas de gás butano e propano",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314606",
+      "title": "Prevê a redução da taxa de IVA aplicável às garrafas de gás butano e propano",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315102",
+     "title": "Pela contratação de terapeutas e psicólogos para o apoio de crianças com Necessidades Educativas Especiais",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314937",
+      "title": "Pela contratação de terapeutas e psicólogos para o apoio de crianças com Necessidades Educativas Especiais",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "356211",
+     "title": "Salvaguardar a zona húmida das Alagoas Brancas do concelho de Lagoa, no Algarve",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "173010",
+      "title": "Salvaguardar a zona húmida das Alagoas Brancas do concelho de Lagoa, no Algarve",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "356606",
+     "title": "Recomenda ao Governo a criação da carreira do Técnico Auxiliar da Educação",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304264",
+      "title": "Recomenda ao Governo a criação da carreira de Técnico Auxiliar de Educação",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "315315",
+     "title": "Regulamenta a actividade de representação legítima de Interesses (“Lobbying”) junto de entidades públicas e cria um registo de transparência da representação de interesses junto da Assembleia da República",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304370",
+      "title": "Regulamenta a actividade de representação legítima de Interesses (“Lobbying”) junto de entidades públicas e cria um registo de transparência da representação de interesses junto da Assembleia da República",
+      "fate": "publicada"
+     }
+    }
+   ],
+   "refiledAfterRejection": 30
+  },
+  "PS": {
+   "n": 234,
+   "laws": 84,
+   "recs": 150,
+   "recShare": 64.1,
+   "solo": 225,
+   "voted": 177,
+   "votedShare": 75.6,
+   "approved": 119,
+   "approvedOfVoted": 67.2,
+   "lawsApproved": 38,
+   "published": 106,
+   "noVote": [
+    {
+     "id": "377406",
+     "title": "Reforça o regime de representação equilibrada entre mulheres e homens nos órgãos de administração e de fiscalização das entidades do setor público empresarial e das empresas cotadas em bolsa",
+     "entry": "2026-11-26"
+    },
+    {
+     "id": "315219",
+     "title": "Exigir autorização do ICNF para cortar árvores em áreas classificadas",
+     "entry": "2025-06-27"
+    },
+    {
+     "id": "315578",
+     "title": "Rever o regime da propriedade rústica",
+     "entry": "2025-09-12"
+    },
+    {
+     "id": "335929",
+     "title": "Combater a especulação imobiliária e facilitar o acesso à habitação permanente",
+     "entry": "2026-01-02"
+    },
+    {
+     "id": "346012",
+     "title": "Permitir subsidiar o GPL engarrafado quando for mais caro que em Espanha",
+     "entry": "2026-01-16"
+    },
+    {
+     "id": "346015",
+     "title": "Alterar a Lei de Enquadramento Orçamental conforme a Lei de Bases do Clima",
+     "entry": "2026-01-16"
+    },
+    {
+     "id": "315598",
+     "title": "Aprovar regime de direção e gestão das escolas públicas do pré-escolar ao secundário",
+     "entry": "2025-09-16"
+    },
+    {
+     "id": "315772",
+     "title": "Isentar metade das pensões de emigrantes que regressam",
+     "entry": "2025-11-22"
+    },
+    {
+     "id": "315823",
+     "title": "Esclarecer a criminalização da esterilização forçada de pessoas com deficiência",
+     "entry": "2025-12-04"
+    },
+    {
+     "id": "356522",
+     "title": "Aprovar os estatutos da Lusa como empresa do Estado",
+     "entry": "2026-04-03"
+    },
+    {
+     "id": "315579",
+     "title": "Criar contrato de aproveitamento energético renovável e deferimento tácito no autoconsumo",
+     "entry": "2025-09-12"
+    }
+   ],
+   "withdrawn": [
+    {
+     "id": "315754",
+     "title": "Recomenda ao Governo que promova as diligências necessárias para assegurar a entrada, em Portugal, de estudantes palestinianos matriculados em universidades portuguesas",
+     "entry": "2025-10-25"
+    }
+   ],
+   "waiting": 56,
+   "waitingMedianDays": 274,
+   "bursts": [
+    [
+     "2026-03-31",
+     9
+    ],
+    [
+     "2025-12-04",
+     9
+    ],
+    [
+     "2025-09-16",
+     8
+    ],
+    [
+     "2026-01-02",
+     8
+    ],
+    [
+     "2026-09-18",
+     7
+    ]
+   ],
+   "refiled": 25,
+   "refiledShare": 10.7,
+   "refiledExamples": [
+    {
+     "id": "315031",
+     "title": "Constituição de uma Comissão Eventual de Verificação de Poderes dos Deputados Eleitos",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "121322",
+      "title": "Constituição de uma Comissão Eventual de Verificação de Poderes dos Deputados Eleitos",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315580",
+     "title": "Reforça os instrumentos de proteção e apoio às vítimas de violência doméstica",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304297",
+      "title": "Reforça os instrumentos de proteção e apoio às vítimas de violência doméstica",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315722",
+     "title": "Altera o regime jurídico das instituições de ensino superior, procedendo à quarta alteração à Lei n.º 62/2007, de 10 de setembro",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314789",
+      "title": "Altera o regime jurídico das instituições de ensino superior, procedendo à quarta alteração à Lei n.º 62/2007, de 10 de setembro",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "315654",
+     "title": "Elevação de Cernache à categoria de vila",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "315023",
+      "title": "Elevação de Cernache à categoria de Vila",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "346015",
+     "title": "Altera a Lei de Enquadramento Orçamental, compatibilizando-a com a Lei de Bases do Clima",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314522",
+      "title": "Altera a Lei de Enquadramento Orçamental, compatibilizando-a com a Lei de Bases do Clima",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315405",
+     "title": "Recomenda ao Governo que proceda às diligências necessárias à reativação da fileira da lã",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "273896",
+      "title": "Recomenda ao Governo que proceda às diligências necessárias à reativação da fileira da lã",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315592",
+     "title": "Recomenda ao Governo que garanta o reconhecimento do tempo de serviço efetivo prestado pelos docentes do ensino superior nas mesmas circunstâncias das previstas no Decreto-Lei n.º 51/2024, de 28 de agosto",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314611",
+      "title": "Recomenda ao Governo que garanta o reconhecimento do tempo de serviço efetivo prestado pelos docentes do ensino superior nas mesmas circunstâncias das previstas no Decreto-Lei n.º 51/2024, de 28 de agosto",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315597",
+     "title": "Promove a democratização do acesso ao associativismo estudantil no ensino básico e secundário, procedendo à terceira alteração a Lei n.º 23/2006, de 23 de junho",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314947",
+      "title": "Promove a democratização do acesso ao associativismo estudantil no ensino básico e secundário, procedendo à terceira alteração a Lei n.º 23/2006, de 23 de junho",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315651",
+     "title": "Elevação da vila da Póvoa de Lanhoso à categoria de cidade",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "315025",
+      "title": "Elevação da Vila da Póvoa de Lanhoso à categoria de Cidade",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315822",
+     "title": "Estabelece o Regime Jurídico dos Estudantes com Necessidades Educativas Específicas no Ensino Superior",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304234",
+      "title": "Estabelece o regime jurídico dos estudantes com necessidades educativas específicas no ensino superior",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315588",
+     "title": "Recomenda ao Governo que valorize os assistentes operacionais e os assistentes técnicos, revendo o rácio nas escolas e definindo os conteúdos funcionais adequados",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314810",
+      "title": "Recomenda ao Governo que valorize os assistentes operacionais e os assistentes técnicos, revendo o rácio nas escolas e definindo os conteúdos funcionais adequados",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315826",
+     "title": "Recomenda ao Governo que promova as diligências necessárias à efetiva preservação do património cultural",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314699",
+      "title": "Recomenda ao Governo que promova as diligências necessárias à efetiva preservação do património cultural",
+      "fate": "publicada"
+     }
+    }
+   ],
+   "refiledAfterRejection": 3
+  },
+  "IL": {
+   "n": 156,
+   "laws": 82,
+   "recs": 74,
+   "recShare": 47.4,
+   "solo": 147,
+   "voted": 117,
+   "votedShare": 75,
+   "approved": 50,
+   "approvedOfVoted": 42.7,
+   "lawsApproved": 16,
+   "published": 56,
+   "noVote": [
+    {
+     "id": "377231",
+     "title": "Cria um regime excecional de autonomia dos estabelecimentos de ensino particular e cooperativo através do recurso à contratação de docentes,  através da alteração ao Estatuto do Ensino Particular e Cooperativo de nível não superior",
+     "entry": "2026-09-18"
+    },
+    {
+     "id": "345992",
+     "title": "Baixar o IVA do gás engarrafado para a taxa mínima",
+     "entry": "2026-01-16"
+    },
+    {
+     "id": "356663",
+     "title": "Administradores da Lusa indicados pelo Conselho Estratégico e de Acompanhamento",
+     "entry": "2026-05-04"
+    }
+   ],
+   "withdrawn": [
+    {
+     "id": "315341",
+     "title": "Baixar a tributação do arrendamento",
+     "entry": "2025-07-08"
+    },
+    {
+     "id": "315665",
+     "title": "Rever anualmente apoios a contratos de associação e escolas profissionais privadas",
+     "entry": "2025-10-07"
+    }
+   ],
+   "waiting": 37,
+   "waitingMedianDays": 214,
+   "bursts": [
+    [
+     "2025-06-27",
+     7
+    ],
+    [
+     "2025-12-02",
+     7
+    ],
+    [
+     "2026-05-03",
+     6
+    ],
+    [
+     "2025-07-04",
+     5
+    ],
+    [
+     "2025-06-20",
+     4
+    ]
+   ],
+   "refiled": 21,
+   "refiledShare": 13.5,
+   "refiledExamples": [
+    {
+     "id": "315031",
+     "title": "Constituição de uma Comissão Eventual de Verificação de Poderes dos Deputados Eleitos",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "121322",
+      "title": "Constituição de uma Comissão Eventual de Verificação de Poderes dos Deputados Eleitos",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "356106",
+     "title": "Recomenda ao Governo a inclusão da Caricatura Política como Património imaterial Português",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "253364",
+      "title": "Recomenda ao Governo a inclusão da caricatura política como património imaterial português",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315257",
+     "title": "Regulamenta a atividade de Lobbying em Portugal e procede à criação do Sistema de Transparência dos Poderes Públicos",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "263464",
+      "title": "Regulamenta a atividade de lobbying em Portugal e procede à criação do Sistema de Transparência dos Poderes Públicos",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315117",
+     "title": "Introduz um círculo de compensação nacional nas eleições legislativas",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "243359",
+      "title": "Introduz um círculo de compensação nacional nas eleições legislativas",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "356079",
+     "title": "Alteração ao Estatuto da Ordem dos Nutricionistas",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314432",
+      "title": "Alteração ao Estatuto da Ordem dos Nutricionistas",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315153",
+     "title": "Recomenda ao Governo a disponibilização de dados sobre a nacionalidade no Relatório Anual de Segurança Interna (RASI) e nas Estatísticas da Justiça",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314568",
+      "title": "Recomenda ao Governo a disponibilização de dados sobre a nacionalidade no Relatório Anual de Segurança Interna (RASI) e nas Estatísticas da Justiça",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315169",
+     "title": "Alteração ao Código do Direito de Autor e dos Direitos Conexos (CDADC)",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304358",
+      "title": "Alteração ao Código do Direito de Autor e dos Direitos Conexos (CDADC)",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "377108",
+     "title": "Não discriminar os trabalhadores independentes face aos dependentes, na consideração dos rendimentos dos jovens estudantes-trabalhadores",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "173152",
+      "title": "Não discriminar os trabalhadores independentes face aos dependentes, na consideração dos rendimentos dos jovens estudantes-trabalhadores",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "357028",
+     "title": "Lei dos Esports",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "273899",
+      "title": "Lei dos Esports",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315163",
+     "title": "Alteração ao Código de Processo nos Tribunais Administrativos",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314841",
+      "title": "Alteração ao Código de Processo nos Tribunais Administrativos",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315392",
+     "title": "Reforça a transparência da nomeação dos órgãos do Banco de Portugal",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314603",
+      "title": "Reforça a transparência da nomeação dos órgãos do Banco de Portugal",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315115",
+     "title": "Trazer a gestão pública das Unidades de Saúde EPE para o século XXI",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "263518",
+      "title": "Trazer a gestão pública das Unidades de Saúde EPE para o século XXI",
+      "fate": "Aprovado"
+     }
+    }
+   ],
+   "refiledAfterRejection": 3
+  },
+  "L": {
+   "n": 317,
+   "laws": 122,
+   "recs": 195,
+   "recShare": 61.5,
+   "solo": 310,
+   "voted": 248,
+   "votedShare": 78.2,
+   "approved": 79,
+   "approvedOfVoted": 31.9,
+   "lawsApproved": 13,
+   "published": 95,
+   "noVote": [
+    {
+     "id": "346007",
+     "title": "Reduzir o IVA do gás para consumo doméstico",
+     "entry": "2026-01-16"
+    },
+    {
+     "id": "356195",
+     "title": "Criar a agência Recuperar Portugal para coordenar a recuperação",
+     "entry": "2026-02-19"
+    },
+    {
+     "id": "356194",
+     "title": "Reforçar apoios urgentes a famílias, empresas e associações após as tempestades",
+     "entry": "2026-02-19"
+    },
+    {
+     "id": "315307",
+     "title": "Prevenir e proteger contra a violência obstétrica",
+     "entry": "2025-07-04"
+    },
+    {
+     "id": "315610",
+     "title": "Obrigar advertências sobre adição em todos os jogos de azar",
+     "entry": "2025-09-16"
+    },
+    {
+     "id": "346059",
+     "title": "Alargar apoios dos incêndios rurais a outros fenómenos naturais extremos",
+     "entry": "2026-02-01"
+    },
+    {
+     "id": "356543",
+     "title": "Garantir o pagamento integral dos retroativos aos enfermeiros",
+     "entry": "2026-04-07"
+    },
+    {
+     "id": "315423",
+     "title": "Aumentar a capacidade das Comunidades de Energia Renovável",
+     "entry": "2025-07-28"
+    },
+    {
+     "id": "315607",
+     "title": "Proibir figuras públicas e influenciadores na publicidade a jogos e apostas",
+     "entry": "2025-09-16"
+    },
+    {
+     "id": "315608",
+     "title": "Proibir patrocínio de eventos e competições por entidades de jogos e apostas",
+     "entry": "2025-09-16"
+    },
+    {
+     "id": "315609",
+     "title": "Limitar a publicidade a jogos e apostas",
+     "entry": "2025-09-16"
+    },
+    {
+     "id": "356597",
+     "title": "Proibir a detenção de pessoas vulneráveis em centros temporários",
+     "entry": "2026-04-17"
+    },
+    {
+     "id": "356695",
+     "title": "Estatutos da Lusa com proibição de censura e pressões externas",
+     "entry": "2026-05-05"
+    },
+    {
+     "id": "356601",
+     "title": "Aumentar a proibição de funções a condenados por crimes sexuais",
+     "entry": "2026-04-17"
+    }
+   ],
+   "withdrawn": [
+    {
+     "id": "356195",
+     "title": "Criar a agência Recuperar Portugal para coordenar a recuperação",
+     "entry": "2026-02-19"
+    },
+    {
+     "id": "356194",
+     "title": "Reforçar apoios urgentes a famílias, empresas e associações após as tempestades",
+     "entry": "2026-02-19"
+    },
+    {
+     "id": "346054",
+     "title": "Recomenda medidas extraordinárias de apoio para as famílias e empresas afetadas pela depressão Kristin",
+     "entry": "2026-01-30"
+    },
+    {
+     "id": "377310",
+     "title": "Cria o Conselho Nacional para o Bem-estar e Proteção Animal",
+     "entry": "2026-09-25"
+    }
+   ],
+   "waiting": 65,
+   "waitingMedianDays": 271,
+   "bursts": [
+    [
+     "2025-07-04",
+     11
+    ],
+    [
+     "2026-09-25",
+     9
+    ],
+    [
+     "2026-11-26",
+     9
+    ],
+    [
+     "2025-08-22",
+     9
+    ],
+    [
+     "2025-09-16",
+     9
+    ]
+   ],
+   "refiled": 40,
+   "refiledShare": 12.6,
+   "refiledExamples": [
+    {
+     "id": "315031",
+     "title": "Constituição de uma Comissão Eventual de Verificação de Poderes dos Deputados Eleitos",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "121322",
+      "title": "Constituição de uma Comissão Eventual de Verificação de Poderes dos Deputados Eleitos",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315476",
+     "title": "Pelo fim das desigualdades na contagem do tempo de serviço dos Professores",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314880",
+      "title": "Pelo fim das desigualdades na contagem do tempo de serviço dos Professores",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "356152",
+     "title": "Recomenda ao Governo a melhoria da capacidade de resposta das consultas ao domicílio através da adoção de modelos inovadores de prestação de cuidados continuados",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314636",
+      "title": "Recomenda ao Governo a melhoria da capacidade de resposta das consultas ao domicílio através da adoção de modelos inovadores de prestação de cuidados continuados",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "356827",
+     "title": "Criação do Programa Nacional de Embaixadoras da Saúde",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314976",
+      "title": "Recomenda ao Governo a criação do Programa Nacional de Embaixadoras da Saúde",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "356148",
+     "title": "Garante que são remuneradas as faltas justificadas para assistência a familiares em cuidados paliativos",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304198",
+      "title": "Garante que são remuneradas as faltas justificadas para assistência a familiares em cuidados paliativos",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "377483",
+     "title": "Recomenda a criação de um Fundo Internacional para a Reconstrução da Faixa de Gaza",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314584",
+      "title": "Recomenda a criação de um Fundo Internacional para a Reconstrução da Faixa de Gaza",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "377427",
+     "title": "Prevê a eleição dos presidentes dos conselhos de administração das ULS, alterando o Estatuto do Serviço Nacional de Saúde",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "315007",
+      "title": "Prevê a eleição dos presidentes dos conselhos de administração das ULS, alterando o Estatuto do Serviço Nacional de Saúde",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "346008",
+     "title": "Introduz a perspetiva de justiça climática e de género na Lei de Enquadramento Orçamental",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314588",
+      "title": "Introduz a perspetiva de género e de justiça climática na Lei de Enquadramento Orçamental",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "377484",
+     "title": "Recomenda a adoção de medidas de proteção e de controlo de população de animais errantes e de companhia",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314882",
+      "title": "Recomenda a adoção de medidas de proteção e de controlo de população aos animais errantes e de companhia",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315049",
+     "title": "Recomenda ao Governo o reconhecimento urgente da independência da Palestina",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "263734",
+      "title": "Recomenda ao Governo o reconhecimento urgente da independência da Palestina",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "356697",
+     "title": "Recomenda a adoção de medidas proteção e de controlo de população aos animais errantes e de companhia",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314882",
+      "title": "Recomenda a adoção de medidas de proteção e de controlo de população aos animais errantes e de companhia",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "356800",
+     "title": "Recomenda o estudo da fibromialgia e a adoção de medidas destinadas a pessoas com fibromialgia",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314676",
+      "title": "Recomenda o estudo da fibromialgia e a adoção de medidas destinadas a pessoas com fibromialgia",
+      "fate": "publicada"
+     }
+    }
+   ],
+   "refiledAfterRejection": 11
+  },
+  "PCP": {
+   "n": 265,
+   "laws": 130,
+   "recs": 135,
+   "recShare": 50.9,
+   "solo": 261,
+   "voted": 149,
+   "votedShare": 56.2,
+   "approved": 37,
+   "approvedOfVoted": 24.8,
+   "lawsApproved": 8,
+   "published": 87,
+   "noVote": [
+    {
+     "id": "315682",
+     "title": "Eleger todos os membros da direção e gestão das escolas",
+     "entry": "2025-10-10"
+    },
+    {
+     "id": "356681",
+     "title": "Fazer da Lusa uma entidade pública empresarial",
+     "entry": "2026-05-05"
+    }
+   ],
+   "withdrawn": [
+    {
+     "id": "315035",
+     "title": "Recomendar ao Governo subir o salário mínimo para 1 000 euros",
+     "entry": "2025-06-03"
+    }
+   ],
+   "waiting": 115,
+   "waitingMedianDays": 284,
+   "bursts": [
+    [
+     "2025-06-20",
+     8
+    ],
+    [
+     "2026-10-21",
+     8
+    ],
+    [
+     "2025-07-24",
+     8
+    ],
+    [
+     "2025-06-06",
+     7
+    ],
+    [
+     "2026-02-13",
+     7
+    ]
+   ],
+   "refiled": 99,
+   "refiledShare": 37.4,
+   "refiledExamples": [
+    {
+     "id": "315031",
+     "title": "Constituição de uma Comissão Eventual de Verificação de Poderes dos Deputados Eleitos",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "121322",
+      "title": "Constituição de uma Comissão Eventual de Verificação de Poderes dos Deputados Eleitos",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315212",
+     "title": "Em defesa da costa litoral do concelho de Grândola",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "173106",
+      "title": "Em defesa da costa litoral do concelho de Grândola",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "356183",
+     "title": "Determina a criação do Instituto Nacional para a Computação Avançada",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314914",
+      "title": "Determina a criação do Instituto Nacional para a Computação Avançada",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "356133",
+     "title": "Altera o regime da instrução constante do Código de Processo Penal aprovado pelo Decreto-Lei n.º 78/87, de 17 de fevereiro",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314828",
+      "title": "Altera o regime da instrução constante do Código de Processo Penal aprovado pelo Decreto-Lei n.º 78/87, de 17 de fevereiro",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "377354",
+     "title": "Aprova a orgânica da Polícia Marítima",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "151887",
+      "title": "Aprova a orgânica da Polícia Marítima",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "377282",
+     "title": "Combate a precariedade laboral e reforça os direitos dos trabalhadores (21.ª alteração à Lei n.º 7/2009, de 12 de fevereiro, que aprova o Código do Trabalho)",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "121438",
+      "title": "Combate a precariedade laboral e reforça os direitos dos trabalhadores (19.ª alteração à Lei n.º 7/2009, de 12 de fevereiro, que aprova o Código do Trabalho)",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "377341",
+     "title": "Cria uma Rede Pública de Equipamentos e Serviços de Apoio aos Idosos",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304191",
+      "title": "Cria uma Rede Pública de Equipamentos e Serviços de Apoio aos Idosos",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "377357",
+     "title": "Aprova o desenvolvimento conceptual e normativo da Carta Municipal de Habitação",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "284034",
+      "title": "Aprova o desenvolvimento conceptual e normativo da Carta Municipal de Habitação",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "377353",
+     "title": "Autoridade Marítima Nacional",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "151886",
+      "title": "Autoridade Marítima Nacional",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "377375",
+     "title": "Criação de uma rede pública de creches",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "233264",
+      "title": "Criação de uma rede pública de creches",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "356675",
+     "title": "Aumento intercalar das reformas e pensões no ano de 2026",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "152557",
+      "title": "Aumento intercalar das reformas e pensões no ano de 2023",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "315059",
+     "title": "Reduz para 35 horas o limite máximo do horário semanal de trabalho para todos os trabalhadores (Alteração à Lei n.º 7/2009, de 12 de fevereiro, que aprova o Código do Trabalho)",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "121439",
+      "title": "Reduz para 35 horas o limite máximo do horário semanal de trabalho para todos os trabalhadores (19.ª alteração à Lei n.º 7/2009, de 12 de fevereiro, que aprova o Código do Trabalho)",
+      "fate": "Rejeitado"
+     }
+    }
+   ],
+   "refiledAfterRejection": 46
+  },
+  "BE": {
+   "n": 228,
+   "laws": 110,
+   "recs": 118,
+   "recShare": 51.8,
+   "solo": 227,
+   "voted": 170,
+   "votedShare": 74.6,
+   "approved": 25,
+   "approvedOfVoted": 14.7,
+   "lawsApproved": 5,
+   "published": 40,
+   "noVote": [
+    {
+     "id": "315871",
+     "title": "Criminalizar a esterilização forçada de pessoas com deficiência",
+     "entry": "2025-12-12"
+    },
+    {
+     "id": "345996",
+     "title": "Baixar o IVA das garrafas de gás butano e propano",
+     "entry": "2026-01-16"
+    },
+    {
+     "id": "315223",
+     "title": "Dar nacionalidade portuguesa de origem a quem nasça em Portugal",
+     "entry": "2025-06-30"
+    },
+    {
+     "id": "356711",
+     "title": "Criar comissão para desclassificar arquivos da violência política pós-25 de Abril",
+     "entry": "2026-05-05"
+    }
+   ],
+   "withdrawn": [
+    {
+     "id": "377343",
+     "title": "Recomenda ao Governo que permita a ambos os progenitores acompanhar em simultâneo o filho com doença oncológica e garanta o pagamento efetivo do subsídio a 100%",
+     "entry": "2026-10-01"
+    }
+   ],
+   "waiting": 57,
+   "waitingMedianDays": 197,
+   "bursts": [
+    [
+     "2026-01-16",
+     23
+    ],
+    [
+     "2025-10-10",
+     9
+    ],
+    [
+     "2026-09-18",
+     9
+    ],
+    [
+     "2026-05-05",
+     9
+    ],
+    [
+     "2026-03-31",
+     8
+    ]
+   ],
+   "refiled": 50,
+   "refiledShare": 21.9,
+   "refiledExamples": [
+    {
+     "id": "315314",
+     "title": "Recomenda a defesa do património ambiental e a classificação da Quinta dos Ingleses (Cascais) como «Paisagem Protegida»",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "263555",
+      "title": "Recomenda a defesa do património ambiental e a classificação da Quinta dos Ingleses (Cascais) como «paisagem protegida»",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315312",
+     "title": "Recomenda ao Governo que defina uma estratégia para responder à falta de Oficiais de Justiça e à dignificação das respetivas carreiras",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314502",
+      "title": "Recomenda ao Governo que defina uma estratégia para responder à falta de Oficiais de Justiça e à dignificação das respetivas carreiras",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "335924",
+     "title": "Recomenda ao Governo a criação do Programa Nacional para a Prevenção dos Maus Tratos na Infância",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "173092",
+      "title": "Recomenda ao Governo a criação do programa nacional para a prevenção dos maus tratos na infância",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "315872",
+     "title": "Cria o regime jurídico de acesso à pensão de velhice das pessoas com incapacidade igual ou superior a 60%",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "172863",
+      "title": "Cria o regime jurídico de acesso à pensão de velhice das pessoas com incapacidade igual ou superior a 60%",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "345978",
+     "title": "Reforçar a saúde, a qualidade de vida e os direitos das mulheres na menopausa",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "284093",
+      "title": "Reforçar a saúde, a qualidade de vida e os direitos das mulheres na menopausa",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "345969",
+     "title": "Alteração do Dia Nacional das Acessibilidades",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314440",
+      "title": "Alteração do Dia Nacional das Acessibilidades",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315575",
+     "title": "Proteção das vítimas de violência sexual com base em imagens (altera o Código Penal e o Código do Processo Penal)",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304214",
+      "title": "Proteção das vítimas de violência sexual com base em imagens (altera o Código Penal e o Código do Processo Penal)",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315871",
+     "title": "Criminaliza a esterilização forçada de pessoas com deficiência e/ou incapazes e garante a proteção dos seus direitos sexuais e reprodutivos",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314465",
+      "title": "Criminaliza a esterilização forçada de pessoas com deficiência e/ou incapazes e garante a proteção dos seus direitos sexuais e reprodutivos",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "345975",
+     "title": "Inclusão das creches no sistema educativo",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "263814",
+      "title": "Inclusão das creches no sistema educativo",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "345984",
+     "title": "Altera o regime do trabalho por turnos e noturno e reforça a proteção social dos trabalhadores por turnos e noturnos",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "152796",
+      "title": "Altera o regime do trabalho por turnos e noturno e reforça a proteção social dos trabalhadores por turnos e noturnos",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "345983",
+     "title": "Criação da carreira de médico dentista no Serviço Nacional de Saúde",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304339",
+      "title": "Criação da carreira de médico dentista no Serviço Nacional de Saúde",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "345993",
+     "title": "Elimina os benefícios fiscais atribuídos no âmbito do SIFIDE a Fundos de Investimento e contribuições para fundos de investimento e capital de risco ou na aquisição de participações sociais",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "152173",
+      "title": "Elimina os benefícios fiscais atribuídos no âmbito do SIFIDE a fundos de investimento e contribuições para fundos de investimento e capital de risco, ou na aquisição de participações sociais",
+      "fate": "Rejeitado"
+     }
+    }
+   ],
+   "refiledAfterRejection": 29
+  },
+  "PAN": {
+   "n": 322,
+   "laws": 128,
+   "recs": 194,
+   "recShare": 60.2,
+   "solo": 319,
+   "voted": 230,
+   "votedShare": 71.4,
+   "approved": 84,
+   "approvedOfVoted": 36.5,
+   "lawsApproved": 16,
+   "published": 129,
+   "noVote": [
+    {
+     "id": "315053",
+     "title": "Adaptar a Lei de Enquadramento Orçamental à Lei de Bases do Clima",
+     "entry": "2025-06-05"
+    },
+    {
+     "id": "315040",
+     "title": "Punir matar qualquer animal sem motivo, não só os de companhia",
+     "entry": "2025-06-03"
+    },
+    {
+     "id": "377475",
+     "title": "Pela proteção do animal comunitário",
+     "entry": "2026-12-04"
+    },
+    {
+     "id": "356420",
+     "title": "Proibir coleiras de choque e coleiras estranguladoras",
+     "entry": "2026-03-23"
+    },
+    {
+     "id": "356292",
+     "title": "Incluir o socorro de animais nas respostas a incêndios rurais",
+     "entry": "2026-03-06"
+    },
+    {
+     "id": "356583",
+     "title": "Reforçar a proteção de menores em crimes sexuais e de violência doméstica",
+     "entry": "2026-04-17"
+    },
+    {
+     "id": "356402",
+     "title": "Pela prorrogação do regime europeu de deteção de conteúdos de abuso sexual de menores em linha previsto no Regulamento (UE) 2021/1232 do Parlamento Europeu e do Conselho, e pelo reforço da proteção das crianças no espaço digital",
+     "entry": "2026-03-20"
+    },
+    {
+     "id": "315866",
+     "title": "Criminalizar a esterilização de pessoas com deficiência",
+     "entry": "2025-12-12"
+    },
+    {
+     "id": "356962",
+     "title": "Por uma resposta mais eficaz na proteção das crianças vítimas de violência doméstica",
+     "entry": "2026-06-23"
+    },
+    {
+     "id": "356610",
+     "title": "Proibir acorrentar animais de forma permanente e mantê-los em varandas",
+     "entry": "2026-04-21"
+    },
+    {
+     "id": "356326",
+     "title": "Exigir mais mulheres nas administrações de bancos, seguros e grandes empresas",
+     "entry": "2026-03-09"
+    },
+    {
+     "id": "356290",
+     "title": "Criar uma distinção para reconhecer bombeiros por coragem e dedicação",
+     "entry": "2026-03-06"
+    },
+    {
+     "id": "356468",
+     "title": "Assegura a majoração das prestações e dos apoios sociais atribuídos pela segurança social aos residentes nas Regiões Autónomas dos Açores e da Madeira, alterando a Lei n.º 4/2007, de 16 de janeiro",
+     "entry": "2026-03-31"
+    },
+    {
+     "id": "315381",
+     "title": "Criar um plano nacional de socorro animal em catástrofes",
+     "entry": "2025-07-18"
+    },
+    {
+     "id": "356291",
+     "title": "Alargar os crimes que dão lugar a irradiação automática",
+     "entry": "2026-03-06"
+    },
+    {
+     "id": "377476",
+     "title": "Cria a Rede de Bem-Estar Animal",
+     "entry": "2026-12-04"
+    }
+   ],
+   "withdrawn": [
+    {
+     "id": "315046",
+     "title": "Cria um grupo de trabalho para a atribuição da natureza pública aos crimes contra a liberdade sexual e a melhoria do quadro jurídico-penal aplicável à violência contra as mulheres tendo em vista o pleno cumprimento da Convenção de Istambul",
+     "entry": "2025-06-03"
+    },
+    {
+     "id": "356490",
+     "title": "Pela instituição da carreira especial de médico dentista no SNS e pela garantia da valência de saúde oral nos cuidados de saúde primários",
+     "entry": "2026-03-31"
+    },
+    {
+     "id": "315298",
+     "title": "Generalizar a citação eletrónica das entidades públicas nos tribunais administrativos",
+     "entry": "2025-07-04"
+    },
+    {
+     "id": "356421",
+     "title": "Recomenda ao Governo a revisão dos apoios dados aos Bombeiros Voluntários pelo transporte de doentes por forma a fazer face ao agravamento dos preços de combustíveis causado pelas tensões geopolíticas no Médio Oriente",
+     "entry": "2026-03-23"
+    }
+   ],
+   "waiting": 88,
+   "waitingMedianDays": 327,
+   "bursts": [
+    [
+     "2026-03-31",
+     19
+    ],
+    [
+     "2025-12-29",
+     17
+    ],
+    [
+     "2025-07-04",
+     16
+    ],
+    [
+     "2025-10-10",
+     14
+    ],
+    [
+     "2026-02-13",
+     11
+    ]
+   ],
+   "refiled": 65,
+   "refiledShare": 20.2,
+   "refiledExamples": [
+    {
+     "id": "315385",
+     "title": "Consagra o dia 18 de julho como o Dia Nacional do Resgate Animal",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "273951",
+      "title": "Consagra o dia 18 de julho como o Dia Nacional do Resgate Animal",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315034",
+     "title": "Alarga as garantias de proteção e apoio às vítimas de violência doméstica, procedendo à alteração de diversos diplomas",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314411",
+      "title": "Alarga as garantias de proteção e apoio às vítimas de violência doméstica, procedendo à alteração de diversos diplomas",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315053",
+     "title": "Procede à adaptação da Lei de Enquadramento Orçamental ao disposto na Lei de Bases do Clima",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "121397",
+      "title": "Procede à adaptação da Lei de Enquadramento Orçamental ao disposto na Lei de Bases do Clima",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315040",
+     "title": "Alarga e densifica a tutela criminal dos animais, alterando o Código Penal",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "263493",
+      "title": "Densifica e alarga a tutela criminal dos animais, alterando o Código Penal",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315893",
+     "title": "Prevê a criação do Provedor das Crianças e das Gerações Futuras",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "172927",
+      "title": "Prevê a criação do Provedor das Crianças e das Gerações Futuras",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "315080",
+     "title": "Regula o transporte aéreo de animais, assegurando o seu bem-estar e segurança em todas as fases da viagem",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "273943",
+      "title": "Regula o transporte aéreo de animais, assegurando o seu bem-estar e segurança em todas as fases da viagem",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315189",
+     "title": "Prevê o crime de ecocídio no Código Penal",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "263817",
+      "title": "Prevê o crime de ecocídio no Código Penal",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "315297",
+     "title": "Assegurar uma maior celeridade da justiça administrativa e fiscal, alterando diversos diplomas",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "172994",
+      "title": "Assegurar uma maior celeridade da justiça administrativa e fiscal, alterando diversos diplomas",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "315298",
+     "title": "Generaliza a citação electrónica das entidades públicas, alterando o Código de Processo nos Tribunais Administrativos",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "284056",
+      "title": "Generaliza a citação electrónica das entidades públicas, alterando o Código de Processo nos Tribunais Administrativos",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315463",
+     "title": "Aprova o regime jurídico de limitação de voos em rotas aéreas internas com ligação ferroviária alternativa satisfatória, assegurando a execução na ordem jurídica interna das medidas ambientais previstas no Regulamento (CE) n.º 1008/2008 do Parlamento Europeu e do Conselho, de 24 de setembro de 2008",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "173046",
+      "title": "Aprova o regime jurídico de limitação de voos em rotas aéreas internas com ligação ferroviária alternativa satisfatória, assegurando a execução na ordem jurídica interna das medidas ambientais previstas no Regulamento (CE) n.º 1008/2008 do Parlamento Europeu e do Conselho, de 24 de setembro de 2008",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315773",
+     "title": "Cria uma pensão para as crianças e jovens órfãs em consequência de homicídio em contexto de violência doméstica, alterando o Decreto-Lei n.º 322/90, de 18 de outubro, e o Decreto-Lei n.º 160/80, de 27 de maio",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "172910",
+      "title": "Cria uma pensão para as crianças e jovens órfãs em consequência de homicídio em contexto de violência doméstica, alterando o Decreto-Lei n.º 322/90, de 18 de outubro, e o Decreto-Lei n.º 160/80, de 27 de maio",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315836",
+     "title": "Altera o Código do Trabalho e a Lei Geral do Trabalho em Funções Públicas, reforçando os direitos dos trabalhadores no regime de trabalho por turnos e nocturno",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "263459",
+      "title": "Altera o Código do Trabalho e a Lei Geral do Trabalho em Funções Públicas, reforçando os direitos dos trabalhadores no regime de trabalho nocturno e por turnos",
+      "fate": "publicada"
+     }
+    }
+   ],
+   "refiledAfterRejection": 24
+  },
+  "JPP": {
+   "n": 104,
+   "laws": 34,
+   "recs": 70,
+   "recShare": 67.3,
+   "solo": 98,
+   "voted": 66,
+   "votedShare": 63.5,
+   "approved": 27,
+   "approvedOfVoted": 40.9,
+   "lawsApproved": 5,
+   "published": 19,
+   "noVote": [
+    {
+     "id": "377201",
+     "title": "Reforça e uniformiza o quadro de comando dos corpos de bombeiros profissionais da administração local e atualiza as condições de ingresso na carreira de bombeiro sapador, procedendo à quarta alteração ao Decreto-Lei n.º 106/2002, de 13 de abril",
+     "entry": "2026-09-16"
+    },
+    {
+     "id": "315633",
+     "title": "Criar a Ordem do Mérito dos Bombeiros Portugueses",
+     "entry": "2025-09-23"
+    }
+   ],
+   "withdrawn": [
+    {
+     "id": "356876",
+     "title": "Recomenda ao Governo o reforço do enquadramento jurídico e estatístico dos crimes praticados por motivação discriminatória",
+     "entry": "2026-06-08"
+    },
+    {
+     "id": "377217",
+     "title": "Reforça o financiamento do INEM - Instituto Nacional de Emergência Médica, I. P., procedendo à primeira alteração ao Decreto-Lei n.º 143/2026, de 16 de julho, que aprova a respetiva orgânica",
+     "entry": "2026-09-17"
+    },
+    {
+     "id": "356375",
+     "title": "Recomenda ao Governo que conclua com urgência a transposição integral da Diretiva (UE) 2023/977 e assegure a sua rápida execução",
+     "entry": "2026-03-16"
+    },
+    {
+     "id": "356423",
+     "title": "Pagar 100% do subsídio de doença a quem tem cancro",
+     "entry": "2026-03-24"
+    }
+   ],
+   "waiting": 34,
+   "waitingMedianDays": 173,
+   "bursts": [
+    [
+     "2026-06-08",
+     6
+    ],
+    [
+     "2026-06-12",
+     6
+    ],
+    [
+     "2026-09-24",
+     5
+    ],
+    [
+     "2026-11-24",
+     4
+    ],
+    [
+     "2026-09-11",
+     4
+    ]
+   ],
+   "refiled": 0,
+   "refiledShare": 0,
+   "refiledExamples": [],
+   "refiledAfterRejection": 0
+  },
+  "GOV": {
+   "n": 90,
+   "laws": 90,
+   "recs": 0,
+   "recShare": 0,
+   "solo": 90,
+   "voted": 78,
+   "votedShare": 86.7,
+   "approved": 77,
+   "approvedOfVoted": 98.7,
+   "lawsApproved": 77,
+   "published": 64,
+   "noVote": [
+    {
+     "id": "315162",
+     "title": "Restringir vistos de trabalho e reagrupamento familiar",
+     "entry": "2025-06-25"
+    },
+    {
+     "id": "356842",
+     "title": "Obrigar prestadores de serviços a ter representante para provas eletrónicas em processos penais",
+     "entry": "2026-06-01"
+    },
+    {
+     "id": "356442",
+     "title": "Mudar o acolhimento de estrangeiros e os pedidos de asilo",
+     "entry": "2026-03-30"
+    },
+    {
+     "id": "315160",
+     "title": "Mudar a Lei da Nacionalidade",
+     "entry": "2025-06-25"
+    },
+    {
+     "id": "356846",
+     "title": "Autorizar o Governo a criar a prestação social única",
+     "entry": "2026-06-01"
+    },
+    {
+     "id": "356841",
+     "title": "Combater o tráfico de seres humanos e proteger as vítimas",
+     "entry": "2026-06-01"
+    }
+   ],
+   "withdrawn": [
+    {
+     "id": "356442",
+     "title": "Mudar o acolhimento de estrangeiros e os pedidos de asilo",
+     "entry": "2026-03-30"
+    }
+   ],
+   "waiting": 11,
+   "waitingMedianDays": 104,
+   "bursts": [
+    [
+     "2026-08-10",
+     6
+    ],
+    [
+     "2025-06-25",
+     4
+    ],
+    [
+     "2025-07-03",
+     4
+    ],
+    [
+     "2026-05-12",
+     4
+    ],
+    [
+     "2026-06-01",
+     4
+    ]
+   ],
+   "refiled": 24,
+   "refiledShare": 26.7,
+   "refiledExamples": [
+    {
+     "id": "377352",
+     "title": "Orçamento do Estado para 2027",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "253373",
+      "title": "Aprova o Orçamento do Estado para 2024",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "356611",
+     "title": "Aprova a Lei das Grandes Opções para 2026-2029",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "172807",
+      "title": "Aprova as Grandes Opções para 2023-2026",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315261",
+     "title": "Autoriza o Governo a transpor a Diretiva (UE) 2022/2555, relativa a medidas destinadas a garantir um elevado nível comum de cibersegurança na União",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314833",
+      "title": "Autoriza o Governo a transpor a Diretiva (UE) 2022/2555, relativa a medidas destinadas a garantir um elevado nível comum de cibersegurança na União",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315353",
+     "title": "Visa dar cumprimento à transposição da Diretiva n.º 2005/36/CE, relativa ao reconhecimento das qualificações profissionais",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314941",
+      "title": "Visa dar cumprimento à transposição da Diretiva n.º 2005/36/CE, relativa ao reconhecimento das qualificações profissionais",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315369",
+     "title": "Reforça as penalizações decorrentes das infrações ao Decreto-Lei n.º 85/2020, de 13 de outubro e estabelece a proibição dos maquinistas de desempenhar funções sob influência de álcool, estupefacientes ou substâncias psicotrópicas",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304360",
+      "title": "Reforça as penalizações decorrentes das infrações ao Decreto-Lei n.º 85/2020, de 13 de outubro e estabelece a proibição dos maquinistas de desempenhar funções sob influência de álcool, estupefacientes ou substâncias psicotrópicas",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315756",
+     "title": "Regulamenta os ensaios clínicos de medicamentos para uso humano",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "284012",
+      "title": "Regulamenta os ensaios clínicos de medicamentos para uso humano",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315755",
+     "title": "Aprova as Grandes Opções para 2025-2029",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "172807",
+      "title": "Aprova as Grandes Opções para 2023-2026",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315164",
+     "title": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "263602",
+      "title": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+      "fate": "Rejeitado"
+     }
+    },
+    {
+     "id": "315259",
+     "title": "Altera as disposições do Código de Processo Civil, relativas à distribuição de processos",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314834",
+      "title": "Altera as disposições do Código de Processo Civil, relativas à distribuição de processos",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315352",
+     "title": "Autoriza o Governo a transpor a Diretiva (UE) 2021/2167, que harmoniza o acesso e o exercício da gestão de créditos bancários não produtivos e define os requisitos para os adquirentes de créditos",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "314940",
+      "title": "Autoriza o Governo a transpor a Diretiva (UE) 2021/2167, que harmoniza o acesso e o exercício da gestão de créditos bancários não produtivos e define os requisitos para os adquirentes de créditos",
+      "fate": "publicada"
+     }
+    },
+    {
+     "id": "315671",
+     "title": "Orçamento do Estado para 2026",
+     "before": {
+      "sim": 100,
+      "leg": "XV",
+      "id": "253373",
+      "title": "Aprova o Orçamento do Estado para 2024",
+      "fate": "Aprovado"
+     }
+    },
+    {
+     "id": "315368",
+     "title": "Aprova o Estatuto da Pessoa Idosa",
+     "before": {
+      "sim": 100,
+      "leg": "XVI",
+      "id": "304237",
+      "title": "Aprova o Estatuto da Pessoa Idosa",
+      "fate": "Aprovado"
+     }
+    }
+   ],
+   "refiledAfterRejection": 1
+  }
+ }
+}

@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2026-23433",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Governo inicia a construção de nova ponte no Tejo e mantém a atual"
+ },
+ {
+  "key": "2026-23435",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Governo lança o projeto de terminal intermodal no aeroporto de Beja"
+ },
+ {
+  "key": "2026-23436",
+  "kind": "despesa",
+  "eur": 10380000,
+  "basis": "declarado",
+  "what": "Reforço da verba da proteção civil para custos salariais dos bombeiros voluntários"
+ },
+ {
+  "key": "2026-23459",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transferência até 4,5 M€ do Fundo Ambiental para o IFAP, para florestação"
+ },
+ {
+  "key": "2026-23482",
+  "kind": "despesa",
+  "eur": 27000000,
+  "basis": "deduzido",
+  "what": "Autoriza 5 M€ e 22 M€ de transferências para bombeiros e fixa limites de transferência"
+ },
+ {
+  "key": "2026-23488",
+  "kind": "despesa",
+  "eur": 1500000,
+  "basis": "declarado",
+  "what": "Início da construção de nova ala cirúrgica no Hospital de Braga"
+ },
+ {
+  "key": "2026-23491",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Tributa combustíveis usados na produção de eletricidade e redireciona a receita"
+ },
+ {
+  "key": "2026-23493",
+  "kind": "despesa",
+  "eur": 4000000,
+  "basis": "declarado",
+  "what": "Verba para projetos do novo Hospital de Fafe"
+ },
+ {
+  "key": "2026-23494",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Início das obras do nó da A7 com a EN309 em Famalicão"
+ },
+ {
+  "key": "2026-23496",
+  "kind": "despesa",
+  "eur": 100000000,
+  "basis": "declarado",
+  "what": "Verba para construir o novo Hospital de Barcelos-Esposende"
+ },
+ {
+  "key": "2026-23511",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fundos de investimento passam a pagar IRC com retenção na fonte"
+ },
+ {
+  "key": "2026-23512",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Taxa de retenção sobre rendimentos de fundos imobiliários de não residentes sobe de 10% para 28%"
+ },
+ {
+  "key": "2026-23514",
+  "kind": "despesa",
+  "eur": 6000000,
+  "basis": "declarado",
+  "what": "Dotação de 6 M€ ao programa Floresta Ativa e apoios por hectare mais altos"
+ },
+ {
+  "key": "2026-23518",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cobrança efetiva da contribuição das empresas de tecnologias da saúde, afeta ao Fundo de Inovação"
+ },
+ {
+  "key": "2026-23553",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Consigna 15% da receita do imposto sobre bebidas açucaradas à prevenção da obesidade"
+ },
+ {
+  "key": "2026-23559",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Apoio ao alojamento de estudantes das regiões autónomas no continente"
+ },
+ {
+  "key": "2026-23592",
+  "kind": "mais_receita",
+  "eur": 400000000,
+  "basis": "declarado",
+  "what": "Imposto sobre grandes fortunas, com receita anual estimada em 400 M€"
+ },
+ {
+  "key": "2026-23605",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Novo escalão de derrama estadual sobre lucros acima de 50 M€"
+ },
+ {
+  "key": "2026-23607",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 1 a 2 M€ do Fundo Ambiental para o Fundo Azul"
+ },
+ {
+  "key": "2026-23610",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transferência até 30,8 M€ do Fundo Ambiental para os municípios, para planos climáticos"
+ },
+ {
+  "key": "2026-23618",
+  "kind": "despesa",
+  "eur": 18100000,
+  "basis": "declarado",
+  "what": "Concurso para obra de transposição sedimentar na Figueira da Foz, com 18,1 M€"
+ },
+ {
+  "key": "2026-23624",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Parte do imposto sobre grandes fortunas: aditamento ao Código do IRS (receita na proposta 394C-1)"
+ },
+ {
+  "key": "2026-23625",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Parte do imposto sobre grandes fortunas: anexo com escalões (receita na proposta 394C-1)"
+ },
+ {
+  "key": "2026-23631",
+  "kind": "despesa",
+  "eur": 1250000,
+  "basis": "declarado",
+  "what": "Programa de apoio ao jornalismo sem fins lucrativos, com 1,25 M€ em 2026"
+ },
+ {
+  "key": "2026-23636",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Concurso para a ligação do IC35 de Sever do Vouga à A25"
+ },
+ {
+  "key": "2026-23641",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reflorestação das áreas ardidas da Serra da Estrela com espécies autóctones"
+ },
+ {
+  "key": "2026-23642",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Concurso para requalificar a EN17 no troço da Lousã"
+ },
+ {
+  "key": "2026-23643",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Concursos para requalificar passagem subterrânea e estação de Santa Iria de Azóia"
+ },
+ {
+  "key": "2026-23660",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Altera regras de perda alargada de bens e prazos de informação bancária"
+ },
+ {
+  "key": "2026-23671",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Programa-piloto de habitação sem fins lucrativos com dotação de 20 M€"
+ },
+ {
+  "key": "2026-23672",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Programa-piloto de habitação sem fins lucrativos com dotação de 20 M€"
+ },
+ {
+  "key": "2026-23675",
+  "kind": "despesa",
+  "eur": 300000000,
+  "basis": "declarado",
+  "what": "Acréscimo de 300 M€ ao financiamento do IHRU para habitação pública"
+ },
+ {
+  "key": "2026-23677",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 20 M€ do capítulo 60 para obras nos bairros do IHRU"
+ },
+ {
+  "key": "2026-23680",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Eleva o limite de garantias do Estado a refinanciamentos da Madeira"
+ },
+ {
+  "key": "2026-23681",
+  "kind": "despesa",
+  "eur": 4000000,
+  "basis": "declarado",
+  "what": "Linha de 4 M€ no Fundo Ambiental para recolha de resíduos têxteis"
+ },
+ {
+  "key": "2026-23683",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Linha de financiamento de 3 M€ para refúgios climáticos"
+ },
+ {
+  "key": "2026-23686",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transferência até 21 M€ do Fundo Ambiental para a APA, gestão do comércio de licenças"
+ },
+ {
+  "key": "2026-23687",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transferência do Fundo Ambiental para a APA sobe de 13,7 M€ para 25 M€"
+ },
+ {
+  "key": "2026-23689",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Governo estuda um imposto sobre embaladores para pagar o recurso próprio do plástico"
+ },
+ {
+  "key": "2026-23709",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Apoio aos municípios para comprar sistemas de videovigilância"
+ }
+]

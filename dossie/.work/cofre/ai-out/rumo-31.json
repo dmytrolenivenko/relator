@@ -1,0 +1,272 @@
+[
+ {
+  "key": "315911:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Auditoria e modernização de um sítio na internet; não mexe em meios do serviço público."
+ },
+ {
+  "key": "346005:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede projeto-piloto de farmácias privadas a atender casos ligeiros do SNS."
+ },
+ {
+  "key": "356064:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda mais camas e equipas de cuidados paliativos pediátricos no SNS."
+ },
+ {
+  "key": "356095:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Canal de denúncias e fiscalização de creches; tema de fiscalização, não de oferta pública ou privada."
+ },
+ {
+  "key": "356153:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Texto quase vazio; só o título fala em reforçar respostas sociais e cuidados continuados."
+ },
+ {
+  "key": "356165:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar equipas comunitárias de cuidados paliativos."
+ },
+ {
+  "key": "356145:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda mais camas e equipas de cuidados paliativos pediátricos, com apoio domiciliário."
+ },
+ {
+  "key": "356161:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Atualiza pagamentos por utente às redes de cuidados continuados e paliativos, em grande parte sociais e privadas."
+ },
+ {
+  "key": "356169:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda equipas de paliativos pediátricos em todas as regiões, com dedicação exclusiva."
+ },
+ {
+  "key": "356220:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Inventário de escolas danificadas e simulacros; recuperação, não muda meios nem contratos."
+ },
+ {
+  "key": "356146:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Caso concreto de uma creche: realojar crianças e apoio psicológico."
+ },
+ {
+  "key": "356302:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar apoio a doentes e equipas de paliativos ao domicílio no SNS."
+ },
+ {
+  "key": "356224:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Responsável pela governação de IA nas unidades de saúde; tema técnico."
+ },
+ {
+  "key": "356289:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regras de bolsas no ensino superior; não altera meios públicos nem privados."
+ },
+ {
+  "key": "356247:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mudança do modo de nomear administradores hospitalares; não muda meios nem contratos."
+ },
+ {
+  "key": "356308:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mais vagas gratuitas em creche e fiscalização; programa que abrange respostas públicas e sociais."
+ },
+ {
+  "key": "356381:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Atualiza o valor pago por refeição aos colégios com contrato de associação."
+ },
+ {
+  "key": "356395:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Metas de acesso à procriação assistida no SNS e verba para o banco público."
+ },
+ {
+  "key": "356330:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direito de antena em rádios locais; fora do serviço público de saúde ou ensino."
+ },
+ {
+  "key": "356390:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Voto por procuração durante a gravidez no Parlamento Europeu; fora desta linha."
+ },
+ {
+  "key": "356461:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda criar a carreira especial de médico dentista no SNS."
+ },
+ {
+  "key": "356493:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cedência de um edifício para residência de estudantes; caso único."
+ },
+ {
+  "key": "356527:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda valorizar a tabela remuneratória e as vagas de enfermeiros no serviço público."
+ },
+ {
+  "key": "356662:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Saúde mental nas Forças Armadas; fora do SNS e das escolas."
+ },
+ {
+  "key": "356641:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Corrige o posicionamento remuneratório de docentes na carreira."
+ },
+ {
+  "key": "356649:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Levantamento de alojamento estudantil numa escola; estudo de caso único."
+ },
+ {
+  "key": "356638:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria grupo de recrutamento de docentes de Português Língua Não Materna; ajuste técnico."
+ },
+ {
+  "key": "356674:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda refeições escolares gratuitas e universais na rede pública, com verbas aos municípios."
+ },
+ {
+  "key": "356698:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Divulgar direitos e formação sobre demência em estabelecimentos de saúde."
+ },
+ {
+  "key": "356699:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Relatório e atualização de verbas das refeições escolares; ajuste de financiamento."
+ },
+ {
+  "key": "356781:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acessibilidade de exames para daltonismo; ajuste técnico."
+ },
+ {
+  "key": "356788:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar a resposta do SNS a pessoas com fibromialgia."
+ },
+ {
+  "key": "356791:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Revê a progressão dos docentes com reposicionamento retroativo e compensação."
+ },
+ {
+  "key": "367100:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Compatibiliza obras com um projeto numa escola; caso único."
+ },
+ {
+  "key": "377144:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Evacuações médicas de Gaza; fora desta linha."
+ },
+ {
+  "key": "377158:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Promove a adesão das escolas a um programa ambiental."
+ },
+ {
+  "key": "315188:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Garante ensino e comunicação em língua gestual nas escolas e serviços públicos."
+ },
+ {
+  "key": "315136:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Integra os médicos internos na carreira médica do SNS por lei."
+ },
+ {
+  "key": "315187:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Altera a lei: mais apoios, formação e salas de conforto nas escolas públicas."
+ },
+ {
+  "key": "315307:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Define violência obstétrica e sanções; não mexe em meios ou contratos."
+ },
+ {
+  "key": "315132:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Integra os internos na carreira médica, com limites de horas."
+ },
+ {
+  "key": "315722:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforma o regime e a governação das instituições de ensino superior."
+ },
+ {
+  "key": "315700:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos e ação social dos estudantes do ensino superior; sem ligação a contratos privados."
+ },
+ {
+  "key": "315829:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Antecipa a reforma de enfermeiros; trata de pensões, não de meios do SNS."
+ },
+ {
+  "key": "315916:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Limita taxas e emolumentos no ensino superior; tema de custos para estudantes."
+ }
+]

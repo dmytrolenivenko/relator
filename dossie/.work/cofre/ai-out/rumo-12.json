@@ -1,0 +1,272 @@
+[
+ {
+  "key": "172862:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Partilha de dados patrimoniais entre entidades; sem mudança de imposto."
+ },
+ {
+  "key": "233259:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Atualiza escalões de IRS pela inflação, reduzindo imposto."
+ },
+ {
+  "key": "263447:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Ajuste técnico às regras contabilísticas de seguradoras em IRC."
+ },
+ {
+  "key": "263438:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Transpõe diretiva contra fraude ao IVA; sem mudança de taxas."
+ },
+ {
+  "key": "253368:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Elimina a dupla tributação de ISV e IVA."
+ },
+ {
+  "key": "263398:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria contribuição extraordinária sobre imóveis caros."
+ },
+ {
+  "key": "263456:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Corrige a distribuição das receitas do IUC; não muda o imposto."
+ },
+ {
+  "key": "151998:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Altera benefícios fiscais sem dizer em que sentido."
+ },
+ {
+  "key": "121586:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Revoga benefícios fiscais dos partidos."
+ },
+ {
+  "key": "131695:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comunicação trimestral de rendimentos; sem mudança de imposto."
+ },
+ {
+  "key": "151846:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IVA do gás e da eletricidade."
+ },
+ {
+  "key": "151895:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Elimina a Contribuição para o Audiovisual."
+ },
+ {
+  "key": "151911:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aumenta a dedução de IRS das despesas de habitação."
+ },
+ {
+  "key": "151942:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria deduções de IRS para famílias com crédito à habitação."
+ },
+ {
+  "key": "151985:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA para 6% em serviços de eficiência hídrica."
+ },
+ {
+  "key": "151992:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aplica taxa de 10% às rendas de estudantes."
+ },
+ {
+  "key": "152173:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Elimina benefícios fiscais do SIFIDE a fundos de investimento."
+ },
+ {
+  "key": "152169:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aplica IVA zero a bens alimentares essenciais."
+ },
+ {
+  "key": "152193:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Revê incentivos fiscais à I&D sem indicar o sentido líquido."
+ },
+ {
+  "key": "152190:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de IVA os bens alimentares essenciais."
+ },
+ {
+  "key": "152316:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Retira a isenção de IMI a barragens e centrais."
+ },
+ {
+  "key": "152338:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Clarifica isenção de IVA existente em pequenas remessas."
+ },
+ {
+  "key": "152568:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aplica IVA reduzido de 6% a obras de reabilitação."
+ },
+ {
+  "key": "152640:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Medidas fiscais de alívio para habitação própria e crédito."
+ },
+ {
+  "key": "152637:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de imposto do selo os empréstimos."
+ },
+ {
+  "key": "243283:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mecanismo do ISP compensa variação do IVA; receita sem mudança líquida."
+ },
+ {
+  "key": "233267:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alivia uns impostos e agrava outros; efeito líquido incerto."
+ },
+ {
+  "key": "233257:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Altera deduções específicas do IRS em favor dos contribuintes."
+ },
+ {
+  "key": "233256:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Altera o regime de residentes não habituais, sentido não claro."
+ },
+ {
+  "key": "243282:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "ISP semanal compensa variações do IVA; receita sem mudança líquida."
+ },
+ {
+  "key": "243294:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a isenção de IVA a mais bens essenciais."
+ },
+ {
+  "key": "243307:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga e prorroga a isenção de IVA em alimentos."
+ },
+ {
+  "key": "253372:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IVA para 13% e revoga o adicional do ISP."
+ },
+ {
+  "key": "253369:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Elimina o adicional ao ISP e a dupla tributação."
+ },
+ {
+  "key": "263392:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria IMT jovem e crédito bonificado."
+ },
+ {
+  "key": "121353:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Elimina o adicional ao ISP e a dupla tributação."
+ },
+ {
+  "key": "121429:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IVA dos serviços veterinários."
+ },
+ {
+  "key": "121430:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aplica taxa reduzida de IVA aos atos veterinários."
+ },
+ {
+  "key": "121431:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IVA da restauração para 6%."
+ },
+ {
+  "key": "152801:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga o prazo de isenção de IMI em prédios habitacionais."
+ },
+ {
+  "key": "152812:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IMT na habitação própria para jovens."
+ },
+ {
+  "key": "172962:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforma antecipada de enfermeiros; efeito fiscal secundário."
+ },
+ {
+  "key": "173113:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alivia impostos do trabalho e agrava os dos lucros; efeito líquido incerto."
+ },
+ {
+  "key": "233248:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Mantém a redução do IRS em 2024."
+ },
+ {
+  "key": "233247:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de IRS e TSU os aumentos de produtividade."
+ }
+]

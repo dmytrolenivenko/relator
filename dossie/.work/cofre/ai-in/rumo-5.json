@@ -1,0 +1,423 @@
+[
+ {
+  "key": "315576:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Alargar proteção das pessoas com deficiência no crédito bonificado à habitação",
+  "official": "Alarga a proteção das pessoas com deficiência no acesso ao regime do crédito bonificado à habitação",
+  "text": "Os interessados teriam de ser maiores de 18 anos e de cumprir um requisito previsto na própria lei no momento da concessão do crédito bonificado, independentemente das reavaliações posteriores. Não se poderia exigir a contratação de um seguro de vida para aceder às condições do regime de crédito bonificado. O valor máximo do empréstimo seria de 450 000 euros, atualizado todos os anos com base no índice de preços do consumidor, e o rácio financeiro de garantia seria de 100 %."
+ },
+ {
+  "key": "315574:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Apoio à renda e apoio jurídico para vítimas de violência doméstica (alteração ao Decreto-Lei n.º 308/2007, de 3 de setembro)"
+ },
+ {
+  "key": "315820:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Garantir acessibilidade universal nos edifícios e habitações públicos",
+  "official": "Define um regime de promoção e garantia de acessibilidade universal nos edifícios e habitações públicos",
+  "text": "Passaria a existir um plano plurianual para tornar acessíveis os edifícios e habitações públicos, elaborado pelo INR, I.P. O Orçamento do Estado teria de reservar verbas todos os anos para executar as intervenções. A EMPA faria um relatório anual sobre a execução."
+ },
+ {
+  "key": "377235:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Travão Caixa: travar os juros do crédito à habitação",
+  "text": "A Assembleia recomendaria ao Governo que a Caixa Geral de Depósitos não repercutisse, durante doze meses, as subidas do BCE decididas em 2026 nos créditos à habitação própria e permanente. O mecanismo cessaria quando o indexante regressasse ao nível médio anterior às decisões de 2026."
+ },
+ {
+  "key": "377266:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Pelo alargamento a todos os contratos a possibilidade de dedução de gastos com a prestação de crédito à habitação em sede de IRS",
+  "text": "A Assembleia da República recomendaria ao Governo que todos os contratos de crédito à habitação pudessem deduzir as prestações no IRS. A aprovação do Orçamento do Estado de 2012 limitou esta dedução apenas aos contratos celebrados até 31 de dezembro de 2011."
+ },
+ {
+  "key": "377250:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Reforço da resposta pública às situações de vulnerabilidade no arrendamento habitacional",
+  "text": "A Assembleia da República resolve... recomendar ao Governo que, no respeito pelas competências das entidades envolvidas e pelos direitos de arrendatários e senhorios: permitir o acesso ao apoio antes da instauração de um procedimento de despejo, com um serviço de referência por agregado. Reforçar os apoios temporários à renda e à regularização de atrasos, com natureza não reembolsável na medida da carência comprovada. Reforçar a capacidade de alojamento temporário adequado aos agregados vulneráveis sem alternativa habitacional, quando não seja possível manter o arrendamento. Informar a Assembleia da República sobre a execução no prazo de 180 dias."
+ },
+ {
+  "key": "315645:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a criação do Programa Nacional de Resiliência Sísmica e o reforço da fiscalização e da prevenção sísmica na construção e reabilitação urbana",
+  "text": "Recomendaria ao Governo a criação de um Programa Nacional de Resiliência Sísmica e o reforço da fiscalização de todas as obras de construção e reabilitação urbana. Daria prioridade a edifícios residenciais em zonas de maior perigosidade sísmica, estruturas públicas de utilização intensiva e famílias em situação de vulnerabilidade habitacional."
+ },
+ {
+  "key": "356785:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Recomenda a criação de um regime de cedência de imóveis devolutos do Estado para valorização e arrendamento",
+  "text": "A Assembleia da República recomendaria ao Governo que concluísse o inventário dos imóveis públicos. Em 3 meses, criaria um regime para ceder imóveis públicos devolutos ou subutilizados a projetos de habitação. Os imóveis seriam atribuídos por concurso, apenas para arrendamento."
+ },
+ {
+  "key": "356789:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a adoção de medidas urgentes para garantir o direito à habitação e a disponibilização do património público devoluto para fins habitacionais",
+  "text": "O Governo seria recomendado a concluir, com urgência, o inventário de imóveis públicos aptos para habitação, incluindo devolutos e em compropriedade. Deveria ainda apresentar um plano com cronograma e divulgar periodicamente a informação."
+ },
+ {
+  "key": "315927:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Baixar o IVA da construção de habitação e o IRS das rendas",
+  "official": "Reforma para a construção e aumento de oferta de habitação",
+  "text": "O IVA (imposto sobre o consumo) das empreitadas de construção de imóveis afetos à habitação desceria de 23% para 6%. O IRS (imposto sobre o rendimento das pessoas) pago sobre as rendas passaria a ser de 10%, em vez de 25%. O mecanismo de injunção no Procedimento Especial de Despejo seria revogado. O Adicional ao Imposto Municipal sobre Imóveis seria revogado. O património imobiliário devoluto do Estado seria disponibilizado, por processo concursal, para construção de habitação. O objetivo seria promover mais oferta de habitação, por via da construção e do arrendamento."
+ },
+ {
+  "key": "356201:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Isentar automaticamente de IMI em 2026 os prédios em concelhos em calamidade",
+  "official": "Prevê a Isenção excecional e automática de Imposto Municipal sobre Imóveis (IMI) relativa ao ano de 2026 aplicável aos concelhos declarados em situação de calamidade",
+  "text": "Os prédios situados em concelhos declarados em situação de calamidade ficariam, automaticamente, totalmente isentos de IMI (imposto anual sobre a casa ou terreno) em 2026. Ficariam de fora certas entidades do Código do IMI. O Estado compensaria os municípios pela receita perdida."
+ },
+ {
+  "key": "356234:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Baixar para 5% o IRS sobre as rendas de casas",
+  "official": "Prevê a redução da taxa especial que incide sobre rendimentos de arrendamento habitacional",
+  "text": "Os rendimentos prediais do arrendamento habitacional passariam a ser tributados à taxa única de 5% de IRS (imposto sobre o rendimento das pessoas), em todos os contratos de arrendamento habitacional, independentemente da duração. Vários números do mesmo artigo seriam revogados. A lei entraria em vigor com o Orçamento do Estado subsequente à sua publicação."
+ },
+ {
+  "key": "356538:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Repor regras para o alojamento local em zonas de pressão habitacional",
+  "official": "Reposição de medidas de regulação do alojamento local em zonas de pressão habitacional (Altera o Decreto-Lei n.º 128/2014, de 29 de agosto e o Decreto-lei n.º 76/2024, de 23 de outubro)",
+  "text": "Nas zonas de pressão habitacional, o registo de alojamento local duraria cinco anos, renovável por deliberação expressa da câmara municipal. Nas frações de edifícios que, no título constitutivo, se destinem a habitação, o registo dependeria de decisão prévia do condomínio. Ficariam suspensos os novos registos de apartamentos e estabelecimentos de hospedagem onde tenha sido declarada situação de carência habitacional."
+ },
+ {
+  "key": "356551:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Proibir vender imóveis públicos com aptidão habitacional em zonas carenciadas",
+  "official": "Regime de proteção do património imobiliário público com aptidão habitacional",
+  "text": "Ficaria proibido vender imóveis públicos com aptidão habitacional em áreas com carências habitacionais ou elevada pressão urbanística. Os procedimentos de venda em curso caducariam. O Governo enviaria todos os anos à Assembleia um relatório sobre estes imóveis."
+ },
+ {
+  "key": "356541:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Recuperar o regime do alojamento local e a contribuição extraordinária",
+  "official": "Recupera o regime jurídico do alojamento local e retoma a contribuição extraordinária sobre o alojamento local",
+  "text": "Seriam revogadas partes do Decreto-Lei de 2024 que mudou as regras do alojamento local. Voltariam a vigorar normas anteriores, de 2014 e de 2023, que tinham sido retiradas. A lei entraria em vigor 90 dias após a publicação."
+ },
+ {
+  "key": "356985:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Imóveis públicos sem uso: notificar a câmara ou vender em hasta pública",
+  "official": "Cria um regime de aceleração de utilização de imóveis públicos inutilizados",
+  "text": "A Estamo passaria a notificar diretamente a Câmara Municipal sobre os imóveis não utilizados que existam na sua circunscrição territorial. Se a Câmara Municipal onde o imóvel se situa não desse início aos procedimentos para a sua transferência no prazo de 6 meses a contar da notificação, ou recusasse essa delegação de competências no mesmo prazo, o imóvel teria de ser colocado à venda em hasta pública."
+ },
+ {
+  "key": "315797:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Autorizar o Governo a criar incentivos fiscais para a habitação",
+  "official": "Autoriza o Governo a aprovar medidas de desagravamento fiscal para o fomento de oferta de habitação",
+  "text": "O Governo ficaria autorizado a aprovar incentivos fiscais à construção, reabilitação, venda e arrendamento de imóveis habitacionais, alterando o Código do IVA (imposto sobre o consumo), o Código do IRS (imposto sobre o rendimento das pessoas), o Estatuto dos Benefícios Fiscais e o Código do IMT (imposto pago ao comprar um imóvel). Ficaria prevista a exclusão da tributação das mais-valias resultantes da transmissão de imóveis habitacionais, em caso de reinvestimento na aquisição de imóveis destinados ao arrendamento para habitação. O regime simplificado de arrendamento acessível isentaria de IRS e de IRC (imposto sobre o lucro das empresas) os rendimentos prediais dos contratos de arrendamento habitacional que cumprissem as condições definidas. Pessoas singulares passariam a ter restituição parcial do IVA suportado com serviços de empreitada de construção de imóveis destinados à sua habitação própria e permanente. As taxas de IMT aplicáveis a não residentes seriam alteradas: seria sempre de 7,5 % a taxa na aquisição, por não residente, de prédio urbano ou de fração autónoma destinado a habitação, salvo exceções."
+ },
+ {
+  "key": "315898:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a criação do Programa Nacional de Apoio às Cooperativas de Habitação",
+  "text": "A Assembleia da República recomenda ao Governo que crie, em 2026, um Programa Nacional de Apoio às Cooperativas de Habitação. O Estado, através do IHRU, poderia ceder gratuitamente terrenos públicos por um período não inferior a 75 anos e conceder financiamento bonificado até 80% do custo total das operações elegíveis. Os edifícios apoiados ficariam sob propriedade coletiva das cooperativas, sendo vedada a alienação total ou parcial."
+ },
+ {
+  "key": "315899:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Pelo reforço e diversificação dos recursos financeiros dos municípios para as políticas de habitação",
+  "text": "A Assembleia da República recomendaria ao Governo que estudasse a criação de agências de financiamento local, que obtivessem financiamento em condições iguais para todos os municípios. Regulamentaria a emissão de empréstimos obrigacionistas agrupados pelos municípios. Incentivaria o recurso ao financiamento colaborativo, nomeadamente através da emissão de empréstimos obrigacionistas dos municípios separadamente ou em conjunto com outros municípios."
+ },
+ {
+  "key": "315246:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Criar plataforma de registo de arrendatários municipais",
+  "official": "Cria a Plataforma de Registo de Arrendatários Municipais (PRAM)",
+  "text": "Seria criada a PRAM, uma plataforma nacional que centraliza toda a informação sobre a habitação pública disponível e sobre os seus beneficiários. Nos contratos de arrendamento de habitação municipal, ficariam proibidas a cessão da posição contratual, o subarrendamento, a hospedagem e o comodato. Se o arrendatário tivesse culpa de não cumprir estas regras, perderia o direito à habitação."
+ },
+ {
+  "key": "315403:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Alargar o crédito bonificado à habitação para pessoas com deficiência",
+  "official": "Altera a Lei n.º 64/2014, de 26 de agosto, que aprova o regime de concessão de crédito bonificado à habitação a pessoas com deficiência",
+  "text": "O crédito bonificado à habitação passaria a poder ser pedido também por membros do agregado familiar da pessoa com deficiência, desde que a habitação se destine comprovadamente à residência própria e permanente da pessoa com deficiência. O valor máximo do empréstimo passaria a ser de 450.000,00 euros. Quem tivesse beneficiado do crédito bonificado durante pelo menos cinco anos e deixasse de reunir os requisitos de incapacidade, mas mantivesse uma incapacidade igual ou superior a 20 %, passaria a ter uma redução da bonificação ao longo de quatro anos."
+ },
+ {
+  "key": "356996:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Alargar o IVA reduzido à promoção imobiliária para habitação",
+  "official": "Correções da aplicação do IVA reduzido para a construção de habitação própria e permanente e arrendamento moderado",
+  "text": "A promoção imobiliária, e não apenas as empreitadas de construção e reabilitação, passaria a beneficiar expressamente da taxa reduzida de IVA (imposto sobre o consumo), quando incidisse sobre imóveis não isentos de IVA destinados à venda para habitação própria e permanente ou ao arrendamento habitacional. O regime transitório de um decreto-lei de 2026 passaria a abranger também as operações urbanísticas cujos procedimentos de licenciamento ou comunicação prévia estivessem pendentes de avaliação ou decisão na data da entrada em vigor do regime, e não apenas as que se iniciassem a partir dessa data."
+ },
+ {
+  "key": "315282:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que proceda à regulamentação do fundo de emergência para a habitação",
+  "text": "A Assembleia da República recomendaria ao Governo que regulamentasse o fundo de emergência para a habitação, previsto no Orçamento do Estado para 2024. Este fundo daria apoio de emergência a pessoas privadas da sua habitação sem alternativa, apoio ao pagamento de renda às famílias em dificuldades e contributo para soluções para pessoas sem-abrigo."
+ },
+ {
+  "key": "315316:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que identifique e mobilize os fogos devolutos e disponíveis para habitação",
+  "text": "A Assembleia recomendaria ao Governo um regime especial para mobilizar casas vazias há mais de 5 anos. Seriam inscritas numa lista de arrendamento gerida pela Câmara Municipal. Também identificaria imóveis devolutos, prédios em ruínas e terrenos para construção."
+ },
+ {
+  "key": "356779:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo o reforço da identificação, transparência e mobilização do património imobiliário público para fins habitacionais",
+  "text": "recomendar ao Governo que: 1. Reforce, consolide e operacionalize um programa nacional integrado de identificação, caracterização, transparência e mobilização do património imobiliário público que seja devoluto, abandonado ou subutilizado, para fins habitacionais. Reforce os mecanismos de transparência e acessibilidade pública da informação relativa ao património imobiliário público abrangido pelo programa referido no n.º 1, designadamente através de plataforma digital acessível e georreferenciada. Promova, antes da alienação, concessão, reafetação ou afetação a finalidades não habitacionais de imóveis públicos abrangidos pelo programa referido no n.º 1, a avaliação prévia da respetiva aptidão para utilização habitacional. Apresente anualmente à Assembleia da República relatório consolidado sobre: o número de imóveis identificados e recuperados."
+ },
+ {
+  "key": "356787:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a criação de um programa nacional de levantamento, transferência e reabilitação de património público habitacional devoluto, com prioridade aos bairros do Estado abandonados",
+  "text": "Os deputados recomendam ao Governo que faça, com urgência, um inventário completo dos imóveis públicos vazios, subutilizados ou abandonados, suspendendo qualquer venda até ficar concluído. Crie um Programa Nacional de Reabilitação de Bairros Públicos Abandonados, abrangendo designadamente: antigos bairros prisionais, bairros de barragens e centrais hidroelétricas, bairros industriais do antigo setor público, vilas operárias e complexos habitacionais de empresas de capitais públicos. Assegure a transferência célere da gestão destes imóveis para os municípios interessados. Crie uma linha de financiamento específica, no âmbito do Orçamento do Estado e dos fundos europeus, destinada exclusivamente à reabilitação destes bairros."
+ },
+ {
+  "key": "356365:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Proibir comissão ao pagar antes o crédito à habitação variável",
+  "official": "Revoga a possibilidade de cobrança de comissão de reembolso antecipado nos contratos de crédito à habitação com taxa de juro variável",
+  "text": "Nos créditos à habitação com taxa de juro variável, os bancos deixariam de poder cobrar qualquer comissão sobre o capital reembolsado antecipadamente. Seria também eliminada uma das regras atuais sobre esta matéria. A lei entraria em vigor no dia seguinte à sua publicação no Diário da República."
+ },
+ {
+  "key": "356354:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Proteger a casa própria quando sobe a Euribor",
+  "official": "Regime extraordinário de proteção da habitação própria face ao aumento dos encargos com o crédito à habitação",
+  "text": "Quando a Euribor subisse, os outros custos e encargos do crédito à habitação teriam de baixar, para que o custo total não passasse o fixado no início do contrato. Quando a taxa de esforço ultrapassasse 35%, os bancos não poderiam recusar renegociar as prestações, que seriam reduzidas até chegar a esse valor. Entregar a casa ao banco para saldar a dívida seria admitido sem que o banco se pudesse opor."
+ },
+ {
+  "key": "356812:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Limitar o desconto fiscal às rendas moderadas",
+  "official": "Promoção de verdadeiras rendas moderadas (Altera o Decreto-Lei n.º 97/2026, de 30 de maio de 2026)",
+  "text": "O desconto fiscal passaria a aplicar-se só aos contratos em que a renda mensal não ultrapasse os limites gerais por tipologia e concelho, fixados numa portaria de 2019. Esses limites seriam atualizados todos os anos, de acordo com o coeficiente fixado para a atualização das rendas habitacionais."
+ },
+ {
+  "key": "356984:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Criar uma bolsa de habitação e regular o alojamento local",
+  "official": "Promover o Direito à Habitação  (Altera o Decreto-Lei n.º 308/2007, de 3 de setembro, o Decreto-Lei n.º 128/2014, de 29 de agosto, a Lei n.º 56/2023, de 6 de outubro, o Decreto-Lei n.º 97/2026, de 30 de maio de 2026 e Código do Imposto sobre o Rendimento das Pessoas Singulares, aprovado pelo Decreto-Lei n.º 442-A/88, de 30 de novembro)",
+  "text": "Seria criada uma bolsa de habitação, em que seria preponderante a ação do Estado e dos municípios. Voltariam as medidas de regulação do alojamento local nas zonas de pressão habitacional, como a validade quinquenal dos registos e a autorização prévia do condomínio. O benefício fiscal ficaria dependente de a renda ser efetivamente acessível, com base nos limites por tipologia e concelho de uma portaria de 2019. As vítimas de violência doméstica a quem tivesse sido concedido o respetivo estatuto passariam a aceder de forma prioritária ao apoio à renda no âmbito do Porta 65. O objetivo seria promover o acesso ao direito à habitação, alterando vários diplomas."
+ },
+ {
+  "key": "315446:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Recomenda a realização urgente do levantamento exaustivo das famílias em situação de vulnerabilidade habitacional",
+  "text": "delibere recomendar ao Governo que: proceda, em articulação com as Autarquias, ao levantamento urgente e exaustivo dos agregados familiares em risco de desalojamento, já desalojados, bem como de novos núcleos habitacionais precários. Disponibilize, de forma célere, as verbas do Fundo de Emergência para a Habitação para a mobilização de alojamento temporário. Apresente publicamente um relatório anual com dados relativos à evolução e execução dos vários programas de apoio à habitação."
+ },
+ {
+  "key": "377236:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que promova uma política de arrendamento que proteja os inquilinos nos casos de informalidade",
+  "text": "Recomendaria ao Governo uma política de arrendamento que proteja os inquilinos em situações de informalidade. O inquilino poderia intimar o senhorio a regularizar o contrato. Se a intimação falhar, a injunção efetivaria contratos já existentes."
+ },
+ {
+  "key": "377251:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Reforço da liberdade de escolha dos seguros associados ao crédito à habitação",
+  "text": "A Assembleia da República recomenda ao Governo que promova alterações legislativas para que a escolha ou substituição dos seguros do crédito à habitação, mantendo garantias equivalentes, não piore as condições do empréstimo. A proteção aplica-se também aos contratos já em vigor, nas substituições feitas após a entrada em vigor das novas regras, sem exigir renegociação do crédito. Recomenda-se ainda reforçar a clareza e a comparabilidade da informação sobre o custo dos seguros."
+ },
+ {
+  "key": "377267:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Por uma política de arrendamento que sirva à classe média e às famílias mais vulneráveis",
+  "text": "Recomendaria ao Governo manter o controlo das rendas nos novos contratos. Promoveria um teto para a caução, ajustado à situação económica do arrendatário. Aprovaria um projeto piloto de tetos às rendas, temporário e a pedido do arrendatário."
+ },
+ {
+  "key": "377293:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a avaliação dos prazos e a clarificação das condições de reinvestimento em habitação própria e permanente",
+  "text": "Avalie os prazos de reinvestimento posterior à venda, de inscrição matricial e de afetação a habitação própria e permanente, e pondere o seu alargamento. Trabalhar em casa, incluindo em teletrabalho, não faria perder, por si só, a exclusão, se a casa for habitação própria e permanente."
+ },
+ {
+  "key": "377218:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Dar direito a renegociar o crédito à habitação com taxa de esforço elevada",
+  "official": "Cria um regime de proteção dos mutuários em situação de agravamento significativo da taxa de esforço no crédito à habitação própria e permanente",
+  "text": "O mutuário de crédito à habitação própria e permanente cujos encargos mensais do crédito fossem iguais ou superiores a 55% do rendimento líquido mensal do agregado familiar (a taxa de esforço) teria direito a requerer a renegociação do contrato. A instituição de crédito teria de avaliar a capacidade financeira do mutuário e apresentar, no prazo máximo de 20 dias úteis, pelo menos duas propostas adequadas à recuperação de uma taxa de esforço sustentável. Com taxa de esforço igual ou superior a 50%, a instituição de crédito teria de avaliar oficiosamente a situação financeira do mutuário. Durante a renegociação, e enquanto o mutuário cumprisse os deveres de colaboração, a instituição não poderia promover a execução da hipoteca sobre a habitação, nem cobrar comissões ou despesas pela análise das propostas."
+ },
+ {
+  "key": "377253:casa",
+  "line": "casa",
+  "a": "mais Estado e regras",
+  "b": "mais mercado",
+  "kind": "lei",
+  "title": "Criar garantia pública para rendas por pagar e danos no arrendamento",
+  "official": "Cria a Garantia Pública de Segurança no Arrendamento Habitacional e promove o desenvolvimento do mercado de seguros privados no arrendamento habitacional",
+  "text": "Criar-se-ia uma garantia pública para o arrendamento de casas, de adesão voluntária e dependente do acordo entre senhorio e arrendatário. Cobriria rendas por pagar e danos na casa causados pelo arrendatário. Poderiam aderir jovens dos 18 aos 35 anos ou pessoas até certo rendimento. O Governo teria de promover seguros privados para estes riscos."
+ },
+ {
+  "key": "121389:clima",
+  "line": "clima",
+  "a": "mais ambição",
+  "b": "menos regras",
+  "kind": "recomendação",
+  "title": "Nem mais um euro da União Europeia para a guerra de Putin. Recomenda ao Governo que defenda no Conselho Europeu a adoção de um mecanismo de retenção dos pagamentos por combustíveis fósseis à Federação Russa e, através do estabelecimento de uma conta fiduciária num estado terceiro, de constituição de um fundo de reconstrução da Ucrânia a título de reparações de guerra"
+ },
+ {
+  "key": "131785:clima",
+  "line": "clima",
+  "a": "mais ambição",
+  "b": "menos regras",
+  "kind": "recomendação",
+  "title": "Regulamentação da instalação de novos projetos de centrais fotovoltaicas",
+  "text": "Projeto de Resolução n.º 180/XV/1.ª\nRegulamentação da instalação de novos projetos de centrais fotovoltaicas\nExposição de motivos\nTem-se vindo a assistir à autorização de instalação de grandes centrais fotovoltaicas em zonas que implicam a desflorestação de vastas áreas, apesar dos projetos serem sujeitos a avaliação de impacte ambiental.\nEsta prática tem levado a forte contestação das populações afetadas e de organizações não governamentais do ambiente com prejuízos para o ambiente, saúde das populações e para o turismo.\nSe, por um lado, essas centrais fotovoltaicas são um contributo fundamental para a autonomia de produção energética e a redução de gases com efeito de estufa, por outro, ao implicar a desflorestação de vastas áreas apresentam significativos impactes ambientais negativos com a destruição de ecossistemas, para além de contrariarem os princípios básicos da adaptação às alterações climáticas e do combate à desertificação visto que as árvores são fundamentais para a diminuição da temperatura local, através do sombreamento e da retenção de recursos hídricos no solo. Em alguns casos, a localização das centrais coloca em risco largos hectares de floresta e a vida de milhares de aves e outras espécies.\nAs avaliações de impacte ambiental destes projetos, tipicamente contabilizam o efeito líquido das emissões de gases com efeito de estufa, ou seja, as emissões evitadas através da produção de energia solar deduzidas da captura de carbono que deixa de ocorrer pela desflorestação. Os efeitos relacionados com a destruição de ecossistemas, aumento da temperatura local e de desertificação, apresentam, quanto muito, uma mera menção.\nApesar de serem efeitos de mais difícil quantificação que as emissões de gases com efeito de estufa, são aspectos de crucial importância para o país e que não podem continuar a ser menosprezados no âmbito da avaliação de impacte ambiental.\nCom efeito, de acordo com o Relatório do Estado do Ambiente de 2019, do total de projectos submetidos a avaliação de impacto ambiental entre 2008 e 2018, apenas 5% tiveram uma declaração de impacto ambiental desfavorável, sendo os restantes 95% objecto de declaração de impacto ambiental favorável condicionada1.\nEstas estatísticas vêm demonstrar que a actual legislação de AIA não é suficiente para defender o ambiente nem promover a sustentabilidade porque tem em conta questões de índole económico-financeira, permite “compensar” danos ambientais e autoriza a localização de projectos em áreas sensíveis sem que sejam sujeitos a AIA, para além de desvalorizar um dos maiores desafios do país que é a adaptação às alterações climáticas.\nEstas questões estruturais que levam a que apenas 5% dos projectos sujeitos a AIA não sejam aprovados, têm profundos impactos seja na localização de projectos em áreas inundáveis em cenários de alterações climáticas, a aprovação de projectos de elevada intensidade hídrica em zonas de risco de desertificação, ao betonamento da costa para projectos turísticos,"
+ },
+ {
+  "key": "152290:clima",
+  "line": "clima",
+  "a": "mais ambição",
+  "b": "menos regras",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo o fim dos apoios e lucros perversos no âmbito do comércio de carbono"
+ },
+ {
+  "key": "152434:clima",
+  "line": "clima",
+  "a": "mais ambição",
+  "b": "menos regras",
+  "kind": "recomendação",
+  "title": "Promove a transformação dos resíduos orgânicos em fonte de energia verde",
+  "text": "Projeto-Resolução n.º 445/XV/1ª\nPromove a transformação dos resíduos orgânicos em fonte de energia verde\nExposição de Motivos\nO Plano Estratégico para os Resíduos Urbanos PERSU 2030 objetiva a orientação para a implementação de ações alinhadas com as políticas e estratégias comunitárias, pretendo contribuir não só para uma maior prevenção de resíduos, mas também para o incremento da reutilização e reciclagem dos resíduos urbanos. Este é um importante contributo para uma economia circular, com consequente redução de consumo de matérias-primas, menos produção de resíduos indiferenciados, redução do espaço ocupado em aterros e contribuição para a neutralidade carbónica em 2050.\nO Decreto-Lei n.º 102-D/2020, de 10 de dezembro, aprovou o regime geral da gestão de resíduos, o regime jurídico da deposição de resíduos em aterro e altera o regime da gestão de fluxos específicos de resíduos. Este Decreto transpõe as Diretivas (UE) n.º 2018/849, 2018/850, 2018/851 e 2018/852, que espelham as reformas regulamentares aprovadas pela Comunidade Europeia no âmbito de um dos pilares relevantes do PRR, relacionado com a Transição Verde. Esta tem como objectivo a descarbonização da indústria e a produção de gases renováveis, por forma a contribuir para uma economia mais competitiva e eficiente, assim como menos dependente de energias fósseis.\nDeve-se ainda ter em conta que a Diretiva n.º 2018/851 do Parlamento Europeu e do Conselho, de 30 de maio de 2018, aumentou as metas estabelecidas na Diretiva n.º 2008/98/CE referentes aos resíduos rumo a uma economia circular na União Europeia, ficando definido que a partir de 1 de janeiro de 2027, os Estados Membros só poderão contabilizar como reciclados os biorresíduos urbanos que entrarem no tratamento aeróbio ou anaeróbio se tiverem sido objeto de recolha seletiva ou de separação na fonte. Mais, os resíduos urbanos biodegradáveis que entram no tratamento aeróbio e\n1\nanaeróbio podem ser contabilizados como reciclados quando esse tratamento gerar um composto, digerido, ou outro resultante do tratamento - Artigo 11º, nº 4.\nTendo o Ministério do Ambiente e da Ação Climática apresentado em julho de 2020, as Orientações Estratégicas para os Biorresíduos, em que considerando a necessária articulação entre as entidades municipais e as SGRU’s1, objetiva a recolha seletiva de biorresíduos, a promoção da utilização do composto resultante da sua valorização, a recuperação do biogás resultado do processo de digestão anaeróbia e subsequente conversão em biometano.\nÉ igualmente estabelecido que devem promover a utilização de composto orgânico no setor agrícola, na jardinagem ou na regeneração de áreas degradadas e como contributo para a poupança de fertilizantes minerais, dando prioridade, tanto quanto possível, à utilização de composto em detrimento do digerido. Para além disso, quando apropriado, deve ser promovida a utilização de biogás proveniente da digestão anaeróbia para fins energéticos, para utilização direta nas próprias inst"
+ },
+ {
+  "key": "152574:clima",
+  "line": "clima",
+  "a": "mais ambição",
+  "b": "menos regras",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que proceda à criação de um Fundo de Garantia para os Riscos Climáticos e Sísmicos",
+  "text": "Projeto de Resolução n.º 521/XV\nRecomenda ao Governo que proceda à criação de um Fundo de Garantia para os Riscos Climáticos e Sísmicos\nAs chuvas fortes que, no final de 2022, provocaram inundações em várias cidades portuguesas, vieram expor a falta de cobertura que a generalidade dos consumidores tem perante riscos climáticos. Mesmo algumas pessoas que, por terem seguros contra danos próprios ou seguros multirriscos, julgavam estar seguradas contra este tipo de fenómenos, verificaram que, afinal, estavam desprotegidas. Dados avançados pela Associação Portuguesa de Seguradores (APS) quanto às indemnizações a pagar pelas empresas de seguros na sequência das cheias que atingiram a cidade de Lisboa e que indicam que somente 10% a 15% das perdas estão efetivamente cobertas por seguros que incluem fenómenos naturais, e as indemnizações devidas pelas seguradoras na sequência destas cheias são já estimadas em cerca de 17 milhões de euros, o que deixa para a imaginação o verdadeiro impacto desta ocorrência.\nMas não são apenas as cheias que causam preocupação. Pelo contrário, e sem prejuízo da gravidade dos demais fenómenos naturais, muitos deles suscitados pelas alterações climáticas, o risco sísmico tem sido apontado de forma recorrente como o mais gravoso para Portugal. São impressivas as estimativas da Associação Portuguesa de Seguradoras (APS) que sugerem que um sismo com as características do de 1755, que teve uma magnitude de 8,75 na escala de Richter, poderia resultar em perdas económicas no valor de 20% do nosso PIB. Os sismos que abalaram recentemente a Turquia e a Síria, com magnitudes de 7,8 e 7,5 na escala de Richter, respetivamente, são um exemplo dramático das consequências que um fenómeno deste tipo pode atingir. Estima-se que um sismo desta magnitude, a ocorrer em Portugal, afetaria uma área muito extensa do território, estendendo-se possivelmente de Beja a Aveiro.\nA Autoridade de Supervisão de Seguros e Fundos de Pensões (ASF) tem vindo a alertar para este risco, defendendo que esta é a catástrofe natural potencialmente mais gravosa para a sociedade e para a economia portuguesas, e há mais de uma década que vem insistindo na criação de um fundo sísmico. Em audição na Comissão de\n1\nOrçamento e Finanças, a Presidente da ASF, Margarida Corrêa de Aguiar, reiterou estas preocupações, afirmando que “o risco sísmico é o risco catastrófico mais gravoso com que o país se defronta» e que «faz todo o sentido que encontremos uma solução para acumular capital para fazer face a uma eventual materialização deste risco», o que «terá que ser feito com mutualização de risco, com partilha de responsabilidades entre segurados e seguradores”.\nPara o Grupo Parlamentar\nCom efeito, os danos causados por sismos, inundações, tempestades e ocorrências similares só estão, tipicamente, salvaguardados por seguros específicos com cobertura de fenómenos da natureza. Estes seguros, sendo de adesão voluntária, têm custos acrescidos para os consumidores, o que logo à part"
+ },
+ {
+  "key": "172819:clima",
+  "line": "clima",
+  "a": "mais ambição",
+  "b": "menos regras",
+  "kind": "recomendação",
+  "title": "Memorando de entendimento com vista à implementação de uma solução definitiva de caráter integrado para o problema da poluição suinícola na bacia hidrográfica do rio Lis",
+  "text": "PROJETO DE RESOLUÇÃO Nº 635/XV/1ª\nMemorando de entendimento com vista à implementação de uma solução definitiva de caráter integrado para o problema da\npoluição suinícola na bacia hidrográfica do rio Lis\nHá décadas que se arrastam os problemas de poluição na bacia hidrográfica do rio Lis, no distrito de Leiria, em resultado de descargas provenientes das indústrias suinícolas. Existe também uma longa cronologia de promessas e de intenções governativas que visaram a identificação de medidas para os problemas em causa, mas que acabaram por não ter o devido seguimento, continuando a verificar-se uma situação profundamente negativa para o ambiente, para a qualidade de vida das populações e para os interesses dos próprios produtores suinícolas. Na verdade, tem faltado vontade política e capacidade institucional para se acordarem termos de entendimento em que todas as partes se comprometem a desenvolver esforços objetivos, em função das respetivas competências, para resolver ou mitigar substancialmente o problema da poluição. Recorde-se que a região de Leiria concentra cerca de 15% do total da produção suinícola nacional, tendo este setor um peso considerável em termos de emprego e criação de riqueza. Estima-se que nos concelhos de Leiria, Porto de Mós e Batalha se concentrem cerca de quatrocentas suiniculturas e trezentos mil animais. Há uma reconhecida importância socioeconómica, mas este setor acarreta também grandes pressões ambientais. Apesar dos esforços de modernização dos processos produtivos e da maior exigência ao nível dos licenciamentos e da exploração agropecuária há ainda muito a fazer para mitigar a pegada ecológica do setor, especialmente no que diz respeito ao tratamento dos efluentes e à salvaguarda dos recursos hídricos.\n1\nNo historial de propostas de solução, esteve prevista a construção de uma Estação de Tratamento de Efluentes Suinícolas (ETES), por via de uma candidatura a financiamento comunitário que acabaria por falhar em 2017. Posteriormente o Ministério do Ambiente mudaria de perspetiva sobre a necessidade e viabilidade desta solução sendo apontada a possibilidade de aproveitamento das ETAR’s existentes no subsistema do Lis, o que foi rejeitado pela Comunidade Intermunicipal da Região de Leiria e pela empresa concessionária Águas do Centro Litoral S. A.\nPosteriormente, o Despacho nº 6312/2019, determinou a necessidade de ser criado um serviço público destinado ao tratamento e valorização dos efluentes agropecuários e agroindustriais, encarregando a empresa pública AdP Energia Renováveis e Serviços Ambientais S.A. de estudar e apontar uma solução de recolha, tratamento e valorização dos efluentes. Até ao momento desconhecem-se os resultados destas diligências, não sendo públicos os estudos realizados.\nMais recentemente foi finalmente aprovada a Estratégia Nacional para os Efluentes Agropecuários e Agroindustriais (ENEAPAI 2030), através da Resolução do Conselho de Ministros n.º 6/2022, de 25 de janeiro. Apesar da relevância es"
+ },
+ {
+  "key": "173040:clima",
+  "line": "clima",
+  "a": "mais ambição",
+  "b": "menos regras",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que incentive o consumo de sacos reutilizáveis sustentáveis e que assegure maior transparência na cobrança e afetação de receitas da contribuição sobre sacos de plástico, prevista na Lei n.º 82-D/2014, de 31 de dezembro",
+  "text": "Projeto de Resolução n.º 753/XV/1.ª\nRecomenda ao Governo que incentive o consumo de sacos reutilizáveis sustentáveis e que assegure maior transparência na cobrança e afetação de receitas da contribuição sobre sacos\nde plástico, prevista na Lei n.º 82-D/2014, de 31 de dezembro\nExposição de motivos\nCerca de 170 mil biliões de pedaços de plástico, principalmente microplásticos, foram despejados no mar desde 2005, o equivalente a cerca de 2,3 milhões de toneladas. Números que poderão estar não só subestimados, como deverão registar um aceleramento, se continuarmos a falhar na tomada de ação política. Se os governantes não chegarem rapidamente a um acordo e agirem concertadamente, o consumo de plástico nos países do G20 poderá atingir os 451 milhões de toneladas até 2050, o que é quase o dobro do registado em 2019 (261 milhões de toneladas). Dados os níveis de consumo de plástico e as quantidades descartadas indevidamente no ambiente terrestre e marinho, a resposta não pode continuar a estar assente fundamentalmente em soluções de fim de linha como a reciclagem que, conforme nos mostram os números, está longe de ser suficiente para resolver o problema, mesmo nos países mais desenvolvidos. Nos últimos anos Portugal tem feito um esforço significativo para reduzir o consumo de sacos de plástico e, desta forma, também, o consumo de plástico. Entre as medidas de sentido positivo adotadas, destacam-se: a criação de uma contribuição financeira associada aos sacos de plástico leves (< 50 mícron de espessura) e sacos de plástico muito leves (< 15 mícron de espessura), enquadrada na Lei n.º 82-D/2014, de 31 de dezembro, e nos artigos 31.º e 43.º do Decreto-Lei n.º 152-D/2017, de 11 de dezembro; a proibição da disponibilização gratuita de sacos de caixa (salvo na venda a granel), por via do artigo 25.º, n.º 4, do Decreto-Lei n.º 152D/2017, de 11 de dezembro; e o Decreto-Lei n.º 78/2021, de 24 de setembro, que tendo em vista o objetivo de promover um comportamento de consumo responsável por parte dos consumidores e de reduzir os resíduos produzidos, fixou a obrigação de os produtores que\n1\ncolocam no mercado vários produtos de plástico de utilização única, entre eles os sacos de plástico leves, a terem de promover anualmente campanhas de informação e sensibilização dos consumidores e utilizadores. Em sentido idêntico, destaca-se ainda um conjunto de medidas que o [partido] conseguiu aprovar para garantir a redução do plástico no nosso país, onde se incluem, por exemplo, a criação de um sistema de incentivo à devolução e depósito de embalagens de bebidas em plástico, vidro, metais ferrosos e alumínio (Lei n.º 69/2018, de 26 de dezembro), o fim da disponibilização de loiça de plástico de uso único no setor da restauração (prevista na Lei n.º 76/2019, de 2 de setembro) e a criação de uma contribuição sobre as embalagens de uso único (prevista no Orçamento do Estado para 2020, aprovado pela Lei n.º 2/2020, de 31 de março). De acordo com um estudo do ISCTE1, de 2018, "
+ },
+ {
+  "key": "173087:clima",
+  "line": "clima",
+  "a": "mais ambição",
+  "b": "menos regras",
+  "kind": "recomendação",
+  "title": "Reformulação da proposta para instalação de turbinas eólicas offshore, tendo por base evidências ambientais, sociais e económicas",
+  "text": "Projeto-Resolução n.º 776/XV/1ª\nReformulação da proposta para instalação de turbinas eólicas offshore, tendo por base evidências ambientais, sociais e económicas\nExposição de motivos A tecnologia relacionada com a energia eólica offshore tem-se revelado como uma nova tendência mundial no que respeita à produção de energia renovável, tendo por base reconhecidos avanços tecnológicos, mas também pela necessidade de salvaguardar a autonomia energética e segurança de abastecimento. De acordo com o panorama atual, a Europa lidera o setor de energia eólica offshore instalada, com 16 gigawatts, havendo a ambição europeia de instalar mais 21 GW até 2028. A Finlândia tornou-se o terceiro país da Europa a realizar leilões de arrendamento de espaço público marítimo para energia eólica offshore, sendo que a Polónia está a realizar o seu segundo leilão neste formato, tendo por base o já ocorrido no Reino Unido. Estes leilões têm tido por base critérios não relacionados exclusivamente com o preço, como é o caso francês, em que estando a decorrer 6 leilões para 3,25GW, o preço apenas pesou 75% do procedimento, tendo outros fatores sido considerados, nomeadamente um fundo para monitorização ambiental. Por sua vez, Espanha, que tem 4.964 km de Costa Litoral já aprovou o Plano de Espaço Marítimo com 5.000 km2 para eólica flutuante offshore, tendo por objetivo 3 GW até 2030. Portugal, que tem apenas 1.793 964 km de Costa Litoral, mapeou zonas para este tipo de infraestruturas de produção de energia renovável. O atual Governo manifestou a intenção de leiloar até 11 GW a partir do final de 2023, começando por leiloar até 2 GW, nas áreas de Viana do Castelo e Figueira da Foz. A meta proposta até 2030 é alcançar 10 GW, estando em causa uma área de 320.000 hectares ou 3.200 km2. Esta área corresponde a cerca de um terço da nossa plataforma continental, com um dos parques propostos a ser, sozinho, maior do que a Ilha da Madeira.\n1\nAtualmente, o Governo já está na posse do relatório relacionado com esta pretensão de lançamento do leilão das eólicas offshore, que foi elaborado por um grupo de trabalho criado para o efeito, segundo o Despacho n.º 11404/2022 de 23 de setembro1 - Gabinetes dos Secretários de Estado do Mar, do Ambiente e da Energia e das Infraestruturas. O despacho determinava a responsabilidade de propor as áreas preferenciais para instalar as turbinas eólicas offshore, com inerentes identificações de potências, dos pontos de interligação à Rede Nacional de Transporte de Eletricidade, assim como o modelo para atribuição de títulos de reserva de capacidade e dos títulos de utilização privativa do espaço marítimo. Este grupo de trabalho é ainda responsável pela elaboração de um estudo técnicoeconómico objetivando que estes centros electroprodutores venham a dar resposta às necessidades de eletricidade, derivados dos investimentos previstos para produção de hidrogénio; assim como de “avaliar as necessidades de desenvolvimento das infraestruturas portuárias quer p"
+ }
+]

@@ -1,0 +1,272 @@
+[
+ {
+  "key": "172852:casa",
+  "side": "incerto",
+  "strength": null,
+  "why": "Só o título; não permite saber o que muda."
+ },
+ {
+  "key": "172862:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Partilha de dados patrimoniais entre entidades."
+ },
+ {
+  "key": "233261:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita o aumento das rendas."
+ },
+ {
+  "key": "263379:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Impõe controlo de rendas."
+ },
+ {
+  "key": "263398:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Fundo de habitação financiado por taxa sobre compras caras de não residentes."
+ },
+ {
+  "key": "152643:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acelera fundos do PRR e avalia o arrendamento."
+ },
+ {
+  "key": "152634:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda travar a especulação e proteger a habitação."
+ },
+ {
+  "key": "131678:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Ajusta tributação por sinais de fortuna e gestão de habitação pública."
+ },
+ {
+  "key": "151911:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Aumenta a dedução fiscal das despesas com habitação."
+ },
+ {
+  "key": "151942:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Medidas fiscais de ajuda às famílias com crédito."
+ },
+ {
+  "key": "151959:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Torna a primeira habitação impenhorável e permite dação em pagamento."
+ },
+ {
+  "key": "151957:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Programa público para arrendar casas a preços acessíveis."
+ },
+ {
+  "key": "151985:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "IVA reduzido em serviços de eficiência hídrica."
+ },
+ {
+  "key": "152059:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Linha de crédito de apoio a titulares de crédito à habitação."
+ },
+ {
+  "key": "152265:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio financeiro a cooperativas de habitação."
+ },
+ {
+  "key": "152316:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Impede isenção de IMI a barragens; fora da habitação."
+ },
+ {
+  "key": "152571:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Permite a privados reabilitar imóveis do Estado para arrendamento."
+ },
+ {
+  "key": "152568:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aplica IVA reduzido de 6% às obras de reabilitação."
+ },
+ {
+  "key": "152640:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Benefícios fiscais para proprietários e senhorios."
+ },
+ {
+  "key": "233255:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Permite adiar o pagamento de juros do crédito à habitação."
+ },
+ {
+  "key": "263380:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita a variação da taxa de esforço no crédito."
+ },
+ {
+  "key": "263390:casa",
+  "side": "incerto",
+  "strength": null,
+  "why": "Só o título; não permite saber o que muda."
+ },
+ {
+  "key": "263392:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pacote para jovens: renda Porta 65, crédito bonificado e IMT."
+ },
+ {
+  "key": "263395:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Regime excecional para pôr imóveis devolutos ao uso."
+ },
+ {
+  "key": "263397:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Combate a especulação e reforça a proteção dos inquilinos."
+ },
+ {
+  "key": "121362:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Altera o arrendamento para proteger inquilinos."
+ },
+ {
+  "key": "121539:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Protege frações habitacionais da conversão em alojamento local."
+ },
+ {
+  "key": "152808:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga beneficiários de apoios à renda e ao crédito."
+ },
+ {
+  "key": "152801:casa",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga o prazo de isenção de IMI da habitação própria."
+ },
+ {
+  "key": "152812:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz o IMT na compra de casa por jovens."
+ },
+ {
+  "key": "172891:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Alivia a taxa de esforço do crédito à habitação."
+ },
+ {
+  "key": "243311:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede a conclusão do inventário de imóveis do Estado."
+ },
+ {
+  "key": "152022:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio de 40% ao aumento da prestação do crédito."
+ },
+ {
+  "key": "152601:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede contratação de pessoal para as políticas públicas de habitação."
+ },
+ {
+  "key": "152565:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça o acesso à habitação pública na lei de bases."
+ },
+ {
+  "key": "152590:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça verbas municipais para várias finalidades, incluindo renda acessível."
+ },
+ {
+  "key": "152639:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Simplifica licenciamentos e flexibiliza o uso do solo para habitação."
+ },
+ {
+  "key": "152599:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita a isenção fiscal de fundos imobiliários ao arrendamento acessível."
+ },
+ {
+  "key": "152641:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Subsídio de renda transitório e mitigação dos juros."
+ },
+ {
+  "key": "263808:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga a contribuição extraordinária sobre o alojamento local."
+ },
+ {
+  "key": "263810:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Isenta de IMT e selo a compra de casa por jovens."
+ },
+ {
+  "key": "314485:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede o fim do decreto que flexibiliza o alojamento local."
+ },
+ {
+  "key": "314501:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Financiamento para adaptar casas a pessoas com mobilidade reduzida."
+ },
+ {
+  "key": "263488:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria regime especial de proteção da habitação arrendada."
+ },
+ {
+  "key": "263525:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa a tributação autónoma das rendas."
+ }
+]

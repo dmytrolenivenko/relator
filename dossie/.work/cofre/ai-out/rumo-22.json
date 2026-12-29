@@ -1,0 +1,272 @@
+[
+ {
+  "key": "243329:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Alarga a rede pública de ensino artístico especializado."
+ },
+ {
+  "key": "263392:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Habitação jovem: renda, crédito bonificado e IMT; fora desta linha."
+ },
+ {
+  "key": "121627:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda valorizar profissionais e o SNS no Algarve."
+ },
+ {
+  "key": "121626:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar o hospital público e a capacidade do SNS em Coimbra."
+ },
+ {
+  "key": "131668:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda médico de família do SNS para todos os cidadãos."
+ },
+ {
+  "key": "152236:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda vinculação e progressão na carreira dos professores."
+ },
+ {
+  "key": "152237:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda promover a escola pública e os direitos dos professores."
+ },
+ {
+  "key": "152241:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comparticipação de um medicamento; não move a linha."
+ },
+ {
+  "key": "152799:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Obra hidroagrícola; fora desta linha."
+ },
+ {
+  "key": "172867:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Só o título sobre salas de jardim de infância em creches; sem texto."
+ },
+ {
+  "key": "172966:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda rever o recrutamento de docentes, a pedido dos sindicatos."
+ },
+ {
+  "key": "172957:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Adapta a justiça às crianças; fora desta linha."
+ },
+ {
+  "key": "172959:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Parentalidade de militares; fora desta linha."
+ },
+ {
+  "key": "173013:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda liberdade de escolha da escola em cursos artísticos, entre público e privado."
+ },
+ {
+  "key": "173037:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede medidas de eficiência no SNS; não indica reforço nem privados."
+ },
+ {
+  "key": "173023:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comparticipação de um produto para doentes; não move a linha."
+ },
+ {
+  "key": "173091:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Formação para adoção; fora desta linha."
+ },
+ {
+  "key": "173063:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estratégia de envelhecimento ativo; fora desta linha."
+ },
+ {
+  "key": "173053:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mindfulness nas escolas; não move a linha."
+ },
+ {
+  "key": "173132:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acesso ao medicamento; não move a linha entre público e privado."
+ },
+ {
+  "key": "173133:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar o SNS."
+ },
+ {
+  "key": "173147:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda manuais e fichas gratuitos na escola pública."
+ },
+ {
+  "key": "173207:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Educação para o bem-estar animal; fora desta linha."
+ },
+ {
+  "key": "233219:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda avaliar e continuar a remoção do amianto em escolas públicas."
+ },
+ {
+  "key": "121363:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direito a acompanhante de jovens internados; fora desta linha."
+ },
+ {
+  "key": "121372:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria regime de dedicação exclusiva no SNS."
+ },
+ {
+  "key": "121373:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Alarga incentivos para fixar profissionais de saúde em áreas carenciadas do SNS."
+ },
+ {
+  "key": "121409:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Medidas contra a falta de professores na escola pública."
+ },
+ {
+  "key": "121411:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Vinculação extraordinária de docentes da escola pública."
+ },
+ {
+  "key": "121469:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria programa de rede pública de creches."
+ },
+ {
+  "key": "121562:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Doutoramentos no politécnico; não move esta linha."
+ },
+ {
+  "key": "121479:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Revoga limites de vagas nos escalões da carreira docente."
+ },
+ {
+  "key": "121493:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Programa extraordinário de vinculação de docentes da escola pública."
+ },
+ {
+  "key": "121566:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria rede pública de educação na primeira infância."
+ },
+ {
+  "key": "121614:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Elimina propina e garante manuais gratuitos no ensino português no estrangeiro."
+ },
+ {
+  "key": "121631:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria incentivos para fixar profissionais de saúde em áreas carenciadas."
+ },
+ {
+  "key": "121645:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos de parentalidade no Código do Trabalho; fora desta linha."
+ },
+ {
+  "key": "121613:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Altera a carreira de enfermagem para valorizar profissionais do SNS."
+ },
+ {
+  "key": "152812:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz IMT para jovens; imposto sobre habitação, fora desta linha."
+ },
+ {
+  "key": "172927:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria provedor das crianças; fora desta linha."
+ },
+ {
+  "key": "173069:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Segurança e saúde no trabalho nas forças de segurança; fora desta linha."
+ },
+ {
+  "key": "172870:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria provedor da criança; fora desta linha."
+ },
+ {
+  "key": "172962:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforma antecipada para enfermeiros, profissionais do SNS."
+ },
+ {
+  "key": "172992:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Subsídio de doença oncológica a 100%; fora desta linha."
+ },
+ {
+  "key": "172944:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria provedor da criança; fora desta linha."
+ }
+]

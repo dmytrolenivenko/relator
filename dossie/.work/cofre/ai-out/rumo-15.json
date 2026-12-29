@@ -1,0 +1,272 @@
+[
+ {
+  "key": "356929:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aumenta a dedução de IRS por filho"
+ },
+ {
+  "key": "356907:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda o destino do IRS, sem alterar o imposto"
+ },
+ {
+  "key": "356892:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Sobe o limite de dedução de educação"
+ },
+ {
+  "key": "356917:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Divide a consignação por mais entidades, sem mudar o imposto"
+ },
+ {
+  "key": "356987:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga o acesso ao IRS Jovem"
+ },
+ {
+  "key": "377234:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a dedução de juros da casa"
+ },
+ {
+  "key": "377306:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa as taxas de IRS"
+ },
+ {
+  "key": "377233:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de imposto do selo o crédito à habitação"
+ },
+ {
+  "key": "377307:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Sobe a dedução específica do IRS"
+ },
+ {
+  "key": "377297:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Nova tabela de IRS com taxas mais baixas para as famílias"
+ },
+ {
+  "key": "377309:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Isenta de mais-valia um caso específico de habitação"
+ },
+ {
+  "key": "315386:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa as taxas de IRC"
+ },
+ {
+  "key": "315436:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Autorização ao Governo; o sentido das mudanças não é claro"
+ },
+ {
+  "key": "315236:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda estudar o alargamento da dedução de juros"
+ },
+ {
+  "key": "346055:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Campanha de informação, sem mexer em impostos"
+ },
+ {
+  "key": "356409:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda devolver o IVA a famílias de baixos rendimentos"
+ },
+ {
+  "key": "356448:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda reforçar benefícios fiscais para creches"
+ },
+ {
+  "key": "356554:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda isentar de IRS um caso específico"
+ },
+ {
+  "key": "356717:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda baixar temporariamente o IVA dos combustíveis e alimentos"
+ },
+ {
+  "key": "356871:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda atualizar escalões de IRS pela inflação"
+ },
+ {
+  "key": "315230:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Sobe a dedução mas acaba com regime de residentes não-habituais; efeito líquido incerto"
+ },
+ {
+  "key": "315243:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Só muda um prazo de comunicação"
+ },
+ {
+  "key": "315229:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aumenta deduções de despesas familiares e educação"
+ },
+ {
+  "key": "315319:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa a tributação do arrendamento"
+ },
+ {
+  "key": "315351:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Acaba com o adicional aos combustíveis e baixa o IVA"
+ },
+ {
+  "key": "315331:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a isenção de IMT"
+ },
+ {
+  "key": "315524:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA na construção de habitação"
+ },
+ {
+  "key": "315870:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Aumenta a dedução para dependentes com deficiência"
+ },
+ {
+  "key": "377273:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Prolonga a descida do imposto sobre combustíveis"
+ },
+ {
+  "key": "377266:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda alargar a dedução de juros da casa"
+ },
+ {
+  "key": "377276:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda IVA zero em alimentos essenciais"
+ },
+ {
+  "key": "356383:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Sem texto; título sobre diretivas europeias e imposto mínimo global"
+ },
+ {
+  "key": "315763:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Autoriza prorrogar um benefício fiscal à investigação"
+ },
+ {
+  "key": "315570:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda baixar IVA e IRC seletivo"
+ },
+ {
+  "key": "356369:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Recomenda orientações sobre o IVA, sem mudar taxas"
+ },
+ {
+  "key": "356946:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda plano com benefícios fiscais para a natalidade"
+ },
+ {
+  "key": "356868:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda avaliar maior peso dos dependentes no IRS"
+ },
+ {
+  "key": "356889:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Recomenda avaliar uma prestação e estudar reembolsos"
+ },
+ {
+  "key": "377166:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda baixar impostos sobre combustíveis"
+ },
+ {
+  "key": "315531:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Sobe os limites de dedução de PPR"
+ },
+ {
+  "key": "315550:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Permite deduzir em IRC apoios a creche"
+ },
+ {
+  "key": "315560:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa as taxas de IRC"
+ },
+ {
+  "key": "356170:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz IVA das amas e permite deduzir em IRS"
+ },
+ {
+  "key": "356201:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Isenta de IMI em concelhos em calamidade, só em 2026"
+ },
+ {
+  "key": "356352:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Repõe o IVA zero no cabaz alimentar"
+ }
+]

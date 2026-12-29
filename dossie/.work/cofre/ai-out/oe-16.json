@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-26581",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforço do reequipamento dos bombeiros, com dotação específica sem valor fixado"
+ },
+ {
+  "key": "2027-26584",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Cartão Jovem: entrada grátis e descontos na cultura, compensados até 3 milhões"
+ },
+ {
+  "key": "2027-26585",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforço da colheita de plasma, com financiamento adicional por fixar"
+ },
+ {
+  "key": "2027-26588",
+  "kind": "despesa",
+  "eur": 6000000,
+  "basis": "declarado",
+  "what": "Reforço do orçamento da ASAE para pessoal, instalações e viaturas"
+ },
+ {
+  "key": "2027-26593",
+  "kind": "despesa",
+  "eur": 12295056,
+  "basis": "declarado",
+  "what": "Eleva a transferência da ANEPC para as associações de bombeiros"
+ },
+ {
+  "key": "2027-26594",
+  "kind": "despesa",
+  "eur": 625000,
+  "basis": "declarado",
+  "what": "Programa de financiamento da Rede Nacional de Arrojamentos; 625 mil euros por ano"
+ },
+ {
+  "key": "2027-26615",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Verba até 20 milhões para requalificar o hospital de Ponta Delgada"
+ },
+ {
+  "key": "2027-26619",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere verbas do capítulo 60 para a requalificação do Hospital Sousa Martins"
+ },
+ {
+  "key": "2027-26620",
+  "kind": "despesa",
+  "eur": 28000000,
+  "basis": "declarado",
+  "what": "Inscreve verba para iniciar novos edifícios do Hospital de Gaia"
+ },
+ {
+  "key": "2027-26635",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria imposto de solidariedade sobre grandes fortunas, sem receita própria estimada"
+ },
+ {
+  "key": "2027-26636",
+  "kind": "despesa",
+  "eur": 2915056,
+  "basis": "deduzido",
+  "what": "Sobe o orçamento de referência dos bombeiros de 37,08 para 40 milhões"
+ },
+ {
+  "key": "2027-26652",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Alarga e reforça a formação em inteligência artificial para PME, sem valor"
+ },
+ {
+  "key": "2027-26654",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Nova fase da Linha IA nas PME, financiada pelo Portugal 2030, sem valor"
+ },
+ {
+  "key": "2027-26677",
+  "kind": "despesa",
+  "eur": 50000000,
+  "basis": "declarado",
+  "what": "Dotação para converter imóveis públicos em residências estudantis"
+ },
+ {
+  "key": "2027-26678",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Isenta de imposto rendimentos de fundos imobiliários; perda não quantificada"
+ },
+ {
+  "key": "2027-26680",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Mantém a Botija de Gás Solidária todo o ano, dotação mínima de 10 milhões"
+ },
+ {
+  "key": "2027-26684",
+  "kind": "despesa",
+  "eur": 3750000,
+  "basis": "declarado",
+  "what": "Reforça o IFAP para equipamentos de segurança dos pescadores"
+ },
+ {
+  "key": "2027-26685",
+  "kind": "despesa",
+  "eur": 4700000,
+  "basis": "declarado",
+  "what": "Reforça o Fundo de Compensação Salarial dos profissionais da pesca"
+ },
+ {
+  "key": "2027-26686",
+  "kind": "despesa",
+  "eur": 35000000,
+  "basis": "deduzido",
+  "what": "Cria a Empresa Nacional de Dragagens e reforça Docapesca e DGRM"
+ },
+ {
+  "key": "2027-26696",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga a obras de requalificação e eletrificação da Linha do Vouga"
+ },
+ {
+  "key": "2027-26710",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Restringe a taxa reduzida de IRS nas rendas a rendas acessíveis"
+ },
+ {
+  "key": "2027-26723",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Caixa Geral de Depósitos absorve subidas de juros no crédito à habitação"
+ },
+ {
+  "key": "2027-26730",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Taxa de IMT de 50% na compra de habitação por grandes detentores"
+ },
+ {
+  "key": "2027-26739",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Imóveis públicos passam ao IHRU e deixam de poder ser vendidos"
+ },
+ {
+  "key": "2027-26742",
+  "kind": "despesa",
+  "eur": 1000000000,
+  "basis": "declarado",
+  "what": "Eleva aval a empréstimos do IHRU e exige dotação mínima de mil milhões"
+ },
+ {
+  "key": "2027-26748",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Acréscimo à dotação do IHRU para o cooperativismo de habitação acessível"
+ },
+ {
+  "key": "2027-26750",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Sobe o limite de empréstimos do IHRU com aval do Estado para 2 mil milhões"
+ },
+ {
+  "key": "2027-26754",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Transferências do Fundo da Mobilidade para planos de mobilidade urbana, até 3 milhões"
+ },
+ {
+  "key": "2027-26777",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Abre concursos para contratar dentistas para gabinetes do PRR parados"
+ },
+ {
+  "key": "2027-26787",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 65 milhões do capítulo 60 para o Hospital Central do Alentejo"
+ },
+ {
+  "key": "2027-26788",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 20 milhões do capítulo 60 para o Pavilhão Multiusos de Évora"
+ },
+ {
+  "key": "2027-26789",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 8 milhões do capítulo 60 para a Lagoa de Óbidos e pescadores"
+ },
+ {
+  "key": "2027-26790",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 8 milhões do capítulo 60 para o Campus de Justiça de Leiria"
+ },
+ {
+  "key": "2027-26793",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 8 milhões do capítulo 60 para projetos do Novo Hospital do Oeste"
+ },
+ {
+  "key": "2027-26796",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Executa a modernização do regadio do Mira e reforça Santa Clara, sem dotação fixada"
+ },
+ {
+  "key": "2027-26799",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Primeira dotação anual para regadios de Campilhas e Alto Sado, sem valor anual"
+ },
+ {
+  "key": "2027-26806",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria contraordenação para prestadores de pagamento que ignorem suspensões de jogo online"
+ },
+ {
+  "key": "2027-26813",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obrigações declarativas de jogo online para apurar rendimento em IRS; efeito não indicado"
+ },
+ {
+  "key": "2027-26821",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Programa-piloto de apoio ao montado alentejano, 3 milhões em 2027"
+ },
+ {
+  "key": "2027-26831",
+  "kind": "poupanca",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforça a fiscalização de baixas por doença para reduzir pagamentos indevidos"
+ }
+]

@@ -1,0 +1,272 @@
+[
+ {
+  "n": 288,
+  "type": "empresa",
+  "stance": "contra",
+  "ask": "Pede que a lei não avance já; defende regras europeias harmonizadas e não fragmentação do mercado único."
+ },
+ {
+  "n": 289,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Aponta insegurança jurídica e pede âmbito mais restrito e métodos adicionais de verificação de idade, conforme o direito europeu."
+ },
+ {
+  "n": 290,
+  "type": "academico",
+  "stance": "contra",
+  "ask": "Considera a proibição generalizada uma ameaça aos direitos fundamentais de crianças e adultos."
+ },
+ {
+  "n": 291,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Saúda a iniciativa, mas critica o foco no risco e pede considerar a participação das crianças."
+ },
+ {
+  "n": 292,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Vê o objetivo como bom, mas rejeita transferir para a escola a responsabilidade de impor limites digitais."
+ },
+ {
+  "n": 293,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia a lei e pede proibição de acesso autónomo sem consentimento parental, mais capacitação e meios de investigação."
+ },
+ {
+  "n": 294,
+  "type": "empresa",
+  "stance": "contra",
+  "ask": "Pede que a matéria seja regulada ao nível europeu, para evitar fragmentação e custos de conformidade."
+ },
+ {
+  "n": 295,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Aponta incompatibilidades com a inviolabilidade das comunicações e a liberdade de expressão; pede ajustes ao âmbito e deveres."
+ },
+ {
+  "n": 296,
+  "type": "outro",
+  "stance": "alteracoes",
+  "ask": "Parecer internacional com recomendações para tornar a proibição e a verificação de idade proporcionais aos direitos humanos."
+ },
+ {
+  "n": 297,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia a idade mínima de 16 anos e pede o fim da exceção por consentimento parental."
+ },
+ {
+  "n": 300,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Saúda o objetivo e pede excluir os serviços audiovisuais a pedido, já regulados por lei própria."
+ },
+ {
+  "n": 301,
+  "type": "ong",
+  "stance": "contra",
+  "ask": "Rejeita a proibição para menores de 16 anos: restringe direitos fundamentais e obriga todos a verificar a idade."
+ },
+ {
+  "n": 302,
+  "type": "empresa",
+  "stance": "neutro",
+  "ask": "Fala da proposta europeia; pede regras próprias para videojogos. Sem posição sobre este projeto."
+ },
+ {
+  "n": 304,
+  "type": "publico",
+  "stance": "a_favor",
+  "ask": "Apoia dispensar do estágio profissional quem fez estágio curricular de 30 ECTS, por igualdade entre licenciados."
+ },
+ {
+  "n": 306,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede ajustes ao subsídio de mobilidade: pagar só o valor devido, regimes iguais nas duas regiões, atenção ao mercado."
+ },
+ {
+  "n": 308,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Opõe-se a pontos da proposta da Madeira sobre operadores e compensação; sem observações às restantes."
+ },
+ {
+  "n": 309,
+  "type": "sindicato",
+  "stance": "a_favor",
+  "ask": "Apresenta proposta própria de carreira especial de medicina dentária no SNS, com tabela remuneratória."
+ },
+ {
+  "n": 310,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Apoia criar a carreira e propõe sugestões e inclusões no texto do projeto, incluindo aplicação a outros serviços públicos."
+ },
+ {
+  "n": 311,
+  "type": "sindicato",
+  "stance": "a_favor",
+  "ask": "Apoia criar a carreira de medicina dentária no SNS e a integração de profissionais precários."
+ },
+ {
+  "n": 312,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Propõe juntar os projetos do PS e PAN, com ajustes e salvaguarda de direitos adquiridos."
+ },
+ {
+  "n": 313,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Congratula as iniciativas, mas pede abordagem mais ampla que inclua a violência sexual e vítimas homens."
+ },
+ {
+  "n": 314,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Propõe redação para a proteção por teleassistência e apoio psicossocial, com base na avaliação de risco."
+ },
+ {
+  "n": 315,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Defende conceito amplo de violência doméstica, incluindo crianças, idosos e violência filioparental, e intervenção especializada."
+ },
+ {
+  "n": 316,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Pede proteção das vítimas nos locais de trabalho e custos para empresas pagos pelo Orçamento do Estado."
+ },
+ {
+  "n": 317,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Parecer jurídico sobre artigos concretos das propostas; sem posição geral."
+ },
+ {
+  "n": 318,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Congratula-se com as propostas e pede recursos humanos, financeiros e resposta integrada."
+ },
+ {
+  "n": 319,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Sugere alterações de redação, como advogados com formação em vitimologia nomeados para as vítimas."
+ },
+ {
+  "n": 320,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Congratula as iniciativas, mas pede abordagem mais ampla que inclua a violência sexual e vítimas homens."
+ },
+ {
+  "n": 321,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Propõe redação para a proteção por teleassistência e apoio psicossocial, com base na avaliação de risco."
+ },
+ {
+  "n": 322,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Defende conceito amplo de violência doméstica, incluindo crianças, idosos e violência filioparental, e intervenção especializada."
+ },
+ {
+  "n": 323,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Pede proteção das vítimas nos locais de trabalho e custos para empresas pagos pelo Orçamento do Estado."
+ },
+ {
+  "n": 324,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Parecer jurídico sobre artigos concretos das propostas; sem posição geral."
+ },
+ {
+  "n": 325,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Congratula-se com as propostas e pede recursos humanos, financeiros e resposta integrada."
+ },
+ {
+  "n": 326,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Congratula as iniciativas, mas pede abordagem mais ampla que inclua a violência sexual e vítimas homens."
+ },
+ {
+  "n": 327,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Propõe redação para a proteção por teleassistência e apoio psicossocial, com base na avaliação de risco."
+ },
+ {
+  "n": 328,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Defende conceito amplo de violência doméstica, incluindo crianças, idosos e violência filioparental, e intervenção especializada."
+ },
+ {
+  "n": 329,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Pede proteção das vítimas nos locais de trabalho e custos para empresas pagos pelo Orçamento do Estado."
+ },
+ {
+  "n": 330,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Parecer jurídico sobre artigos concretos das propostas; sem posição geral."
+ },
+ {
+  "n": 331,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Congratula-se com as propostas e pede recursos humanos, financeiros e resposta integrada."
+ },
+ {
+  "n": 332,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede valores mínimos de tarifa e outras mudanças para a sustentabilidade económica do setor TVDE."
+ },
+ {
+  "n": 333,
+  "type": "academico",
+  "stance": "contra",
+  "ask": "Rejeita as propostas: vê a exigência de validação externa da identidade como retrocesso sem base científica."
+ },
+ {
+  "n": 334,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Defende a lei aprovada e critica os pareceres científicos que a contestaram."
+ },
+ {
+  "n": 335,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Saúda a revogação da lei de 2018 e sugere reformular ou suprimir alguns artigos."
+ },
+ {
+  "n": 337,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Critica o parecer da Ordem dos Médicos e defende prudência na proibição em menores."
+ },
+ {
+  "n": 338,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Rebate o parecer da Ordem dos Médicos e apoia os projetos que proíbem intervenções em menores."
+ }
+]

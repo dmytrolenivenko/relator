@@ -1,0 +1,2518 @@
+{
+ "packs": 25,
+ "dups": 209,
+ "movedShare": 19.1,
+ "n": 967,
+ "withEur": 279,
+ "by": {
+  "PAN": {
+   "2026": {
+    "despesa": {
+     "n": 18,
+     "eur": 262570319,
+     "okN": 0,
+     "okEur": 0
+    },
+    "menos_receita": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 6,
+     "eur": 1981000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 10,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   },
+   "2027": {
+    "despesa": {
+     "n": 12,
+     "eur": 9500000,
+     "okN": 1,
+     "okEur": 100000
+    },
+    "menos_receita": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 4,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   },
+   "all": {
+    "despesa": {
+     "n": 30,
+     "eur": 272070319,
+     "okN": 1,
+     "okEur": 100000
+    },
+    "menos_receita": {
+     "n": 2,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 7,
+     "eur": 1981000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 2,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 14,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   }
+  },
+  "IL": {
+   "2026": {
+    "despesa": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "menos_receita": {
+     "n": 3,
+     "eur": 150000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   },
+   "2027": {
+    "despesa": {
+     "n": 2,
+     "eur": 70000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "menos_receita": {
+     "n": 3,
+     "eur": 1600000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 2,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 5,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 2,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    }
+   },
+   "all": {
+    "despesa": {
+     "n": 3,
+     "eur": 70000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "menos_receita": {
+     "n": 6,
+     "eur": 1750000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 2,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 6,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 2,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    }
+   }
+  },
+  "L": {
+   "2026": {
+    "despesa": {
+     "n": 68,
+     "eur": 2324665056,
+     "okN": 3,
+     "okEur": 18100000
+    },
+    "menos_receita": {
+     "n": 2,
+     "eur": 250000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 13,
+     "eur": 410000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 14,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   },
+   "2027": {
+    "despesa": {
+     "n": 125,
+     "eur": 2743338056,
+     "okN": 2,
+     "okEur": 18100000
+    },
+    "menos_receita": {
+     "n": 11,
+     "eur": 459500000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 13,
+     "eur": 25000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 16,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 6,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   },
+   "all": {
+    "despesa": {
+     "n": 193,
+     "eur": 5068003112,
+     "okN": 5,
+     "okEur": 36200000
+    },
+    "menos_receita": {
+     "n": 13,
+     "eur": 709500000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 26,
+     "eur": 435000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 30,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 6,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   }
+  },
+  "PCP": {
+   "2026": {
+    "despesa": {
+     "n": 97,
+     "eur": 2741919835.84,
+     "okN": 2,
+     "okEur": 115000000
+    },
+    "menos_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 5,
+     "eur": 500000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 10,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 2,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   },
+   "2027": {
+    "despesa": {
+     "n": 106,
+     "eur": 4928296469.8,
+     "okN": 4,
+     "okEur": 35000000
+    },
+    "menos_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 6,
+     "eur": 500000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 35,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 5,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    }
+   },
+   "all": {
+    "despesa": {
+     "n": 203,
+     "eur": 7670216305.64,
+     "okN": 6,
+     "okEur": 150000000
+    },
+    "menos_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 11,
+     "eur": 1000000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 45,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 7,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    }
+   }
+  },
+  "CH": {
+   "2026": {
+    "despesa": {
+     "n": 47,
+     "eur": 132100000,
+     "okN": 4,
+     "okEur": 40600000
+    },
+    "menos_receita": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 3,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 1,
+     "eur": 10570000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 8,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 4,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   },
+   "2027": {
+    "despesa": {
+     "n": 57,
+     "eur": 452621607,
+     "okN": 4,
+     "okEur": 0
+    },
+    "menos_receita": {
+     "n": 8,
+     "eur": 27000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 2,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 5,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 19,
+     "eur": 0,
+     "okN": 5,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 9,
+     "eur": 0,
+     "okN": 3,
+     "okEur": 0
+    }
+   },
+   "all": {
+    "despesa": {
+     "n": 104,
+     "eur": 584721607,
+     "okN": 8,
+     "okEur": 40600000
+    },
+    "menos_receita": {
+     "n": 9,
+     "eur": 27000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 5,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 6,
+     "eur": 10570000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 27,
+     "eur": 0,
+     "okN": 5,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 13,
+     "eur": 0,
+     "okN": 3,
+     "okEur": 0
+    }
+   }
+  },
+  "PS": {
+   "2026": {
+    "despesa": {
+     "n": 12,
+     "eur": 421428782.17,
+     "okN": 6,
+     "okEur": 18338463.17
+    },
+    "menos_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 8,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   },
+   "2027": {
+    "despesa": {
+     "n": 18,
+     "eur": 137218601,
+     "okN": 7,
+     "okEur": 38065056
+    },
+    "menos_receita": {
+     "n": 2,
+     "eur": 1700000,
+     "okN": 2,
+     "okEur": 1700000
+    },
+    "mais_receita": {
+     "n": 3,
+     "eur": 209000000,
+     "okN": 2,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 11,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 1,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    }
+   },
+   "all": {
+    "despesa": {
+     "n": 30,
+     "eur": 558647383.17,
+     "okN": 13,
+     "okEur": 56403519.17
+    },
+    "menos_receita": {
+     "n": 2,
+     "eur": 1700000,
+     "okN": 2,
+     "okEur": 1700000
+    },
+    "mais_receita": {
+     "n": 3,
+     "eur": 209000000,
+     "okN": 2,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 19,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 2,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    }
+   }
+  },
+  "BE": {
+   "2026": {
+    "despesa": {
+     "n": 8,
+     "eur": 56500000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "menos_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 6,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 1,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   },
+   "2027": {
+    "despesa": {
+     "n": 30,
+     "eur": 1189947555,
+     "okN": 2,
+     "okEur": 0
+    },
+    "menos_receita": {
+     "n": 2,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 11,
+     "eur": 550000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 10,
+     "eur": 0,
+     "okN": 2,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 2,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   },
+   "all": {
+    "despesa": {
+     "n": 38,
+     "eur": 1246447555,
+     "okN": 2,
+     "okEur": 0
+    },
+    "menos_receita": {
+     "n": 2,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 17,
+     "eur": 550000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 11,
+     "eur": 0,
+     "okN": 2,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 2,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   }
+  },
+  "AD": {
+   "2026": {
+    "despesa": {
+     "n": 4,
+     "eur": 152500000,
+     "okN": 3,
+     "okEur": 152500000
+    },
+    "menos_receita": {
+     "n": 1,
+     "eur": 7800000,
+     "okN": 1,
+     "okEur": 7800000
+    },
+    "mais_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 1,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 1,
+     "eur": 0,
+     "okN": 1,
+     "okEur": 0
+    }
+   },
+   "2027": {
+    "despesa": {
+     "n": 6,
+     "eur": 59010804,
+     "okN": 6,
+     "okEur": 59010804
+    },
+    "menos_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 4,
+     "eur": 0,
+     "okN": 4,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 2,
+     "eur": 0,
+     "okN": 2,
+     "okEur": 0
+    }
+   },
+   "all": {
+    "despesa": {
+     "n": 10,
+     "eur": 211510804,
+     "okN": 9,
+     "okEur": 211510804
+    },
+    "menos_receita": {
+     "n": 1,
+     "eur": 7800000,
+     "okN": 1,
+     "okEur": 7800000
+    },
+    "mais_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 5,
+     "eur": 0,
+     "okN": 5,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 3,
+     "eur": 0,
+     "okN": 3,
+     "okEur": 0
+    }
+   }
+  },
+  "JPP": {
+   "2026": {
+    "despesa": {
+     "n": 3,
+     "eur": 260000000,
+     "okN": 0,
+     "okEur": 0
+    },
+    "menos_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   },
+   "2027": {
+    "despesa": {
+     "n": 21,
+     "eur": 120341281,
+     "okN": 1,
+     "okEur": 0
+    },
+    "menos_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 14,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   },
+   "all": {
+    "despesa": {
+     "n": 24,
+     "eur": 380341281,
+     "okN": 1,
+     "okEur": 0
+    },
+    "menos_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "mais_receita": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "poupanca": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "sem_custo": {
+     "n": 14,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    },
+    "incerto": {
+     "n": 0,
+     "eur": 0,
+     "okN": 0,
+     "okEur": 0
+    }
+   }
+  }
+ },
+ "themes": {
+  "Agricultura e Pescas": {
+   "PAN": {
+    "despesa": 15880000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "CH": {
+    "despesa": 332850000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "L": {
+    "despesa": 26900000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PCP": {
+    "despesa": 889900000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PS": {
+    "despesa": 66750000,
+    "menos_receita": 1700000,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "BE": {
+    "despesa": 5000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Ambiente e Energia": {
+   "PAN": {
+    "despesa": 45000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "L": {
+    "despesa": 372225000,
+    "menos_receita": 0,
+    "mais_receita": 10000000,
+    "poupanca": 0
+   },
+   "BE": {
+    "despesa": 55000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PCP": {
+    "despesa": 19500000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "AD": {
+    "despesa": 10000000,
+    "menos_receita": 7800000,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "IL": {
+    "despesa": 70000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PS": {
+    "despesa": 2307463.17,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Infraestruturas, Mobilidade e Habitação": {
+   "PAN": {
+    "despesa": 208000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "IL": {
+    "despesa": 0,
+    "menos_receita": 150000000,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "L": {
+    "despesa": 2102448000,
+    "menos_receita": 0,
+    "mais_receita": 15000000,
+    "poupanca": 0
+   },
+   "PCP": {
+    "despesa": 1666000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "BE": {
+    "despesa": 1007947555,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "JPP": {
+    "despesa": 220000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "CH": {
+    "despesa": 39000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Transparência e Estatuto dos Deputados": {
+   "PAN": {
+    "despesa": 1600000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Assuntos Constitucionais, Direitos, Liberdades e Garantias": {
+   "PCP": {
+    "despesa": 574065112,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "JPP": {
+    "despesa": 82295056,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "L": {
+    "despesa": 19600000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "AD": {
+    "despesa": 5000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PS": {
+    "despesa": 3415056,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Saúde": {
+   "L": {
+    "despesa": 36000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PCP": {
+    "despesa": 472257978.84,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "BE": {
+    "despesa": 93000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "CH": {
+    "despesa": 24000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Reforma do Estado e Poder Local": {
+   "PCP": {
+    "despesa": 1276043214.8,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "AD": {
+    "despesa": 44010804,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "CH": {
+    "despesa": 88021607,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PS": {
+    "despesa": 50553545,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "JPP": {
+    "despesa": 35423468,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "L": {
+    "despesa": 2500000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Orçamento, Finanças e Administração Pública": {
+   "CH": {
+    "despesa": 51600000,
+    "menos_receita": 27000000,
+    "mais_receita": 0,
+    "poupanca": 10570000
+   },
+   "PCP": {
+    "despesa": 0,
+    "menos_receita": 0,
+    "mais_receita": 1000000000,
+    "poupanca": 0
+   },
+   "L": {
+    "despesa": 543715056,
+    "menos_receita": 709500000,
+    "mais_receita": 410000000,
+    "poupanca": 0
+   },
+   "IL": {
+    "despesa": 0,
+    "menos_receita": 1600000000,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "BE": {
+    "despesa": 1000000,
+    "menos_receita": 0,
+    "mais_receita": 550000000,
+    "poupanca": 0
+   },
+   "JPP": {
+    "despesa": 40000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PS": {
+    "despesa": 428531000,
+    "menos_receita": 0,
+    "mais_receita": 209000000,
+    "poupanca": 0
+   },
+   "PAN": {
+    "despesa": 0,
+    "menos_receita": 0,
+    "mais_receita": 1981000000,
+    "poupanca": 0
+   },
+   "AD": {
+    "despesa": 152500000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Trabalho, Segurança Social e Inclusão": {
+   "L": {
+    "despesa": 1258000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PCP": {
+    "despesa": 70000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "CH": {
+    "despesa": 27000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Economia e Coesão Territorial": {
+   "L": {
+    "despesa": 67300000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "CH": {
+    "despesa": 6500000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Educação e Ciência": {
+   "L": {
+    "despesa": 118500000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "JPP": {
+    "despesa": 2622757,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PS": {
+    "despesa": 4000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PCP": {
+    "despesa": 2375570000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "CH": {
+    "despesa": 2500000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "BE": {
+    "despesa": 27700000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Negócios Estrangeiros e Comunidades Portuguesas": {
+   "L": {
+    "despesa": 10000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PCP": {
+    "despesa": 330000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Cultura, Comunicação, Juventude e Desporto": {
+   "PCP": {
+    "despesa": 326550000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "L": {
+    "despesa": 13900000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "BE": {
+    "despesa": 22800000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "CH": {
+    "despesa": 13250000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PAN": {
+    "despesa": 1590319,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "PS": {
+    "despesa": 3090319,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Defesa Nacional": {
+   "BE": {
+    "despesa": 34000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   },
+   "L": {
+    "despesa": 406915056,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  },
+  "Comissão de Economia e Coesão Territorial": {
+   "L": {
+    "despesa": 90000000,
+    "menos_receita": 0,
+    "mais_receita": 0,
+    "poupanca": 0
+   }
+  }
+ },
+ "top": [
+  {
+   "key": "2026-24589",
+   "y": 2026,
+   "nr": "1343C",
+   "by": [
+    "PAN"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "mais_receita",
+   "eur": 1906000000,
+   "what": "Revoga o regime fiscal dos residentes não habituais; 1906 milhões de receita indicados",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "C",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-27095",
+   "y": 2027,
+   "nr": "1646C",
+   "by": [
+    "IL"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "menos_receita",
+   "eur": 1600000000,
+   "what": "Baixa taxas do IRS nos escalões intermédios; custo indicado de cerca de 1,6 mil milhões.",
+   "pos": {
+    "PSD": "C",
+    "CH": "F",
+    "PS": "A",
+    "IL": "F",
+    "L": "C",
+    "PCP": "C",
+    "CDS-PP": "C",
+    "BE": "C",
+    "PAN": "A"
+   }
+  },
+  {
+   "key": "2027-25431",
+   "y": 2027,
+   "nr": "41C",
+   "by": [
+    "L"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Infraestruturas, Mobilidade e Habitação",
+   "kind": "despesa",
+   "eur": 1000000000,
+   "what": "Cria o Fundo para a Habitação Pública com dotação inicial de mil milhões",
+   "pos": {
+    "PSD": "C",
+    "CH": "A",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-26742",
+   "y": 2027,
+   "nr": "1312C-1",
+   "by": [
+    "BE"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Infraestruturas, Mobilidade e Habitação",
+   "kind": "despesa",
+   "eur": 1000000000,
+   "what": "Eleva aval a empréstimos do IHRU e exige dotação mínima de mil milhões",
+   "pos": {
+    "PSD": "C",
+    "CH": "A",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-27970",
+   "y": 2027,
+   "nr": "2493C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Educação e Ciência",
+   "kind": "despesa",
+   "eur": 1000000000,
+   "what": "Inscreve verba para recuperar escolas transferidas para os municípios",
+   "pos": {
+    "PSD": "C",
+    "CH": "A",
+    "PS": "A",
+    "IL": "A",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-24108",
+   "y": 2026,
+   "nr": "873C",
+   "by": [
+    "L"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Plenário",
+   "ok": false,
+   "theme": "Infraestruturas, Mobilidade e Habitação",
+   "kind": "despesa",
+   "eur": 1000000000,
+   "what": "Cria o Fundo para a Habitação Pública com dotação inicial de mil milhões.",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-25134",
+   "y": 2026,
+   "nr": "1881C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Educação e Ciência",
+   "kind": "despesa",
+   "eur": 1000000000,
+   "what": "Inscreve mil milhões para reabilitar escolas transferidas para os municípios.",
+   "pos": {
+    "PSD": "C",
+    "CH": "A",
+    "PS": "A",
+    "IL": "A",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-25522",
+   "y": 2027,
+   "nr": "115C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Infraestruturas, Mobilidade e Habitação",
+   "kind": "despesa",
+   "eur": 900000000,
+   "what": "Dá 900 milhões ao IHRU para reabilitar e construir habitação pública",
+   "pos": {
+    "PSD": "C",
+    "CH": "A",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-27657",
+   "y": 2027,
+   "nr": "2182C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Reforma do Estado e Poder Local",
+   "kind": "despesa",
+   "eur": 750000000,
+   "what": "Programa de 750 milhões de apoio às autarquias atingidas pelas tempestades",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-27927",
+   "y": 2027,
+   "nr": "2450C",
+   "by": [
+    "L"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Trabalho, Segurança Social e Inclusão",
+   "kind": "despesa",
+   "eur": 560000000,
+   "what": "Aumento suplementar de 40 € nas pensões baixas; custo anual estimado no texto",
+   "pos": {
+    "PSD": "C",
+    "CH": "F",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-23408",
+   "y": 2026,
+   "nr": "215C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "mais_receita",
+   "eur": 500000000,
+   "what": "Cria imposto de 0,8% sobre património mobiliário; o texto indica cerca de 500 milhões.",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-25848",
+   "y": 2027,
+   "nr": "432C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "mais_receita",
+   "eur": 500000000,
+   "what": "Cria imposto de 0,8% sobre património mobiliário acima de 1 M€; cerca de 500 M€.",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F"
+   }
+  },
+  {
+   "key": "2027-27662",
+   "y": 2027,
+   "nr": "2187C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Agricultura e Pescas",
+   "kind": "despesa",
+   "eur": 500000000,
+   "what": "Apoios de 420 milhões às empresas e 80 milhões à agricultura afetadas pelas intempéries",
+   "pos": {
+    "PSD": "C",
+    "CH": "A",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-27907",
+   "y": 2027,
+   "nr": "2430C",
+   "by": [
+    "L"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "despesa",
+   "eur": 439000000,
+   "what": "Cria um montante por criança nascida (5000 € em média), custo anual estimado no texto",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "A",
+    "CDS-PP": "C",
+    "BE": "A",
+    "PAN": "A"
+   }
+  },
+  {
+   "key": "2027-25428",
+   "y": 2027,
+   "nr": "38C",
+   "by": [
+    "L"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "menos_receita",
+   "eur": 435000000,
+   "what": "Baixa a taxa normal de IVA de 23% para 22,5%; custo estimado de 435 a 450 milhões",
+   "pos": {
+    "PSD": "C",
+    "CH": "F",
+    "PS": "A",
+    "IL": "A",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "A",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-24496",
+   "y": 2026,
+   "nr": "1251C",
+   "by": [
+    "L"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Trabalho, Segurança Social e Inclusão",
+   "kind": "despesa",
+   "eur": 423000000,
+   "what": "Herança Social: quantia por criança nascida desde 2026; custo anual estimado 423 milhões",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "A",
+    "CDS-PP": "C",
+    "BE": "A",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-23592",
+   "y": 2026,
+   "nr": "394C-1",
+   "by": [
+    "L"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "mais_receita",
+   "eur": 400000000,
+   "what": "Imposto sobre grandes fortunas, com receita anual estimada em 400 M€",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-27711",
+   "y": 2027,
+   "nr": "2235C",
+   "by": [
+    "BE"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "mais_receita",
+   "eur": 400000000,
+   "what": "Repõe taxa de IRC de 21% para grandes empresas; recupera cerca de 400 milhões/ano",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "F",
+    "IL": "C",
+    "L": "F",
+    "PCP": "C",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "A"
+   }
+  },
+  {
+   "key": "2026-24612",
+   "y": 2026,
+   "nr": "1366C",
+   "by": [
+    "PS"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Plenário",
+   "ok": false,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "despesa",
+   "eur": 400000000,
+   "what": "Atualização extraordinária de pensões até ao limite de 400 milhões, financiada pelo Orçamento",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "F",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-23675",
+   "y": 2026,
+   "nr": "461C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Infraestruturas, Mobilidade e Habitação",
+   "kind": "despesa",
+   "eur": 300000000,
+   "what": "Acréscimo de 300 M€ ao financiamento do IHRU para habitação pública",
+   "pos": {
+    "PSD": "C",
+    "CH": "A",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-27793",
+   "y": 2027,
+   "nr": "2316C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Infraestruturas, Mobilidade e Habitação",
+   "kind": "despesa",
+   "eur": 300000000,
+   "what": "Reforça o Incentiva+TP em 300 milhões para passes de 20 € e gratuitidade",
+   "pos": {
+    "PSD": "C",
+    "CH": "A",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "X",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-25889",
+   "y": 2027,
+   "nr": "473C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Reforma do Estado e Poder Local",
+   "kind": "despesa",
+   "eur": 250000000,
+   "what": "Reforça 250 M€ para concluir obras que saíram do PRR.",
+   "pos": {
+    "PSD": "C",
+    "CH": "A",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-25259",
+   "y": 2026,
+   "nr": "2006C",
+   "by": [
+    "L"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "menos_receita",
+   "eur": 250000000,
+   "what": "Cria devolução de IVA em bens essenciais a famílias de baixos rendimentos, custo estimado 250 M€ por ano.",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "A",
+    "IL": "A",
+    "L": "F",
+    "PCP": "A",
+    "CDS-PP": "C",
+    "BE": "A",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-24153",
+   "y": 2026,
+   "nr": "917C",
+   "by": [
+    "L"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Defesa Nacional",
+   "kind": "despesa",
+   "eur": 246000000,
+   "what": "Kits de emergência para todos os agregados familiares, ao longo de dois anos.",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "A",
+    "IL": "A",
+    "L": "F",
+    "PCP": "C",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-27314",
+   "y": 2027,
+   "nr": "1852C",
+   "by": [
+    "PS"
+   ],
+   "joint": false,
+   "state": "Retirado(a)",
+   "ok": false,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "mais_receita",
+   "eur": 209000000,
+   "what": "Revoga a taxa reduzida de IRS nas rendas moderadas; perda de receita estimada evitada.",
+   "pos": {}
+  },
+  {
+   "key": "2027-25788",
+   "y": 2027,
+   "nr": "375C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Saúde",
+   "kind": "despesa",
+   "eur": 200000000,
+   "what": "Transfere 200 M€ para construir o Novo Hospital de Barcelos-Esposende.",
+   "pos": {
+    "PSD": "C",
+    "CH": "F",
+    "PS": "A",
+    "IL": "A",
+    "L": "F",
+    "PCP": "X",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-23776",
+   "y": 2026,
+   "nr": "556C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Agricultura e Pescas",
+   "kind": "despesa",
+   "eur": 200000000,
+   "what": "Autoriza 200 milhões em 2026 para arrancar investimentos do programa Água que Une.",
+   "pos": {
+    "PSD": "C",
+    "CH": "F",
+    "PS": "A",
+    "IL": "F",
+    "L": "A",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "C",
+    "PAN": "A"
+   }
+  },
+  {
+   "key": "2026-24326",
+   "y": 2026,
+   "nr": "1085C",
+   "by": [
+    "JPP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Plenário",
+   "ok": false,
+   "theme": "Infraestruturas, Mobilidade e Habitação",
+   "kind": "despesa",
+   "eur": 190000000,
+   "what": "Cria fundo de garantia da mobilidade aérea dotado de 190 milhões.",
+   "pos": {
+    "PSD": "C",
+    "CH": "A",
+    "PS": "C",
+    "IL": "C",
+    "L": "A",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-25295",
+   "y": 2026,
+   "nr": "2039C",
+   "by": [
+    "L"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Ambiente e Energia",
+   "kind": "despesa",
+   "eur": 182500000,
+   "what": "Complemento de 20 € mensais em transportes a funcionários públicos; investimento máximo estimado 182,5 M€ por ano.",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "C",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-25900",
+   "y": 2027,
+   "nr": "484C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Reforma do Estado e Poder Local",
+   "kind": "despesa",
+   "eur": 176043214.8,
+   "what": "Acréscimo de 176 M€ à subvenção das freguesias.",
+   "pos": {
+    "PSD": "C",
+    "CH": "A",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "X"
+   }
+  },
+  {
+   "key": "2026-23228",
+   "y": 2026,
+   "nr": "35C",
+   "by": [
+    "IL"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Plenário",
+   "ok": false,
+   "theme": "Infraestruturas, Mobilidade e Habitação",
+   "kind": "menos_receita",
+   "eur": 150000000,
+   "what": "Revoga o adicional ao IMI; o texto indica cerca de 150 milhões por ano.",
+   "pos": {
+    "PSD": "C",
+    "CH": "F",
+    "PS": "C",
+    "IL": "F",
+    "L": "C",
+    "PCP": "C",
+    "CDS-PP": "C",
+    "BE": "C",
+    "PAN": "C"
+   }
+  },
+  {
+   "key": "2027-27201",
+   "y": 2027,
+   "nr": "1749C",
+   "by": [
+    "BE"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "mais_receita",
+   "eur": 150000000,
+   "what": "Agrava taxas do adicional ao IMI sobre imóveis, com receita para a Segurança Social.",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-24150",
+   "y": 2026,
+   "nr": "914C",
+   "by": [
+    "L"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Defesa Nacional",
+   "kind": "despesa",
+   "eur": 150000000,
+   "what": "Dotação para as Forças Nacionais Destacadas: retribuição, seguros e subsídio de risco.",
+   "pos": {
+    "PSD": "C",
+    "CH": "F",
+    "PS": "A",
+    "IL": "A",
+    "L": "F",
+    "PCP": "A",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-25137",
+   "y": 2026,
+   "nr": "1884C-1",
+   "by": [
+    "AD"
+   ],
+   "joint": true,
+   "state": "Aprovado(a) em Plenário",
+   "ok": true,
+   "theme": "Orçamento, Finanças e Administração Pública",
+   "kind": "despesa",
+   "eur": 150000000,
+   "what": "Transfere 75 milhões para cada região autónoma para reduzir dívida.",
+   "pos": {
+    "PSD": "F",
+    "CH": "A",
+    "PS": "F",
+    "IL": "F",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "F",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-25425",
+   "y": 2027,
+   "nr": "35C",
+   "by": [
+    "L"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Trabalho, Segurança Social e Inclusão",
+   "kind": "despesa",
+   "eur": 145000000,
+   "what": "Aumenta em 10% o abono de família em todos os escalões",
+   "pos": {
+    "PSD": "C",
+    "CH": "F",
+    "PS": "A",
+    "IL": "F",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2027-27115",
+   "y": 2027,
+   "nr": "1666C",
+   "by": [
+    "CH"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Agricultura e Pescas",
+   "kind": "despesa",
+   "eur": 140000000,
+   "what": "Mecanismo de apoio à tesouraria das explorações agrícolas, com dotação em 2027.",
+   "pos": {
+    "PSD": "C",
+    "CH": "F",
+    "PS": "A",
+    "IL": "A",
+    "L": "A",
+    "PCP": "A",
+    "CDS-PP": "C",
+    "BE": "C",
+    "PAN": "A"
+   }
+  },
+  {
+   "key": "2027-27465",
+   "y": 2027,
+   "nr": "1990C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Educação e Ciência",
+   "kind": "despesa",
+   "eur": 124000000,
+   "what": "Aloca 124 milhões a residências universitárias, com 5 mil camas novas em 2027.",
+   "pos": {
+    "PSD": "C",
+    "CH": "F",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-24609",
+   "y": 2026,
+   "nr": "1363C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Educação e Ciência",
+   "kind": "despesa",
+   "eur": 124000000,
+   "what": "Atribui 124 milhões em 2026 ao alojamento no ensino superior",
+   "pos": {
+    "PSD": "C",
+    "CH": "C",
+    "PS": "A",
+    "IL": "A",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-23213",
+   "y": 2026,
+   "nr": "20C",
+   "by": [
+    "PAN"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Infraestruturas, Mobilidade e Habitação",
+   "kind": "despesa",
+   "eur": 118000000,
+   "what": "Reforça o IHRU para a bolsa nacional de alojamento urgente e temporário.",
+   "pos": {
+    "PSD": "C",
+    "CH": "F",
+    "PS": "A",
+    "IL": "C",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  },
+  {
+   "key": "2026-24051",
+   "y": 2026,
+   "nr": "816C",
+   "by": [
+    "PCP"
+   ],
+   "joint": false,
+   "state": "Rejeitado(a) em Comissão",
+   "ok": false,
+   "theme": "Assuntos Constitucionais, Direitos, Liberdades e Garantias",
+   "kind": "despesa",
+   "eur": 115665000,
+   "what": "Transfere verbas para quartéis de bombeiros, retirada de fibrocimento e veículos.",
+   "pos": {
+    "PSD": "C",
+    "CH": "F",
+    "PS": "A",
+    "IL": "A",
+    "L": "F",
+    "PCP": "F",
+    "CDS-PP": "C",
+    "BE": "F",
+    "PAN": "F"
+   }
+  }
+ ]
+}

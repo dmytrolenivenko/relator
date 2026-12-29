@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2026-23847",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Campus da Saúde de Portalegre; dotação de 2026 de uma verba plurianual de 42,5 milhões."
+ },
+ {
+  "key": "2026-23853",
+  "kind": "despesa",
+  "eur": 400000,
+  "basis": "deduzido",
+  "what": "Dotação de 1 milhão para literacia mediática, contra 600 mil previstos."
+ },
+ {
+  "key": "2026-23859",
+  "kind": "despesa",
+  "eur": 4000000,
+  "basis": "declarado",
+  "what": "Reforço da verba de sanidade animal (vacinas e rastreios)."
+ },
+ {
+  "key": "2026-23865",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Revoga a derrama estadual do IRC sobre lucros acima de 7,5 milhões."
+ },
+ {
+  "key": "2026-23885",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Transfere verbas do Fundo Ambiental para municípios reverem planos de ruído."
+ },
+ {
+  "key": "2026-23891",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Rede de Casas da Criação, com concursos de apoio do Fundo de Fomento Cultural."
+ },
+ {
+  "key": "2026-23900",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Consultas remotas e segunda avaliação inicial no cheque-psicólogo; sem verba própria."
+ },
+ {
+  "key": "2026-23904",
+  "kind": "despesa",
+  "eur": 60000000,
+  "basis": "declarado",
+  "what": "Apoio plurianual a coletividades de cultura, recreio e desporto."
+ },
+ {
+  "key": "2026-23905",
+  "kind": "despesa",
+  "eur": 100000000,
+  "basis": "declarado",
+  "what": "Apoio à regularização dos edifícios das associações e coletividades."
+ },
+ {
+  "key": "2026-23906",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Programa de bibliotecas e arquivos do movimento associativo popular."
+ },
+ {
+  "key": "2026-23915",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Redireciona verba já existente do IASFA para o Laboratório Militar (ajudas técnicas)."
+ },
+ {
+  "key": "2026-23933",
+  "kind": "despesa",
+  "eur": 30750000,
+  "basis": "declarado",
+  "what": "Reforço da Direção-Geral da Agricultura para o Baixo Mondego em 2026."
+ },
+ {
+  "key": "2026-23942",
+  "kind": "despesa",
+  "eur": 50000000,
+  "basis": "declarado",
+  "what": "Financia equipamentos do novo Hospital do Alentejo e infraestruturas associadas."
+ },
+ {
+  "key": "2026-23944",
+  "kind": "despesa",
+  "eur": 80000000,
+  "basis": "declarado",
+  "what": "Requalificação do pavilhão 1 do Hospital Sousa Martins; investimento total plurianual."
+ },
+ {
+  "key": "2026-23946",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Financiamento para iniciar a requalificação do porto de Vila Praia de Âncora."
+ },
+ {
+  "key": "2026-23955",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Plano de requalificação de estradas e pontes em Trás-os-Montes; sem montante próprio."
+ },
+ {
+  "key": "2026-23956",
+  "kind": "despesa",
+  "eur": 2500000,
+  "basis": "declarado",
+  "what": "Programa de financiamento da Rede Nacional de Arrojamentos, via Fundo Ambiental."
+ },
+ {
+  "key": "2026-23994",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Linha de financiamento à RTP para gravar espetáculos de artistas emergentes."
+ },
+ {
+  "key": "2026-23996",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere verbas da ACSS para os SPMS financiarem o Centro de Contacto do SNS."
+ },
+ {
+  "key": "2026-24011",
+  "kind": "despesa",
+  "eur": 11400000,
+  "basis": "declarado",
+  "what": "Verba para equipamento individual das forças de segurança."
+ },
+ {
+  "key": "2026-24012",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Continuidade e alargamento da distribuição gratuita de produtos de higiene menstrual."
+ },
+ {
+  "key": "2026-24023",
+  "kind": "despesa",
+  "eur": 32000000,
+  "basis": "declarado",
+  "what": "Compra de 800 viaturas para as forças de segurança."
+ },
+ {
+  "key": "2026-24036",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Revoga a derrama estadual do IRC sobre lucros acima de 7,5 milhões."
+ },
+ {
+  "key": "2026-24040",
+  "kind": "despesa",
+  "eur": 115000000,
+  "basis": "declarado",
+  "what": "Verba para comprar pelo menos dois meios aéreos de proteção civil."
+ },
+ {
+  "key": "2026-24051",
+  "kind": "despesa",
+  "eur": 115665000,
+  "basis": "deduzido",
+  "what": "Transfere verbas para quartéis de bombeiros, retirada de fibrocimento e veículos."
+ },
+ {
+  "key": "2026-24054",
+  "kind": "despesa",
+  "eur": 85000000,
+  "basis": "declarado",
+  "what": "Transferência para municípios por competências de proteção civil."
+ },
+ {
+  "key": "2026-24057",
+  "kind": "despesa",
+  "eur": 24175056,
+  "basis": "deduzido",
+  "what": "Orçamento de referência dos bombeiros sobe de 37,1 para 61,26 milhões; isenção de ISP."
+ },
+ {
+  "key": "2026-24072",
+  "kind": "despesa",
+  "eur": 22500000,
+  "basis": "deduzido",
+  "what": "Saúde mental: 20 milhões para serviços regionais e 2,5 milhões para unidade de adolescentes."
+ },
+ {
+  "key": "2026-24085",
+  "kind": "despesa",
+  "eur": 16000000,
+  "basis": "declarado",
+  "what": "Transfere até 16 milhões à SATA para rotas aéreas não liberalizadas."
+ },
+ {
+  "key": "2026-24088",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria fundo para receitas municipais de impostos sobre as barragens."
+ },
+ {
+  "key": "2026-24089",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Apoios à renovação da frota do peixe-espada-preto; sem montante próprio."
+ },
+ {
+  "key": "2026-24107",
+  "kind": "despesa",
+  "eur": 7500000,
+  "basis": "declarado",
+  "what": "Programa Bairro é Comunidade, com verbas do Portugal 2030 para as CCDR."
+ },
+ {
+  "key": "2026-24108",
+  "kind": "despesa",
+  "eur": 1000000000,
+  "basis": "declarado",
+  "what": "Cria o Fundo para a Habitação Pública com dotação inicial de mil milhões."
+ },
+ {
+  "key": "2026-24121",
+  "kind": "despesa",
+  "eur": 8000000,
+  "basis": "declarado",
+  "what": "Programa de apoio a primeiras obras e criação cultural semiprofissional."
+ },
+ {
+  "key": "2026-24136",
+  "kind": "despesa",
+  "eur": 17000000,
+  "basis": "declarado",
+  "what": "Reforça transferências para investimento no Arsenal do Alfeite e prevê a sua reintegração."
+ },
+ {
+  "key": "2026-24143",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria escalões intermédios de taxa adicional de IRC (3% a 9%) sobre lucros elevados."
+ },
+ {
+  "key": "2026-24150",
+  "kind": "despesa",
+  "eur": 150000000,
+  "basis": "declarado",
+  "what": "Dotação para as Forças Nacionais Destacadas: retribuição, seguros e subsídio de risco."
+ },
+ {
+  "key": "2026-24151",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria imposto de 3% sobre serviços digitais de grandes empresas."
+ },
+ {
+  "key": "2026-24153",
+  "kind": "despesa",
+  "eur": 246000000,
+  "basis": "declarado",
+  "what": "Kits de emergência para todos os agregados familiares, ao longo de dois anos."
+ },
+ {
+  "key": "2026-24154",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria imposto de solidariedade sobre grandes fortunas."
+ }
+]

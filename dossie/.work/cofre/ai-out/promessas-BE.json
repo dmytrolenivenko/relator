@@ -1,0 +1,962 @@
+[
+ {
+  "promise": "BE-p230-2",
+  "vote": "139205",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p080-6",
+  "vote": "140285",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p031-2",
+  "vote": "171472",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p035-3",
+  "vote": "140308",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p265-1",
+  "vote": "193364",
+  "verdict": "meio",
+  "why": "Reforço da rede de redução de riscos; o financiamento a 100% e a duração não constam do texto."
+ },
+ {
+  "promise": "BE-p079-2",
+  "vote": "171716",
+  "verdict": "meio",
+  "why": "Tetos de 20/30/40 euros; a promessa fala em passes de 15 e 20 euros."
+ },
+ {
+  "promise": "BE-p159-11",
+  "vote": "140243",
+  "verdict": "meio",
+  "why": "Trata a inclusão no ensino superior; a promessa fala de ação social escolar e materiais."
+ },
+ {
+  "promise": "BE-p274-1",
+  "vote": "193609",
+  "verdict": "meio",
+  "why": "O título trata de medidas após o reconhecimento da Palestina; o texto não está disponível."
+ },
+ {
+  "promise": "BE-p267-2",
+  "vote": "193615",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p164-4",
+  "vote": "171385",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p135-12",
+  "vote": "193388",
+  "verdict": "sem_relacao",
+  "why": "Aumento geral do salário mínimo; a promessa trata do IRS para quem recebe o mínimo nos Açores."
+ },
+ {
+  "promise": "BE-p042-8",
+  "vote": "139937",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata da participação das associações em políticas de envelhecimento, não de hospitalização domiciliária."
+ },
+ {
+  "promise": "BE-p174-3",
+  "vote": "171152",
+  "verdict": "meio",
+  "why": "Reforça apoios a deslocados, mas não cria alojamento público para todos."
+ },
+ {
+  "promise": "BE-p251-4",
+  "vote": "171125",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p041-3",
+  "vote": "193133",
+  "verdict": "meio",
+  "why": "O BE absteve-se numa iniciativa que reforça a PMA pública."
+ },
+ {
+  "promise": "BE-p050-1",
+  "vote": "193387",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p251-5",
+  "vote": "171125",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p110-1",
+  "vote": "182893",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p225-12",
+  "vote": "139767",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p050-8",
+  "vote": "139754",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p064-3",
+  "vote": "193388",
+  "verdict": "sem_relacao",
+  "why": "Aumento do salário mínimo; a promessa trata do valor do subsídio de desemprego."
+ },
+ {
+  "promise": "BE-p020-1",
+  "vote": "140416",
+  "verdict": "meio",
+  "why": "Isenção de IMI permanente até 350 mil euros; a promessa alarga a isenção de 3 para 8 anos. Instrumento diferente."
+ },
+ {
+  "promise": "BE-p259-11",
+  "vote": "139737",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa alarga o crédito bonificado a pessoas com deficiência; a promessa trata do financiamento a 100%."
+ },
+ {
+  "promise": "BE-p259-7",
+  "vote": "140245",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p038-7",
+  "vote": "171036",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p260-2",
+  "vote": "140243",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p153-6",
+  "vote": "140015",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p225-2",
+  "vote": "139175",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p088-1",
+  "vote": "171378",
+  "verdict": "meio",
+  "why": "Baixa o IVA do gás para 6% mas só dos combustíveis e gás, e temporariamente; a eletricidade não consta."
+ },
+ {
+  "promise": "BE-p109-1",
+  "vote": "171378",
+  "verdict": "meio",
+  "why": "Baixa o IVA do gás para 6%, temporária; a eletricidade não consta."
+ },
+ {
+  "promise": "BE-p139-2",
+  "vote": "139083",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p264-8",
+  "vote": "193364",
+  "verdict": "meio",
+  "why": "Reforço da rede de redução de riscos; naloxona não consta do texto disponível."
+ },
+ {
+  "promise": "BE-p264-1",
+  "vote": "193365",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p136-3",
+  "vote": "172429",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p169-2",
+  "vote": "171147",
+  "verdict": "meio",
+  "why": "Complemento de alojamento para bolseiros; a promessa fala em protocolos com hotelaria."
+ },
+ {
+  "promise": "BE-p030-3",
+  "vote": "171036",
+  "verdict": "meio",
+  "why": "Elimina a privatização nos cuidados primários; não reforça diretamente esses cuidados."
+ },
+ {
+  "promise": "BE-p056-5",
+  "vote": "140305",
+  "verdict": "meio",
+  "why": "Direitos de parentalidade, só para profissionais de saúde."
+ },
+ {
+  "promise": "BE-p041-2",
+  "vote": "139203",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p152-1",
+  "vote": "139903",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p227-1",
+  "vote": "171731",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p164-1",
+  "vote": "171382",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p185-2",
+  "vote": "193631",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p187-1",
+  "vote": "193632",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p093-8",
+  "vote": "193638",
+  "verdict": "meio",
+  "why": "Trata da carreira dos bombeiros sapadores; a promessa abrange também vigilantes e sapadores florestais."
+ },
+ {
+  "promise": "BE-p138-3",
+  "vote": "193226",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p060-3",
+  "vote": "140263",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p056-4",
+  "vote": "140265",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p056-7",
+  "vote": "171074",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p175-3",
+  "vote": "140442",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p226-1",
+  "vote": "139767",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa apoia vítimas com renda e apoio jurídico; a promessa trata do financiamento da rede nacional."
+ },
+ {
+  "promise": "BE-p174-1",
+  "vote": "140436",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p110-4",
+  "vote": "139093",
+  "verdict": "meio",
+  "why": "O BE absteve-se numa iniciativa que atualiza a dedução específica."
+ },
+ {
+  "promise": "BE-p258-3",
+  "vote": "139052",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa regula a profissão de psicomotricista, não a de assistente pessoal."
+ },
+ {
+  "promise": "BE-p259-13",
+  "vote": "140297",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p164-5",
+  "vote": "171382",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p159-5",
+  "vote": "139903",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p260-7",
+  "vote": "139062",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p204-4",
+  "vote": "139184",
+  "verdict": "meio",
+  "why": "Altera a composição de uma secção do Conselho Nacional de Cultura; não o redefine como a promessa diz."
+ },
+ {
+  "promise": "BE-p227-4",
+  "vote": "171731",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p149-1",
+  "vote": "140139",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p245-4",
+  "vote": "172142",
+  "verdict": "meio",
+  "why": "Lei contra a discriminação racial; o texto disponível não refere a habitação."
+ },
+ {
+  "promise": "BE-p053-1",
+  "vote": "139000",
+  "verdict": "sem_relacao",
+  "why": "Reintegra o internato médico com 35 horas; a promessa é uma lei geral de redução do horário."
+ },
+ {
+  "promise": "BE-p031-1",
+  "vote": "171472",
+  "verdict": "meio",
+  "why": "Cria a carreira de médico dentista no SNS; a promessa fixa a contratação de dentistas por habitante."
+ },
+ {
+  "promise": "BE-p138-5",
+  "vote": "171355",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p217-1",
+  "vote": "139155",
+  "verdict": "sem_relacao",
+  "why": "Fundo de emergência para a habitação; a promessa é um fundo público de financiamento de risco."
+ },
+ {
+  "promise": "BE-p153-4",
+  "vote": "140019",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata da profissionalização em serviço; a promessa trata de quotas nos escalões."
+ },
+ {
+  "promise": "BE-p196-1",
+  "vote": "171709",
+  "verdict": "meio",
+  "why": "Programa nacional centrado na violência sexual; a promessa fala em maus tratos na infância em geral."
+ },
+ {
+  "promise": "BE-p059-4",
+  "vote": "172467",
+  "verdict": "sem_relacao",
+  "why": "Reforma sem penalização por 40 anos de descontos; a promessa é para incapacidade igual ou superior a 60%."
+ },
+ {
+  "promise": "BE-p054-2",
+  "vote": "140141",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p260-9",
+  "vote": "139062",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p056-9",
+  "vote": "172475",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata da gestão democrática das escolas, não de representantes dos trabalhadores nas empresas."
+ },
+ {
+  "promise": "BE-p067-2",
+  "vote": "193401",
+  "verdict": "sem_relacao",
+  "why": "Reforço de meios da inspeção das pescas; a promessa não indica a que área se aplica."
+ },
+ {
+  "promise": "BE-p245-8",
+  "vote": "193349",
+  "verdict": "sem_relacao",
+  "why": "Gestão democrática do SNS; a promessa trata da garantia de acesso ao SNS."
+ },
+ {
+  "promise": "BE-p078-1",
+  "vote": "171716",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p205-1",
+  "vote": "140274",
+  "verdict": "meio",
+  "why": "Recomenda diligências de preservação do património; não cria o observatório."
+ },
+ {
+  "promise": "BE-p134-3",
+  "vote": "172144",
+  "verdict": "meio",
+  "why": "Recomenda avaliar a saída da Ryanair e medidas de conectividade; a compensação financeira não consta."
+ },
+ {
+  "promise": "BE-p092-3",
+  "vote": "139056",
+  "verdict": "meio",
+  "why": "Recomenda a fusão da APA e do ICNF; efeito sobre os meios do ICNF incerto."
+ },
+ {
+  "promise": "BE-p060-1",
+  "vote": "172467",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p245-1",
+  "vote": "139086",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o contrário da promessa e o BE votou contra."
+ },
+ {
+  "promise": "BE-p145-2",
+  "vote": "171802",
+  "verdict": "meio",
+  "why": "Valorização da PSP; a promessa inclui também a GNR."
+ },
+ {
+  "promise": "BE-p175-6",
+  "vote": "140441",
+  "verdict": "meio",
+  "why": "Recomenda reduzir propinas em geral; os estudantes internacionais não são referidos."
+ },
+ {
+  "promise": "BE-p239-3",
+  "vote": "172142",
+  "verdict": "meio",
+  "why": "Lei contra a discriminação racial; ações afirmativas no trabalho não constam do texto disponível."
+ },
+ {
+  "promise": "BE-p223-2",
+  "vote": "193458",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata da proteção de advogados na parentalidade, não da IVG."
+ },
+ {
+  "promise": "BE-p206-4",
+  "vote": "182919",
+  "verdict": "meio",
+  "why": "Trata do financiamento da RTP; a promessa fala também da produção cultural."
+ },
+ {
+  "promise": "BE-p204-1",
+  "vote": "193246",
+  "verdict": "sem_relacao",
+  "why": "Orçamento do Estado 2027; o texto disponível não refere a dotação de 1% para a cultura."
+ },
+ {
+  "promise": "BE-p231-3",
+  "vote": "150531",
+  "verdict": "sem_relacao",
+  "why": "Lei eleitoral dos Açores e braille; não trata da paridade nas listas."
+ },
+ {
+  "promise": "BE-p251-8",
+  "vote": "139030",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata de serviços de apoio domiciliário lucrativo, não de ONG LGBTQI+."
+ },
+ {
+  "promise": "BE-p020-3",
+  "vote": "150528",
+  "verdict": "meio",
+  "why": "Retira benefícios fiscais do SIFIDE a fundos; a promessa trata de IRC, IMT e IMI de fundos imobiliários."
+ },
+ {
+  "promise": "BE-p050-4",
+  "vote": "193387",
+  "verdict": "sem_relacao",
+  "why": "Aumento do salário mínimo; a promessa trata da posição de entrada dos técnicos superiores."
+ },
+ {
+  "promise": "BE-p149-2",
+  "vote": "139907",
+  "verdict": "meio",
+  "why": "Regulariza vínculos precários, mas só de uma carreira (técnicos especialistas)."
+ },
+ {
+  "promise": "BE-p175-7",
+  "vote": "139031",
+  "verdict": "sem_relacao",
+  "why": "Rede de residências para pessoas mais velhas; a promessa trata de residências estudantis."
+ },
+ {
+  "promise": "BE-p007-1",
+  "vote": "171630",
+  "verdict": "meio",
+  "why": "Promove a contratação coletiva, mas só na segurança privada."
+ },
+ {
+  "promise": "BE-p060-6",
+  "vote": "193632",
+  "verdict": "meio",
+  "why": "Reforça o apoio a cuidadores informais; a pensão de velhice não consta do texto disponível."
+ },
+ {
+  "promise": "BE-p177-2",
+  "vote": "140144",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata do regime jurídico do ensino superior; assédio e códigos de conduta não constam."
+ },
+ {
+  "promise": "BE-p100-6",
+  "vote": "172646",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p134-2",
+  "vote": "139177",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p268-3",
+  "vote": "172031",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p054-1",
+  "vote": "193384",
+  "verdict": "sem_relacao",
+  "why": "Aumento do salário mínimo; a promessa trata da caducidade das convenções coletivas."
+ },
+ {
+  "promise": "BE-p223-3",
+  "vote": "193458",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata da proteção de advogados na parentalidade, não do prazo da IVG."
+ },
+ {
+  "promise": "BE-p136-8",
+  "vote": "171893",
+  "verdict": "meio",
+  "why": "Gratuitidade dos transportes só para antigos combatentes."
+ },
+ {
+  "promise": "BE-p017-1",
+  "vote": "140418",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p056-6",
+  "vote": "140244",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p153-1",
+  "vote": "140017",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p259-2",
+  "vote": "140240",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p159-6",
+  "vote": "193599",
+  "verdict": "meio",
+  "why": "Financiamento do ensino artístico especializado; a promessa trata de ensino articulado e respostas públicas."
+ },
+ {
+  "promise": "BE-p145-1",
+  "vote": "171805",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p194-1",
+  "vote": "140396",
+  "verdict": "meio",
+  "why": "O BE absteve-se numa iniciativa que cria o Provedor da Criança."
+ },
+ {
+  "promise": "BE-p159-9",
+  "vote": "160613",
+  "verdict": "meio",
+  "why": "Plano de educação inclusiva e ensino artístico; a gratuitidade dos materiais escolares não consta."
+ },
+ {
+  "promise": "BE-p230-4",
+  "vote": "193365",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata de programas de consumo assistido, não de produtos de recolha menstrual."
+ },
+ {
+  "promise": "BE-p145-3",
+  "vote": "171796",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p213-1",
+  "vote": "171869",
+  "verdict": "sem_relacao",
+  "why": "Gratuitidade das refeições escolares; a promessa trata de propinas no ensino de português no estrangeiro e manuais."
+ },
+ {
+  "promise": "BE-p085-1",
+  "vote": "172428",
+  "verdict": "meio",
+  "why": "Inventário solar do edificado público; a promessa fixa 8 GW de solar descentralizado."
+ },
+ {
+  "promise": "BE-p161-2",
+  "vote": "139071",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p239-6",
+  "vote": "172140",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p190-4",
+  "vote": "193460",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata de prazos de advogados; a promessa trata da integração da Caixa na Segurança Social."
+ },
+ {
+  "promise": "BE-p088-4",
+  "vote": "182909",
+  "verdict": "meio",
+  "why": "Reforço da tarifa social de eletricidade; a promessa trata da elegibilidade da tarifa do gás."
+ },
+ {
+  "promise": "BE-p038-6",
+  "vote": "171044",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p070-4",
+  "vote": "171253",
+  "verdict": "coerente",
+  "why": "O BE votou contra o enfraquecimento da Lei de Bases do Clima, que a promessa quer reforçar."
+ },
+ {
+  "promise": "BE-p041-1",
+  "vote": "139200",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p176-6",
+  "vote": "171891",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p225-8",
+  "vote": "139760",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p259-9",
+  "vote": "140240",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p191-2",
+  "vote": "139016",
+  "verdict": "sem_relacao",
+  "why": "Cria a carreira de secretariado clínico; a promessa trata da carreira de técnico de reinserção."
+ },
+ {
+  "promise": "BE-p260-6",
+  "vote": "139070",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata de turmas com alunos com necessidades especiais; a educação bilingue de surdos não consta."
+ },
+ {
+  "promise": "BE-p227-3",
+  "vote": "171562",
+  "verdict": "sem_relacao",
+  "why": "Valorização salarial dos enfermeiros; a promessa trata de transparência salarial."
+ },
+ {
+  "promise": "BE-p050-3",
+  "vote": "171364",
+  "verdict": "sem_relacao",
+  "why": "Subsídio de funeral; a promessa trata do limite do subsídio de desemprego."
+ },
+ {
+  "promise": "BE-p225-4",
+  "vote": "172405",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p186-5",
+  "vote": "139036",
+  "verdict": "sem_relacao",
+  "why": "Reforça vagas e apoio domiciliário; a inspeção de lares e centros de dia não consta."
+ },
+ {
+  "promise": "BE-p217-4",
+  "vote": "182919",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p187-2",
+  "vote": "171806",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p240-2",
+  "vote": "140241",
+  "verdict": "sem_relacao",
+  "why": "Regime para estudantes com necessidades educativas especiais; o contingente para comunidades racializadas não consta."
+ },
+ {
+  "promise": "BE-p029-1",
+  "vote": "139233",
+  "verdict": "meio",
+  "why": "Médico e enfermeiro de família para crianças; a promessa fala de um enfermeiro de referência por família."
+ },
+ {
+  "promise": "BE-p175-2",
+  "vote": "140101",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa revê o regime jurídico das instituições de ensino superior; o financiamento plurianual não consta."
+ },
+ {
+  "promise": "BE-p059-6",
+  "vote": "172669",
+  "verdict": "sem_relacao",
+  "why": "Apoios a empresas afetadas por intempéries; a promessa trata de contribuição sobre o valor acrescentado."
+ },
+ {
+  "promise": "BE-p159-4",
+  "vote": "139897",
+  "verdict": "meio",
+  "why": "Reconhece tempo de serviço de docentes do superior; a promessa visa a recuperação do tempo e vinculação de contratados."
+ },
+ {
+  "promise": "BE-p085-2",
+  "vote": "172428",
+  "verdict": "sem_relacao",
+  "why": "Inventário solar do edificado público; a promessa suspende licenças de megacentrais."
+ },
+ {
+  "promise": "BE-p114-2",
+  "vote": "193452",
+  "verdict": "meio",
+  "why": "Contribuição sobre lucros de grupos; a promessa trata de regras sobre transferências intragrupo."
+ },
+ {
+  "promise": "BE-p251-7",
+  "vote": "172140",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata de crimes de discriminação; a promessa pede um inquérito nacional."
+ },
+ {
+  "promise": "BE-p042-7",
+  "vote": "170881",
+  "verdict": "meio",
+  "why": "Atualiza apoios às unidades de cuidados continuados; não aumenta camas nem cuidados paliativos."
+ },
+ {
+  "promise": "BE-p220-5",
+  "vote": "140125",
+  "verdict": "sem_relacao",
+  "why": "Aquisição de pipas de vinho; a promessa trata de assinaturas necessárias."
+ },
+ {
+  "promise": "BE-p110-3",
+  "vote": "193035",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa reduz taxas de IRS; a promessa trata do englobamento obrigatório nos escalões superiores."
+ },
+ {
+  "promise": "BE-p020-5",
+  "vote": "193162",
+  "verdict": "coerente",
+  "why": "A iniciativa isenta mais-valias com reinvestimento; a promessa taxa mais as operações especulativas. O BE votou contra."
+ },
+ {
+  "promise": "BE-p164-3",
+  "vote": "171386",
+  "verdict": "meio",
+  "why": "Educação até aos 3 anos no sistema educativo; a intervenção precoce não é referida."
+ },
+ {
+  "promise": "BE-p186-3",
+  "vote": "170885",
+  "verdict": "meio",
+  "why": "Reforça respostas sociais e cuidados; o texto disponível não refere serviços de proximidade e cuidados domiciliários."
+ },
+ {
+  "promise": "BE-p251-6",
+  "vote": "140444",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata da violência contra idosos, não de pessoas LGBTQI+."
+ },
+ {
+  "promise": "BE-p018-6",
+  "vote": "171556",
+  "verdict": "meio",
+  "why": "Regula o alojamento local em zonas de pressão; a suspensão de títulos turísticos não consta."
+ },
+ {
+  "promise": "BE-p136-5",
+  "vote": "139757",
+  "verdict": "sem_relacao",
+  "why": "Aumento do subsídio de refeição; a promessa trata do subsídio de insularidade."
+ },
+ {
+  "promise": "BE-p088-5",
+  "vote": "182884",
+  "verdict": "meio",
+  "why": "Baixa do IVA do gás para 6%; a promessa trata do financiamento da tarifa social do gás engarrafado."
+ },
+ {
+  "promise": "BE-p176-1",
+  "vote": "140144",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p259-6",
+  "vote": "193256",
+  "verdict": "sem_relacao",
+  "why": "Promove o teletrabalho voluntário no Estado; as pessoas com deficiência não são referidas."
+ },
+ {
+  "promise": "BE-p203-1",
+  "vote": "139043",
+  "verdict": "sem_relacao",
+  "why": "Reconhecimento de profissões de desgaste rápido; a promessa trata do Estatuto dos Profissionais da Cultura."
+ },
+ {
+  "promise": "BE-p246-4",
+  "vote": "193246",
+  "verdict": "sem_relacao",
+  "why": "Orçamento do Estado 2027; o texto disponível não refere linha de apoio a organizações de migrantes."
+ },
+ {
+  "promise": "BE-p115-2",
+  "vote": "140416",
+  "verdict": "sem_relacao",
+  "why": "Isenção de IMI para habitação própria; a promessa elimina a isenção de IMI dos partidos."
+ },
+ {
+  "promise": "BE-p055-10",
+  "vote": "139030",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata de serviços de apoio domiciliário lucrativo; a promessa trata do trabalho doméstico no Código do Trabalho."
+ },
+ {
+  "promise": "BE-p176-8",
+  "vote": "139052",
+  "verdict": "sem_relacao",
+  "why": "Regula a profissão de psicomotricista; a promessa trata de carreiras docentes no ensino superior privado."
+ },
+ {
+  "promise": "BE-p268-14",
+  "vote": "139056",
+  "verdict": "meio",
+  "why": "Recomenda a fusão da APA e do ICNF; a promessa dá competências em exclusivo ao ICNF. Efeito incerto."
+ },
+ {
+  "promise": "BE-p164-2",
+  "vote": "140101",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa revê o regime jurídico do ensino superior; a promessa trata do direito à creche."
+ },
+ {
+  "promise": "BE-p065-3",
+  "vote": "172226",
+  "verdict": "coerente",
+  "why": "A iniciativa faz o que a promessa diz e o BE votou a favor."
+ },
+ {
+  "promise": "BE-p114-5",
+  "vote": "193162",
+  "verdict": "sem_relacao",
+  "why": "Mais-valias imobiliárias; a promessa trata de criptoativos."
+ },
+ {
+  "promise": "BE-p244-1",
+  "vote": "140432",
+  "verdict": "meio",
+  "why": "A iniciativa reforça medidas contra empresas de fachada; ligação ao tráfico e regularização incerta."
+ }
+]
