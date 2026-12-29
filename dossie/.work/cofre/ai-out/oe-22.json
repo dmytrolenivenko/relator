@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-27881",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Impede a subconcessão a privados das linhas de Cascais e Sintra e a despesa para a preparar"
+ },
+ {
+  "key": "2027-27888",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga o Governo a financiar a construção do Eixo Rodoviário Aveiro–Águeda, sem valor próprio"
+ },
+ {
+  "key": "2027-27896",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Promove a construção da ponte Barreiro–Seixal com verbas do Orçamento e fundos europeus, sem valor"
+ },
+ {
+  "key": "2027-27899",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda auditar as concessões rodoviárias e preparar plano de reversão para gestão pública"
+ },
+ {
+  "key": "2027-27905",
+  "kind": "despesa",
+  "eur": 30750000,
+  "basis": "declarado",
+  "what": "Reforça em 2027 a verba da Direção-Geral da Agricultura para o Baixo Mondego"
+ },
+ {
+  "key": "2027-27907",
+  "kind": "despesa",
+  "eur": 439000000,
+  "basis": "declarado",
+  "what": "Cria um montante por criança nascida (5000 € em média), custo anual estimado no texto"
+ },
+ {
+  "key": "2027-27909",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Dotação para a rede de Centros de Apoio à Vida Independente"
+ },
+ {
+  "key": "2027-27910",
+  "kind": "despesa",
+  "eur": 7500000,
+  "basis": "declarado",
+  "what": "Transfere verba aos municípios para campanha de esterilização de animais errantes"
+ },
+ {
+  "key": "2027-27912",
+  "kind": "mais_receita",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Cria adicional ao IMT em compras que não sejam habitação própria; receita estimada no texto"
+ },
+ {
+  "key": "2027-27913",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Transfere verba ao IFAP para apoiar charcas e pequenas barragens"
+ },
+ {
+  "key": "2027-27914",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Afeta ao Fundo Ambiental verba para incentivo à compra de carros elétricos"
+ },
+ {
+  "key": "2027-27917",
+  "kind": "despesa",
+  "eur": 30000000,
+  "basis": "declarado",
+  "what": "Projeto-piloto de rendimento básico incondicional, até 30 milhões para toda a duração"
+ },
+ {
+  "key": "2027-27919",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Autoriza garantias do Estado a empréstimos de autoconsumo, dentro do limite global existente"
+ },
+ {
+  "key": "2027-27920",
+  "kind": "despesa",
+  "eur": 8000000,
+  "basis": "deduzido",
+  "what": "Fixa a verba das Forças Nacionais Destacadas em 170 milhões, face a 162 da proposta"
+ },
+ {
+  "key": "2027-27922",
+  "kind": "despesa",
+  "eur": 4947555,
+  "basis": "deduzido",
+  "what": "Sobe a comparticipação ao transporte interilhas dos Açores de 10 052 445 para 15 milhões"
+ },
+ {
+  "key": "2027-27924",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga o Governo a financiar a ampliação do Hospital de Aveiro, sem valor definido"
+ },
+ {
+  "key": "2027-27927",
+  "kind": "despesa",
+  "eur": 560000000,
+  "basis": "declarado",
+  "what": "Aumento suplementar de 40 € nas pensões baixas; custo anual estimado no texto"
+ },
+ {
+  "key": "2027-27934",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Reforça em 10 milhões por ano o apoio à modernização da frota pesqueira"
+ },
+ {
+  "key": "2027-27936",
+  "kind": "despesa",
+  "eur": 6000000,
+  "basis": "declarado",
+  "what": "Transfere verba para meios e formação nas ferramentas BMar e Capitania Online+"
+ },
+ {
+  "key": "2027-27941",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Afeta até 2 milhões a uma rede experimental de supermercados de proximidade no interior"
+ },
+ {
+  "key": "2027-27946",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Exclui da dedução fiscal RFAI os investimentos na extração de minérios metálicos"
+ },
+ {
+  "key": "2027-27950",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Cria apoio financeiro às associações de reformados, 10 milhões em 2027"
+ },
+ {
+  "key": "2027-27970",
+  "kind": "despesa",
+  "eur": 1000000000,
+  "basis": "declarado",
+  "what": "Inscreve verba para recuperar escolas transferidas para os municípios"
+ },
+ {
+  "key": "2027-27974",
+  "kind": "despesa",
+  "eur": 400000,
+  "basis": "deduzido",
+  "what": "Sobe a verba do bem-estar animal de 14,6 para 15 milhões de euros"
+ },
+ {
+  "key": "2027-27979",
+  "kind": "despesa",
+  "eur": 100000000,
+  "basis": "declarado",
+  "what": "Inscreve verba para construir pavilhões gimnodesportivos nas escolas"
+ },
+ {
+  "key": "2027-27989",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Transfere verba às escolas para a inclusão de crianças com necessidades específicas"
+ },
+ {
+  "key": "2027-27993",
+  "kind": "despesa",
+  "eur": 42500000,
+  "basis": "declarado",
+  "what": "Financiamento para alargar a rede pública de educação pré-escolar"
+ },
+ {
+  "key": "2027-27999",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Desvia 104,5 milhões do apoio a carros elétricos para transportes públicos, sem novo total"
+ },
+ {
+  "key": "2027-28000",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 25 milhões da reserva do capítulo 60 para o Arsenal do Alfeite"
+ },
+ {
+  "key": "2027-28001",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 5 milhões da reserva do capítulo 60 para projeto do Metro Sul do Tejo"
+ },
+ {
+  "key": "2027-28002",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 1 milhão da reserva do capítulo 60 para centros de atividades para deficientes"
+ },
+ {
+  "key": "2027-28004",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 5 milhões da reserva do capítulo 60 para a variante do Porto de Pesca de Sesimbra"
+ },
+ {
+  "key": "2027-28005",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 1 milhão da reserva do capítulo 60 para uma depuradora no Barreiro"
+ },
+ {
+  "key": "2027-28013",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria fundo de apoio à reabilitação de imóveis devolutos para arrendamento acessível, sem valor"
+ },
+ {
+  "key": "2027-28015",
+  "kind": "despesa",
+  "eur": 40000000,
+  "basis": "declarado",
+  "what": "Financia ligação marítima regular Madeira–continente, compensação até 40 milhões por ano"
+ },
+ {
+  "key": "2027-28016",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Reforça o orçamento da Saúde para lançar o concurso do Hospital do Seixal"
+ },
+ {
+  "key": "2027-28017",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 2 milhões da reserva do capítulo 60 para o centro e lar da Cercizimbra"
+ },
+ {
+  "key": "2027-28018",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 2 milhões da reserva do capítulo 60 para novo nó de acesso à A12"
+ },
+ {
+  "key": "2027-28019",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 2 milhões da reserva do capítulo 60 para novo nó A2/A33/EN10"
+ },
+ {
+  "key": "2027-28021",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 5 milhões da reserva do capítulo 60 para o Porto de Pesca da Trafaria"
+ }
+]

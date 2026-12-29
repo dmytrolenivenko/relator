@@ -1,0 +1,272 @@
+[
+ {
+  "key": "243282:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mecanismo do ISP sobre combustíveis; imposto, não regra laboral."
+ },
+ {
+  "key": "243288:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Aumenta o suplemento por serviço e risco das forças de segurança."
+ },
+ {
+  "key": "172831:trabalho",
+  "side": "incerto",
+  "strength": null,
+  "why": "Título vago e sem texto; não se vê que medida laboral propõe."
+ },
+ {
+  "key": "172923:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa para atrair trabalhadores remotos; não muda direitos laborais."
+ },
+ {
+  "key": "121339:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Torna obrigatória a remuneração dos estágios profissionais."
+ },
+ {
+  "key": "121352:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Tarifa regulada de eletricidade; fora do tema laboral."
+ },
+ {
+  "key": "121441:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Garante cumprimento dos horários e revoga a adaptabilidade individual do horário."
+ },
+ {
+  "key": "121645:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Alarga direitos de parentalidade no Código do Trabalho."
+ },
+ {
+  "key": "172992:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Subsídio de doença oncológica; prestação social, não regra laboral."
+ },
+ {
+  "key": "173007:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Majora o subsídio de doença; prestação social, não regra laboral."
+ },
+ {
+  "key": "173113:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alívio e agravamento de impostos; matéria fiscal, não regra laboral."
+ },
+ {
+  "key": "233248:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mantém a redução do IRS; imposto, não regra laboral."
+ },
+ {
+  "key": "233269:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar o Estatuto do Trabalhador-Estudante."
+ },
+ {
+  "key": "243289:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede só o enquadramento legal geral das profissões de desgaste rápido."
+ },
+ {
+  "key": "141830:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Transpõe diretiva de defesa dos consumidores; fora do tema laboral."
+ },
+ {
+  "key": "121398:trabalho",
+  "side": "incerto",
+  "strength": null,
+  "why": "Título genérico e sem texto; não se vê que medida concreta propõe."
+ },
+ {
+  "key": "121449:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Importação de gás russo; fora do tema laboral."
+ },
+ {
+  "key": "131758:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda valorização dos trabalhadores da educação."
+ },
+ {
+  "key": "131732:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria um comando de bombeiros; matéria organizativa, não laboral."
+ },
+ {
+  "key": "141794:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda contar anos congelados para a progressão na carreira da CGD."
+ },
+ {
+  "key": "152101:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda rever carreiras e regularizar progressões e remunerações da reinserção social."
+ },
+ {
+  "key": "152696:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Combate à inflação em geral; não mexe em regras de trabalho."
+ },
+ {
+  "key": "152704:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar o orçamento da Lusa para garantir aumento salarial."
+ },
+ {
+  "key": "152581:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Taxa sobre consumidores; fora do tema laboral."
+ },
+ {
+  "key": "152556:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz contribuição para a ADSE; matéria de contribuição de saúde, não regra laboral."
+ },
+ {
+  "key": "152630:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Integra o suplemento de recuperação processual no vencimento dos funcionários judiciais."
+ },
+ {
+  "key": "263567:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comparticipação de um suplemento alimentar; fora do tema laboral."
+ },
+ {
+  "key": "263498:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda o aumento do salário mínimo nacional."
+ },
+ {
+  "key": "273913:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Iguala o suplemento de fixação dos guardas prisionais nas regiões autónomas."
+ },
+ {
+  "key": "263709:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Integra o suplemento de recuperação processual no vencimento dos funcionários judiciais."
+ },
+ {
+  "key": "263739:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reduz o período normal de trabalho e fixa 25 dias úteis de férias."
+ },
+ {
+  "key": "263743:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Consagra 25 dias úteis de férias para todos os trabalhadores."
+ },
+ {
+  "key": "263754:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Fixa 35 horas semanais, 25 dias de férias e direitos no teletrabalho e estágios."
+ },
+ {
+  "key": "263740:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga tarifas sociais de energia; fora do tema laboral."
+ },
+ {
+  "key": "263737:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz o IVA da eletricidade; imposto, não regra laboral."
+ },
+ {
+  "key": "263742:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz o IVA da eletricidade; imposto, não regra laboral."
+ },
+ {
+  "key": "263753:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz o IVA da eletricidade; imposto, não regra laboral."
+ },
+ {
+  "key": "273922:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça direitos e regalias dos bombeiros no regime jurídico aplicável."
+ },
+ {
+  "key": "314530:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Dá às comissões de trabalhadores poder de convocar eleições na segurança e saúde no trabalho."
+ },
+ {
+  "key": "314557:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Revê o pagamento do suplemento de recuperação processual dos oficiais de justiça."
+ },
+ {
+  "key": "314586:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Dispensa de declaração de IRS; matéria fiscal, não regra laboral."
+ },
+ {
+  "key": "314585:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria valor de referência para rácios salariais no setor público."
+ },
+ {
+  "key": "263695:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regras de um prémio salarial de qualificação; apoio, não muda regras laborais."
+ },
+ {
+  "key": "283977:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Prioridade nas creches; apoio às famílias, não muda regras laborais."
+ },
+ {
+  "key": "294104:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Financiamento a associações de bombeiros; fora do tema laboral."
+ }
+]

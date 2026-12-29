@@ -1,0 +1,272 @@
+[
+ {
+  "key": "356483:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de IVA o cabaz alimentar"
+ },
+ {
+  "key": "356485:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA dos combustíveis e do gás"
+ },
+ {
+  "key": "356541:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Retoma a contribuição extraordinária sobre alojamento local"
+ },
+ {
+  "key": "315797:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Autoriza o Governo a criar incentivos fiscais à habitação"
+ },
+ {
+  "key": "315228:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Sobe a dedução específica do IRS"
+ },
+ {
+  "key": "315225:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a dedução de juros da casa"
+ },
+ {
+  "key": "356883:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Divide o rendimento por dependente e sobe a dedução"
+ },
+ {
+  "key": "356964:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Baixa a taxa contributiva num caso restrito"
+ },
+ {
+  "key": "356951:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Sobe deduções por dependente e torna-as reembolsáveis"
+ },
+ {
+  "key": "357052:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga a isenção de mais-valias a um caso específico"
+ },
+ {
+  "key": "356996:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga o IVA reduzido à promoção imobiliária"
+ },
+ {
+  "key": "315506:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regime técnico de consolidação do IVA entre empresas"
+ },
+ {
+  "key": "315235:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Só muda a forma de receber a redução de IRS"
+ },
+ {
+  "key": "315364:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reafirmar o imposto mínimo global"
+ },
+ {
+  "key": "315404:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda pedir isenção de imposto para um produto regional"
+ },
+ {
+  "key": "356707:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda reduzir a carga fiscal sobre fatores agrícolas"
+ },
+ {
+  "key": "356404:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA do gás"
+ },
+ {
+  "key": "356604:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Condiciona benefícios fiscais à redução da diferença salarial"
+ },
+ {
+  "key": "356454:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aplica IVA zero ao cabaz alimentar"
+ },
+ {
+  "key": "356877:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Isenta de IRS compensações num caso específico"
+ },
+ {
+  "key": "356875:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Só harmoniza prazos"
+ },
+ {
+  "key": "356947:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Aumenta uma prestação social, sem mudar impostos"
+ },
+ {
+  "key": "356893:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aumenta a dedução do IRS por dependente"
+ },
+ {
+  "key": "356992:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de impostos ganhos de contas de poupança"
+ },
+ {
+  "key": "356984:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Liga o benefício fiscal a rendas acessíveis"
+ },
+ {
+  "key": "377221:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA dos combustíveis"
+ },
+ {
+  "key": "315164:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa as taxas de IRS"
+ },
+ {
+  "key": "315354:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Revoga uma condição de um benefício fiscal"
+ },
+ {
+  "key": "377272:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Autoriza baixar as taxas de IRS dos seis escalões"
+ },
+ {
+  "key": "377274:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda baixar temporariamente o IVA de alimentos"
+ },
+ {
+  "key": "377500:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria contribuição sobre os lucros de grandes grupos"
+ },
+ {
+  "key": "141788:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Só o título; sem texto"
+ },
+ {
+  "key": "152438:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Edifício estudantil insular; não mexe no serviço público de forma clara"
+ },
+ {
+  "key": "121354:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Rastreios oncológicos; não muda a oferta pública nem privada"
+ },
+ {
+  "key": "121381:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Canais de queixa contra assédio; fora desta linha"
+ },
+ {
+  "key": "121404:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Indicadores económicos de longo prazo; fora desta linha"
+ },
+ {
+  "key": "121468:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda valorizar a carreira docente na escola pública"
+ },
+ {
+  "key": "121601:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda ensino de português gratuito no estrangeiro"
+ },
+ {
+  "key": "121524:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Financiamento de competências transferidas para os municípios"
+ },
+ {
+  "key": "131658:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pagamentos em atraso a fornecedores do SNS"
+ },
+ {
+  "key": "131692:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Ensino de português no estrangeiro; texto não indica sentido"
+ },
+ {
+  "key": "131661:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acesso técnico a registos de saúde por públicos e privados"
+ },
+ {
+  "key": "131673:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar o SNS e valorizar profissionais"
+ },
+ {
+  "key": "141797:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Recomenda avaliar o regime do ensino superior"
+ },
+ {
+  "key": "131776:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda aplicar o plano de saúde mental no SNS"
+ }
+]

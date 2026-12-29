@@ -1,0 +1,302 @@
+[
+ {
+  "key": "2027-28156:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Aplica IVA reduzido a métodos de investigação alternativos ao uso de animais."
+ },
+ {
+  "key": "2027-28176:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga a dedução de IRS a alimentos para animais de companhia."
+ },
+ {
+  "key": "2027-28181:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Agrava fortemente o IMT em compras de imóveis para fins especulativos."
+ },
+ {
+  "key": "2027-28184:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Sobe ligeiramente a dedução de IRS com medicamentos veterinários."
+ },
+ {
+  "key": "2027-28212:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Isenta de imposto aguardentes caseiras de frutos para consumo próprio."
+ },
+ {
+  "key": "2027-28214:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Isenta de IMI a casa própria de antigos combatentes."
+ },
+ {
+  "key": "2027-28215:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Isenta microempresas e pequenas empresas da contribuição sobre dispositivos médicos."
+ },
+ {
+  "key": "2027-28217:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Aplica IVA reduzido à entrada em feiras agrícolas temáticas."
+ },
+ {
+  "key": "2027-28267:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a dedução de IRS de juros do crédito à habitação."
+ },
+ {
+  "key": "2027-28272:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Aplica IVA reduzido a serviços de ama e alarga dedução de IRS."
+ },
+ {
+  "key": "2027-28278:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Ajusta o mínimo de existência no IRS às regiões autónomas."
+ },
+ {
+  "key": "2027-28279:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Aumenta transferências para freguesias; sem alteração de taxas de imposto."
+ },
+ {
+  "key": "2027-28281:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga IVA reduzido à construção de casas para habitação própria e arrendamento."
+ },
+ {
+  "key": "2027-28284:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Passa a tributar em IRC os rendimentos de fundos imobiliários."
+ },
+ {
+  "key": "2027-28292:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria transferência complementar para municípios insulares; não mexe em impostos."
+ },
+ {
+  "key": "2027-28293:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria transferência complementar para municípios insulares; não mexe em impostos."
+ },
+ {
+  "key": "2027-28300:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Revoga o regime fiscal de novos residentes e manda avaliar benefícios."
+ },
+ {
+  "key": "2027-28307:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria adicional de IMT sobre compras de imóveis de valor elevado."
+ },
+ {
+  "key": "2027-28308:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Elimina as contribuições extraordinárias sobre farmacêuticas e dispositivos médicos."
+ },
+ {
+  "key": "2027-28310:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Corrige a imputação de receitas fiscais às regiões; não muda o imposto."
+ },
+ {
+  "key": "2027-28316:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Exclui a extração de minérios metálicos dos benefícios fiscais ao investimento."
+ },
+ {
+  "key": "2027-28317:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Revoga vários benefícios fiscais das grandes empresas e grupos."
+ },
+ {
+  "key": "2027-28319:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria transferência complementar para municípios insulares; não mexe em impostos."
+ },
+ {
+  "key": "2027-28320:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria transferência complementar para municípios insulares; não mexe em impostos."
+ },
+ {
+  "key": "2027-28334:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Acaba a isenção de imposto sobre combustível da aviação privada de recreio."
+ },
+ {
+  "key": "2027-28341:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Sobe o subsídio de refeição e a parte isenta de IRS."
+ },
+ {
+  "key": "2026-23202:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede campanha de bem-estar animal nas freguesias; não afeta o SNS nem escolas."
+ },
+ {
+  "key": "2026-23224:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça a prevenção da mutilação genital feminina; fora do eixo público/privado."
+ },
+ {
+  "key": "2026-23227:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria projeto-piloto no SNS com kits para vítimas de violência sexual."
+ },
+ {
+  "key": "2026-23242:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Medicamentos gratuitos no SNS e farmácias para idosos, crónicos e carenciados."
+ },
+ {
+  "key": "2026-23243:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria dedicação exclusiva no SNS com majoração de 50% da remuneração."
+ },
+ {
+  "key": "2026-23244:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede ao Governo negociar valorização da carreira docente na escola pública."
+ },
+ {
+  "key": "2026-23245:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Elimina faseadamente propinas e taxas no ensino superior público."
+ },
+ {
+  "key": "2026-23246:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria rede pública de creches em todo o território nacional."
+ },
+ {
+  "key": "2026-23257:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Integra mediadores culturais e linguísticos nas escolas públicas."
+ },
+ {
+  "key": "2026-23265:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas campanha de sensibilização sobre os riscos do jogo."
+ },
+ {
+  "key": "2026-23266:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria coordenadores clínicos para as linhas do SNS 24."
+ },
+ {
+  "key": "2026-23267:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Conta experiência no privado para ingresso nas carreiras do SNS."
+ },
+ {
+  "key": "2026-23268:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Inclui seguros de saúde nas deduções de IRS."
+ },
+ {
+  "key": "2026-23269:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "SNS paga transporte e despesas em transferências para interrupção da gravidez."
+ },
+ {
+  "key": "2026-23270:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça em dois milhões o programa público de saúde sexual."
+ },
+ {
+  "key": "2026-23271:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Obriga SNS a abrir concurso ao renovar contratos de prestação de serviços."
+ },
+ {
+  "key": "2026-23286:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria projeto-piloto de enfermeiros especialistas em saúde materna na Península de Setúbal."
+ },
+ {
+  "key": "2026-23290:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reconverte um hospital psiquiátrico em serviço público de cuidados continuados."
+ },
+ {
+  "key": "2026-23301:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cobrança a estrangeiros não residentes sem seguro; não altera meios públicos nem privados."
+ },
+ {
+  "key": "2026-23302:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria subsídio de risco para profissionais de saúde do SNS."
+ },
+ {
+  "key": "2026-23306:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Conta o tempo de serviço congelado a mais professores na progressão."
+ },
+ {
+  "key": "2026-23310:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça em 25% os nutricionistas das escolas públicas."
+ },
+ {
+  "key": "2026-23311:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Obriga o Governo a contratar médicos e enfermeiros no Algarve."
+ },
+ {
+  "key": "2026-23312:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Manda rever carreira e salários dos técnicos superiores de saúde do SNS."
+ }
+]

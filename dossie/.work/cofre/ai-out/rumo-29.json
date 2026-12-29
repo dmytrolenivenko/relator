@@ -1,0 +1,272 @@
+[
+ {
+  "key": "314642:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Avaliação de acessibilidade no ensino superior; não mexe em meios públicos ou privados."
+ },
+ {
+  "key": "314654:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Torna mais atrativa a dedicação plena no SNS para fixar profissionais."
+ },
+ {
+  "key": "314718:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regime de saúde dos militares; não é SNS nem prestadores privados."
+ },
+ {
+  "key": "263655:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio ao alojamento de estudantes; fora desta linha."
+ },
+ {
+  "key": "263620:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estratégia contra assédio no ensino superior; fora desta linha."
+ },
+ {
+  "key": "263630:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda o modelo de avaliação dos alunos; não altera meios nem privados."
+ },
+ {
+  "key": "263776:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede rapidez no acesso a medicamentos; tema de acesso, sem mexer em público/privado."
+ },
+ {
+  "key": "263719:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda nova ala pediátrica num hospital público."
+ },
+ {
+  "key": "263717:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede investimento num hospital público; sem texto, pelo título."
+ },
+ {
+  "key": "263714:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede obras de renovação e ampliação de um hospital público."
+ },
+ {
+  "key": "263838:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Análise da violência escolar; estudo sem efeito nesta linha."
+ },
+ {
+  "key": "263786:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede valorização de um hospital e centro de reabilitação públicos."
+ },
+ {
+  "key": "263831:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda a contagem na lista de espera cirúrgica; ajuste técnico."
+ },
+ {
+  "key": "273920:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Medidas de segurança para crianças; fora desta linha."
+ },
+ {
+  "key": "283982:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda criar carreira especial de medicina dentária no SNS."
+ },
+ {
+  "key": "314628:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Educação para o bem-estar animal; fora desta linha."
+ },
+ {
+  "key": "314635:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Fundo para inovação pedagógica no ensino superior; sem efeito público/privado claro."
+ },
+ {
+  "key": "314687:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regulação do ensino híbrido e atividades ao ar livre; fora desta linha."
+ },
+ {
+  "key": "314729:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Retirada de um guia escolar; fora desta linha."
+ },
+ {
+  "key": "314737:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Contribuições para regimes de assistência na doença; estudo de impacto."
+ },
+ {
+  "key": "314735:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Retirada de um guia escolar; fora desta linha."
+ },
+ {
+  "key": "263569:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Lei com progressões, salários e condições dos enfermeiros do SNS."
+ },
+ {
+  "key": "263579:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Lei que altera a carreira de enfermagem do SNS."
+ },
+ {
+  "key": "263558:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Liberdade de escolha da creche; apoio que segue a escolha da família."
+ },
+ {
+  "key": "263577:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comparticipação de alimentos medicinais; não é público/privado."
+ },
+ {
+  "key": "263581:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Lei de valorização profissional e salarial dos enfermeiros do SNS."
+ },
+ {
+  "key": "263578:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Regime excecional de avaliação dos enfermeiros do SNS; ajuste pontual."
+ },
+ {
+  "key": "263582:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comparticipação de nutrição entérica dispensada em farmácias; sem peso nesta linha."
+ },
+ {
+  "key": "263624:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pensão para órfãos de violência doméstica; fora desta linha."
+ },
+ {
+  "key": "263638:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reparação de acidentes de trabalho; fora desta linha."
+ },
+ {
+  "key": "263666:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Integra crianças até 3 anos no sistema educativo público."
+ },
+ {
+  "key": "263723:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Licença parental; fora desta linha."
+ },
+ {
+  "key": "263704:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Isenção de IRS para horas extra de profissionais do SNS; benefício fiscal a trabalhadores, não a privados."
+ },
+ {
+  "key": "263811:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Garantia de alimentos a menores; fora desta linha."
+ },
+ {
+  "key": "263813:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria rede pública de creches, com resposta do Estado."
+ },
+ {
+  "key": "377256:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça acompanhamento de professores no público e no privado; sem peso numa das pontas."
+ },
+ {
+  "key": "377228:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede reforço da obstetrícia no SNS e reabertura de serviços."
+ },
+ {
+  "key": "377313:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acesso de imigrantes ao SNS; não muda meios nem prestadores."
+ },
+ {
+  "key": "377312:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Garante continuidade de tratamentos de PMA; sem efeito nesta linha."
+ },
+ {
+  "key": "377337:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Fim de vigência da orgânica do INEM; sem direção clara público/privado."
+ },
+ {
+  "key": "315757:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Aplica regulamentos europeus de dispositivos médicos; técnico."
+ },
+ {
+  "key": "315140:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede justiça na carreira docente; texto curto, pelo título."
+ },
+ {
+  "key": "315113:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede melhores condições e contratação de farmacêuticos no SNS."
+ },
+ {
+  "key": "315112:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede hospital em modelo integralmente público."
+ },
+ {
+  "key": "315125:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Bolsa de formação para médicos internos do SNS; apoio pontual."
+ }
+]

@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-26834",
+  "kind": "despesa",
+  "eur": 18000000,
+  "basis": "declarado",
+  "what": "Dotação mínima para projetos-piloto de voto eletrónico acessível em quatro cidades."
+ },
+ {
+  "key": "2027-26845",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Linha de financiamento do Fundo Ambiental para ciclovias intermunicipais."
+ },
+ {
+  "key": "2027-26846",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere verbas da reserva do Tesouro para construir o hospital da Póvoa de Varzim e Vila do Conde."
+ },
+ {
+  "key": "2027-26852",
+  "kind": "despesa",
+  "eur": 4000000,
+  "basis": "declarado",
+  "what": "Transferência até 4 milhões à CP para explorar o serviço de comboios Évora–Elvas."
+ },
+ {
+  "key": "2027-26901",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Plano nacional contra a economia paralela e reforço da fiscalização tributária, sem valor indicado."
+ },
+ {
+  "key": "2027-26918",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Programa de reabilitação do edifício do Centro Educativo da Madeira, sem valor indicado."
+ },
+ {
+  "key": "2027-26928",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Lançar o procedimento de requalificação do tribunal de Fafe, sem valor indicado."
+ },
+ {
+  "key": "2027-26931",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Apoios financeiros à renovação da frota do peixe-espada preto, sem montante no articulado."
+ },
+ {
+  "key": "2027-26935",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Proíbe aos bancos cobrar manutenção de conta e levantamentos ao balcão; sem efeito direto no Estado."
+ },
+ {
+  "key": "2027-26940",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Linha de apoio de 5 milhões à segurança na condução de máquinas agrícolas."
+ },
+ {
+  "key": "2027-26941",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Linha de apoio de 15 milhões a agricultores atingidos por doenças e pragas."
+ },
+ {
+  "key": "2027-26944",
+  "kind": "despesa",
+  "eur": 100000000,
+  "basis": "declarado",
+  "what": "Cria fundo de apoio à agricultura familiar com dotação inicial de 100 milhões."
+ },
+ {
+  "key": "2027-26945",
+  "kind": "despesa",
+  "eur": 4000000,
+  "basis": "declarado",
+  "what": "Transferência de 4 milhões para o ICNF indemnizar danos de animais selvagens e controlar javalis."
+ },
+ {
+  "key": "2027-26947",
+  "kind": "despesa",
+  "eur": 100000000,
+  "basis": "declarado",
+  "what": "Plano de defesa da floresta com dotação inicial de 100 milhões do Fundo Ambiental."
+ },
+ {
+  "key": "2027-26948",
+  "kind": "despesa",
+  "eur": 6500000,
+  "basis": "deduzido",
+  "what": "Até 1,5 milhões para veterinários municipais e 5 milhões para recrutar trabalhadores na DGAV."
+ },
+ {
+  "key": "2027-26949",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Reforço de 5 milhões na verba do Fundo Sanitário e de Segurança Alimentar."
+ },
+ {
+  "key": "2027-26951",
+  "kind": "despesa",
+  "eur": 25000000,
+  "basis": "declarado",
+  "what": "Programa de soberania alimentar com apoio à produção nacional de 25 milhões."
+ },
+ {
+  "key": "2027-26954",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Mais pessoal no ICNF e 2 milhões para viaturas e material."
+ },
+ {
+  "key": "2027-26955",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transferência até 48,1 milhões de receitas do Fundo Ambiental para o ICNF, entre entidades."
+ },
+ {
+  "key": "2027-26956",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transferência até 30 milhões do Fundo Ambiental para o IFAP, sem novo total."
+ },
+ {
+  "key": "2027-26985",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Programa único de apoio ao arrendamento, a propor pelo Governo; sem valor indicado."
+ },
+ {
+  "key": "2027-26986",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Elimina o direito de preferência do Estado e municípios na compra de casas entre particulares."
+ },
+ {
+  "key": "2027-26993",
+  "kind": "despesa",
+  "eur": 50000,
+  "basis": "declarado",
+  "what": "Verba até 50 mil euros para estudo de apeadeiro no Alandroal."
+ },
+ {
+  "key": "2027-26995",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Transfere até 1 milhão para a IP preparar a reabertura da Linha do Alentejo."
+ },
+ {
+  "key": "2027-26996",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Transfere até 1 milhão para a IP preparar a reabertura da Linha do Alentejo."
+ },
+ {
+  "key": "2027-26997",
+  "kind": "despesa",
+  "eur": 4000000,
+  "basis": "declarado",
+  "what": "Transferência até 4 milhões para reabilitar a Estrada Nacional 8 em Loures."
+ },
+ {
+  "key": "2027-26998",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Transferência até 2 milhões para requalificar duas estações ferroviárias em Loures."
+ },
+ {
+  "key": "2027-27010",
+  "kind": "despesa",
+  "eur": 5200000,
+  "basis": "deduzido",
+  "what": "Sobe de 14,6 para 19,8 milhões a verba para animais de companhia; mesmo texto da 27011."
+ },
+ {
+  "key": "2027-27011",
+  "kind": "despesa",
+  "eur": 5200000,
+  "basis": "deduzido",
+  "what": "Sobe de 14,6 para 19,8 milhões a verba para animais de companhia; mesmo texto da 27010."
+ },
+ {
+  "key": "2027-27020",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Investimento público global de pelo menos 5 milhões na Quinta do Outeiro."
+ },
+ {
+  "key": "2027-27022",
+  "kind": "despesa",
+  "eur": 35000000,
+  "basis": "deduzido",
+  "what": "Dotações de 15, 10 e 10 milhões para três centros de saúde na Amadora."
+ },
+ {
+  "key": "2027-27023",
+  "kind": "despesa",
+  "eur": 30000000,
+  "basis": "declarado",
+  "what": "Transfere 30 milhões da reserva do Tesouro para seis residências de idosos na Amadora."
+ },
+ {
+  "key": "2027-27029",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Transfere 5 milhões da reserva do Tesouro para o nó de acesso à A1."
+ },
+ {
+  "key": "2027-27042",
+  "kind": "despesa",
+  "eur": 20000000,
+  "basis": "declarado",
+  "what": "Reforço de 20 milhões ao Metropolitano de Lisboa para a linha em laço."
+ },
+ {
+  "key": "2027-27058",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Dotação de 5 milhões à AIMA para modernizar sistemas de informação."
+ },
+ {
+  "key": "2027-27069",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Prolonga até 2027 a gratuitidade dos atos do cadastro de prédios rústicos; sem valor indicado."
+ },
+ {
+  "key": "2027-27073",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Sobe de 10 para 30 milhões o limite da transferência do Fundo Ambiental para o IFAP."
+ },
+ {
+  "key": "2027-27076",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Apoio de 50% ao custo do novo hospital da Madeira; sem montante total indicado."
+ },
+ {
+  "key": "2027-27077",
+  "kind": "despesa",
+  "eur": 1500000,
+  "basis": "declarado",
+  "what": "Dotação de 1,5 milhões do Fundo Ambiental ao ICNF para o programa do lobo ibérico."
+ },
+ {
+  "key": "2027-27083",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Intervenções prioritárias para despoluir o rio Leça, sem montante no articulado."
+ }
+]

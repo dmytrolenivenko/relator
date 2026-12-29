@@ -1,0 +1,302 @@
+[
+ {
+  "key": "2027-26479:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Reforça contratação de apoio domiciliário e cuidadores via contratualização com entidades sociais."
+ },
+ {
+  "key": "2027-26483:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reduz a componente letiva dos docentes, dando mais tempo e meios à escola pública."
+ },
+ {
+  "key": "2027-26485:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda escalões do abono de família; não mexe em serviços públicos."
+ },
+ {
+  "key": "2027-26494:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Alarga prescrição de exercício no SNS, com algum recurso a entidades sociais."
+ },
+ {
+  "key": "2027-26497:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Financia associações de dadores de sangue; não move a linha público/privado."
+ },
+ {
+  "key": "2027-26499:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça resposta pública de medicina dentária em cada concelho."
+ },
+ {
+  "key": "2027-26500:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Garante construção de um hospital do SNS num só local."
+ },
+ {
+  "key": "2027-26503:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Garante financiamento plurianual a uma universidade pública, um só estabelecimento."
+ },
+ {
+  "key": "2027-26508:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia manuais gratuitos na escola pública das regiões autónomas."
+ },
+ {
+  "key": "2027-26511:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Garante financiamento de nova escola secundária pública num só concelho."
+ },
+ {
+  "key": "2027-26517:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Progressão de investigadores do ensino superior; fora de saúde e escolas."
+ },
+ {
+  "key": "2027-26521:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção social de advogados; não toca em serviços públicos."
+ },
+ {
+  "key": "2027-26522:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Manda negociar melhor carreira e salários de técnicos de saúde."
+ },
+ {
+  "key": "2027-26524:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Projeto-piloto de estudo sobre licença menstrual; fora desta linha."
+ },
+ {
+  "key": "2027-26525:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga manuais gratuitos também a escolas particulares e cooperativas."
+ },
+ {
+  "key": "2027-26526:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Garante financiamento e pagamentos a escolas de ensino artístico com contratos de patrocínio."
+ },
+ {
+  "key": "2027-26527:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia obras em duas escolas públicas de um concelho."
+ },
+ {
+  "key": "2027-26533:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Manuais gratuitos para o ensino português no estrangeiro, rede pública."
+ },
+ {
+  "key": "2027-26553:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforço de verba para uma universidade pública."
+ },
+ {
+  "key": "2027-26571:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Aumenta prestação social por deficiência; não é serviço público de saúde ou escola."
+ },
+ {
+  "key": "2027-26583:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Manda rever o cálculo de pessoal não docente das escolas."
+ },
+ {
+  "key": "2027-26585:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça colheita de plasma com equipamentos e profissionais nos hospitais."
+ },
+ {
+  "key": "2027-26589:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Plano financiado para contratar nutricionistas no SNS com prazos."
+ },
+ {
+  "key": "2027-26596:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Contrata 100 fisioterapeutas por tempo indeterminado para o SNS."
+ },
+ {
+  "key": "2027-26603:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Abre 500 concursos para a categoria sénior da carreira médica."
+ },
+ {
+  "key": "2027-26608:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça incentivos à fixação de médicos de família e fixa meta."
+ },
+ {
+  "key": "2027-26611:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Garante enfermeiro de família a todos os utentes do SNS."
+ },
+ {
+  "key": "2027-26613:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comparticipa deslocações e alojamento de famílias; apoio social, não serviço."
+ },
+ {
+  "key": "2027-26614:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Obriga ao reposicionamento e pagamento dos enfermeiros do SNS."
+ },
+ {
+  "key": "2027-26615:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Verba para recuperar um hospital público."
+ },
+ {
+  "key": "2027-26616:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Hospital do SNS, gestão pública, sem parceria público-privada, num só local."
+ },
+ {
+  "key": "2027-26617:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Novo hospital público, sem parceria público-privada, num só local."
+ },
+ {
+  "key": "2027-26618:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Novo hospital do SNS, construção e gestão públicas, sem parceria público-privada."
+ },
+ {
+  "key": "2027-26619:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Verba para requalificar um pavilhão de hospital público."
+ },
+ {
+  "key": "2027-26620:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Verba para novos edifícios de um hospital público."
+ },
+ {
+  "key": "2027-26621:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça em 20% a dotação de programas de saúde pública do SNS."
+ },
+ {
+  "key": "2027-26622:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Programa de modernização informática das unidades do SNS."
+ },
+ {
+  "key": "2027-26623:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Internaliza imagiologia de uma unidade de saúde, contratando profissionais públicos."
+ },
+ {
+  "key": "2027-26624:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Integra um rastreio neonatal; alargamento técnico sem mudar público/privado."
+ },
+ {
+  "key": "2027-26625:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reabre uma urgência de hospital público."
+ },
+ {
+  "key": "2027-26626:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reabre urgência de obstetrícia com contratação de profissionais públicos."
+ },
+ {
+  "key": "2027-26627:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reabre urgência de obstetrícia e bloco de partos de um hospital público."
+ },
+ {
+  "key": "2027-26628:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Verbas para ampliar uma unidade local de saúde pública."
+ },
+ {
+  "key": "2027-26629:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça institutos e unidades de saúde pública com contratação de técnicos."
+ },
+ {
+  "key": "2027-26630:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Plano para reforçar capacidade própria do SNS e reduzir externalização de exames."
+ },
+ {
+  "key": "2027-26631:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria serviço de radioterapia público numa unidade de saúde."
+ },
+ {
+  "key": "2027-26632:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Vacinação gratuita no SNS para adultos até aos 45 anos."
+ },
+ {
+  "key": "2027-26633:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Mantém pontos e financia tabela salarial da carreira de técnicos de saúde."
+ },
+ {
+  "key": "2027-26634:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pilotos de rastreio feitos através de farmácias comunitárias."
+ },
+ {
+  "key": "2027-26637:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Regulariza carreira e pagamentos de técnicos de saúde públicos."
+ }
+]

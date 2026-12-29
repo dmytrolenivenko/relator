@@ -1,0 +1,272 @@
+[
+ {
+  "key": "152751:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Proíbe as terapias de conversão sexual."
+ },
+ {
+  "key": "121485:costumes",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda referendo sobre a morte medicamente assistida."
+ },
+ {
+  "key": "121545:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Despenaliza a morte medicamente assistida em condições definidas."
+ },
+ {
+  "key": "121355:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça por lei a autodeterminação da identidade de género."
+ },
+ {
+  "key": "172892:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Permite escolher o nome próprio conforme a identidade de género."
+ },
+ {
+  "key": "121461:costumes",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa de saída da prostituição; não move a linha."
+ },
+ {
+  "key": "152533:costumes",
+  "side": "neutro",
+  "strength": null,
+  "why": "Auditoria ao acesso à IVG no SNS; sem mudança de regras."
+ },
+ {
+  "key": "314745:costumes",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda separar casas de banho e balneários pelo sexo de nascimento."
+ },
+ {
+  "key": "273918:costumes",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda maior acesso à procriação medicamente assistida."
+ },
+ {
+  "key": "284058:costumes",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda subir idade de acesso à PMA e criar centro público."
+ },
+ {
+  "key": "284074:costumes",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar a resposta dos centros públicos de PMA."
+ },
+ {
+  "key": "284070:costumes",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda desbloquear o acesso à PMA."
+ },
+ {
+  "key": "314473:costumes",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda contratar profissionais não objetores para garantir a IVG."
+ },
+ {
+  "key": "314466:costumes",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda garantir o acesso efetivo à IVG."
+ },
+ {
+  "key": "284083:costumes",
+  "side": "incerto",
+  "strength": null,
+  "why": "Altera requisitos da IVG e objeção de consciência; texto sem detalhe."
+ },
+ {
+  "key": "314467:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça por lei os direitos das mulheres no acesso à IVG."
+ },
+ {
+  "key": "263752:costumes",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda condenar lei anti-LGBTI e informar viajantes."
+ },
+ {
+  "key": "284072:costumes",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda concluir a regulamentação da gestação de substituição."
+ },
+ {
+  "key": "273917:costumes",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estatuto do conselho de PMA; questão institucional."
+ },
+ {
+  "key": "284076:costumes",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Propõe referendo sobre abolir as touradas."
+ },
+ {
+  "key": "284094:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Proíbe menores de 16 anos de assistir ou participar em touradas."
+ },
+ {
+  "key": "284067:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Garante comparticipação da PMA no SNS até aos 49 anos."
+ },
+ {
+  "key": "294121:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Impede apoio institucional às touradas."
+ },
+ {
+  "key": "314476:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Alarga o prazo legal da interrupção voluntária da gravidez."
+ },
+ {
+  "key": "377312:costumes",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça competências do conselho de PMA em encerramentos de centros."
+ },
+ {
+  "key": "315166:costumes",
+  "side": "b",
+  "strength": "forte",
+  "why": "Proíbe ocultar o rosto em espaços públicos."
+ },
+ {
+  "key": "356395:costumes",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda metas de acesso à PMA no SNS e banco de gâmetas."
+ },
+ {
+  "key": "315760:costumes",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça crimes de discriminação étnica e religiosa; não é a linha dos costumes."
+ },
+ {
+  "key": "356786:costumes",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estatuto institucional do conselho de PMA."
+ },
+ {
+  "key": "356315:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Obriga as escolas a promover a identidade e expressão de género."
+ },
+ {
+  "key": "152806:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Restringe a naturalização de descendentes de sefarditas."
+ },
+ {
+  "key": "121356:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda medidas fiscais de apoio a refugiados ucranianos."
+ },
+ {
+  "key": "152800:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda regime de vistos gold para as regiões autónomas."
+ },
+ {
+  "key": "121376:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reestrutura serviços de fronteiras; sem mudar regras de entrada."
+ },
+ {
+  "key": "121569:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Facilita a nacionalidade ao alterar o artigo 14.º."
+ },
+ {
+  "key": "121570:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Permite filiação tardia produzir efeitos na nacionalidade."
+ },
+ {
+  "key": "121571:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Revoga restrição do artigo 14.º à nacionalidade."
+ },
+ {
+  "key": "131713:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reforça procedimentos para atribuir vistos gold."
+ },
+ {
+  "key": "152275:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria programa e agência de acolhimento e integração de imigrantes."
+ },
+ {
+  "key": "152294:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda alternativas à detenção de imigrantes."
+ },
+ {
+  "key": "172886:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda acolhimento e integração de refugiados LGBTI."
+ },
+ {
+  "key": "121330:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Elimina os vistos gold."
+ },
+ {
+  "key": "121542:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga o regime de vistos gold."
+ },
+ {
+  "key": "121548:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede relatório de avaliação dos vistos gold."
+ },
+ {
+  "key": "121567:imigracao",
+  "side": "incerto",
+  "strength": null,
+  "why": "Altera o regime dos vistos gold; sentido não claro no texto."
+ }
+]

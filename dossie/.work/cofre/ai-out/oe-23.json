@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-28023",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 2 M€ do Fundo Ambiental para a Associação de Municípios de Setúbal (Arrábida)"
+ },
+ {
+  "key": "2027-28029",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Reforça em 3 M€ o orçamento para concursos da Terceira Travessia do Tejo"
+ },
+ {
+  "key": "2027-28033",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Reforça em 10 M€ o orçamento da CP para a Linha do Sado"
+ },
+ {
+  "key": "2027-28034",
+  "kind": "despesa",
+  "eur": 500000,
+  "basis": "declarado",
+  "what": "Reforça em 500 mil € o Plano Nacional das Artes para escolas do interior"
+ },
+ {
+  "key": "2027-28037",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 2 M€ do capítulo 60 para a variante à ex-EN11 na Moita"
+ },
+ {
+  "key": "2027-28040",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 2 M€ do capítulo 60 para variantes às EN 252 e EN 379 em Palmela"
+ },
+ {
+  "key": "2027-28048",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Levantamento do estado da EN103 e plano de intervenção, sem verba indicada"
+ },
+ {
+  "key": "2027-28050",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Garante dotações para continuar apoios às empresas afetadas pela tempestade Kristin"
+ },
+ {
+  "key": "2027-28054",
+  "kind": "despesa",
+  "eur": 25000000,
+  "basis": "declarado",
+  "what": "Inscreve 25 M€ para requalificar espaços exteriores das escolas"
+ },
+ {
+  "key": "2027-28061",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Permite usar dados cruzados para detetar pagamentos indevidos da Segurança Social"
+ },
+ {
+  "key": "2027-28063",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Mantém em 40% o adiantamento dos incentivos Portugal 2030, sem verba própria"
+ },
+ {
+  "key": "2027-28070",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Dotação específica para combater a fraude nos fundos europeus, sem montante"
+ },
+ {
+  "key": "2027-28071",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Programa para baixar gradualmente a idade da reforma, sem custo fixado no texto"
+ },
+ {
+  "key": "2027-28085",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Dotação para a Linha do Tua, compensada por redução noutra dotação ferroviária"
+ },
+ {
+  "key": "2027-28102",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reverte entrega de quatro hospitais às Misericórdias, sem efeito financeiro indicado"
+ },
+ {
+  "key": "2027-28105",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Medicamentos gratuitos para maiores de 65, crónicos e carenciados, sem custo indicado"
+ },
+ {
+  "key": "2027-28112",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Transfere 3 M€ em 2027 para recuperar instalações do ICAD"
+ },
+ {
+  "key": "2027-28114",
+  "kind": "despesa",
+  "eur": 35423468,
+  "basis": "declarado",
+  "what": "Transferências complementares de insularidade para municípios e freguesias, 35,4 M€"
+ },
+ {
+  "key": "2027-28128",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Autoriza dívida de até 160 M€ a cada região autónoma junto da ETF"
+ },
+ {
+  "key": "2027-28136",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Pacote de benefícios fiscais para empresas de defesa, sem montante"
+ },
+ {
+  "key": "2027-28137",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforço da contratação sem termo de profissionais do SNS, sem montante"
+ },
+ {
+  "key": "2027-28143",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Retira o direito de preferência do Estado em vendas de habitação entre particulares"
+ },
+ {
+  "key": "2027-28144",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Revoga normas do direito de preferência do Estado na habitação"
+ },
+ {
+  "key": "2027-28147",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Alarga e reforça os cheques de psicólogo e nutricionista, sem montante"
+ },
+ {
+  "key": "2027-28154",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Consigna a receita do imposto sobre bebidas açucaradas à saúde"
+ },
+ {
+  "key": "2027-28155",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Agenda de avaliação do impacto do PRR, sem montante"
+ },
+ {
+  "key": "2027-28157",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Interface ferroviária em Alandroal-Vila Viçosa, sem verba fixada"
+ },
+ {
+  "key": "2027-28159",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Programa pós-PRR para manter projetos de ciência e digitalização, sem montante"
+ },
+ {
+  "key": "2027-28164",
+  "kind": "despesa",
+  "eur": 750000,
+  "basis": "declarado",
+  "what": "Reforça em 750 mil € o Fundo de Fomento Cultural para cultura tradicional"
+ },
+ {
+  "key": "2027-28166",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Reforça em 1 M€ a Cinemateca para digitalizar cinema português"
+ },
+ {
+  "key": "2027-28167",
+  "kind": "despesa",
+  "eur": 4000000,
+  "basis": "declarado",
+  "what": "Reforça em 4 M€ a verba de saúde para o ICAD"
+ },
+ {
+  "key": "2027-28168",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Linha de 2 M€ para planos municipais de ação climática e refúgios climáticos"
+ },
+ {
+  "key": "2027-28170",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Reforça em 5 M€ o Fundo de Salvaguarda do Património Cultural"
+ },
+ {
+  "key": "2027-28172",
+  "kind": "despesa",
+  "eur": 19798199,
+  "basis": "declarado",
+  "what": "Reforça em 19,8 M€ a verba de saúde para o INSA"
+ },
+ {
+  "key": "2027-28180",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Plano para pagar atrasos na Cultura, usando a reserva já existente"
+ },
+ {
+  "key": "2027-28183",
+  "kind": "despesa",
+  "eur": 1500000,
+  "basis": "declarado",
+  "what": "Reforça em 1,5 M€ a Rede de Teatros e Cineteatros"
+ },
+ {
+  "key": "2027-28185",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Relatório sobre património e museus pós-PRR, sem aumento de despesa"
+ },
+ {
+  "key": "2027-28192",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Muda mapas de transferências: reafeta 35,4 M€ da dotação provisional, despesa total igual"
+ },
+ {
+  "key": "2027-28195",
+  "kind": "despesa",
+  "eur": 23000000,
+  "basis": "declarado",
+  "what": "Estende às regiões autónomas apoios agrícolas extraordinários, 23 M€"
+ },
+ {
+  "key": "2027-28205",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Muda mapas de transferências: reafeta 35,4 M€ da dotação provisional, despesa total igual"
+ }
+]

@@ -1,0 +1,502 @@
+[
+ {
+  "i": 0,
+  "same": "parecida",
+  "note": "Mesma lei dos TVDE; o título anterior não diz se o âmbito (Açores e Madeira) era o mesmo."
+ },
+ {
+  "i": 1,
+  "same": "parecida",
+  "note": "Mesma lei dos TVDE; o título anterior não diz se o âmbito (Açores e Madeira) era o mesmo."
+ },
+ {
+  "i": 2,
+  "same": "parecida",
+  "note": "Mesma lei dos TVDE; o título anterior não diz se o âmbito (Açores e Madeira) era o mesmo."
+ },
+ {
+  "i": 3,
+  "same": "parecida",
+  "note": "Mesmo código; o título anterior não indica a medida (10 % para associações)."
+ },
+ {
+  "i": 4,
+  "same": "parecida",
+  "note": "Mesmo código; o título anterior não indica a medida (10 % para associações)."
+ },
+ {
+  "i": 5,
+  "same": "parecida",
+  "note": "Mesmo código; o título anterior não indica a medida (10 % para associações)."
+ },
+ {
+  "i": 6,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 7,
+  "same": "igual",
+  "note": "Mesmo apoio extraordinário aos bombeiros, mesmo autor; sem texto anterior para comparar valores."
+ },
+ {
+  "i": 8,
+  "same": "igual",
+  "note": "Mesmo apoio extraordinário aos bombeiros, mesmo autor; sem texto anterior para comparar valores."
+ },
+ {
+  "i": 9,
+  "same": "parecida",
+  "note": "Mesmo tema (cuidadores informais), autores diferentes; conteúdo anterior desconhecido."
+ },
+ {
+  "i": 10,
+  "same": "parecida",
+  "note": "Mesmo tema (cuidadores informais), autores diferentes; conteúdo anterior desconhecido."
+ },
+ {
+  "i": 11,
+  "same": "parecida",
+  "note": "Mesmo objetivo (meios contra a violência doméstica), autores diferentes; conteúdo anterior desconhecido."
+ },
+ {
+  "i": 12,
+  "same": "parecida",
+  "note": "Mesmo objetivo (meios contra a violência doméstica), autores diferentes; conteúdo anterior desconhecido."
+ },
+ {
+  "i": 13,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 14,
+  "same": "parecida",
+  "note": "Mesmo tema, autores diferentes; sem texto anterior para comparar medidas."
+ },
+ {
+  "i": 15,
+  "same": "parecida",
+  "note": "Aumento intercalar de pensões, mas de anos diferentes (2023 e 2026)."
+ },
+ {
+  "i": 16,
+  "same": "parecida",
+  "note": "Mesmo autor e objetivo; o instrumento atual (libertar postos para civis) não consta do título anterior."
+ },
+ {
+  "i": 17,
+  "same": "parecida",
+  "note": "Mesmo autor e objetivo; o instrumento atual (libertar postos para civis) não consta do título anterior."
+ },
+ {
+  "i": 18,
+  "same": "igual",
+  "note": "Atual acrescenta tuberculose."
+ },
+ {
+  "i": 19,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 20,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 21,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 22,
+  "same": "igual",
+  "note": "Título atual mais curto; mesmo registo de lobbying."
+ },
+ {
+  "i": 23,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 24,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 25,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 26,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 27,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 28,
+  "same": "parecida",
+  "note": "Mesma lei do ensino superior, autores diferentes; o âmbito do título anterior é mais específico."
+ },
+ {
+  "i": 29,
+  "same": "parecida",
+  "note": "Mesma lei do ensino superior, autores diferentes; o âmbito do título anterior é mais específico."
+ },
+ {
+  "i": 30,
+  "same": "parecida",
+  "note": "Mesma lei do ensino superior, autores diferentes; o âmbito do título anterior é mais específico."
+ },
+ {
+  "i": 31,
+  "same": "parecida",
+  "note": "Mesma lei do ensino superior, autores diferentes; o âmbito do título anterior é mais específico."
+ },
+ {
+  "i": 32,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 33,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 34,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 35,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 36,
+  "same": "parecida",
+  "note": "Mesmo objetivo (ação social no superior); um recomenda, o outro altera a lei."
+ },
+ {
+  "i": 37,
+  "same": "parecida",
+  "note": "Mesma lei do arrendamento; autores diferentes e o título anterior não indica a medida."
+ },
+ {
+  "i": 38,
+  "same": "parecida",
+  "note": "Mesma lei do arrendamento; autores diferentes e o título anterior não indica a medida."
+ },
+ {
+  "i": 39,
+  "same": "parecida",
+  "note": "Mesma lei do arrendamento; autores diferentes e o título anterior não indica a medida."
+ },
+ {
+  "i": 40,
+  "same": "parecida",
+  "note": "Mesma lei do arrendamento; autores diferentes e o título anterior não indica a medida."
+ },
+ {
+  "i": 41,
+  "same": "igual",
+  "note": "Atual acrescenta 'urgente'."
+ },
+ {
+  "i": 42,
+  "same": "igual",
+  "note": "Atual acrescenta proteção dos consumidores no título."
+ },
+ {
+  "i": 43,
+  "same": "parecida",
+  "note": "Mesmo autor; o título anterior inclui um regime especial que o atual omite."
+ },
+ {
+  "i": 44,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 45,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 46,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 47,
+  "same": "parecida",
+  "note": "Mesmo tema (pensão dos antigos combatentes); um altera a lei, o outro recomenda."
+ },
+ {
+  "i": 48,
+  "same": "diferente",
+  "note": "Mesma lei da nacionalidade; um revoga o artigo 14.º, o outro altera outras regras."
+ },
+ {
+  "i": 49,
+  "same": "diferente",
+  "note": "Mesma lei da nacionalidade; um revoga o artigo 14.º, o outro altera outras regras."
+ },
+ {
+  "i": 50,
+  "same": "diferente",
+  "note": "Mesma lei da nacionalidade; um revoga o artigo 14.º, o outro altera outras regras."
+ },
+ {
+  "i": 51,
+  "same": "diferente",
+  "note": "Mesma lei da nacionalidade; um revoga o artigo 14.º, o outro altera outras regras."
+ },
+ {
+  "i": 52,
+  "same": "diferente",
+  "note": "Mesma lei da nacionalidade; um revoga o artigo 14.º, o outro altera outras regras."
+ },
+ {
+  "i": 53,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 54,
+  "same": "parecida",
+  "note": "Mesmo objetivo, autores diferentes; o atual altera também outros códigos."
+ },
+ {
+  "i": 55,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 56,
+  "same": "igual",
+  "note": "Só muda o número da alteração."
+ },
+ {
+  "i": 57,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 58,
+  "same": "parecida",
+  "note": "Mesmo estatuto do apátrida, autores diferentes; conteúdo anterior desconhecido."
+ },
+ {
+  "i": 59,
+  "same": "igual",
+  "note": "Atual acrescenta alojamento permanente em varandas."
+ },
+ {
+  "i": 60,
+  "same": "parecida",
+  "note": "Mesmo objetivo; um recomenda medidas, o outro aprova medidas."
+ },
+ {
+  "i": 61,
+  "same": "diferente",
+  "note": "Só partilham o regulamento das custas; o atual é sobre processo penal."
+ },
+ {
+  "i": 62,
+  "same": "diferente",
+  "note": "Só partilham o regulamento das custas; o atual é sobre processo penal."
+ },
+ {
+  "i": 63,
+  "same": "diferente",
+  "note": "Só partilham o regulamento das custas; o atual é sobre processo penal."
+ },
+ {
+  "i": 64,
+  "same": "diferente",
+  "note": "Só partilham o regulamento das custas; o atual é sobre processo penal."
+ },
+ {
+  "i": 65,
+  "same": "parecida",
+  "note": "Mesmo programa de cooperativas; um cria, o outro recomenda a criação."
+ },
+ {
+  "i": 66,
+  "same": "diferente",
+  "note": "Mesma lei, medidas diferentes (revogar artigo 14.º versus nacionalidade de origem)."
+ },
+ {
+  "i": 67,
+  "same": "diferente",
+  "note": "Mesma lei, medidas diferentes (revogar artigo 14.º versus nacionalidade de origem)."
+ },
+ {
+  "i": 68,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 69,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 70,
+  "same": "diferente",
+  "note": "Um é para jovens, o outro para pessoas com deficiência."
+ },
+ {
+  "i": 71,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 72,
+  "same": "diferente",
+  "note": "Comissão contra a discriminação versus lei de promoção da igualdade com contingente escolar."
+ },
+ {
+  "i": 73,
+  "same": "parecida",
+  "note": "Mesma lei das finanças locais; o atual é específico do Corvo, o anterior não indica."
+ },
+ {
+  "i": 74,
+  "same": "parecida",
+  "note": "Mesma lei das finanças locais; o atual é específico do Corvo, o anterior não indica."
+ },
+ {
+  "i": 75,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 76,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 77,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 78,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 79,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 80,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 81,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 82,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 83,
+  "same": "parecida",
+  "note": "Mesmo autor e tema; o atual acrescenta uma estratégia equilibrada."
+ },
+ {
+  "i": 84,
+  "same": "parecida",
+  "note": "Mesmo título e lei, autores diferentes; propostas provavelmente distintas."
+ },
+ {
+  "i": 85,
+  "same": "parecida",
+  "note": "Mesmo título e lei, autores diferentes; propostas provavelmente distintas."
+ },
+ {
+  "i": 86,
+  "same": "parecida",
+  "note": "Mesmo título e lei, autores diferentes; propostas provavelmente distintas."
+ },
+ {
+  "i": 87,
+  "same": "parecida",
+  "note": "Mesmo objetivo (apoio a deslocados); medidas atuais mais específicas."
+ },
+ {
+  "i": 88,
+  "same": "parecida",
+  "note": "Mesmo tema (carreira de investigação), autores diferentes."
+ },
+ {
+  "i": 89,
+  "same": "igual",
+  "note": ""
+ },
+ {
+  "i": 90,
+  "same": "parecida",
+  "note": "Mesmo título, autores diferentes; conteúdo desconhecido."
+ },
+ {
+  "i": 91,
+  "same": "parecida",
+  "note": "Mesmo título, autores diferentes; conteúdo desconhecido."
+ },
+ {
+  "i": 92,
+  "same": "diferente",
+  "note": "Mesmo código do IRS; o atual baixa taxas, o anterior não indica a medida."
+ },
+ {
+  "i": 93,
+  "same": "diferente",
+  "note": "Mesmo código do IRS; o atual baixa taxas, o anterior não indica a medida."
+ },
+ {
+  "i": 94,
+  "same": "diferente",
+  "note": "Mesmo código do IRS; o atual baixa taxas, o anterior não indica a medida."
+ },
+ {
+  "i": 95,
+  "same": "diferente",
+  "note": "Mesmo código do IRS; o atual baixa taxas, o anterior não indica a medida."
+ },
+ {
+  "i": 96,
+  "same": "diferente",
+  "note": "Mesmo código do IRS; o atual baixa taxas, o anterior não indica a medida."
+ },
+ {
+  "i": 97,
+  "same": "diferente",
+  "note": "Ambos sobre bombeiros; um é apoio extraordinário, o outro carreira."
+ },
+ {
+  "i": 98,
+  "same": "parecida",
+  "note": "Mesmo regime, autores diferentes; o atual recomenda negociação."
+ },
+ {
+  "i": 99,
+  "same": "parecida",
+  "note": "Aumento intercalar de pensões, mas de anos diferentes (2023 e 2026)."
+ }
+]

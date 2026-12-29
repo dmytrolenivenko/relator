@@ -1,0 +1,202 @@
+{
+ "nota": "Escrito à mão a partir de tools/factos/analisa.mjs (números em .work/factos/dados.json) e dos documentos oficiais citados. forca: prova = facto direto e verificável; pista = coincidência que merece pergunta, com outra explicação possível (dita na ressalva); ruido = parecia, mas não é. Nada aqui é acusação: são perguntas por fazer.",
+ "titulo": "Factos interessantes",
+ "subtitulo": "Coincidências nos contratos públicos, nas leis e nas pessoas, 2022–2026. Interno: pistas para investigar, não conclusões.",
+ "secoes": [
+  {
+   "id": "iva",
+   "titulo": "A lei do IVA da reabilitação urbana (verba 2.23)",
+   "itens": [
+    {
+     "titulo": "O Parlamento desfez, por unanimidade e com efeitos a 2009, o que o Supremo tinha acabado de decidir",
+     "forca": "prova",
+     "texto": [
+      "Entre 2009 e 2023, as obras de reabilitação urbana podiam pagar IVA a 6% em vez de 23%. A dúvida era se bastava a obra estar numa área de reabilitação urbana (ARU) ou se também era preciso uma operação de reabilitação urbana (ORU) aprovada pela câmara.",
+      "A 26 de março de 2025, o Supremo Tribunal Administrativo uniformizou a jurisprudência: sem ORU aprovada não há 6% (Processo 012/24.9BALSB). Segundo a Ordem dos Contabilistas, o Tribunal Constitucional confirmou depois que essa leitura é constitucional (Acórdão 108/2026). As finanças tinham, assim, ganho a questão nos dois tribunais de topo.",
+      "Catorze meses depois, a 2 de junho de 2026, 16 deputados do PSD entregaram o Projeto de Lei 642/XVII: uma «interpretação autêntica» que diz o contrário do Supremo, ou seja, que basta a ARU, e que produz efeitos desde 1 de janeiro de 2009. Foi aprovado por unanimidade na generalidade (3 de julho) e na votação final (17 de julho), e publicado como Lei n.º 48/2026, de 17 de agosto. Da entrada à votação final passaram 45 dias.",
+      "A lei só olha para o passado: desde o Mais Habitação (Lei 56/2023) a regra já é outra. Na prática, serve para resolver as liquidações adicionais, as inspeções e os processos em curso a favor de quem aplicou 6% sem ORU."
+     ],
+     "ressalva": "É mesmo uma lei interpretativa, não uma lei inventada: a dúvida existia, e a Autoridade Tributária aceitava a leitura larga até cerca de 2019 (OCC, ANMP). Juristas como os do Observatório Almedina defendem que é constitucional, porque a retroatividade favorece o contribuinte. Votaram todos a favor, por isso não é um favor de um só partido.",
+     "fontes": [
+      { "t": "Projeto de Lei 642/XVII na AR", "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=356854" },
+      { "t": "Lei n.º 48/2026 (Diário da República)", "url": "https://diariodarepublica.pt/dr/detalhe/lei/48-2026-1159105694" },
+      { "t": "Nota técnica da AR (26.06.2026)", "url": "https://app.parlamento.pt/WebUtils/docs/doc.pdf?Path=3934de88-267a-40dd-86c0-400469d8589f&Fich=2475ded5-92c2-4ca8-af85-d8be8440fe12.pdf&Inline=true" },
+      { "t": "Texto final da COFAP (15.07.2026)", "url": "https://app.parlamento.pt/WebUtils/docs/doc.pdf?Path=fb8ed10e-cee8-4bdb-9291-9ecf534aa517&Fich=9411fae0-4c7d-46c2-ad51-c4b3629f59b2.pdf&Inline=true" }
+     ],
+     "dados": "ivaLinha"
+    },
+    {
+     "titulo": "Quem foi ouvido estava todo do mesmo lado; quem paga não foi ouvido",
+     "forca": "prova",
+     "texto": [
+      "A comissão pediu parecer a cinco entidades: AICCOPN (construtores), ANMP (câmaras), Ordem dos Arquitetos, Ordem dos Contabilistas e Associação Fiscal Portuguesa. As quatro que responderam são a favor. A AICCOPN escreveu que é «uma solução há muito defendida» por ela e pediu que a AT anule por iniciativa própria as liquidações adicionais. A ANMP diz que já o tinha pedido «junto dos vários Governos, inclusive do atual».",
+      "Não há parecer do Governo nem da Autoridade Tributária, que é a parte que perde. A nota técnica sugeria ouvir a Secretária de Estado dos Assuntos Fiscais, e isso não aparece no processo. Também não há nenhuma estimativa de quanto IVA vai ser devolvido: nem na nota técnica, nem nos pareceres, nem na imprensa da especialidade.",
+      "A ordem de grandeza é grande: a diferença é de 17 pontos. No exemplo da OCC, uma obra de 1 milhão de euros dá 170 mil euros de IVA a devolver. Só no CAAD (arbitragem fiscal) houve mais de 80 casos sobre esta verba, a maioria sobre impostos de 2018 em diante."
+     ],
+     "ressalva": "As câmaras também ganham: fazem obras em espaço público nas ARU e pagam IVA sobre elas. Por isso não são só os promotores privados. O parecer da Associação Fiscal Portuguesa não estava nos documentos que consegui ler.",
+     "fontes": [
+      { "t": "Parecer AICCOPN (13.07.2026)", "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c304e505453383151303947515641765247396a6457316c626e527663306c7561574e7059585270646d46446232317063334e686279396a4e54426d4d6a59784e533035597a6b324c545132596d59744f544d35597930315932526c596a55354d7a466d595449756347526d&fich=c50f2615-9c96-46bf-939c-5cdeb5931fa2.pdf&Inline=true" },
+      { "t": "Parecer ANMP (13.07.2026)", "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c304e505453383151303947515641765247396a6457316c626e527663306c7561574e7059585270646d46446232317063334e68627938345a5751784e57526a5979316b4e6a5a6a4c54526b4e7a5174596d4a6b4d69316a5a54517a4e32466d4d575a6c4f5445756347526d&fich=8ed15dcc-d66c-4d74-bbd2-ce437af1fe91.pdf&Inline=true" },
+      { "t": "Parecer OCC", "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c304e505453383151303947515641765247396a6457316c626e527663306c7561574e7059585270646d46446232317063334e686279383259544e684e32466b4f5330314e3251304c5451355a575974596d597a5979307a4d324a6c4f44526a4e7a6c6d5a4445756347526d&fich=6a3a7ad9-57d4-49ef-bf3c-33be84c79fd1.pdf&Inline=true" },
+      { "t": "AICCOPN celebra a Lei 48/2026", "url": "https://www.aiccopn.pt/iva-reduzido-na-reabilitacao-urbana-lei-n-o-48-2026-clarifica-aplicacao-da-verba-2-23/" },
+      { "t": "Observatório Almedina: alcance da retroatividade", "url": "https://observatorio.almedina.net/index.php/2026/09/17/a-interpretacao-autentica-da-verba-2-23-da-lista/" }
+     ]
+    },
+    {
+     "titulo": "Os autores não têm ligação conhecida à construção",
+     "forca": "ruido",
+     "texto": [
+      "Cruzei os 16 autores com as biografias oficiais: são advogados, economistas, um médico, um professor, ex-autarcas e um sindicalista. Nenhum declara cargos em empresas de construção ou imobiliárias. A lei aparece como resposta a um setor inteiro (construtores, promotores, câmaras), não a uma empresa."
+     ],
+     "ressalva": "As biografias da AR não mostram clientes de advogados nem participações de familiares. Para isso seria preciso ver as declarações na Entidade para a Transparência.",
+     "dados": "ivaAutores"
+    },
+    {
+     "titulo": "O que falta saber",
+     "forca": "pista",
+     "texto": [
+      "Quanto custa: pedir à AT, por requerimento parlamentar ou pedido à CADA, o valor das liquidações adicionais da verba 2.23 e dos processos pendentes. A AT já publicou o Ofício-Circulado 25121/2026 sobre como aplicar a lei.",
+      "Quem ganha: as decisões do CAAD são públicas, mas os nomes vêm anonimizados. Os acórdãos dos tribunais (STA, TCA) às vezes deixam perceber o setor ou a obra. O passo seguinte é listar os mais de 80 processos e ver quais os maiores."
+     ],
+     "fontes": [
+      { "t": "Decisões CAAD (pesquisa)", "url": "https://caad.org.pt/tributario/decisoes/" },
+      { "t": "Cuatrecasas: AT esclarece efeitos da Lei 48/2026", "url": "https://www.cuatrecasas.com/pt/portugal/art/iva-reabilitacao-urbana-lei-48-2026" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pessoas",
+   "titulo": "Pessoas e contratos",
+   "itens": [
+    {
+     "titulo": "Ex-presidente da Câmara de Penacova gere uma empresa que a Câmara de Penacova contrata",
+     "forca": "pista",
+     "texto": [
+      "Maurício Marques (PSD, Coimbra) foi presidente da Câmara de Penacova de 1997 a 2009. Na biografia oficial declara que é hoje gerente da CFL Serviços - Unipessoal, Lda, empresa cujo único sócio é uma IPSS a que ele também preside (Centro de Bem-Estar Social de Figueira de Lorvão).",
+      "Desde setembro de 2024, a CFL ganhou 11 contratos ao Município de Penacova e a um agrupamento de escolas do concelho, quase todos transportes escolares, num total de cerca de 450 mil euros. Quatro foram concursos públicos e os outros consultas prévias ou ajustes diretos. Os contratos continuaram depois de ele ser deputado."
+     ],
+     "ressalva": "Ele declara o cargo, e a maior parte do valor veio de concursos públicos. A empresa é de uma IPSS, não dele, por isso a regra de impedimentos dos deputados (participação no capital) pode nem se aplicar. Num concelho pequeno pode haver poucos operadores. É uma coincidência de cargos, não uma ilegalidade.",
+     "dados": "mauricio"
+    },
+    {
+     "titulo": "As câmaras pagam assessores dos partidos como prestadores de serviço",
+     "forca": "pista",
+     "texto": [
+      "Encontrei 499 contratos de câmaras para «apoio» ou «assessoria» a gabinetes de vereação ou a grupos municipais, num total de cerca de 21,5 milhões de euros (2022–2026). Muitos nomeiam o partido no próprio objeto do contrato: PS, PSD, CH, CDU, CDS, IL, BE, L, PAN. São quase sempre avenças por ajuste direto a pessoas singulares.",
+      "Dois deputados atuais já estiveram deste lado. Ricardo Lopes Reis (CH) recebeu 18 168 € da Câmara de Odivelas em 2022 para «apoio ao Gabinete da Vereação do CHEGA». Paulo Muacho (L) recebeu duas avenças de assessoria de coordenação de gabinete da Câmara de Lisboa (2022 e 2023, cerca de 110 mil euros no total)."
+     ],
+     "ressalva": "É uma prática legal e de todos os partidos: os vereadores da oposição têm direito a apoio. O que chama a atenção é a forma, ajuste direto a militantes escolhidos pelo partido, e não o facto de existir.",
+     "dados": "avencas"
+    },
+    {
+     "titulo": "Nomes iguais que não são a mesma pessoa",
+     "forca": "ruido",
+     "texto": [
+      "Procurei o nome completo de cada deputado e ministro entre os vencedores de contratos. Saem 6 nomes, e a maior parte são homónimos. Os contratos em nome do ministro da Agricultura são de um cozinheiro e de uma serralharia de alumínio em Faro. Uma empresa de obras de Amares, José Dias Fernandes Lda (24 contratos, cerca de 620 mil euros), tem o mesmo nome de um deputado do CH eleito pela emigração, que se declara aposentado. Sem a certidão comercial, não há ligação."
+     ],
+     "ressalva": "Para fechar este ponto: certidão permanente da José Dias Fernandes, Lda (NIF 505849020).",
+     "dados": "nomes"
+    }
+   ]
+  },
+  {
+   "id": "contratos",
+   "titulo": "Contratos públicos (base.gov, 2022–2026)",
+   "itens": [
+    {
+     "titulo": "Os ajustes diretos amontoam-se mesmo abaixo dos 20 mil euros",
+     "forca": "prova",
+     "texto": [
+      "Os 20 mil euros são o teto do ajuste direto para bens e serviços. Entre 19 500 € e 19 999 € há 22 645 ajustes diretos, contra 7 091 no escalão de baixo e 2 625 no de cima. Mesmo abaixo dos 30 mil euros (o teto das obras) o número também duplica: 2 177 contra cerca de 1 100 dos lados.",
+      "Quem mais o faz: Município de Lisboa (511 contratos nesse escalão), Faculdade de Ciências Médicas da NOVA (307), Município do Porto (298), Oeiras (241)."
+     ],
+     "ressalva": "Parte disto é normal: quem compra ajusta o pedido para caber no procedimento simples. O padrão sugere partir compras em bocados, mas não prova nenhum caso concreto. O passo seguinte é procurar o mesmo comprador e o mesmo fornecedor com vários contratos de 19 900 € no mesmo ano.",
+     "dados": "limiar"
+    },
+    {
+     "titulo": "Gondomar: recolha do lixo por ajuste direto, ano após ano",
+     "forca": "pista",
+     "texto": [
+      "A Câmara de Gondomar entregou à Rede Ambiente a recolha de resíduos por ajuste direto em regime geral, ou seja, sem concurso, seis vezes entre 2022 e 2026: cerca de 45,3 milhões de euros, ou 42,8 milhões se o AD 86/22, publicado duas vezes, contar só uma. O último é de outubro de 2026, com 15,9 milhões."
+     ],
+     "ressalva": "Muitas vezes isto acontece porque o concurso está parado em tribunal e o lixo não pode ficar por recolher. É preciso ver a fundamentação de cada ajuste e o estado do concurso.",
+     "dados": "gondomar"
+    },
+    {
+     "titulo": "Turismo de Portugal: três vezes exatamente 10 milhões, sem concurso",
+     "forca": "pista",
+     "texto": [
+      "O Turismo de Portugal contratou a DENTSU CREATIVE (publicidade e compra de meios) por ajuste direto em regime geral em 2024, 2025 e 2026, sempre por 10 000 000 €, com o campo da fundamentação vazio no base.gov. O mesmo instituto deu à sociedade de advogados Luiz Gomes & Associados seis ajustes diretos (2,3 milhões, um deles de 1,2 milhões em 2023)."
+     ],
+     "ressalva": "Pode haver uma razão legal, por exemplo a continuação de uma campanha internacional ou direitos exclusivos. Não estar escrita no portal já é, por si, uma falha de transparência.",
+     "dados": "dentsu"
+    },
+    {
+     "titulo": "Contratos que cresceram muito depois de assinados",
+     "forca": "pista",
+     "texto": [
+      "Cruzando os contratos com as modificações publicadas (e tirando os erros de casas decimais, que dão subidas de 100 vezes), há contratos acima de 1 milhão que cresceram entre 1,5 e 20 vezes. Vila do Conde e a SUMA (recolha de lixo): de 3,2 para 11,9 milhões. A Empresa Municipal de Ambiente do Porto e a Ecoambiente, por ajuste direto: de 3,1 para 6,3 milhões. Luságua: 1,7 para 5,1 milhões. REN e HCI: 11 para 16,5 milhões."
+     ],
+     "ressalva": "Os combustíveis da EDA e a eletricidade da Força Aérea subiram por causa da crise de preços de 2022: explicável. As outras dependem dos «trabalhos complementares» justificados em cada modificação.",
+     "dados": "derrapagens"
+    },
+    {
+     "titulo": "Concursos públicos de mais de 5 milhões com uma só proposta",
+     "forca": "pista",
+     "texto": [
+      "94 concursos públicos acima de 5 milhões tiveram uma única proposta: cerca de 1,09 mil milhões de euros no total. Entre eles estão a concessão de voos para os Açores, os meios aéreos de combate a incêndios da Força Aérea, as licenças IBM da Autoridade Tributária (21,8 milhões em 2024 e 20,2 em 2026) e 29,9 milhões da DGAV para o SIRCA."
+     ],
+     "ressalva": "Mercados com um só fornecedor possível (aviação nos Açores, software já instalado) dão isto naturalmente. O interessante é onde havia concorrentes e eles não apareceram.",
+     "dados": "umaProposta"
+    },
+    {
+     "titulo": "Os maiores pares comprador–fornecedor em ajuste direto",
+     "forca": "ruido",
+     "texto": [
+      "A maior parte dos pares com dezenas de milhões em ajustes diretos explica-se por exclusividade: medicamentos órfãos (Vertex, Alnylam) que só um laboratório vende, e sistemas de sinalização ferroviária (Siemens, Alstom) que só o fabricante pode manter. Ficam como contexto, não como suspeita."
+     ],
+     "dados": "paresTop"
+    }
+   ]
+  },
+  {
+   "id": "leis",
+   "titulo": "Leis feitas à pressa",
+   "itens": [
+    {
+     "titulo": "O Parlamento mudou as regras do seu próprio pessoal em 24 horas",
+     "forca": "prova",
+     "texto": [
+      "O Projeto de Lei 333/XVII, assinado por um deputado de cada partido, deu entrada a 18 de dezembro de 2025 e foi discutido, votado na generalidade, na especialidade e na votação final global no dia seguinte, tudo por unanimidade. Muda o estatuto dos funcionários da AR: os assessores parlamentares com doutoramento sobem uma posição remuneratória. Foi publicado a 31 de dezembro."
+     ],
+     "ressalva": "O efeito é pequeno e toca os funcionários, não os deputados. O que chama a atenção é a velocidade e o facto de ser a casa a legislar sobre si própria sem debate.",
+     "dados": "leisRapidas"
+    },
+    {
+     "titulo": "Outras leis aprovadas em dias",
+     "forca": "pista",
+     "texto": [
+      "Das 147 iniciativas desta legislatura que chegaram à votação final, as mais rápidas foram: a lei do Registo de Transparência dos lobbies (2 dias, com L, PCP e BE a absterem-se), a suspensão das portagens a pesados na A41/A19 com reembolso retroativo (2 dias), a descida temporária do ISP (2 dias) e a transposição da diretiva sobre a venda de créditos bancários malparados (6 dias)."
+     ],
+     "ressalva": "Muitas são urgentes por natureza (preços dos combustíveis, calamidades). A lista serve para escolher quais merecem uma segunda leitura."
+    }
+   ]
+  },
+  {
+   "id": "nada",
+   "titulo": "O que procurei e não encontrei",
+   "itens": [
+    {
+     "titulo": "Não houve corrida aos ajustes diretos antes das autárquicas de 2025",
+     "forca": "ruido",
+     "texto": [
+      "As câmaras e freguesias fizeram 28 047 ajustes diretos de janeiro a setembro de 2025, contra 24 571 no mesmo período de 2024. Mas em 2026, sem eleições, foram 28 158. A subida é tendência, não efeito de eleição. A quebra de novembro de 2025 coincide com a tomada de posse dos novos executivos."
+     ],
+     "dados": "autarquiasMes"
+    }
+   ]
+  }
+ ],
+ "limites": "Os dados não têm sócios das empresas, financiamento dos partidos nem as declarações de rendimentos e interesses dos deputados. Por isso as ligações a familiares, sócios e doadores ficam por ver. Para isso seria preciso o registo comercial e as declarações entregues à Entidade para a Transparência."
+}

@@ -1,0 +1,272 @@
+[
+ {
+  "key": "263660:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Afeta património público a habitação."
+ },
+ {
+  "key": "263736:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IMI ao eliminar o coeficiente de qualidade e conforto."
+ },
+ {
+  "key": "263806:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Limita atestados de residência por casa; não mexe em rendas nem em habitação."
+ },
+ {
+  "key": "263830:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta jovens de IMT e imposto do selo na compra de casa."
+ },
+ {
+  "key": "263745:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda travar especulação e reforçar habitação pública e proteção de inquilinos."
+ },
+ {
+  "key": "263825:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede só divulgação de uma isenção de IMI já existente."
+ },
+ {
+  "key": "263890:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alojamento e saúde mental das forças de segurança; não mexe em regras de habitação."
+ },
+ {
+  "key": "304169:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Deduções de juros do crédito para comprar casa; apoio ao crédito."
+ },
+ {
+  "key": "304368:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Adaptação de habitação para pessoas com deficiência; medida consensual."
+ },
+ {
+  "key": "304208:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Fixa renda máxima, alarga apoios e permite dação em cumprimento do crédito."
+ },
+ {
+  "key": "263757:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Eficiência energética das casas; não toca em rendas nem propriedade."
+ },
+ {
+  "key": "304204:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede regulamentar fundo de emergência para quem perde a casa."
+ },
+ {
+  "key": "304186:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda mecanismo de controlo de rendas."
+ },
+ {
+  "key": "314802:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda mobilizar fogos devolutos para habitação."
+ },
+ {
+  "key": "263489:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Protege a casa própria contra subida dos encargos do crédito."
+ },
+ {
+  "key": "263519:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reverte medidas do Mais Habitação, devolvendo liberdade a senhorios e proprietários."
+ },
+ {
+  "key": "263520:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reverte limites ao alojamento local."
+ },
+ {
+  "key": "263521:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga o direito de preferência do Estado nas vendas de casas."
+ },
+ {
+  "key": "263534:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Elimina IMT e imposto do selo na compra de habitação própria."
+ },
+ {
+  "key": "263653:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Deduz despesas de habitação (rendas e juros) no IRS; apoio a inquilinos e devedores."
+ },
+ {
+  "key": "263656:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz tributação autónoma das rendas, favorecendo senhorios."
+ },
+ {
+  "key": "263748:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Taxa temporária sobre a banca; tema de imposto, não de regras da casa."
+ },
+ {
+  "key": "304390:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio à renda de vítimas de violência doméstica; fora desta linha."
+ },
+ {
+  "key": "314613:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede o fim do diploma que aliviou limites ao alojamento local."
+ },
+ {
+  "key": "314614:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede o fim do diploma que aliviou limites ao alojamento local."
+ },
+ {
+  "key": "263828:casa",
+  "side": "incerto",
+  "strength": null,
+  "why": "Altera taxas de IMT, mas o texto disponível não mostra se sobem ou descem."
+ },
+ {
+  "key": "263651:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio às despesas iniciais de arrendamento Porta 65; subsídio sem mudar regras."
+ },
+ {
+  "key": "263658:casa",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda estabilidade para senhorios e mais oferta privada de arrendamento."
+ },
+ {
+  "key": "263693:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede ao banco público juros mais baixos no crédito à habitação."
+ },
+ {
+  "key": "263549:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Protege beneficiários do apoio extraordinário à renda."
+ },
+ {
+  "key": "263535:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa o IVA da construção e reabilitação."
+ },
+ {
+  "key": "263654:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga crédito bonificado a familiares de pessoas com deficiência."
+ },
+ {
+  "key": "263657:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga medidas do Mais Habitação, incluindo arrendamento coercivo e limites ao alojamento local."
+ },
+ {
+  "key": "263652:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Protege inquilinos e a habitação própria e permanente."
+ },
+ {
+  "key": "263690:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria controlo de rendas."
+ },
+ {
+  "key": "263689:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Proíbe gestoras de alojamento local e reforça zonas de contenção."
+ },
+ {
+  "key": "263735:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga o adicional ao IMI sobre grandes patrimónios imobiliários."
+ },
+ {
+  "key": "263822:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria isenção de IMT na compra da primeira casa."
+ },
+ {
+  "key": "377135:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Facilita despejos e muda regras do arrendamento a favor do senhorio."
+ },
+ {
+  "key": "315275:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede execução do investimento público em habitação e fundo de emergência."
+ },
+ {
+  "key": "315558:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Crédito bonificado e inventário de casas acessíveis para pessoas com deficiência."
+ },
+ {
+  "key": "356182:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Resposta a tempestades; apoios de emergência sem mexer nas regras da casa."
+ },
+ {
+  "key": "356174:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Retira exigência de situação fiscal nos apoios à reconstrução após tempestades."
+ },
+ {
+  "key": "356957:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede afetar edifício público a habitação pública, terminando concessão privada."
+ },
+ {
+  "key": "315039:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita a renda inicial em novos arrendamentos."
+ }
+]

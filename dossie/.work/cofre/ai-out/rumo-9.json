@@ -1,0 +1,272 @@
+[
+ {
+  "key": "131712:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Impede nacionalidade por via de autorização de residência para investimento."
+ },
+ {
+  "key": "173074:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga o visto para procura de trabalho."
+ },
+ {
+  "key": "173081:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria o estatuto de refugiado climático."
+ },
+ {
+  "key": "243293:imigracao",
+  "side": "incerto",
+  "strength": null,
+  "why": "Texto critica alargamentos anteriores, mas o articulado não aparece; direção pouco clara."
+ },
+ {
+  "key": "131670:imigracao",
+  "side": "incerto",
+  "strength": null,
+  "why": "Sem texto; só se sabe que altera a lei de estrangeiros."
+ },
+ {
+  "key": "152209:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda estatuto de estudante para refugiadas afegãs."
+ },
+ {
+  "key": "131714:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Consagra em lei o estatuto de apátrida."
+ },
+ {
+  "key": "131715:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Agrava penas e revê regras de residência para trabalho."
+ },
+ {
+  "key": "243287:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Termina a nacionalidade por descendência de judeus sefarditas."
+ },
+ {
+  "key": "121390:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Revoga a regra que só conta a filiação feita na menoridade."
+ },
+ {
+  "key": "121369:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Termina a nacionalidade por descendência de judeus sefarditas."
+ },
+ {
+  "key": "121382:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reverte a extinção do SEF; questão de organização dos serviços."
+ },
+ {
+  "key": "121559:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Alarga a atribuição de nacionalidade a nascidos em Portugal."
+ },
+ {
+  "key": "121563:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Revoga a norma que limita efeitos da nacionalidade à filiação na menoridade."
+ },
+ {
+  "key": "121564:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Junta novas exigências de prova à nacionalidade de descendentes de sefarditas."
+ },
+ {
+  "key": "121547:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga o programa de autorizações de residência para investimento."
+ },
+ {
+  "key": "173073:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Garante intérprete em processo penal a surdos e estrangeiros."
+ },
+ {
+  "key": "121453:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Título indica tratamento justo a estrangeiros; sem texto."
+ },
+ {
+  "key": "121537:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda pôr a funcionar vistos gold imobiliários nas regiões."
+ },
+ {
+  "key": "152062:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Avaliação de acordos com Hong Kong; sem mudança de regras."
+ },
+ {
+  "key": "263688:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede uma auditoria aos vistos gold."
+ },
+ {
+  "key": "314908:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Faz cessar o decreto que revogou as manifestações de interesse."
+ },
+ {
+  "key": "314910:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Faz cessar o decreto que revogou as manifestações de interesse."
+ },
+ {
+  "key": "263804:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Restringe o acesso de estrangeiros a prestações sociais."
+ },
+ {
+  "key": "304367:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Limita o acesso de estrangeiros não residentes ao SNS."
+ },
+ {
+  "key": "314577:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reconhece o estatuto de refugiado climático."
+ },
+ {
+  "key": "263843:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda mais pessoal na agência de migrações e asilo."
+ },
+ {
+  "key": "263865:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda mais recursos e melhores procedimentos na AIMA."
+ },
+ {
+  "key": "273937:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda a igualdade de género como fundamento de asilo."
+ },
+ {
+  "key": "304266:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede declarar um ministro estrangeiro persona non grata."
+ },
+ {
+  "key": "314755:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Trata da moeda de pagamento de trabalhadores consulares."
+ },
+ {
+  "key": "294134:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria unidade de fronteiras na PSP e reforça o controlo de fronteiras e retorno."
+ },
+ {
+  "key": "263862:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar a inspeção do trabalho junto de empregadores de migrantes."
+ },
+ {
+  "key": "314765:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Valoriza trabalhadores dos serviços externos dos Negócios Estrangeiros."
+ },
+ {
+  "key": "314878:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Faz cessar o decreto que revogou as manifestações de interesse."
+ },
+ {
+  "key": "263805:imigracao",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Facilita programas de retorno voluntário de imigrantes."
+ },
+ {
+  "key": "263807:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Fixa quotas anuais de imigração e restringe autorizações de residência."
+ },
+ {
+  "key": "273965:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regime de transição técnico da nova lei; sem texto."
+ },
+ {
+  "key": "263861:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Integra animadores socioculturais da agência de migrações nos quadros."
+ },
+ {
+  "key": "263844:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reintroduz a autorização de residência por manifestação de interesse."
+ },
+ {
+  "key": "314402:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Impõe taxas moderadoras a estrangeiros não residentes no SNS."
+ },
+ {
+  "key": "314413:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Restringe o acesso de estrangeiros não residentes ao SNS."
+ },
+ {
+  "key": "314756:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção social de trabalhadores portugueses dos serviços externos."
+ },
+ {
+  "key": "284016:imigracao",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda referendo sobre limites e quotas de residência."
+ },
+ {
+  "key": "314418:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Recomenda monitorizar o acesso de estrangeiros ao SNS."
+ }
+]

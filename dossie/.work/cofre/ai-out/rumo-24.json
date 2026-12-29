@@ -1,0 +1,272 @@
+[
+ {
+  "key": "152594:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Compensa famílias sem creche gratuita, texto não diz quem presta"
+ },
+ {
+  "key": "233233:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Apoio por lei a creches do setor social e privado"
+ },
+ {
+  "key": "233226:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Critérios de acesso à creche gratuita, sem mudar público ou privado"
+ },
+ {
+  "key": "233230:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Obriga a referenciar utentes do SNS para privado ou social"
+ },
+ {
+  "key": "233241:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Isenção de propinas em estágios, fora da linha"
+ },
+ {
+  "key": "263810:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Isenção fiscal na compra de casa, fora desta linha"
+ },
+ {
+  "key": "284012:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regulamento de ensaios clínicos, fora da linha"
+ },
+ {
+  "key": "263560:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comparticipação de um produto, fora da linha"
+ },
+ {
+  "key": "263567:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede avaliar comparticipação de suplemento, fora da linha"
+ },
+ {
+  "key": "263517:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede médico de família para todos no SNS"
+ },
+ {
+  "key": "263571:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede valorizar a carreira de enfermagem do SNS"
+ },
+ {
+  "key": "263585:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede paridade da carreira de enfermagem"
+ },
+ {
+  "key": "263668:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede plano para hospitais públicos do Oeste"
+ },
+ {
+  "key": "263667:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede manter construção de hospital público do Oeste"
+ },
+ {
+  "key": "263671:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede nova ala pública de cardiologia pediátrica"
+ },
+ {
+  "key": "304187:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede alargar a resposta pública em cuidados paliativos"
+ },
+ {
+  "key": "304243:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Violência e droga nas escolas, fora da linha"
+ },
+ {
+  "key": "304262:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede verbas para requalificar uma escola pública"
+ },
+ {
+  "key": "304248:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regula telemóveis nas escolas, fora da linha"
+ },
+ {
+  "key": "304281:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede atendimento permanente e médicos de família no SNS"
+ },
+ {
+  "key": "304212:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede reforçar a ação social no ensino superior público"
+ },
+ {
+  "key": "304239:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Prevenção de violência escolar, sem meios concretos"
+ },
+ {
+  "key": "304355:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede carreira de médico dentista no SNS"
+ },
+ {
+  "key": "314505:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Ementas de creches, fora da linha"
+ },
+ {
+  "key": "314510:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos de parentalidade de enfermeiras, fora da linha"
+ },
+ {
+  "key": "314492:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mediação e apoio a bandas filarmónicas, fora da linha"
+ },
+ {
+  "key": "314479:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio à maternidade, fora desta linha"
+ },
+ {
+  "key": "314535:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Qualidade da alimentação em creches, fora da linha"
+ },
+ {
+  "key": "314528:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Ementas de creches, fora da linha"
+ },
+ {
+  "key": "314583:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Evacuação médica de Gaza, fora da linha"
+ },
+ {
+  "key": "314745:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Casas de banho nas escolas, fora da linha"
+ },
+ {
+  "key": "314772:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comboios escolares e seguro escolar, fora da linha"
+ },
+ {
+  "key": "314739:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Critérios de prioridade oncológica, sem mudar quem presta"
+ },
+ {
+  "key": "314784:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede estudar parcerias público-privadas nas unidades de saúde"
+ },
+ {
+  "key": "314810:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede valorizar e reforçar pessoal não docente das escolas"
+ },
+ {
+  "key": "314819:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede justiça na carreira de técnicos das escolas públicas"
+ },
+ {
+  "key": "263584:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Elimina posições intermédias e melhora pagamento dos enfermeiros"
+ },
+ {
+  "key": "263490:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Conta todo o tempo de serviço dos docentes"
+ },
+ {
+  "key": "263726:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Complemento de alojamento para estudantes, fora da linha"
+ },
+ {
+  "key": "263814:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Inclui creches no sistema educativo público"
+ },
+ {
+  "key": "263830:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio à compra de casa, fora desta linha"
+ },
+ {
+  "key": "273949:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Fundo de alimentos a menores, fora da linha"
+ },
+ {
+  "key": "304367:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acesso de não residentes ao SNS, não muda público ou privado"
+ },
+ {
+  "key": "314516:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Limita trabalho em calor extremo, fora da linha"
+ },
+ {
+  "key": "314778:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Contribuições para subsistemas de saúde, fora da linha"
+ }
+]

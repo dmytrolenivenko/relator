@@ -1,0 +1,436 @@
+[
+ {
+  "key": "356929:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Subir a dedução de IRS para o terceiro filho e seguintes",
+  "official": "Aumenta a dedução à coleta de IRS, duplicando o acréscimo a partir do 3.º filho, alterando o Código do Imposto sobre o Rendimento de Pessoas Singulares",
+  "text": "O acréscimo à dedução do IRS (imposto sobre o rendimento das pessoas) para o terceiro dependente e seguintes que não ultrapassem seis anos de idade passaria a ser de 600 euros, a partir dos períodos de tributação que se iniciem em 1 de janeiro de 2028. Em 2027, o montante seria de 450€ e 225€, respetivamente. A lei entraria em vigor com o Orçamento de Estado subsequente."
+ },
+ {
+  "key": "356907:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Aumenta para 1,5% a consignação de IRS às entidades de utilidade pública, ambientais e religiosas",
+  "text": "A consignação de IRS subiria para 1,5 % do imposto sobre o rendimento das pessoas singulares, liquidado com base nas declarações anuais, pode ser destinada pelo contribuinte a uma pessoa coletiva de utilidade pública que desenvolva atividades de natureza e interesse cultural, juvenil ou desportiva. Passaria também a abranger fins ambientais e religiosos. As alterações aplicar-se-iam aos rendimentos auferidos nos anos de 2026 e seguintes."
+ },
+ {
+  "key": "356892:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Aumentar o limite de dedução de despesas de educação no IRS",
+  "official": "Atualização e majoração do limite de dedução de despesas de educação e formação em função do número de dependentes do agregado familiar",
+  "text": "O limite global da dedução à coleta do IRS (imposto sobre o rendimento das pessoas) das despesas de educação e formação, hoje de 800 euros por agregado familiar, seria aumentado. A dedução continuaria a ser de 30 % do valor suportado por qualquer membro do agregado familiar com essas despesas. Nos agregados com mais de 4 pessoas, o limite global aumentaria 200 euros por cada pessoa a mais."
+ },
+ {
+  "key": "356917:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Permitir destinar 1,5% do IRS a até quatro entidades",
+  "official": "Aumenta o limite  da consignação da receita de IRS e o número de beneficiários",
+  "text": "Quem declara IRS poderia destinar 1,5% do imposto, em vez de 1%, a entidades de utilidade pública. Hoje só se pode escolher uma entidade por declaração; passaria a poder dividir a quota por até quatro. As organizações ambientais e as associações juvenis e de estudantes teriam o mesmo direito, sendo que, no caso ambiental, só contam as entidades que tenham pedido o benefício fiscal. Estas regras aplicar-se-iam aos rendimentos de 2026 e seguintes."
+ },
+ {
+  "key": "356987:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Alargar o IRS Jovem a quem começou a trabalhar mais cedo",
+  "official": "Confere mais justiça ao IRS jovem - nenhum jovem para trás",
+  "text": "Quem nunca beneficiou do IRS Jovem poderia usufruí-lo sem ser penalizado por ter começado a trabalhar mais cedo. Os anos já beneficiados e os de dependência não contariam. As mudanças aplicar-se-iam aos rendimentos auferidos a partir de 2026."
+ },
+ {
+  "key": "377234:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Acabar com a data limite na dedução de juros da casa no IRS",
+  "official": "Altera a dedução de encargos com imóveis (Altera o Código do Imposto Sobre o Rendimento das Pessoas Singulares)",
+  "text": "Deixaria de haver data limite (31 de dezembro de 2011) nos contratos de crédito à habitação, de compra em cooperativa ou em grupo, e de locação financeira que dão direito a deduzir juros no IRS (imposto sobre o rendimento das pessoas). O limite dessa dedução passaria a ser de 360 euros. A mudança entraria em vigor com o orçamento seguinte à aprovação."
+ },
+ {
+  "key": "377306:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Baixar as taxas de IRS dos seis primeiros escalões",
+  "official": "Alivia a tributação dos rendimentos do trabalho em sede de IRS",
+  "text": "As taxas gerais do IRS (imposto sobre o rendimento das pessoas) dos seis primeiros escalões seriam reduzidas. As taxas passariam a ser mais baixas para todos os contribuintes, com descidas maiores nos escalões mais baixos. As taxas dos escalões a partir de 43 090 euros ficariam iguais. A lei entraria em vigor com o Orçamento do Estado subsequente à sua publicação."
+ },
+ {
+  "key": "377233:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Tornar permanente a isenção de imposto do selo no crédito à habitação",
+  "official": "Torna permanente a isenção de imposto do selo nos mútuos de crédito à habitação renegociados ou transferidos",
+  "text": "O crédito à habitação, e as respetivas garantias, até ao valor da dívida em falta, ficaria isento de imposto do selo quando mudasse de banco, houvesse sub-rogação nos direitos do credor, ou o prazo fosse prorrogado. A isenção abrangeria também a alteração do prazo e um novo contrato para refinanciar a dívida. A mudança entraria em vigor com o Orçamento do Estado seguinte à publicação."
+ },
+ {
+  "key": "377307:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Aumentar a dedução específica do IRS para trabalho e pensões",
+  "official": "Altera o Código do IRS, aumentando a dedução específica dos rendimentos do trabalho e das pensões",
+  "text": "A parte do rendimento do trabalho e das pensões isenta de IRS (imposto sobre o rendimento das pessoas), chamada dedução específica, passaria de 8,54 para 10 vezes o valor do IAS. Quatro números desse artigo do Código do IRS seriam revogados. As alterações entrariam em vigor com o Orçamento do Estado seguinte à publicação."
+ },
+ {
+  "key": "377297:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Criar nova tabela de taxas de IRS com nove escalões",
+  "official": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares, promovendo um maior rendimento disponível para as famílias",
+  "text": "O IRS (imposto sobre o rendimento das pessoas) passaria a ter uma nova tabela de taxas, com nove escalões de rendimento. A taxa começaria em 12,10% para rendimentos até 8 342 euros e chegaria a 48,00% acima de 86 634 euros. A alteração entraria em vigor com o Orçamento do Estado seguinte à publicação."
+ },
+ {
+  "key": "377309:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Isentar de mais-valia a compra de habitação em cooperativa",
+  "official": "Isenta de mais valia o investimento em habitação em cooperativa de propriedade coletiva",
+  "text": "Quem vendesse a casa onde vive e usasse o dinheiro para comprar o direito de habitação numa casa de uma cooperativa de propriedade coletiva, para lá viver, ficaria isento de imposto sobre a mais-valia. Esse benefício perder-se-ia se o comprador não registasse o direito na conservatória. O prazo para reinvestir também ficaria suspenso se tivesse sido celebrado um contrato de compra ou promessa de compra desse direito. Os efeitos começariam com o Orçamento do Estado seguinte."
+ },
+ {
+  "key": "315386:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Baixar as taxas gerais de IRC",
+  "official": "Altera o Código do Imposto sobre o Rendimento das Pessoas Coletivas, reduzindo as taxas gerais de IRC",
+  "text": "A taxa de IRC (imposto sobre o lucro das empresas) seria de 19 % em 2026, de 18 % em 2027 e de 17 % a partir de 2028. Para pequenas ou médias empresas, a partir de 2026, a taxa aplicável aos primeiros € 50 000,00 de matéria coletável seria de 15 %."
+ },
+ {
+  "key": "315436:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Autorizar o Governo a alterar o Código dos Impostos Especiais de Consumo",
+  "official": "Autoriza o Governo a alterar diversas disposições do Código de Impostos Especiais de Consumo, aprovado em anexo ao Decreto-Lei nº73/2010, de 21 de junho",
+  "text": "A Assembleia autorizaria o Governo, por um prazo de 180 dias, a alterar várias disposições do Código dos Impostos Especiais de Consumo. As regras de circulação destes produtos e as isenções do imposto sobre álcool e bebidas alcoólicas passariam a seguir as diretivas europeias indicadas. Os abastecimentos de embarcações e aeronaves que saem do território nacional teriam um regime simplificado. Os biocombustíveis avançados feitos com efluentes de produção de óleo de palma ou cachos de frutos de palma vazios deixariam de ter isenção."
+ },
+ {
+  "key": "315236:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Pela inclusão dos contratos celebrados após 31 de dezembro de 2011 no âmbito da dedução de encargos com juros de dívidas contraídas no âmbito de contratos de crédito à habitação, prevista nas alíneas b), c) e d) do número 1 do artigo 78.º-E do Código do IRS",
+  "text": "A Assembleia da República recomenda ao Governo que, no âmbito dos trabalhos preparatórios do Orçamento do Estado de 2026, estude o alargamento da dedução de encargos com juros de dívidas de crédito à habitação às contratos celebrados após 31 de dezembro de 2011. Ou seja, em vez de a dedução abranger só os contratos feitos até essa data, o Governo assegure o alargamento da dedução a contratos posteriores."
+ },
+ {
+  "key": "346055:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a realização de uma campanha nacional de esclarecimento e de prevenção de fraude no âmbito das reorganizações das datas de pagamento do Imposto Único de Circulação",
+  "text": "Recomenda ao Governo que, em articulação com a Autoridade Tributária e Aduaneira, promova uma campanha nacional de informação sobre o novo regime de pagamento do IUC e adote medidas de prevenção de fraude, com alertas sobre phishing e burlas. Pede também que a informação seja adaptada a diferentes idades e níveis de literacia, com especial atenção à população idosa."
+ },
+ {
+  "key": "356409:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo o reembolso de 100% do IVA pago em bens essenciais para famílias de baixos rendimentos",
+  "text": "Crie um mecanismo extraordinário de devolução direta do IVA pago na aquisição dos bens e serviços de primeira necessidade para famílias de baixos rendimentos. Defina como beneficiários os agregados familiares cujo rendimento bruto anual per capita não exceda o valor anual correspondente ao salário mínimo nacional em vigor multiplicado por 14 meses."
+ },
+ {
+  "key": "356448:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que equacione a criação de benefícios fiscais para as empresas que criem creches para os filhos dos trabalhadores",
+  "text": "A Assembleia da República recomendaria ao Governo que reforçasse os benefícios fiscais para as empresas que criem creches para os filhos dos trabalhadores. Trata-se de uma recomendação ao Governo, sem medidas concretas definidas no texto."
+ },
+ {
+  "key": "356554:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Pela isenção de IRS das compensações financeiras atribuídas a vítimas de abusos sexuais ocorridos no contexto da Igreja Católica em Portugal",
+  "text": "O Governo seria recomendado a garantir, com a Autoridade Tributária, a isenção de IRS das compensações financeiras pagas a vítimas de abusos sexuais na Igreja Católica. O enquadramento fiscal vigente prevê a sua eventual tributação em sede de IRS."
+ },
+ {
+  "key": "356717:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a limitação excecional das margens de lucro na comercialização de fertilizantes agrícolas, com reforço do apoio à produção agrícola nacional, a aplicação do IVA zero aos bens essenciais do cabaz alimentar e a redução temporária do IVA dos combustíveis e a regulação do seu preço de venda ao público",
+  "text": "a Assembleia da República resolve recomendar ao Governo que: implemente a redução temporária, por um período de três meses, renovável, da taxa do IVA sobre gasolina e gasóleo rodoviário de 23% para 13%. Reponha, com carácter transitório e por um período inicial de três meses renovável trimestralmente, a aplicação de uma isenção de IVA a um conjunto de produtos alimentares essenciais. Fixe a percentagem máxima de margem de lucro líquido dos fertilizantes em valor não superior a 15%. Adote um regime transitório de regulação do preço máximo de venda ao público da gasolina sem chumbo e do gasóleo rodoviário."
+ },
+ {
+  "key": "356871:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Pela atualização anual dos escalões de IRS à taxa de inflação",
+  "text": "A Assembleia da República resolve recomendar ao Governo que defenda uma política de atualização anual dos escalões de IRS tendo em conta a taxa de inflação, para combater a perda de poder de compra causada pelo aumento dos preços. O Governo e a Assembleia da República assumiriam o compromisso de garantir a atualização dos escalões de IRS à taxa de inflação."
+ },
+ {
+  "key": "315230:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Aumentar a dedução específica do IRS para 5 300 euros",
+  "official": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+  "text": "A dedução específica do IRS (imposto sobre o rendimento das pessoas) aumentaria para 5 300 euros. Deixaria de produzir efeitos o regime fiscal de privilégio atribuído aos residentes não-habituais. Os rendimentos de capital de quem tenha rendimento igual ou superior a 83 696 euros passariam a ter de ser englobados."
+ },
+ {
+  "key": "315243:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Mudar o prazo de comunicação de faturas para o dia 7",
+  "official": "Prevê a alteração do prazo de comunicação de faturas",
+  "text": "A comunicação dos documentos teria de ser feita até ao dia 7 do mês seguinte ao da sua emissão. Hoje o prazo é o dia 5 desse mês, e a alteração pretende dar 5 dias úteis às entidades obrigadas. A lei entraria em vigor no dia seguinte ao da sua publicação."
+ },
+ {
+  "key": "315229:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Aumentar as deduções de despesas familiares e de educação no IRS",
+  "official": "Altera o Código do IRS, aumentando os limites das deduções com as despesas gerais familiares e com educação",
+  "text": "A dedução das despesas gerais familiares passaria a ser de 35% do valor suportado, com limite de 305 euros por sujeito passivo. Nas famílias monoparentais seria de 45%, com limite global de 408 euros. Os materiais escolares passariam a contar como despesas de educação dedutíveis."
+ },
+ {
+  "key": "315319:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Baixar a tributação do arrendamento",
+  "official": "Baixa a tributação ao arrendamento",
+  "text": "Os rendimentos prediais do arrendamento habitacional passariam a ser tributados à taxa autónoma de 15 %. Os contratos de habitação permanente de 5 a 10 anos teriam uma redução de 5 pontos percentuais, os de 10 a 20 anos de 10 pontos e os de 20 anos ou mais de 14 pontos."
+ },
+ {
+  "key": "315351:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Acabar com o adicional aos combustíveis e baixar o IVA",
+  "official": "Prevê a eliminação do Adicional ao Imposto sobre os Produtos Petrolíferos",
+  "text": "Deixaria de existir o imposto adicional sobre os produtos petrolíferos, porque deixaria de valer a portaria que o criou. O IVA (imposto sobre o consumo) da gasolina e do gasóleo rodoviário desceria de 23% para 13%, passando para a taxa intermédia. As mudanças começariam com a publicação do Orçamento do Estado seguinte à aprovação."
+ },
+ {
+  "key": "315331:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Alargar a isenção de IMT na habitação própria e permanente",
+  "official": "Procede ao alargamento da isenção de IMT prevista no Código do Imposto Municipal sobre as Transmissões Onerosas de Imóveis (CIMT)",
+  "text": "A isenção de IMT (imposto pago ao comprar um imóvel) para habitação própria e permanente passaria a abranger imóveis até ao valor máximo do quinto escalão. Seria também revogado o segundo número desse artigo. Entraria em vigor depois do Orçamento do Estado seguinte à aprovação."
+ },
+ {
+  "key": "315524:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Baixar o IVA na construção de habitação",
+  "official": "Estabelece a redução do IVA na construção de habitação",
+  "text": "Passaria a aplicar-se a taxa reduzida de IVA (imposto sobre o consumo) às empreitadas de construção ou remodelação de imóveis, ou de partes autónomas deles, desde que comprovadamente afetos à habitação. Seria indiferente quem fosse o dono da obra, quer fosse de natureza pública ou privada. A lei entraria em vigor com o Orçamento do Estado subsequente à sua publicação."
+ },
+ {
+  "key": "315870:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Mudar o regime fiscal dos rendimentos das pessoas com deficiência",
+  "official": "Adequa o regime fiscal aplicável aos rendimentos das pessoas com deficiência",
+  "text": "As pessoas com deficiência maiores de idade, com incapacidade de 60 % ou mais e rendimentos não superiores à retribuição mínima, passariam a ser dependentes para efeitos de IRS (imposto sobre o rendimento das pessoas). A dedução por cada dependente com deficiência subiria de 2,5 para 3 vezes o IAS."
+ },
+ {
+  "key": "377273:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Prolongar até dezembro de 2026 a descida do imposto dos combustíveis",
+  "official": "Prorroga a vigência da Lei n.º 12-B/2026, de 15 de abril, que altera temporária e excecionalmente os limites mínimos das taxas unitárias do imposto sobre os produtos petrolíferos e energéticos",
+  "text": "A descida temporária dos limites mínimos do imposto sobre os combustíveis, prevista numa lei de abril de 2026, passaria a durar até 31 de dezembro de 2026. A alteração entraria em vigor no dia seguinte ao da publicação. Os seus efeitos contariam desde 30 de junho de 2026."
+ },
+ {
+  "key": "377266:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Pelo alargamento a todos os contratos a possibilidade de dedução de gastos com a prestação de crédito à habitação em sede de IRS",
+  "text": "A Assembleia da República recomendaria ao Governo que todos os contratos de crédito à habitação pudessem deduzir as prestações no IRS. A aprovação do Orçamento do Estado de 2012 limitou esta dedução apenas aos contratos celebrados até 31 de dezembro de 2011."
+ },
+ {
+  "key": "377276:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomendar ao Governo taxa zero de IVA em alimentos essenciais",
+  "official": "Pela aplicação do IVA Zero no cabaz alimentar essencial",
+  "text": "A Assembleia da República recomendaria ao Governo que aprove a aplicação do IVA Zero em produtos alimentares considerados essenciais. A medida contribuiria para mitigar o aumento dos preços do setor alimentar e aliviar os custos das famílias. Como se trata de uma recomendação, a mudança dependeria de o Governo decidir aprová-la."
+ },
+ {
+  "key": "356383:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Transpor regras europeias de cooperação fiscal e mudar o Imposto Mínimo Global",
+  "official": "Transpõe a Diretiva (UE) 2023/2226 e a Diretiva (UE) 2025/872, de 14 de abril de 2025, relativa à cooperação administrativa no domínio da fiscalidade, e a alterar o Regime do Imposto Mínimo Global"
+ },
+ {
+  "key": "315763:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Autorizar o Governo a prorrogar o SIFIDE II até 2026",
+  "official": "Autoriza o Governo a proceder à alteração ao Código Fiscal do Investimento, prorrogando o regime do SIFIDE II até 2026 e revogando a possibilidade de aplicação indireta do SIFIDE II através de fundos de investimento",
+  "text": "O Governo ficaria autorizado a prorrogar o regime do SIFIDE II até ao período de tributação de 2026 e a revê-lo. Não se prorrogaria a possibilidade de aplicação indireta do SIFIDE II através de fundos de investimento. Deixaria de ser exigido o reconhecimento de idoneidade pela Agência Nacional de Inovação, S.A., para as empresas investidas por fundos SIFIDE. Os prazos para os fundos de investimento investirem em empresas e para estas concretizarem os investimentos em atividades de investigação e desenvolvimento passariam de três para cinco anos."
+ },
+ {
+  "key": "315570:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que promova uma política fiscal que assegure a redução da carga fiscal de forma justa e equilibrada",
+  "text": "A Assembleia recomendaria ao Governo que reduzisse a tributação em impostos indiretos, como o IVA, dando prioridade aos produtos alimentares essenciais. Recomendaria também que mantivesse uma descida seletiva do IRC para empresas que investem no interior e em I&D."
+ },
+ {
+  "key": "356369:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a clarificação do enquadramento do IVA nas operações realizadas no âmbito das Test Beds do PRR",
+  "text": "A Assembleia da República recomenda ao Governo que promova a emissão urgente de orientações formais e claras sobre o IVA nas operações das Test Beds. Essas orientações devem garantir a neutralidade do IVA nestas operações, o que passa pela não incidência ou, em alternativa, pela devolução do valor do IVA suportado na componente qualificada como subvenção."
+ },
+ {
+  "key": "356946:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a promoção do aumento da taxa de natalidade com base na tributação fiscal e parafiscal e nas prestações socias",
+  "text": "Pede ao Governo que crie um plano para aumentar a natalidade e apoiar as famílias. Esse plano assentaria em benefícios e incentivos fiscais e de segurança social. Daria especial atenção ao crescimento populacional nas zonas do interior."
+ },
+ {
+  "key": "356868:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que assegure uma ponderação reforçada das famílias monoparentais, das famílias com dependentes com deficiência ou incapacidade e das famílias numerosas no âmbito do quociente familiar em IRS",
+  "text": "A Assembleia recomendaria ao Governo que avalie dar maior peso aos dependentes no cálculo do IRS para famílias monoparentais, com dependentes com deficiência e numerosas. Os dependentes integrados em agregados monoparentais beneficiariam de coeficiente superior ao coeficiente geral aplicável aos restantes dependentes."
+ },
+ {
+  "key": "356889:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a avaliação da execução e do impacto do Complemento Garantia para a Infância e o estudo de mecanismos reembolsáveis associados a deduções fiscais",
+  "text": "Recomendaria ao Governo avaliar a execução e o impacto do Complemento Garantia para a Infância, com relatório à Assembleia até ao final de 2026. Divulgaria anualmente dados sobre beneficiários e montantes atribuídos. E estudaria o impacto de reembolsos ligados a deduções fiscais."
+ },
+ {
+  "key": "377166:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a adoção de medidas extraordinárias de redução da carga fiscal sobre os combustíveis, de estabilização dos preços e de proteção dos consumidores",
+  "text": "Recomendaria ao Governo reduzir os impostos sobre a gasolina e o gasóleo até ao nível mais baixo legalmente possível, enquanto durar a pressão sobre os preços. Propõe um mecanismo automático que reforce essa redução quando a variação homóloga dos preços ultrapasse um limiar definido."
+ },
+ {
+  "key": "315531:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Subir os limites de dedução no IRS para planos de poupança-reforma (PPR)",
+  "official": "Atualiza os limites máximos dedutíveis à coleta do IRS dos valores aplicados em planos de poupança-reforma (PPR) e exclui estes limites do cálculo previsto na alínea b) do n.º 7 do artigo n.º 78 do Código do IRS",
+  "text": "Os limites de dedução à coleta do IRS (imposto sobre o rendimento das pessoas) para PPR subiriam para 500 euros até aos 35 anos, 450 entre os 35 e os 50 e 400 acima dos 50. Estas deduções ficariam fora do limite previsto no Código do IRS."
+ },
+ {
+  "key": "315550:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Permitir deduzir em IRC os apoios das empresas a creche ou pré-escolar",
+  "official": "Cria incentivos para que as empresas atribuam apoios sociais para a frequência de creche ou pré-escolar destinados aos dependentes dos seus trabalhadores, alterando o Código do IRC",
+  "text": "As empresas poderiam deduzir em IRC (imposto sobre o lucro das empresas) os gastos com apoios à frequência de creche ou pré-escolar dos dependentes do seu pessoal. Só contariam os apoios de carácter geral que não tenham a natureza de rendimentos do trabalho dependente."
+ },
+ {
+  "key": "315560:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Baixar as taxas do IRC (imposto sobre o lucro das empresas)",
+  "official": "Prevê a redução das taxas do Imposto sobre o Rendimento das Pessoas Coletivas",
+  "text": "A taxa geral do IRC (imposto sobre o lucro das empresas) passaria a ser de 17 % a partir de 2027, e de 18 % nos períodos de tributação que se iniciem durante o ano de 2026. As pequenas e médias empresas pagariam 15 % sobre os primeiros 50 000 € de matéria coletável."
+ },
+ {
+  "key": "356170:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Reforçar os direitos das amas e igualar a Creche Feliz",
+  "official": "Altera o enquadramento jurídico aplicável à atividade das amas, equiparando a Creche Feliz, reforçando direitos, potenciando vagas e melhorando o tratamento fiscal",
+  "text": "As amas integradas em instituições de enquadramento teriam obrigatoriamente contrato de trabalho. As amas por conta própria seriam equiparadas a creches privadas na gratuitidade, sem vagas no setor social. Os serviços de ama teriam taxa reduzida de IVA (imposto sobre o consumo) em qualquer local e seriam dedutíveis em IRS (imposto sobre o rendimento das pessoas)."
+ },
+ {
+  "key": "356201:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Isentar automaticamente de IMI em 2026 os prédios em concelhos em calamidade",
+  "official": "Prevê a Isenção excecional e automática de Imposto Municipal sobre Imóveis (IMI) relativa ao ano de 2026 aplicável aos concelhos declarados em situação de calamidade",
+  "text": "Os prédios situados em concelhos declarados em situação de calamidade ficariam, automaticamente, totalmente isentos de IMI (imposto anual sobre a casa ou terreno) em 2026. Ficariam de fora certas entidades do Código do IMI. O Estado compensaria os municípios pela receita perdida."
+ },
+ {
+  "key": "356352:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Repor o IVA zero no cabaz alimentar essencial",
+  "official": "Determina a reposição do IVA Zero nos produtos do cabaz alimentar essencial entre os dias 18 de maio e 15 de novembro de 2026, alterando Lei n.º 17/2023, de 14 de Abril",
+  "text": "Os produtos do cabaz alimentar essencial voltariam a ter IVA (imposto sobre o consumo) zero entre 18 de maio e 15 de novembro de 2026. O Governo teria de regulamentar a medida por portaria, no prazo de 10 dias, definindo como seria financiada."
+ }
+]

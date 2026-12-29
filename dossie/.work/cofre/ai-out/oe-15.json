@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-26328",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforça a compensação financeira à CP pelo serviço público ferroviário, sem valor próprio."
+ },
+ {
+  "key": "2027-26332",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Atualiza em 2024 as pensões dos reformados de 2023, sem custo indicado."
+ },
+ {
+  "key": "2027-26334",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Assegura verbas para o projeto e concurso da expansão do Museu de Arte Antiga."
+ },
+ {
+  "key": "2027-26336",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Reforça em 10 milhões a dotação do Centro Nacional de Cibersegurança."
+ },
+ {
+  "key": "2027-26342",
+  "kind": "despesa",
+  "eur": 3800000,
+  "basis": "declarado",
+  "what": "Reforça em 3,8 milhões a Direção-Geral das Artes: pessoal e programas de apoio."
+ },
+ {
+  "key": "2027-26343",
+  "kind": "despesa",
+  "eur": 8000000,
+  "basis": "declarado",
+  "what": "Cria o programa Artigo 78 com 8 milhões para criação cultural."
+ },
+ {
+  "key": "2027-26346",
+  "kind": "despesa",
+  "eur": 17000000,
+  "basis": "declarado",
+  "what": "Reintegra o Arsenal do Alfeite na Marinha e reforça o investimento em 17 milhões."
+ },
+ {
+  "key": "2027-26348",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Consigna ao Fundo Terra de Miranda impostos do negócio das barragens e regula o fundo."
+ },
+ {
+  "key": "2027-26349",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere até 1 milhão de uma verba do Tesouro para contribuição à UNRWA."
+ },
+ {
+  "key": "2027-26364",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Majora em 10% as verbas aos municípios com bombeiros voluntários."
+ },
+ {
+  "key": "2027-26371",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda lançar a empreitada do posto da GNR de Santo André."
+ },
+ {
+  "key": "2027-26400",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Implementa medidas de valorização da floresta no plano Floresta 2050, sem valor."
+ },
+ {
+  "key": "2027-26402",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Apoia a compra de sistemas de videovigilância pelos municípios."
+ },
+ {
+  "key": "2027-26411",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Exige autorização da Assembleia para o Estado comprar participações em empresas concorrenciais."
+ },
+ {
+  "key": "2027-26422",
+  "kind": "despesa",
+  "eur": 5200000,
+  "basis": "deduzido",
+  "what": "Sobe de 14,6 para 19,8 milhões a verba para animais de companhia."
+ },
+ {
+  "key": "2027-26425",
+  "kind": "poupanca",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Acaba com a acumulação de pensões e as subvenções vitalícias de ex-titulares de cargos políticos."
+ },
+ {
+  "key": "2027-26436",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa em 39 milhões o orçamento de referência dos bombeiros e limita descidas por associação."
+ },
+ {
+  "key": "2027-26438",
+  "kind": "poupanca",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reduz a subvenção aos partidos a metade e revoga isenções fiscais partidárias."
+ },
+ {
+  "key": "2027-26441",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Isenta de portagens A19, IC36 e parte da A8 em Leiria, com compensação às concessionárias."
+ },
+ {
+  "key": "2027-26459",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda alienar a totalidade da participação do Estado na TAP."
+ },
+ {
+  "key": "2027-26460",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Aumenta em 25% os nutricionistas nas escolas públicas."
+ },
+ {
+  "key": "2027-26466",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Lança o projeto do terminal intermodal do aeroporto de Beja."
+ },
+ {
+  "key": "2027-26490",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Assegura financiamento do Fundo Ambiental para recuperar áreas ardidas em Gondomar e Serras do Porto."
+ },
+ {
+  "key": "2027-26492",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria um plano de recuperação da bacia do rio Tinto."
+ },
+ {
+  "key": "2027-26503",
+  "kind": "despesa",
+  "eur": 1461392,
+  "basis": "deduzido",
+  "what": "Sobe 10% em 2027 o financiamento da Universidade da Madeira (de 14,61 para 16,08 milhões)."
+ },
+ {
+  "key": "2027-26507",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Cria programa de 15 milhões contra perdas de água nas redes."
+ },
+ {
+  "key": "2027-26509",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Cria o cheque-reparação, com dotação de 1 milhão em 2027."
+ },
+ {
+  "key": "2027-26515",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 3 milhões do Fundo Ambiental para municípios com planos de ação de ruído."
+ },
+ {
+  "key": "2027-26517",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Conta pontos a investigadores sem avaliação; o texto estima 1 a 1,5 milhões."
+ },
+ {
+  "key": "2027-26526",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Garante o financiamento do ensino artístico especializado e pagamentos em atraso."
+ },
+ {
+  "key": "2027-26535",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Permite vender certificados de aforro nos Espaços Cidadão, com comissão às freguesias."
+ },
+ {
+  "key": "2027-26536",
+  "kind": "despesa",
+  "eur": 80000,
+  "basis": "declarado",
+  "what": "Reforça em 80 mil euros o Conselho das Comunidades Portuguesas."
+ },
+ {
+  "key": "2027-26550",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Mantém o apoio de 25 euros por botija de gás em 2027, reforçando a dotação."
+ },
+ {
+  "key": "2027-26553",
+  "kind": "despesa",
+  "eur": 1161365,
+  "basis": "declarado",
+  "what": "Reforça em 1,16 milhões a transferência para a Universidade da Madeira."
+ },
+ {
+  "key": "2027-26560",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 5,5 milhões do Ministério da Defesa para ajudas técnicas a deficientes militares."
+ },
+ {
+  "key": "2027-26568",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Aumenta vagas de alojamento de emergência e mantém a bolsa de alojamento urgente."
+ },
+ {
+  "key": "2027-26574",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Cria linha de 10 milhões para rebanhos comunitários nos baldios."
+ },
+ {
+  "key": "2027-26575",
+  "kind": "despesa",
+  "eur": 30000000,
+  "basis": "declarado",
+  "what": "Programa de 30 milhões para obras em casas vazias para arrendamento acessível."
+ },
+ {
+  "key": "2027-26578",
+  "kind": "despesa",
+  "eur": 50000000,
+  "basis": "declarado",
+  "what": "Assegura 50 milhões para o Plano Nacional de Restauro da Natureza."
+ },
+ {
+  "key": "2027-26580",
+  "kind": "despesa",
+  "eur": 6100000,
+  "basis": "declarado",
+  "what": "Transfere 6,1 milhões para a RTP pela não atualização da contribuição audiovisual."
+ }
+]

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O teu percurso · abertura · 3 opções (ronda 4)</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME: do not change per prototype (skill relator-html-examples) ===== */
+/* Tokens copied from web/src/styles.css :root. If that file changes, update here once. */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-2-strong:#4D6E50;--green-soft:#EEF5F0;--green-line:#CFE5D5;
+  --red:#DA291C;--yellow:#FFD500;--radius:10px;
+  --warn:#9A4B2B;--warn-soft:#F6EEEA;--warn-line:#EBD9D0;
+  --none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;--paper:#F6F3EC;
+  --pos-f:#4E783D;--pos-c:#C0392B;--pos-a:var(--none);
+  --tint-ok:color-mix(in srgb,var(--pos-f) 10%,#fff);--tint-no:color-mix(in srgb,var(--pos-c) 10%,#fff);
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{font:inherit;border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:1000px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note .demo{opacity:.7}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1240px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;overflow:clip}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== SHARED: pieces every option uses (copied from vota-tu-entry.css: ent-s, ent-hint, ent-all, ent-slots, ent-cards) ===== */
+.hd{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin:0 0 16px}
+.hd .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:0}
+.hd h1{margin:0;font-size:26px;line-height:1.15}
+.acts{list-style:none;margin:0;padding:0;display:flex;gap:14px}
+.acts li{position:relative;width:24px;height:24px;border-radius:50%;border:2px solid var(--line-strong);background:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--muted)}
+.acts li+li::before{content:"";position:absolute;right:100%;top:50%;width:14px;height:2px;background:var(--line-strong)}
+.acts li.now{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two>section{border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.two>section>.cap{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+.phone .two{grid-template-columns:1fr;gap:18px}
+.phone .two>section{padding:14px}
+.phone .hd h1{font-size:22px}
+.ent-s{font-size:21px;line-height:1.2;margin:0 0 4px}
+.ent-hint{margin:0 0 10px;color:var(--muted);font-size:16px}
+.ent-n{margin:12px 0 0;color:var(--muted);font-size:16px} .ent-n b{color:var(--ink)}
+.ent-all{display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:4px 0;margin:0 0 14px;cursor:pointer;font:inherit;font-size:16px;font-weight:600;color:var(--ink)}
+.ent-tg{width:40px;height:24px;border-radius:12px;background:var(--line-strong);position:relative;transition:background-color .25s}
+.ent-tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .3s}
+.ent-all[aria-pressed=true] .ent-tg{background:var(--green)} .ent-all[aria-pressed=true] .ent-tg::after{transform:translateX(16px)}
+.ent-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.ent-sl{border:1.5px dashed var(--line-strong);border-radius:12px;min-height:54px;display:flex;align-items:center;gap:8px;padding:6px 10px;color:var(--muted);font-size:13px;line-height:1.2}
+.ent-sl .k{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--band-2);color:var(--muted)}
+.ent-sl .ic{display:grid;flex:none;color:var(--green)}
+.ent-sl.f{border:1px solid var(--green);background:var(--green-soft);color:var(--ink);font-weight:600}
+.ent-sl.f .k{background:var(--green);color:#fff}
+.phone .ent-slots{grid-template-columns:1fr} .phone .ent-sl{min-height:44px}
+.ent-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.ent-card{position:relative;display:flex;flex-direction:column;min-height:120px;padding:14px 14px 13px;border:0;border-radius:12px;background:var(--band-2);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;transition:background-color .25s,color .25s}
+.ent-card>b{margin-top:auto;font-size:16px;font-weight:700;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.ent-card .top{display:flex;align-items:flex-start;justify-content:space-between;min-height:34px}
+.ent-card .ic{display:grid;color:inherit} .ent-card .ic svg{width:26px;height:26px}
+.ent-card:hover:not(:disabled):not([aria-pressed=true]){background:var(--line-strong)}
+.ent-card[aria-pressed=true]{background:var(--green-soft);color:var(--green)}
+.ent-card:disabled{cursor:default;opacity:.5}
+.two .ent-cards{grid-template-columns:repeat(2,1fr)}
+.phone .ent-cards{grid-template-columns:1fr 1fr;gap:8px} .phone .ent-card{min-height:104px;padding:12px} .phone .ent-card>b{font-size:15px}
+.cta{display:flex;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.cta .btn{flex:1;font:inherit;font-weight:700;font-size:17px;border-radius:10px;padding:13px;border:0;background:var(--green);color:#fff}
+.cta .btn:disabled{background:#DCE1DE;color:var(--muted)}
+.cta .back{flex:none;font:inherit;font-weight:700;border:1px solid var(--line-strong);background:#fff;color:var(--green);border-radius:10px;padding:13px 18px}
+/* the percurso's mark on a card: the act dot (empty ring; picked = green dot with its number) */
+.mk{width:28px;height:28px;border-radius:50%;border:2px solid var(--line-strong);background:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:#fff;transition:background-color .2s,border-color .2s}
+.ent-card[aria-pressed=true] .mk{background:var(--green);border-color:var(--green)}
+/* the party dot: the map's flat disc, no face (pontos.ts icon:false). Off = ring in the party colour; on = filled */
+.pp{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:inherit;color:inherit}
+.pp .d{width:46px;height:46px;border-radius:50%;border:3px solid var(--c);background:#fff;transition:background-color .2s}
+.pp b{font-size:15px;color:var(--rest);line-height:1.2} .pp small{font-size:12px;color:var(--muted);margin-top:-3px}
+.pp[aria-pressed=true] .d{background:var(--c)} .pp[aria-pressed=true] b{color:var(--ink)}
+.pp:hover:not([aria-pressed=true]):not(:disabled) .d{background:color-mix(in srgb,var(--c) 18%,#fff)}
+.pp:disabled{opacity:.35;cursor:default}
+.grid9{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+.two .grid9,.phone .grid9{grid-template-columns:repeat(5,1fr);row-gap:10px}
+
+/* ===== OPTIONS ===== */
+.ent-card{overflow:visible}
+@keyframes land{from{transform:translateY(-10px) scale(1.25);opacity:0}}
+/* A · Dossiês: folders in an archive box; the tapped one is pulled up */
+.A .boxes{display:grid;gap:14px}
+.A .box{position:relative;padding-top:30px}
+.A .fol{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 10px}
+.A .fd{position:relative;height:84px;border:0;padding:0;background:none;cursor:pointer;font-family:inherit;transition:transform .3s cubic-bezier(.2,1.3,.4,1)}
+.A .fd .sh{position:absolute;inset:14px 0 0;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--c) 22%,#fff);border:1px solid color-mix(in srgb,var(--c) 45%,#fff)}
+.A .fd .tab{position:absolute;top:0;left:var(--tx,8%);height:16px;padding:0 6px;border-radius:5px 5px 0 0;background:var(--c);color:#fff;font-size:11px;font-weight:800;line-height:16px;z-index:1}
+.A .fd:nth-child(2) .tab{left:28%} .A .fd:nth-child(3) .tab{left:auto;right:8%} .A .fd:nth-child(4) .tab{left:18%} .A .fd:nth-child(5) .tab{left:auto;right:18%}
+.A .fd[aria-pressed=true]{transform:translateY(-26px)}
+.A .fd[aria-pressed=true] .sh{background:var(--c);border-color:var(--c)}
+.A .fd.new{animation:aPull .4s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes aPull{from{transform:none}}
+.A .fd:disabled{opacity:.4;cursor:default}
+.A .fd:hover:not([aria-pressed=true]):not(:disabled){transform:translateY(-6px)}
+.A .front{position:absolute;left:0;right:0;bottom:0;height:44px;border-radius:0 0 10px 10px;background:var(--band-2);border-top:3px solid var(--line-strong);z-index:2;pointer-events:none}
+.A .ent-cards{margin-top:14px;row-gap:18px}
+.A .dv{position:absolute;top:-12px;right:14px;min-width:40px;height:14px;border-radius:6px 6px 0 0;background:var(--line-strong);color:#fff;font-size:11px;font-weight:800;text-align:center;line-height:14px}
+.A .ent-card[aria-pressed=true] .dv{background:var(--green);height:18px;top:-16px;line-height:18px;font-size:13px}
+/* B · Caderneta: a sticker-album page */
+.B .pg{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;padding:16px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.two .B .pg,.phone .B .pg{grid-template-columns:repeat(5,1fr);row-gap:12px}
+.B .st{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:inherit;color:inherit}
+.B .sp{width:48px;height:48px;border-radius:50%;border:2px dashed var(--line-strong);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--rest);background:transparent}
+.B .st small{font-size:11px;color:var(--muted)}
+.B .st[aria-pressed=true] .sp{border:3px solid #fff;background:var(--c);color:#fff;transform:rotate(var(--r));outline:1px solid var(--line-strong)}
+.B .st.new .sp{animation:bStick .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes bStick{from{transform:rotate(calc(var(--r) - 18deg)) scale(1.5);opacity:0}}
+.B .st:disabled{opacity:.35;cursor:default}
+.B .st:hover:not([aria-pressed=true]):not(:disabled) .sp{border-color:var(--c);color:var(--c)}
+.B .sk{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:2px dashed var(--line-strong);display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff}
+.B .ent-card[aria-pressed=true] .sk{border:3px solid #fff;background:var(--green);transform:rotate(-8deg);outline:1px solid var(--green-line)}
+.B .ent-card.new .sk{animation:bStick .35s cubic-bezier(.2,1.4,.4,1) both;--r:-8deg}
+/* C · Placar: a dark scoreboard, one column per party in play */
+.C .sb{display:flex;gap:6px;padding:10px;border-radius:12px;background:var(--ink);margin:0 0 14px}
+.C .col{flex:1;min-width:0;border-radius:6px;background:#2A3530;display:grid;grid-template-rows:22px 1fr;overflow:hidden;height:86px;border:1px dashed #4a5650}
+.C .col.opt{opacity:.55}
+.C .col .nm{display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:transparent}
+.C .col .dg{display:grid;place-items:center;font-size:34px;font-weight:800;color:#56625B;font-variant-numeric:tabular-nums}
+.C .col.on{border:0} .C .col.on .nm{background:var(--c)} .C .col.on .dg{color:#fff}
+.C .col.new .dg{animation:cFlip .35s ease-out both}
+@keyframes cFlip{from{transform:scaleY(0)}}
+.C .sb.all .col{height:70px} .C .sb.all .col .dg{font-size:22px} .C .sb.all .col .nm{font-size:9px}
+.C .dgt{position:absolute;top:10px;right:10px;width:30px;height:36px;border-radius:5px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800}
+.C .ent-card.new .dgt{animation:cFlip .35s ease-out both}
+
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div class="note" id="note"></div>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* ===== DATA: real rows from web/public/data when possible; mark DEMO=true if any is made up ===== */
+const DEMO = false;
+const DATA = {
+  // codes, names, seats as the percurso plays them (AD once); colours from core/site/party-colors.ts
+  parties: [
+    { c: 'AD', n: 'Coligação PSD e CDS-PP', col: '#E57001', s: 91 }, { c: 'CH', n: 'Chega', col: '#1F2A6B', s: 60 },
+    { c: 'PS', n: 'Partido Socialista', col: '#C03D96', s: 58 }, { c: 'IL', n: 'Iniciativa Liberal', col: '#169BCD', s: 9 },
+    { c: 'L', n: 'Livre', col: '#7C9C00', s: 6 }, { c: 'PCP', n: 'Partido Comunista Português', col: '#C4121A', s: 3 },
+    { c: 'BE', n: 'Bloco de Esquerda', col: '#8E1537', s: 1 }, { c: 'PAN', n: 'Pessoas-Animais-Natureza', col: '#405112', s: 1 },
+    { c: 'JPP', n: 'Juntos pelo Povo', col: '#1A9479', s: 1 }
+  ],
+  // vida.ts VIDA (id, label) + percurso-fios.ts LIFE_ICON
+  life: [
+    { id: 'casa', l: 'Casa', d: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>' },
+    { id: 'saude', l: 'Saúde', d: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>' },
+    { id: 'salario', l: 'Trabalho e custo de vida', d: '<circle cx="12" cy="12" r="8"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M7.5 11h6M7.5 13h6"/>' },
+    { id: 'impostos', l: 'Impostos', d: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>' },
+    { id: 'pensoes', l: 'Reforma e idosos', d: '<circle cx="12" cy="5" r="2"/><path d="M12 7v7l-3 7M12 14l3 7M9 10h6"/><path d="M17 10v11"/>' },
+    { id: 'filhos', l: 'Filhos e escola', d: '<path d="M6 8h12v12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13h6"/>' },
+    { id: 'seguranca', l: 'Segurança e justiça', d: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>' },
+    { id: 'imigracao', l: 'Imigração', d: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>' }
+  ]
+};
+
+/* ===== OPTIONS: 3 to 5. key, short name, one-paragraph note (pt-PT), render(data) -> HTML ===== */
+const ST = { p: [], all: false, t: [] };
+const MIN = 3, MAX = 5, ALL = DATA.parties.map(p => p.c), SLOT_LABEL = ['O mais importante', 'Opcional', 'Opcional'];
+const icon = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const inP = c => ST.all || ST.p.includes(c);
+const nP = () => ST.all ? 9 : ST.p.length;
+const full = c => !ST.all && !ST.p.includes(c) && ST.p.length >= MAX;
+const tFull = id => !ST.t.includes(id) && ST.t.length >= 3;
+const life = (d, id) => d.life.find(x => x.id === id);
+const head = () => `<div class="hd"><div><p class="k">Vota tu · cerca de 15 min</p><h1>O teu percurso</h1></div><ol class="acts" aria-label="6 atos; começas no 1">${[1, 2, 3, 4, 5, 6].map(n => `<li class="${n === 1 ? 'now' : ''}">${n}</li>`).join('')}</ol></div>`;
+const allSw = () => `<button type="button" class="ent-all" data-tall aria-pressed="${ST.all}"><span class="ent-tg"></span>Todos os 9</button>`;
+const count = () => `<p class="ent-n"><b>${nP()}</b> ${nP() === 1 ? 'partido em jogo' : 'partidos em jogo'}</p>`;
+const S1 = '<h2 class="ent-s">Com quem jogas?</h2><p class="ent-hint">De 3 a 5, ou todos.</p>';
+const S2 = '<h2 class="ent-s">O que queres mudar?</h2><p class="ent-hint">Até 3. O 1.º pesa mais.</p>';
+const cta1 = () => { const n = nP(), ok = ST.all || n >= MIN; return `<div class="cta"><button class="btn" ${ok ? '' : 'disabled'}>${ok ? 'Continuar' : n ? `Escolhe mais ${MIN - n}` : `Escolhe pelo menos ${MIN}`}</button></div>`; };
+const cta2 = () => `<div class="cta"><button class="back">Voltar</button><button class="btn" ${ST.t.length ? '' : 'disabled'}>Começar</button></div>`;
+const frame = (a, b) => `${head()}<div class="two"><section><p class="cap">Ecrã 1</p>${a}${cta1()}</section><section><p class="cap">Ecrã 2</p>${b}${cta2()}</section></div>`;
+const dots = d => `<div class="grid9" role="group" aria-label="Com quem jogas">${d.parties.map(p => `<button type="button" class="pp" style="--c:${p.col}" data-tp="${p.c}" aria-pressed="${inP(p.c)}" ${full(p.c) ? 'disabled' : ''} aria-label="${p.n}"><span class="d"></span><b>${p.c}</b><small>${p.s} dep.</small></button>`).join('')}</div>`;
+const slots = d => `<div class="ent-slots" role="list" aria-label="A ordem dos teus temas">${[0, 1, 2].map(n => { const v = ST.t[n] && life(d, ST.t[n]);
+  return v ? `<div class="ent-sl f" role="listitem"><span class="k">${n + 1}</span><span class="ic">${icon(v.d)}</span><span>${v.l}</span></div>` : `<div class="ent-sl" role="listitem"><span class="k">${n + 1}</span><span>${SLOT_LABEL[n]}</span></div>`; }).join('')}</div>`;
+const cards = (d, mark) => `<div class="ent-cards" role="group" aria-label="Temas">${d.life.map(v => { const k = ST.t.indexOf(v.id);
+  return `<button type="button" class="ent-card" data-tt="${v.id}" aria-pressed="${k >= 0}" ${tFull(v.id) ? 'disabled' : ''}><span class="top"><span class="ic">${icon(v.d)}</span>${mark(k)}</span><b>${v.l}</b></button>`; }).join('')}</div>`;
+const actDot = k => `<em class="mk">${k >= 0 ? k + 1 : ''}</em>`;
+
+let FRESH = ''; // what just went in (a landing only on that one, never on a deselect)
+const nw = k => FRESH === k ? ' new' : '';
+const cardsF = (d, mark) => `<div class="ent-cards" role="group" aria-label="Temas">${d.life.map(v => { const k = ST.t.indexOf(v.id);
+  return `<button type="button" class="ent-card${nw('t:' + v.id)}" data-tt="${v.id}" aria-pressed="${k >= 0}" ${tFull(v.id) ? 'disabled' : ''}>${mark(k)}<span class="top"><span class="ic">${icon(v.d)}</span></span><b>${v.l}</b></button>`; }).join('')}</div>`;
+const rows = (d, n) => [d.parties.slice(0, n), d.parties.slice(n)];
+
+const OPTIONS = [
+{ key: 'A', name: 'Dossiês', note: 'No ato 5 abre-se o dossiê de cada partido; a abertura mostra já esses dossiês. Ecrã 1: os 9 partidos são pastas de arquivo numa caixa, com o separador na cor do partido. Tocar puxa a pasta para cima, a cheio na cor: é com ela que jogas. Ecrã 2: os cartões da vida são separadores de arquivo; o separador de cima fica verde com o número da ordem. Mexe só a pasta que tocaste.',
+  render: d => {
+    const box = list => `<div class="box"><div class="fol">${list.map(p => `<button type="button" class="fd${nw('p:' + p.c)}" style="--c:${p.col}" data-tp="${p.c}" aria-pressed="${inP(p.c)}" ${full(p.c) ? 'disabled' : ''} aria-label="${p.n}"><span class="tab">${p.c}</span><span class="sh"></span></button>`).join('')}</div><div class="front"></div></div>`;
+    const [a, b] = rows(d, 5);
+    return frame(`${S1}${allSw()}<div class="boxes">${box(a)}${box(b)}</div>${count()}`, `${S2}${slots(d)}${cardsF(d, k => `<span class="dv">${k >= 0 ? k + 1 : ''}</span>`)}`);
+  } },
+{ key: 'B', name: 'Caderneta', note: 'Uma página de caderneta de autocolantes. Ecrã 1: nove lugares tracejados com a sigla; tocar cola o autocolante do partido (um ponto redondo na cor, sem cara, um pouco torto, como se cola à mão). Ecrã 2: cada cartão da vida tem um lugar redondo no canto; escolhido, leva um autocolante verde com o número da ordem. Mexe só o autocolante que acabou de colar.',
+  render: d => {
+    const page = `<div class="pg" role="group" aria-label="Com quem jogas">${d.parties.map((p, k) => `<button type="button" class="st${nw('p:' + p.c)}" style="--c:${p.col};--r:${[-7, 5, -3, 6, -5, 4, -6, 3, -4][k]}deg" data-tp="${p.c}" aria-pressed="${inP(p.c)}" ${full(p.c) ? 'disabled' : ''} aria-label="${p.n}"><span class="sp">${p.c}</span><small>${p.s} dep.</small></button>`).join('')}</div>`;
+    return frame(`${S1}${allSw()}${page}${count()}`, `${S2}${slots(d)}${cardsF(d, k => `<span class="sk">${k >= 0 ? k + 1 : ''}</span>`)}`);
+  } },
+{ key: 'C', name: 'Placar', note: 'O percurso conta pontos; a abertura monta o placar. Ecrã 1: um placar escuro com 5 colunas vazias; cada partido tocado ganha uma coluna, com a cor por cima e o 0 com que começa. Os partidos escolhem-se nos pontos por baixo. Com «Todos os 9», o placar abre 9 colunas estreitas. Ecrã 2: o número de cada cartão escolhido é um dígito do mesmo placar. Atenção: nos atos 1 a 4 os pontos jogam sem nome; aqui o placar ainda não tem pontos, só quem entra.',
+  render: d => {
+    const on = ST.all ? d.parties : ST.p.map(c => d.parties.find(p => p.c === c)), n = ST.all ? 9 : MAX;
+    const board = `<div class="sb ${ST.all ? 'all' : ''}" aria-hidden="true">${Array.from({ length: n }, (_, k) => { const p = on[k];
+      return p ? `<div class="col on${nw('p:' + p.c) || nw('all')}" style="--c:${p.col}"><span class="nm">${p.c}</span><span class="dg">0</span></div>` : `<div class="col ${k >= MIN ? 'opt' : ''}"><span class="nm"></span><span class="dg">–</span></div>`; }).join('')}</div>`;
+    return frame(`${S1}${allSw()}${board}${dots(d)}`, `${S2}${slots(d)}${cardsF(d, k => k >= 0 ? `<span class="dgt">${k + 1}</span>` : '')}`);
+  } }
+];
+
+/* ===== Optional: wire interaction after each draw ===== */
+function wire(root){
+  root.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    FRESH = '';
+    if (b.hasAttribute('data-tall')) { ST.all = !ST.all; ST.p = []; if (ST.all) FRESH = 'all'; }
+    else if (b.dataset.tp) { const c = b.dataset.tp;
+      if (ST.all) { ST.all = false; ST.p = []; }
+      else if (ST.p.includes(c)) ST.p = ST.p.filter(x => x !== c);
+      else if (ST.p.length < MAX) { ST.p = [...ST.p, c]; FRESH = 'p:' + c; } }
+    else if (b.dataset.tt) { const id = b.dataset.tt;
+      if (ST.t.includes(id)) ST.t = ST.t.filter(x => x !== id); else if (ST.t.length < 3) { ST.t = [...ST.t, id]; FRESH = 't:' + id; } }
+    else return;
+    const o = OPTIONS.find(x => x.key === opt); root.firstElementChild.innerHTML = o.render(DATA);
+  };
+}
+
+/* ===== FRAME: do not change per prototype ===== */
+let opt = OPTIONS[0].key, dev = 'pc';
+const ctl = document.getElementById('ctl');
+ctl.innerHTML = '<b>Opção</b>' + OPTIONS.map((o, i) => `<button data-o="${o.key}" aria-pressed="${i === 0}">${o.key} · ${o.name}</button>`).join('')
+  + '<b>Ecrã</b><button data-d="pc" aria-pressed="true">PC</button><button data-d="phone" aria-pressed="false">Telemóvel</button>';
+function draw(){
+  const o = OPTIONS.find(x => x.key === opt), el = document.getElementById('dev');
+  el.className = 'dev ' + (dev === 'phone' ? 'phone' : '');
+  document.getElementById('note').innerHTML = `<b>${o.key} · ${o.name}.</b> ${o.note}` + (DEMO ? ' <span class="demo">(Dados de demonstração.)</span>' : '');
+  el.innerHTML = `<div class="${o.key}">${o.render(DATA)}</div>`;
+  wire(el);
+  history.replaceState(null, '', `#${opt}-${dev}`);
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) opt = b.dataset.o; else dev = b.dataset.d;
+  ctl.querySelectorAll(b.dataset.o ? '[data-o]' : '[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+const h = location.hash.slice(1).split('-');
+if (OPTIONS.some(o => o.key === h[0])) { opt = h[0]; dev = h[1] === 'phone' ? 'phone' : 'pc';
+  ctl.querySelectorAll('[data-o],[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opt || x.dataset.d === dev)); }
+draw();
+</script>
+</body>
+</html>

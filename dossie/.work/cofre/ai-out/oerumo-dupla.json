@@ -1,0 +1,662 @@
+[
+ {
+  "key": "2026-23426:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Apoio à renda para arrendatários vulneráveis afetados pelo descongelamento das rendas."
+ },
+ {
+  "key": "2026-25004:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas manda fazer um levantamento das famílias em vulnerabilidade habitacional."
+ },
+ {
+  "key": "2027-25787:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Obra rodoviária; não mexe em regras de habitação."
+ },
+ {
+  "key": "2027-26742:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Autoriza empréstimos com aval do Estado para habitação pública a custos acessíveis."
+ },
+ {
+  "key": "2027-27302:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualiza escalões do IMT na compra de casa, sem tocar em arrendamento."
+ },
+ {
+  "key": "2026-23206:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Transfere verbas do Fundo Ambiental para áreas protegidas e conservação da natureza."
+ },
+ {
+  "key": "2026-23528:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa para avaliar autossuficiência energética local com recursos locais."
+ },
+ {
+  "key": "2026-23807:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa com verba para um só parque natural."
+ },
+ {
+  "key": "2026-24284:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acesso à tarifa regulada do gás; não altera regras ambientais."
+ },
+ {
+  "key": "2026-24540:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Compra de equipamentos para combater uma espécie invasora em cursos de água."
+ },
+ {
+  "key": "2026-24904:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Republicação de uma carreira profissional, sem nova regra ambiental."
+ },
+ {
+  "key": "2026-25235:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Consigna receitas ao Fundo Ambiental, com limite da receita de 2025."
+ },
+ {
+  "key": "2027-25450:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Manda desenvolver plano de ação para conservação da natureza com metas e monitorização."
+ },
+ {
+  "key": "2027-25730:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Obra de abastecimento de água numa região; não mexe em emissões."
+ },
+ {
+  "key": "2027-26047:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio à gestão de terrenos abandonados, sem alterar metas ou regras ambientais."
+ },
+ {
+  "key": "2027-26298:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça pessoal e meios do instituto que gere áreas protegidas."
+ },
+ {
+  "key": "2027-26711:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Mais pessoal para fiscalizar e monitorizar a qualidade da água numa bacia."
+ },
+ {
+  "key": "2027-27318:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Contrato para a rede de água de um município; sem efeito na linha."
+ },
+ {
+  "key": "2027-27694:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio a sistemas individuais de saneamento em zonas dispersas."
+ },
+ {
+  "key": "2027-28072:clima",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Suspende o licenciamento de um único projeto solar."
+ },
+ {
+  "key": "2026-23842:costumes",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Manda aplicar normas de saúde para pessoas trans e intersexo."
+ },
+ {
+  "key": "2026-24593:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualiza abonos de funcionários diplomáticos no estrangeiro."
+ },
+ {
+  "key": "2027-26530:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção social de trabalhadores portugueses nos serviços externos."
+ },
+ {
+  "key": "2026-23274:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Permite aos municípios baixar a taxa de IMI até zero."
+ },
+ {
+  "key": "2026-23468:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Baixa taxas de retenção na fonte dos trabalhadores independentes."
+ },
+ {
+  "key": "2026-23664:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga o prazo de reinvestimento que isenta mais-valias da casa própria."
+ },
+ {
+  "key": "2026-23889:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Elimina contribuições extraordinárias sobre a indústria farmacêutica e dispositivos médicos."
+ },
+ {
+  "key": "2026-24151:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria um imposto sobre serviços digitais."
+ },
+ {
+  "key": "2026-24544:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Permite às sociedades de advogados optar por IRC em vez de transparência fiscal."
+ },
+ {
+  "key": "2026-24712:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga a taxa reduzida de IVA a mais serviços de reparação."
+ },
+ {
+  "key": "2026-25064:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Taxa reduzida de IVA em equipamentos que promovem eficiência hídrica."
+ },
+ {
+  "key": "2026-25321:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta da contribuição sobre o setor energético os ativos de eletricidade renovável."
+ },
+ {
+  "key": "2027-25469:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Retira os espetáculos tauromáquicos da taxa reduzida de IVA."
+ },
+ {
+  "key": "2027-25682:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Taxa reduzida de IVA nos serviços de ginásio e prática desportiva."
+ },
+ {
+  "key": "2027-25849:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Agrava a derrama estadual sobre lucros acima de 50 milhões."
+ },
+ {
+  "key": "2027-26084:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria um imposto sobre determinados serviços digitais."
+ },
+ {
+  "key": "2027-26495:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Sobe o limite de volume de negócios para isenção de IVA."
+ },
+ {
+  "key": "2027-26961:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a todas as idades a isenção de IMT e dedução de imposto do selo."
+ },
+ {
+  "key": "2027-27275:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aumenta a dedução específica do IRS no trabalho dependente e pensões."
+ },
+ {
+  "key": "2027-27653:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Prolonga um regime de IRC reduzido na zona franca de uma região."
+ },
+ {
+  "key": "2027-28044:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Eleva a dedução de rendas à coleta do IRS e alarga o regime."
+ },
+ {
+  "key": "2026-23227:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Projeto-piloto no SNS com kits de emergência para vítimas de violência sexual."
+ },
+ {
+  "key": "2026-23346:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Gratuitidade das creches, com contratos com privados só se faltarem vagas públicas."
+ },
+ {
+  "key": "2026-23496:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia a construção de um hospital público para duas localidades."
+ },
+ {
+  "key": "2026-23623:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Fixa metas de acesso e meios públicos para procriação medicamente assistida no SNS."
+ },
+ {
+  "key": "2026-23828:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Bolsas para artistas formarem-se no estrangeiro; fora de saúde e escola."
+ },
+ {
+  "key": "2026-24015:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Contratação de profissionais de saúde mental para forças de segurança."
+ },
+ {
+  "key": "2026-24134:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Comparticipação total da vacina contra o HPV até aos 45 anos."
+ },
+ {
+  "key": "2026-24240:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoios a bolseiros de investigação científica; não é SNS nem escola pública."
+ },
+ {
+  "key": "2026-24342:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia a construção de uma escola pública num concelho."
+ },
+ {
+  "key": "2026-24506:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda o limite de rendimento de uma prestação social para crianças."
+ },
+ {
+  "key": "2026-24616:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga o passe gratuito de transportes a jovens até aos trinta anos."
+ },
+ {
+  "key": "2026-24777:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas manda estudar uma possível comparticipação de vacinas antialérgicas."
+ },
+ {
+  "key": "2026-24876:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa de integração escolar de alunos migrantes nas escolas públicas."
+ },
+ {
+  "key": "2026-24966:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria 20 equipas comunitárias de saúde mental por ano no SNS."
+ },
+ {
+  "key": "2026-25045:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia o regresso de profissionais de saúde emigrados."
+ },
+ {
+  "key": "2026-25123:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça verbas de acolhimento de menores não acompanhados na Segurança Social."
+ },
+ {
+  "key": "2026-25242:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Permite mais contratações nas instituições públicas de ensino superior."
+ },
+ {
+  "key": "2027-25425:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Aumenta o abono de família; prestação social sem relação com SNS ou escolas."
+ },
+ {
+  "key": "2027-25603:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforço do ensino de português no estrangeiro."
+ },
+ {
+  "key": "2027-25738:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mobilidade de técnicos superiores já vinculados do ministério da educação."
+ },
+ {
+  "key": "2027-25932:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Congela o preço das refeições da ação social do ensino superior."
+ },
+ {
+  "key": "2027-26052:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Auditoria independente a sistemas digitais de avaliação externa."
+ },
+ {
+  "key": "2027-26167:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa de férias com pequena verba; não reforça escola pública."
+ },
+ {
+  "key": "2027-26440:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Obra rodoviária, sem relação com saúde ou escolas."
+ },
+ {
+  "key": "2027-26589:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Plano financiado de reforço de nutricionistas no SNS, com concursos."
+ },
+ {
+  "key": "2027-26645:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa de saúde mental para atletas de alto rendimento."
+ },
+ {
+  "key": "2027-26808:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa para atrair e fixar profissionais numa unidade local de saúde."
+ },
+ {
+  "key": "2027-27019:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Projeto-piloto no SNS com kits de emergência para vítimas de violência sexual."
+ },
+ {
+  "key": "2027-27151:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Regulariza vínculos precários no SNS com recrutamento por tempo indeterminado."
+ },
+ {
+  "key": "2027-27284:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Campanha nacional de alimentação vegetal, sem mudar meios públicos."
+ },
+ {
+  "key": "2027-27352:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Investimentos em equipamentos do SNS num distrito."
+ },
+ {
+  "key": "2027-27426:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Manda rever rácios de pessoal não docente nas escolas públicas."
+ },
+ {
+  "key": "2027-27525:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Campanha de sensibilização sobre jogo; não muda meios nem contratos."
+ },
+ {
+  "key": "2027-27686:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Comparticipa a cem por cento terapêuticas da menopausa prescritas no SNS."
+ },
+ {
+  "key": "2027-27832:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça verba e instalações do desporto escolar nas escolas públicas."
+ },
+ {
+  "key": "2027-27986:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Licença parental para doença oncológica; não é saúde nem escola pública."
+ },
+ {
+  "key": "2027-28062:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria carreira especial de físicos médicos no SNS."
+ },
+ {
+  "key": "2027-28122:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualiza apoio ao alojamento de estudantes deslocados no setor privado."
+ },
+ {
+  "key": "2027-28227:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cheque e-book para jovens de dezoito anos."
+ },
+ {
+  "key": "2026-23217:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Formação obrigatória anticorrupção na Administração Pública; não altera penas nem poderes policiais."
+ },
+ {
+  "key": "2026-23695:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Subsídio de fixação para trabalhadores da PJ: remuneração, sem mudar penas ou poderes."
+ },
+ {
+  "key": "2026-24318:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Construção de um edifício de posto da GNR: despesa em instalações."
+ },
+ {
+  "key": "2026-25278:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualiza suplementos de patrulha de polícias: pagamento, sem novos poderes nem agentes."
+ },
+ {
+  "key": "2027-26006:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Subsídio de insularidade para polícias nas regiões autónomas: remuneração apenas."
+ },
+ {
+  "key": "2027-26491:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Promoções e formação na guarda prisional: carreiras e verbas, sem mudar penas."
+ },
+ {
+  "key": "2027-27467:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estratégia anticorrupção e plano de ação: planeamento e transparência, sem penas nem poderes."
+ },
+ {
+  "key": "2026-23325:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria suplemento remuneratório mensal para bombeiros voluntários."
+ },
+ {
+  "key": "2026-23551:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Aumenta vagas em cuidados continuados e lares; não mexe em direitos laborais."
+ },
+ {
+  "key": "2026-23964:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualiza uma prestação social de inclusão, fora das regras de trabalho."
+ },
+ {
+  "key": "2026-24043:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Gratuitidade das creches por apoio às famílias; sem efeito laboral."
+ },
+ {
+  "key": "2026-24227:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Permite contratações no setor público, sem mexer em direitos."
+ },
+ {
+  "key": "2026-24476:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Sobe subsídio de assistência a filho com deficiência ou doença na licença."
+ },
+ {
+  "key": "2026-24647:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Gasto de compensação do teletrabalho conta a 110% para efeitos de IRC."
+ },
+ {
+  "key": "2026-24759:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Protocolo de salvaguarda salarial para trabalhadores de uma base."
+ },
+ {
+  "key": "2026-24902:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Gasóleo colorido para indústria extrativa, sem efeito em direitos laborais."
+ },
+ {
+  "key": "2026-25131:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Eleva o subsídio de assistência a filho no regime convergente."
+ },
+ {
+  "key": "2026-25323:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Aumenta pensões mínimas de antigos combatentes."
+ },
+ {
+  "key": "2027-25511:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualiza comparticipação das cantinas sociais."
+ },
+ {
+  "key": "2027-25967:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz preços de passes de transportes."
+ },
+ {
+  "key": "2027-26213:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Revê regras de descanso do cuidador informal, que não é emprego."
+ },
+ {
+  "key": "2027-26487:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apenas manda estudar o regime dos bombeiros profissionais."
+ },
+ {
+  "key": "2027-26837:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Revisão de acordos de apoio a respostas sociais de toxicodependência."
+ },
+ {
+  "key": "2027-27184:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Isenção temporária de IVA em alimentos; não mexe em regras laborais."
+ },
+ {
+  "key": "2027-27434:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualização extraordinária de pensões; não é regra laboral."
+ },
+ {
+  "key": "2027-27630:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda condições e sanções de uma prestação social."
+ },
+ {
+  "key": "2027-27752:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reposição de pensões extraordinárias retroativas; não mexe em direitos laborais."
+ },
+ {
+  "key": "2027-27923:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Admite trabalhadores na segurança social; contratação pública sem mudar direitos."
+ },
+ {
+  "key": "2027-27986:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Licença simultânea dos dois progenitores perante filho com cancro."
+ },
+ {
+  "key": "2027-28273:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "IVA e IRS de serviços de ama e assistência."
+ }
+]

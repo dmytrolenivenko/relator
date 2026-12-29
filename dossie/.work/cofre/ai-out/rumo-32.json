@@ -1,0 +1,272 @@
+[
+ {
+  "key": "345975:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Inclui a educação de infância, creches incluídas, numa rede do Estado no sistema educativo."
+ },
+ {
+  "key": "345983:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria a carreira de médico dentista no SNS e integra os que lá trabalham."
+ },
+ {
+  "key": "346001:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Obriga a encaminhar utentes para privados ou sociais quando o SNS não responde a tempo."
+ },
+ {
+  "key": "356058:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Idade mínima para plataformas digitais; fora desta linha."
+ },
+ {
+  "key": "356139:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Transição gradual entre pediatria e adultos; regra de acompanhamento."
+ },
+ {
+  "key": "346003:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cartas de missão e parecer na gestão do SNS; não muda meios nem contratos."
+ },
+ {
+  "key": "356102:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Subsídio de funeral; fora desta linha."
+ },
+ {
+  "key": "356259:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Acaba com a gestão privada no SNS, as USF tipo C e as parcerias."
+ },
+ {
+  "key": "356284:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regras de bolsas do ensino superior; fora desta linha."
+ },
+ {
+  "key": "356318:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoios sociais a estudantes do ensino superior; fora desta linha."
+ },
+ {
+  "key": "356476:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Subsídio de funeral; fora desta linha."
+ },
+ {
+  "key": "356906:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Abono de família e pré-natal; apoio social fora desta linha."
+ },
+ {
+  "key": "356890:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Garantias de requerentes de asilo; fora desta linha."
+ },
+ {
+  "key": "356892:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Deduções de educação no IRS; não mexe em meios públicos ou privados."
+ },
+ {
+  "key": "356921:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regras do abono de família; fora desta linha."
+ },
+ {
+  "key": "356901:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Licença parental; fora desta linha."
+ },
+ {
+  "key": "356913:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Flexissegurança e licenças parentais; fora desta linha."
+ },
+ {
+  "key": "377321:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Acaba com todas as taxas moderadoras no SNS."
+ },
+ {
+  "key": "377296:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Define quem é beneficiário do SNS e quem paga cuidados; acesso, não meios."
+ },
+ {
+  "key": "377420:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Protege advogados em prazos processuais; fora desta linha."
+ },
+ {
+  "key": "377422:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Adiamento de atos processuais para advogados; fora desta linha."
+ },
+ {
+  "key": "377396:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regras de designação de administradores de unidades do SNS; sem texto sobre meios ou contratos."
+ },
+ {
+  "key": "315537:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Só o título: rever o regime das instituições de ensino superior, sem texto."
+ },
+ {
+  "key": "356612:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reconhecimento de qualificações profissionais; ajuste técnico."
+ },
+ {
+  "key": "315085:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Alarga rastreios oncológicos no SNS, com acordos privados quando necessário."
+ },
+ {
+  "key": "315215:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualizar o regime da educação inclusiva e a participação dos pais."
+ },
+ {
+  "key": "315248:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Mobilidade por doença de docentes; ajuste de regra."
+ },
+ {
+  "key": "315288:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Seguros pagam realojamento de vítimas de violência doméstica; fora desta linha."
+ },
+ {
+  "key": "315285:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda urgência pediátrica permanente na ULS Viseu, com concursos para pediatras."
+ },
+ {
+  "key": "315414:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda valorizar a carreira docente na escola pública e eliminar vagas de acesso."
+ },
+ {
+  "key": "315592:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Tempo de serviço de docentes do ensino superior; ajuste de carreira."
+ },
+ {
+  "key": "315548:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa de reabilitação de edifícios escolares; sem texto, só pelo título."
+ },
+ {
+  "key": "315478:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Simplifica a habilitação de aplicadores de fitofármacos; fora desta linha."
+ },
+ {
+  "key": "315591:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Rever a carreira da inspeção da educação; fora desta linha."
+ },
+ {
+  "key": "315914:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda integrar o internato médico na carreira do SNS, com negociação."
+ },
+ {
+  "key": "356108:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar camas e equipas de cuidados paliativos pediátricos."
+ },
+ {
+  "key": "356151:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Clubes de radioamadorismo nas escolas; não muda meios nem contratos."
+ },
+ {
+  "key": "356154:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Formação em cuidados paliativos dos profissionais; ajuste de conteúdos."
+ },
+ {
+  "key": "356160:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Plano de reforço de equipas e orçamento de paliativos pediátricos no SNS."
+ },
+ {
+  "key": "356296:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda equipas multidisciplinares e apoios no SNS para doentes de ELA."
+ },
+ {
+  "key": "356286:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Texto vazio; reforço da ação social no ensino superior, fora desta linha."
+ },
+ {
+  "key": "356299:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Rever regras e fiscalização das amas; fora desta linha."
+ },
+ {
+  "key": "356435:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar rastreios oncológicos e reduzir esperas no SNS."
+ },
+ {
+  "key": "356448:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Benefícios fiscais a empresas com creche; sem medida concreta."
+ },
+ {
+  "key": "356443:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda pagar retroativos aos enfermeiros das unidades do SNS."
+ }
+]

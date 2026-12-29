@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2026-23198",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Aplica IVA reduzido de 6% aos serviços médico-veterinários."
+ },
+ {
+  "key": "2026-23200",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Permite a municípios afetados por incêndios recorrer ao Fundo de Emergência Municipal."
+ },
+ {
+  "key": "2026-23201",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Alarga garantias reais dos municípios em empréstimos para habitação e arrendamento."
+ },
+ {
+  "key": "2026-23203",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "deduzido",
+  "what": "Sobe de 14,5 para 15,5 milhões a verba do bem-estar animal."
+ },
+ {
+  "key": "2026-23204",
+  "kind": "despesa",
+  "eur": 10380000,
+  "basis": "declarado",
+  "what": "Reforça o orçamento da proteção civil para os encargos dos bombeiros com o salário mínimo."
+ },
+ {
+  "key": "2026-23206",
+  "kind": "despesa",
+  "eur": 9000000,
+  "basis": "declarado",
+  "what": "Aumenta em 9 milhões o orçamento do ICNF."
+ },
+ {
+  "key": "2026-23213",
+  "kind": "despesa",
+  "eur": 118000000,
+  "basis": "declarado",
+  "what": "Reforça o IHRU para a bolsa nacional de alojamento urgente e temporário."
+ },
+ {
+  "key": "2026-23214",
+  "kind": "despesa",
+  "eur": 1600000,
+  "basis": "declarado",
+  "what": "Reforça o orçamento do Tribunal Constitucional e das entidades associadas."
+ },
+ {
+  "key": "2026-23221",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Cria a linha telefónica nacional de socorro animal, com dotação de 1 milhão."
+ },
+ {
+  "key": "2026-23223",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa prazos e regras de transparência nos avisos de apoio ao bem-estar animal."
+ },
+ {
+  "key": "2026-23225",
+  "kind": "despesa",
+  "eur": 90000000,
+  "basis": "declarado",
+  "what": "Cria programa de apoio às cooperativas de habitação com dotação inicial de 90 milhões."
+ },
+ {
+  "key": "2026-23228",
+  "kind": "menos_receita",
+  "eur": 150000000,
+  "basis": "deduzido",
+  "what": "Revoga o adicional ao IMI; o texto indica cerca de 150 milhões por ano."
+ },
+ {
+  "key": "2026-23229",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Projeto-piloto de deteção de incêndios com inteligência artificial, 10 milhões."
+ },
+ {
+  "key": "2026-23231",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga o Governo a divulgar relatório sobre medidas de política climática."
+ },
+ {
+  "key": "2026-23232",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Elimina gradualmente isenções de impostos sobre produtos petrolíferos; valor do efeito não indicado."
+ },
+ {
+  "key": "2026-23234",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Sobe salários da Administração Pública (90 € até ao nível 37, 2,5% acima); custo total não indicado."
+ },
+ {
+  "key": "2026-23248",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa em 12 milhões a autorização de despesa do Fundo de Emergência Municipal; valor anterior não indicado."
+ },
+ {
+  "key": "2026-23261",
+  "kind": "despesa",
+  "eur": 14500000,
+  "basis": "declarado",
+  "what": "Transfere 14,5 milhões para mediadores e docentes de português para imigrantes nas escolas."
+ },
+ {
+  "key": "2026-23262",
+  "kind": "despesa",
+  "eur": 12000000,
+  "basis": "declarado",
+  "what": "Transfere 12 milhões para prevenir e combater o tráfico de seres humanos."
+ },
+ {
+  "key": "2026-23265",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga a campanha nacional sobre riscos do jogo; custo não indicado."
+ },
+ {
+  "key": "2026-23270",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Reforça em 2 milhões o Programa de Saúde Sexual e Reprodutiva."
+ },
+ {
+  "key": "2026-23271",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Condiciona a renovação de contratos de tarefa e avença no SNS a concursos de recrutamento."
+ },
+ {
+  "key": "2026-23284",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Cria apoio do Fundo Ambiental a hangares de bicicletas, dotação de 1 milhão."
+ },
+ {
+  "key": "2026-23291",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda iniciar obras do circuito hidráulico Póvoa-Moura; custo da obra não indicado."
+ },
+ {
+  "key": "2026-23295",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda lançar concursos de eletrificação da linha do Alentejo; custo não indicado."
+ },
+ {
+  "key": "2026-23301",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga a cobrar custos de urgência a estrangeiros não residentes sem cobertura."
+ },
+ {
+  "key": "2026-23310",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforça em 25% os nutricionistas nas escolas públicas; custo não indicado."
+ },
+ {
+  "key": "2026-23322",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Manda rever o contrato da RTP para voltar a transmitir espetáculos tauromáquicos."
+ },
+ {
+  "key": "2026-23324",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Fixa em 25% o imposto sobre apostas desportivas online; efeito não indicado."
+ },
+ {
+  "key": "2026-23362",
+  "kind": "despesa",
+  "eur": 100000000,
+  "basis": "declarado",
+  "what": "Programa de apoio à gestão de resíduos municipal com 100 milhões."
+ },
+ {
+  "key": "2026-23365",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Aumenta transferências da descentralização para municípios (10% a 20%, cultura o dobro); valor não indicado."
+ },
+ {
+  "key": "2026-23400",
+  "kind": "poupanca",
+  "eur": 10570000,
+  "basis": "declarado",
+  "what": "Revoga subvenções vitalícias e acumulação de pensões de ex-titulares de cargos políticos."
+ },
+ {
+  "key": "2026-23401",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria fundos de recuperação de créditos para lesados do BES e do Banif; dotação não indicada."
+ },
+ {
+  "key": "2026-23403",
+  "kind": "menos_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reduz em 15% as taxas de uso e porte de arma para caçadores."
+ },
+ {
+  "key": "2026-23404",
+  "kind": "despesa",
+  "eur": 1600000,
+  "basis": "declarado",
+  "what": "Reforça em 1,6 milhões a dotação do Tribunal Constitucional e entidades associadas."
+ },
+ {
+  "key": "2026-23405",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Passa a tributar ganhos de apostas online superiores a 500 € anuais."
+ },
+ {
+  "key": "2026-23408",
+  "kind": "mais_receita",
+  "eur": 500000000,
+  "basis": "declarado",
+  "what": "Cria imposto de 0,8% sobre património mobiliário; o texto indica cerca de 500 milhões."
+ },
+ {
+  "key": "2026-23411",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria taxa de selo de 35% sobre transferências para paraísos fiscais."
+ },
+ {
+  "key": "2026-23418",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria escalões mais altos de IRC para lucros elevados; efeito não indicado."
+ },
+ {
+  "key": "2026-23419",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Revoga benefícios fiscais em IRC; valor do efeito não indicado."
+ }
+]

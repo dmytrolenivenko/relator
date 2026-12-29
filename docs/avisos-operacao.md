@@ -22,6 +22,7 @@ Related: the plan and its history [`ToDo/plano-seguir-email.md`](ToDo/plano-segu
 | 28-12-2026 | All five Worker secrets set: `TOKEN_SECRET`, `DISPATCH_SECRET`, `TURNSTILE_SECRET`, `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET` | Claude |
 | 28-12-2026 | GitHub repo secret `DISPATCH_SECRET` set | Claude |
 | 28-12-2026 | Fake-live test of the merged release (local Worker runtime, local database, real data of 16→17-12, real Turnstile test widget, real Resend to its test inbox; 5 readers, phone and PC, two days). Found and fixed: a deleted row's id was given to the next sign-up, so an old link could open someone else's page (now `AUTOINCREMENT`) | Claude |
+| 28-12-2026 | The id fix merged to `release` and pushed. Repo made **public** for a while (free Actions minutes; no secret in its history, checked; the commit emails are visible). Making it private again later does not remove copies made meanwhile | Claude |
 
 **Left, in order**
 

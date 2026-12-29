@@ -1,0 +1,272 @@
+[
+ {
+  "key": "315593:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Carreira e tempo de serviço de professores, sem mudar meios ou prestadores."
+ },
+ {
+  "key": "315457:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Passe de transporte gratuito para jovens, fora de saúde e escola."
+ },
+ {
+  "key": "315527:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reconhecimento de uma doença e atualização de tabelas de incapacidade."
+ },
+ {
+  "key": "377223:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar contratação de enfermeiros nos cuidados primários do SNS."
+ },
+ {
+  "key": "377294:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção da maternidade no desporto federado."
+ },
+ {
+  "key": "377317:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cobrança a estrangeiros não residentes; não muda quem presta os cuidados."
+ },
+ {
+  "key": "377291:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Subsídio para pais acompanharem filhos doentes; tema laboral."
+ },
+ {
+  "key": "377324:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Levantamento e cobrança de encargos a estrangeiros no SNS."
+ },
+ {
+  "key": "377320:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoios ao desporto de alto rendimento; fora desta linha."
+ },
+ {
+  "key": "172814:seguranca",
+  "side": "incerto",
+  "strength": null,
+  "why": "Só o título; sem texto sobre o que muda na política criminal."
+ },
+ {
+  "key": "121334:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede cooperação na investigação de crimes de guerra no estrangeiro."
+ },
+ {
+  "key": "131734:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede apenas estudo e discussão sobre uma polícia civil única."
+ },
+ {
+  "key": "131755:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Parecer sobre diretiva europeia de recuperação de bens; sem mudança nacional."
+ },
+ {
+  "key": "141836:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Revisão de valores de serviços remunerados da PSP."
+ },
+ {
+  "key": "152102:seguranca",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede avaliar justiça restaurativa e mediação penal como alternativa à coerção."
+ },
+ {
+  "key": "152483:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Planos e prevenção da violência no namoro; sem mudar penas ou poderes."
+ },
+ {
+  "key": "152467:seguranca",
+  "side": "incerto",
+  "strength": null,
+  "why": "Só o título «reforço do combate»; não diz se muda penas ou meios."
+ },
+ {
+  "key": "152539:seguranca",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda reforçar meios no combate à violência doméstica."
+ },
+ {
+  "key": "152620:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Medidas de prevenção e combate à violência doméstica, sem penas novas."
+ },
+ {
+  "key": "152622:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Medidas de prevenção da violência no namoro, sem penas novas."
+ },
+ {
+  "key": "152667:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Medidas de apoio a crianças vítimas de violência doméstica."
+ },
+ {
+  "key": "121482:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Morte medicamente assistida; não é tema desta linha."
+ },
+ {
+  "key": "223214:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Negociação salarial de PSP e GNR; não acrescenta efetivos nem poderes."
+ },
+ {
+  "key": "233229:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Prevenção do suicídio nas forças de segurança."
+ },
+ {
+  "key": "121460:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria proteção penal reforçada por orientação e identidade de género."
+ },
+ {
+  "key": "121378:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Aumenta suplemento de risco de PSP e GNR; só remuneração."
+ },
+ {
+  "key": "121380:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria o crime de assédio sexual no Código Penal."
+ },
+ {
+  "key": "121470:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria o crime de exposição de menor a violência doméstica."
+ },
+ {
+  "key": "121481:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Declarações para memória futura de vítimas; ajuste processual."
+ },
+ {
+  "key": "121484:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga o crime de violência doméstica e acrescenta penas acessórias."
+ },
+ {
+  "key": "121497:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Nomeação de patrono a vítimas vulneráveis; apoio judiciário."
+ },
+ {
+  "key": "121572:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estatuto profissional da condição policial; sem novos poderes."
+ },
+ {
+  "key": "121573:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Gestão do subsistema de saúde da PSP e GNR."
+ },
+ {
+  "key": "121628:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria o crime de divulgação não consentida de conteúdo íntimo."
+ },
+ {
+  "key": "121611:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Impede a suspensão da pena em crimes de abuso sexual de crianças."
+ },
+ {
+  "key": "131709:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Proíbe e criminaliza as práticas de conversão."
+ },
+ {
+  "key": "141832:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Profissão de desgaste rápido para polícias; reforma e carreira."
+ },
+ {
+  "key": "141833:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Julgamento em processo sumário de crimes de resistência a agentes."
+ },
+ {
+  "key": "151845:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Agrava penas de violação e abuso de crianças; castração química."
+ },
+ {
+  "key": "141834:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Critérios de reforma dos polícias da PSP."
+ },
+ {
+  "key": "151921:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regula trabalho suplementar na PSP; só condições de trabalho."
+ },
+ {
+  "key": "152011:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Suplemento de fixação de guardas prisionais nas regiões autónomas."
+ },
+ {
+  "key": "152123:seguranca",
+  "side": "incerto",
+  "strength": null,
+  "why": "Só o título sobre funções de polícia florestal; sem texto."
+ },
+ {
+  "key": "152126:seguranca",
+  "side": "incerto",
+  "strength": null,
+  "why": "Regime de funções de polícia florestal; não é claro se dá poderes novos."
+ },
+ {
+  "key": "152080:seguranca",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Altera prazos de prescrição de crimes sexuais contra menores e corrupção; direção provável."
+ }
+]

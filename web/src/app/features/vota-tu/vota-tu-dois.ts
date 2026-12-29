@@ -150,7 +150,8 @@ export function createDois(S: Shared): Game {
     const upto = D.rev ? D.i + 1 : D.i;
     const it = D.deck.flatMap((l, i) => { if (i >= upto) return []; const c = ds.commonOf(i, D.A[0], D.A[1], D.joint); return c ? [{ law: l, a: c }] : []; });
     const need = ds.minLaws(it.length); // common answers are never «não sei»
-    return S.strip(UNITS.map(u => { const x = ds.likeOf(u, it); return { u, v: x.m >= need ? ds.likeKey(x) : null }; }), { on: it.length >= ds.MIN_NAME, wait: `Os nomes aparecem à ${ds.MIN_NAME}.ª lei em que concordam`, who: 'dos dois' });
+    const fit = ds.fitsOf(UNITS, it);
+    return S.strip(UNITS.map(u => { const x = ds.likeOf(u, it); return { u, v: x.m >= need ? fit[u] : null }; }), { on: it.length >= ds.MIN_NAME, wait: `Os nomes aparecem à ${ds.MIN_NAME}.ª lei em que concordam`, who: 'dos dois' });
   }
   const board = (): string => S.OLD_BOARDS ? line() : live();
   function mesa(): string {

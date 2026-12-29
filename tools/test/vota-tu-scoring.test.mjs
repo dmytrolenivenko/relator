@@ -6,6 +6,8 @@ const S = await importTs('src/app/features/vota-tu/scoring.ts');
 const { pts, scoreOf, rankOf, shortlist, isTie, crossedOn, linePenalty, netOf, topByTotal, finalNet, finalTotals, finalWins, finalState, disagreements, provaCounts } = S;
 
 const P = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+/** The shown fact of a Score (s of m, pct); the universal fit / exp are pinned in vota-tu-universal.test.mjs. */
+const base = x => ({ s: x.s, m: x.m, pct: x.pct });
 const law = (id, pos, date = '2026-01-01') => ({ id, date, pos, title: id, num: '', res: 'Aprovado', auth: '', solo: null, theme: 't', note: null, phase: null, link: '', iniId: '' });
 /** A card on which party i voted votes[i] (null = no position). */
 const all = (id, votes, date) => law(id, Object.fromEntries(P.map((p, i) => [p, votes[i] ?? null])), date);
@@ -24,21 +26,21 @@ test('pts: skip and no position count nothing', () => {
 test('scoreOf: pct = round(100·s/m), null without a maximum', () => {
   const l1 = law('1', { A: 'F' }), l2 = law('2', { A: 'F' });
   const sc = scoreOf(['A', 'B'], [{ law: l1, a: 'F' }, { law: l2, a: 'C' }]);
-  assert.deepEqual(sc.A, { s: 2, m: 4, pct: 50 });
+  assert.deepEqual(base(sc.A), { s: 2, m: 4, pct: 50 });
   assert.equal(sc.B.pct, null);
 });
 
 test('scoreOf: double doubles points and maximum', () => {
-  assert.deepEqual(scoreOf(['A'], [{ law: law('1', { A: 'F' }), a: 'F', double: true }]).A, { s: 4, m: 4, pct: 100 });
-  assert.deepEqual(scoreOf(['A'], [{ law: law('2', { A: 'F' }), a: 'C', double: true }]).A, { s: 0, m: 4, pct: 0 });
+  assert.deepEqual(base(scoreOf(['A'], [{ law: law('1', { A: 'F' }), a: 'F', double: true }]).A), { s: 4, m: 4, pct: 100 });
+  assert.deepEqual(base(scoreOf(['A'], [{ law: law('2', { A: 'F' }), a: 'C', double: true }]).A), { s: 0, m: 4, pct: 0 });
 });
 
-test('scoreOf: one point system with the Percurso: the author counts its law 1.25 times; the reader\'s «Abstenho-me» counts for nobody', () => {
+test('scoreOf: one point system with the Percurso: writing a law no longer counts more (universal score, 29-12-2026), the vote decides; the reader\'s «Abstenho-me» counts for nobody', () => {
   const l1 = law('1', { A: 'F', B: 'C' }), l2 = law('2', { A: 'C', B: 'F' }), by = l => l === l1 ? ['A'] : ['B'];
   const sc = scoreOf(['A', 'B'], [{ law: l1, a: 'F' }, { law: l2, a: 'F' }], by);
-  assert.deepEqual(sc.A, { s: 2.5, m: 4.5, pct: 56 }, 'A wrote l1 (1.25 × 2 of 2) and voted against l2 (0 of 2)');
-  assert.deepEqual(sc.B, { s: 2.5, m: 4.5, pct: 56 });
-  assert.deepEqual(scoreOf(['A'], [{ law: law('3', { A: 'A' }), a: 'A' }]).A, { s: 0, m: 0, pct: null });
+  assert.deepEqual(base(sc.A), { s: 2, m: 4, pct: 50 }, 'A wrote l1: it counts once, like any vote');
+  assert.deepEqual(base(sc.B), { s: 2, m: 4, pct: 50 });
+  assert.deepEqual(base(scoreOf(['A'], [{ law: law('3', { A: 'A' }), a: 'A' }]).A), { s: 0, m: 0, pct: null });
 });
 
 /** Ten cards answered F; party i agrees on the first pcts[i]/10 of them and opposes the rest (null = no positions at all). */
@@ -120,12 +122,15 @@ test('netOf: s − m/2 on the signed scale', () => {
   assert.equal(netOf({ s: 7, m: 8, pct: 88 }), 3); assert.equal(netOf({ s: 0, m: 4, pct: 0 }), -2); assert.equal(netOf(undefined), 0);
 });
 
-test('finalNet / finalTotals: +1 / 0 / −1 per card, author ×1.25, added to what the finalist brought', () => {
-  const l1 = law('1', { A: 'F', B: 'C' }), l2 = law('2', { A: 'C', B: 'F' });
+test('finalNet / finalTotals: the universal score per card (no author bonus), added to what the finalist brought', () => {
+  const l1 = law('1', { A: 'F', B: 'C' }), l2 = law('2', { A: 'C', B: 'F' }), l3 = law('3', { A: 'F', B: 'C' });
   const au = l => l.id === '2' ? ['B'] : [];
-  assert.deepEqual(finalNet(['A', 'B'], [l1, l2], ['F', 'F'], au), { A: 1 - 1, B: -1 + 1.25 });
-  const t = finalTotals(['A', 'B'], [l1, l2], ['F', 'F'], au, { A: 5, B: 1 });
-  assert.deepEqual(t.w, { A: 5, B: 1.25 }); assert.equal(t.winner, 'A');
+  // A voted like the reader on l1 and l2 (+2), B the other way on both (−2); B wrote l2: no bonus.
+  assert.deepEqual(finalNet(['A', 'B'], [l1, l2], ['F', 'C'], au), { A: 2, B: -2 });
+  // Sim to everything counts like any answers: A voted for both (+2), B against both (−2).
+  assert.deepEqual(finalNet(['A', 'B'], [l1, l3], ['F', 'F'], au), { A: 2, B: -2 });
+  const t = finalTotals(['A', 'B'], [l1, l2], ['F', 'C'], au, { A: 5, B: 1 });
+  assert.deepEqual(t.w, { A: 7, B: -1 }); assert.equal(t.winner, 'A');
   assert.equal(finalTotals(['A', 'B'], [l1], ['skip'], au, { A: 2, B: 2 }).winner, null, 'a tie has no winner');
 });
 
@@ -163,18 +168,23 @@ test('spread: distinct positions among the parties given', () => {
 test('fieldLocked: the five cannot change once the gap beats what the remaining cards could swing', () => {
   const { fieldLocked } = S;
   const ps = ['A', 'B', 'C', 'D', 'E', 'F'];
-  const ans = withPcts(ps, [100, 100, 100, 100, 100, 0]);
-  assert.equal(fieldLocked(ps, ans, 5), true);
+  // Ten cards, Sim and Não alternately: A–E voted like the reader on all (+10 each), F the other way (−10). The gap is 20; each card
+  // left can swing it by 2 (1 up for one, 1 down for the other), and a lock needs a margin of TIE_FIT.
+  const ans = Array.from({ length: 10 }, (_, k) => { const a = k % 2 ? 'C' : 'F', o = a === 'F' ? 'C' : 'F'; return { law: law('c' + k, Object.fromEntries(ps.map(p => [p, p === 'F' ? o : a]))), a }; });
+  assert.equal(fieldLocked(ps, ans, 9), true);
+  assert.equal(fieldLocked(ps, ans, 10), false);
   assert.equal(fieldLocked(ps, ans, 15), false);
+  assert.equal(fieldLocked(ps, withPcts(ps, [100, 100, 100, 100, 100, 0]), 0), true, 'no card left and F 20 behind: locked (Sim to everything counts like any answers)');
   assert.equal(fieldLocked(['A', 'B', 'C', 'D', 'E'], withPcts(['A', 'B', 'C', 'D', 'E'], [100, 100, 100, 100, 100]), 0), false); // everybody is in: nothing to lock
 });
 
 /** n cards answered F; party i agrees (votes F) on the first agree[i] of them and opposes (votes C) the rest. */
 function cardsAgreeing(parties, agree, n) {
-  return Array.from({ length: n }, (_, k) => ({
-    law: law('c' + k, Object.fromEntries(parties.map((p, i) => [p, k < agree[i] ? 'F' : 'C']))),
-    a: 'F'
-  }));
+  // The reader answers Sim and Não alternately.
+  return Array.from({ length: n }, (_, k) => {
+    const a = k % 2 ? 'C' : 'F', o = a === 'F' ? 'C' : 'F';
+    return { law: law('c' + k, Object.fromEntries(parties.map((p, i) => [p, k < agree[i] ? a : o]))), a };
+  });
 }
 
 test('seatOf: fewer than 10 counted answers is not measurable (poucos)', () => {
@@ -323,7 +333,7 @@ test('agreements: only 2-point cards, important ones first, then the newest', ()
 
 test('a card marked important counts double in the score', () => {
   const sc = scoreOf(['A'], [{ law: all('1', ['F']), a: 'F', double: true }, { law: all('2', ['C']), a: 'F' }]);
-  assert.deepEqual(sc.A, { s: 4, m: 6, pct: 67 });
+  assert.deepEqual(base(sc.A), { s: 4, m: 6, pct: 67 });
 });
 
 // F4 · small samples: «1 de 1» is a count, not a percentage; it never outranks «5 de 6».
@@ -350,12 +360,15 @@ test('a candidacy: joined position, pooled points, one share of a crossed line',
   const { scoreOf, pts, crosses, crossShare } = S;
   // a candidacy counts ONCE per law, like a party (panel 2026-12-04: summing its groups made the AD swing ±2):
   // both voted like the reader: 2 of 2; they split (F and C against an F answer): 1 of 2, the same as an abstention
-  assert.deepEqual(scoreOf(['AD'], [{ law: ad('F', 'F'), a: 'F' }]).AD, { s: 2, m: 2, pct: 100 });
-  assert.deepEqual(scoreOf(['AD'], [{ law: ad('F', 'C'), a: 'F' }]).AD, { s: 1, m: 2, pct: 50 });
-  assert.deepEqual(scoreOf(['AD'], [{ law: ad('F', 'C'), a: 'F' }, { law: ad('F', 'F'), a: 'F' }]).AD, { s: 3, m: 4, pct: 75 });
+  assert.deepEqual(base(scoreOf(['AD'], [{ law: ad('F', 'F'), a: 'F' }]).AD), { s: 2, m: 2, pct: 100 });
+  assert.deepEqual(base(scoreOf(['AD'], [{ law: ad('F', 'C'), a: 'F' }]).AD), { s: 1, m: 2, pct: 50 });
+  assert.deepEqual(base(scoreOf(['AD'], [{ law: ad('F', 'C'), a: 'F' }, { law: ad('F', 'F'), a: 'F' }]).AD), { s: 3, m: 4, pct: 75 });
   // on the signed scale the AD moves exactly as far as a one-group party
-  assert.equal(S.netOf(scoreOf(['AD', 'CH'], [{ law: { ...ad('F', 'F'), pos: { AD: 'F|F', CH: 'F' } }, a: 'F' }]).AD), 1);
-  assert.equal(S.netOf(scoreOf(['AD', 'CH'], [{ law: { ...ad('C', 'C'), pos: { AD: 'C|C', CH: 'C' } }, a: 'F' }]).AD), -1);
+  //
+  const two = (adPos, chPos) => [{ law: { ...ad('F', 'F'), pos: { AD: adPos, CH: chPos } }, a: 'F' }, { law: { ...ad('C', 'C'), id: 'y', pos: { AD: 'C|C', CH: 'C' } }, a: 'C' }];
+  assert.equal(S.netOf(scoreOf(['AD', 'CH'], two('F|F', 'F')).AD), S.netOf(scoreOf(['AD', 'CH'], two('F|F', 'F')).CH));
+  assert.equal(S.netOf(scoreOf(['AD', 'CH'], two('F|F', 'F')).AD), 2);
+  assert.equal(S.netOf(scoreOf(['AD', 'CH'], two('C|C', 'C')).AD), 0);
   assert.equal(pts('F', 'F|C'), 1);
   assert.equal(pts('F', 'F|F'), 2);
   assert.equal(pts('C', 'F|F'), 0);
@@ -364,7 +377,7 @@ test('a candidacy: joined position, pooled points, one share of a crossed line',
   assert.equal(crossShare('F', ad('C', 'C'), 'AD'), 1);
   assert.equal(crosses([{ law: ad('C', 'F'), mark: 'F' }, { law: ad('C', 'C'), mark: 'F' }], 'AD'), 1.5);
   // a one-group unit is exactly as before
-  assert.deepEqual(scoreOf(['PS'], [{ law: law('y', { PS: 'F' }), a: 'F' }]).PS, { s: 2, m: 2, pct: 100 });
+  assert.deepEqual(base(scoreOf(['PS'], [{ law: law('y', { PS: 'F' }), a: 'F' }]).PS), { s: 2, m: 2, pct: 100 });
 });
 
 // F11 · the Funil's counters move during the card round: a party certain to miss the funnel greys out.

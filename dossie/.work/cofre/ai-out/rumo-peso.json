@@ -1,0 +1,357 @@
+[
+ {
+  "key": "121569",
+  "peso": "alto",
+  "why": "Muda regras da nacionalidade para todos os candidatos à cidadania."
+ },
+ {
+  "key": "131714",
+  "peso": "baixo",
+  "why": "Estatuto para um grupo estreito: apátridas."
+ },
+ {
+  "key": "294134",
+  "peso": "medio",
+  "why": "Cria unidade policial e muda regime de retorno e controlo de fronteiras."
+ },
+ {
+  "key": "315161",
+  "peso": "medio",
+  "why": "Cria uma unidade especializada na PSP para estrangeiros e fronteiras."
+ },
+ {
+  "key": "315162",
+  "peso": "alto",
+  "why": "Restringe vistos de trabalho e reagrupamento familiar para muitos imigrantes."
+ },
+ {
+  "key": "315771",
+  "peso": "baixo",
+  "why": "Procedimento técnico para um grupo estreito: apátridas."
+ },
+ {
+  "key": "315160",
+  "peso": "alto",
+  "why": "Altera a lei da nacionalidade para todos os candidatos."
+ },
+ {
+  "key": "151851",
+  "peso": "alto",
+  "why": "Renda, IVA da eletricidade, apoio extraordinário e pensões: grande parte da população."
+ },
+ {
+  "key": "152716",
+  "peso": "alto",
+  "why": "IVA zero em produtos alimentares para todos os consumidores."
+ },
+ {
+  "key": "233252",
+  "peso": "baixo",
+  "why": "Prorroga medida já em vigor, até ao fim de 2023."
+ },
+ {
+  "key": "152216",
+  "peso": "medio",
+  "why": "Regime fiscal e incentivos para start-ups e investigação."
+ },
+ {
+  "key": "263808",
+  "peso": "medio",
+  "why": "Fim de contribuição sobre imóveis de alojamento local; setor específico."
+ },
+ {
+  "key": "263810",
+  "peso": "medio",
+  "why": "Isenta IMT e selo a jovens compradores de casa."
+ },
+ {
+  "key": "284024",
+  "peso": "medio",
+  "why": "Transpõe imposto mínimo para grandes grupos multinacionais."
+ },
+ {
+  "key": "263800",
+  "peso": "medio",
+  "why": "Medidas fiscais sobre mercado de capitais, investidores e poupança."
+ },
+ {
+  "key": "263602",
+  "peso": "alto",
+  "why": "Muda o IRS para todos os contribuintes."
+ },
+ {
+  "key": "263653",
+  "peso": "medio",
+  "why": "Alarga dedução de IRS para despesas de habitação."
+ },
+ {
+  "key": "263606",
+  "peso": "alto",
+  "why": "Altera deduções específicas do IRS para todos os trabalhadores."
+ },
+ {
+  "key": "263729",
+  "peso": "medio",
+  "why": "Mais consumo de eletricidade com IVA reduzido; famílias."
+ },
+ {
+  "key": "356891",
+  "peso": "baixo",
+  "why": "Isenção de IRS para um grupo estreito de vítimas."
+ },
+ {
+  "key": "356929",
+  "peso": "medio",
+  "why": "Reforça dedução de IRS para famílias com três ou mais filhos."
+ },
+ {
+  "key": "315386",
+  "peso": "alto",
+  "why": "Baixa as taxas gerais de IRC para todas as empresas."
+ },
+ {
+  "key": "377273",
+  "peso": "medio",
+  "why": "Prolonga descida do imposto sobre combustíveis, medida temporária."
+ },
+ {
+  "key": "315763",
+  "peso": "baixo",
+  "why": "Prorroga um incentivo fiscal já existente até 2026."
+ },
+ {
+  "key": "315797",
+  "peso": "medio",
+  "why": "Incentivos fiscais à construção, reabilitação e arrendamento de habitação."
+ },
+ {
+  "key": "315164",
+  "peso": "alto",
+  "why": "Baixa as taxas de IRS para todos os contribuintes."
+ },
+ {
+  "key": "315354",
+  "peso": "baixo",
+  "why": "Revoga uma condição técnica de um benefício fiscal."
+ },
+ {
+  "key": "377272",
+  "peso": "alto",
+  "why": "Baixa as taxas de IRS dos seis primeiros escalões."
+ },
+ {
+  "key": "152805",
+  "peso": "alto",
+  "why": "Pacote de habitação com várias medidas, arrendamento e alojamento local."
+ },
+ {
+  "key": "152072",
+  "peso": "alto",
+  "why": "Programa nacional de habitação com orçamento até 2026."
+ },
+ {
+  "key": "315269",
+  "peso": "medio",
+  "why": "Reforça a pena para ocupação de imóveis alheios."
+ },
+ {
+  "key": "131651",
+  "peso": "baixo",
+  "why": "Faltas por luto gestacional; grupo estreito de trabalhadores."
+ },
+ {
+  "key": "121339",
+  "peso": "medio",
+  "why": "Estágios profissionais obrigatoriamente remunerados em várias profissões."
+ },
+ {
+  "key": "273913",
+  "peso": "baixo",
+  "why": "Suplemento para guardas prisionais nas regiões autónomas."
+ },
+ {
+  "key": "273922",
+  "peso": "medio",
+  "why": "Reforça direitos e regalias dos bombeiros."
+ },
+ {
+  "key": "315888",
+  "peso": "baixo",
+  "why": "Suplemento para uma categoria estreita de trabalhadores."
+ },
+ {
+  "key": "121460",
+  "peso": "medio",
+  "why": "Reforça proteção penal contra discriminação por orientação sexual e género."
+ },
+ {
+  "key": "173095",
+  "peso": "medio",
+  "why": "Amnistia e perdão de penas para jovens num evento específico."
+ },
+ {
+  "key": "173016",
+  "peso": "medio",
+  "why": "Transpõe diretiva sobre abuso sexual de crianças e amplia crime de ódio."
+ },
+ {
+  "key": "172824",
+  "peso": "baixo",
+  "why": "Transposição técnica de normas processuais penais europeias."
+ },
+ {
+  "key": "173124",
+  "peso": "medio",
+  "why": "Esclarece a descriminalização do consumo de droga em qualquer quantidade."
+ },
+ {
+  "key": "141829",
+  "peso": "baixo",
+  "why": "Conclui transposição europeia sobre terrorismo, efeito prático pequeno."
+ },
+ {
+  "key": "151996",
+  "peso": "medio",
+  "why": "Reforça a proteção das vítimas de divulgação de conteúdos íntimos."
+ },
+ {
+  "key": "121504",
+  "peso": "alto",
+  "why": "Regula o acesso a metadados de comunicações de todos para investigação criminal."
+ },
+ {
+  "key": "304236",
+  "peso": "medio",
+  "why": "Agrava penas de agressão a forças de segurança e agentes públicos."
+ },
+ {
+  "key": "314439",
+  "peso": "baixo",
+  "why": "Autorização legislativa para aplicar regulamento europeu, efeito pequeno."
+ },
+ {
+  "key": "315764",
+  "peso": "baixo",
+  "why": "Transposição de diretiva sobre sanções por violação de medidas restritivas."
+ },
+ {
+  "key": "315166",
+  "peso": "medio",
+  "why": "Proíbe ocultar o rosto em espaços públicos."
+ },
+ {
+  "key": "356842",
+  "peso": "baixo",
+  "why": "Transposição técnica sobre representantes de prestadores para provas eletrónicas."
+ },
+ {
+  "key": "335944",
+  "peso": "medio",
+  "why": "Muda regras de perda de bens a favor do Estado."
+ },
+ {
+  "key": "345973",
+  "peso": "medio",
+  "why": "Acelera o processo penal e pune atos dilatórios."
+ },
+ {
+  "key": "315378",
+  "peso": "baixo",
+  "why": "Pagamento de trasladação para reclusos de ilhas; caso estreito."
+ },
+ {
+  "key": "356841",
+  "peso": "medio",
+  "why": "Amplia o crime de tráfico de seres humanos e proteção das vítimas."
+ },
+ {
+  "key": "315262",
+  "peso": "baixo",
+  "why": "Autorização legislativa para regulamento europeu, efeito pequeno."
+ },
+ {
+  "key": "263584",
+  "peso": "medio",
+  "why": "Elimina posições remuneratórias intermédias na carreira de enfermagem."
+ },
+ {
+  "key": "294128",
+  "peso": "medio",
+  "why": "Reforça direitos no parto e internamento de mulheres, crianças e jovens."
+ },
+ {
+  "key": "273966",
+  "peso": "medio",
+  "why": "Direitos e faltas justificadas para pessoas com endometriose."
+ },
+ {
+  "key": "294139",
+  "peso": "medio",
+  "why": "Alarga planeamento familiar à saúde sexual e reprodutiva."
+ },
+ {
+  "key": "315819",
+  "peso": "baixo",
+  "why": "Processo extraordinário para recuperar pendências de juntas médicas."
+ },
+ {
+  "key": "356473",
+  "peso": "medio",
+  "why": "Cria uma carreira própria de médico dentista no SNS."
+ },
+ {
+  "key": "263771",
+  "peso": "medio",
+  "why": "Compensação para docentes deslocados."
+ },
+ {
+  "key": "284051",
+  "peso": "alto",
+  "why": "Universaliza a educação pré-escolar a partir dos 3 anos."
+ },
+ {
+  "key": "304252",
+  "peso": "medio",
+  "why": "Rede de psicologia em escolas e ensino superior."
+ },
+ {
+  "key": "315743",
+  "peso": "medio",
+  "why": "Reposiciona docentes e reconhece o tempo de serviço."
+ },
+ {
+  "key": "315822",
+  "peso": "medio",
+  "why": "Regime jurídico para estudantes com necessidades específicas no superior."
+ },
+ {
+  "key": "315103",
+  "peso": "medio",
+  "why": "Inclusão de jovens com necessidades educativas específicas no superior."
+ },
+ {
+  "key": "152238",
+  "peso": "baixo",
+  "why": "Aprova estatutos de um conselho consultivo já criado."
+ },
+ {
+  "key": "315579",
+  "peso": "medio",
+  "why": "Novo contrato para renováveis e licenciamento mais rápido no autoconsumo."
+ },
+ {
+  "key": "121482",
+  "peso": "alto",
+  "why": "Legaliza a morte medicamente assistida."
+ },
+ {
+  "key": "152029",
+  "peso": "medio",
+  "why": "Garantias de identidade de género no meio escolar."
+ },
+ {
+  "key": "172892",
+  "peso": "baixo",
+  "why": "Muda regras do nome próprio para identidade de género."
+ }
+]

@@ -1,0 +1,426 @@
+[
+ {
+  "key": "356483:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Isentar temporariamente de IVA os produtos do cabaz alimentar",
+  "official": "Isenção temporária de IVA sobre os produtos essenciais do cabaz alimentar",
+  "text": "Os produtos do cabaz alimentar essencial saudável passariam a ter, de forma transitória, isenção de IVA (imposto sobre o consumo) com direito à dedução (taxa zero). Ficariam isentas as importações e as transmissões de bens alimentares como pão, arroz, leite, ovos, azeite e peixe fresco. A isenção valeria por um período de três meses, renovável. Caberia ao Governo estabelecer acordos trimestrais de preços com produtores e distribuidores."
+ },
+ {
+  "key": "356485:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Baixar temporariamente o IVA dos combustíveis e do gás",
+  "official": "Baixa temporária do IVA dos combustíveis e do gás",
+  "text": "A gasolina e o gasóleo passariam a pagar IVA (imposto sobre o consumo) à taxa de 13%, e o gás à taxa de 6%. A descida vigoraria por três meses, renováveis por despacho do Governo."
+ },
+ {
+  "key": "356541:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Recuperar o regime do alojamento local e a contribuição extraordinária",
+  "official": "Recupera o regime jurídico do alojamento local e retoma a contribuição extraordinária sobre o alojamento local",
+  "text": "Seriam revogadas partes do Decreto-Lei de 2024 que mudou as regras do alojamento local. Voltariam a vigorar normas anteriores, de 2014 e de 2023, que tinham sido retiradas. A lei entraria em vigor 90 dias após a publicação."
+ },
+ {
+  "key": "315797:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Autorizar o Governo a criar incentivos fiscais para a habitação",
+  "official": "Autoriza o Governo a aprovar medidas de desagravamento fiscal para o fomento de oferta de habitação",
+  "text": "O Governo ficaria autorizado a aprovar incentivos fiscais à construção, reabilitação, venda e arrendamento de imóveis habitacionais, alterando o Código do IVA (imposto sobre o consumo), o Código do IRS (imposto sobre o rendimento das pessoas), o Estatuto dos Benefícios Fiscais e o Código do IMT (imposto pago ao comprar um imóvel). Ficaria prevista a exclusão da tributação das mais-valias resultantes da transmissão de imóveis habitacionais, em caso de reinvestimento na aquisição de imóveis destinados ao arrendamento para habitação. O regime simplificado de arrendamento acessível isentaria de IRS e de IRC (imposto sobre o lucro das empresas) os rendimentos prediais dos contratos de arrendamento habitacional que cumprissem as condições definidas. Pessoas singulares passariam a ter restituição parcial do IVA suportado com serviços de empreitada de construção de imóveis destinados à sua habitação própria e permanente. As taxas de IMT aplicáveis a não residentes seriam alteradas: seria sempre de 7,5 % a taxa na aquisição, por não residente, de prédio urbano ou de fração autónoma destinado a habitação, salvo exceções."
+ },
+ {
+  "key": "315228:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Aumentar a dedução específica do IRS para 10 vezes o IAS",
+  "official": "Altera o Código do IRS, alterando o valor da dedução específica",
+  "text": "A dedução específica do IRS (imposto sobre o rendimento das pessoas) passaria a ser de 10 vezes o valor do IAS, em vez de 8,54 vezes. A lei entraria em vigor com o Orçamento do Estado subsequente à sua publicação."
+ },
+ {
+  "key": "315225:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Alargar a dedução de juros do crédito à habitação no IRS",
+  "official": "Altera a dedução de encargos com imóveis (altera o Código do Imposto sobre o Rendimento das Pessoas Singulares)",
+  "text": "Para deduzir juros de crédito à habitação, deixaria de haver o limite de contratos celebrados até 31 de dezembro de 2011. O mesmo valeria para as prestações de cooperativas e de locação financeira. O limite da dedução passaria a ser de 360 euros."
+ },
+ {
+  "key": "356883:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Contar os dependentes no quociente familiar do IRS",
+  "official": "Prevê a consideração de dependentes no quociente familiar para efeitos de cálculo do Imposto Sobre o Rendimento das Pessoas Singulares (IRS) e aumenta o valor das deduções dos descendentes",
+  "text": "Nos casados ou unidos de facto com tributação conjunta, o rendimento seria dividido por dois, mais 0,5 por cada dependente do agregado. Sem tributação conjunta, o divisor seria um, mais 0,25 por cada dependente. Cada dependente daria direito a uma dedução de 700 euros."
+ },
+ {
+  "key": "356964:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Baixar a taxa contributiva das empresas que contratem emigrantes que regressem",
+  "official": "Reduz a taxa contributiva a cargo das entidades empregadoras que contratem emigrantes portugueses que regressem a Portugal",
+  "text": "As entidades empregadoras que contratassem emigrantes portugueses que regressassem a Portugal passariam a pagar uma taxa contributiva de 19%, em vez de 23,75%. A redução duraria até 60 meses após o regresso do trabalhador. O trabalhador teria de ter vivido no estrangeiro pelo menos 48 meses."
+ },
+ {
+  "key": "356951:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Criar um crédito fiscal reembolsável por dependente no IRS",
+  "official": "Apoio à infância e equidade fiscal: criação de um crédito fiscal que incentiva a natalidade, apoia as famílias e combate a pobreza infantil",
+  "text": "A dedução à coleta do IRS (imposto sobre o rendimento das pessoas) por cada dependente subiria de 600 para 800 euros, e o acréscimo para dependentes até aos 3 anos de 126 para 150 euros. Se o total das deduções fosse superior à coleta líquida apurada, a diferença seria paga ao sujeito passivo na liquidação anual do imposto. A dedução por dependente seria majorada em 25% quando o rendimento coletável do agregado familiar estivesse nos dois primeiros escalões de rendimentos."
+ },
+ {
+  "key": "357052:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Contar a compra de casa em ruínas como reinvestimento",
+  "official": "Procede à interpretação autêntica da isenção de mais-valias no reinvestimento imobiliário para habitação própria e permanente",
+  "text": "Quem comprasse uma casa em ruínas, ou que precisasse de obras, para a reconstruir e nela morar, passaria a ter essa compra contada como reinvestimento do valor de venda da casa anterior, desde que cumprisse os prazos legais. Uma casa que também fosse usada em parte para trabalho ou arrendamento continuaria a ser habitação própria e permanente, se nela se vivesse de forma estável. Os efeitos retroagiriam a 2008."
+ },
+ {
+  "key": "356996:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Alargar o IVA reduzido à promoção imobiliária para habitação",
+  "official": "Correções da aplicação do IVA reduzido para a construção de habitação própria e permanente e arrendamento moderado",
+  "text": "A promoção imobiliária, e não apenas as empreitadas de construção e reabilitação, passaria a beneficiar expressamente da taxa reduzida de IVA (imposto sobre o consumo), quando incidisse sobre imóveis não isentos de IVA destinados à venda para habitação própria e permanente ou ao arrendamento habitacional. O regime transitório de um decreto-lei de 2026 passaria a abranger também as operações urbanísticas cujos procedimentos de licenciamento ou comunicação prévia estivessem pendentes de avaliação ou decisão na data da entrada em vigor do regime, e não apenas as que se iniciassem a partir dessa data."
+ },
+ {
+  "key": "315506:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Criar grupos de IVA para empresas do mesmo grupo",
+  "official": "Introduz o regime de grupos de IVA, que consiste na consolidação dos saldos do IVA a pagar ou recuperar por parte dos membros de um grupo de entidades, unidas por vínculos financeiros, económicos e organizacionais",
+  "text": "Aprovar-se-ia um regime de grupos no IVA (imposto sobre o consumo). As empresas de um grupo societário poderiam formar um único sujeito passivo de IVA, com os saldos do imposto a entregar ou a recuperar pelos membros reunidos numa única declaração. Feita a opção, o regime seria obrigatório durante, pelo menos, três anos. O imposto devido pelo grupo seria pago pela entidade dominante, e as entidades dominadas seriam solidariamente responsáveis com ela por esse pagamento."
+ },
+ {
+  "key": "315235:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que preveja a possibilidade de os contribuintes optarem por refletir o impacto da redução intercalar de IRS em sede de reembolso de IRS",
+  "text": "Recomenda ao Governo que, nas alterações às tabelas de retenção na fonte que concretizam a redução intercalar de IRS para 2025, preveja a possibilidade de os contribuintes optarem por refletir o respetivo impacto em sede de reembolso de IRS a ocorrer em 2026. Essa possibilidade seria prevista nas alterações às tabelas de retenção na fonte."
+ },
+ {
+  "key": "315364:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que reforce o compromisso de Portugal com a aplicação do imposto mínimo global de 15% sobre os lucros das grandes multinacionais, face à recente decisão do G7 de isentar os Estados Unidos da sua aplicação",
+  "text": "recomendar ao Governo que: 1. Reafirme o compromisso de Portugal com a aplicação do imposto mínimo global de 15% sobre os lucros das grandes multinacionais, nos termos do acordo BEPS 2.0 da OCDE e da Diretiva (UE) 2022/2523 do Conselho; Ou seja, o Governo seria recomendado a reafirmar esse compromisso. Manifeste, no quadro da União Europeia e da OCDE, a oposição de Portugal à decisão dos países do G7 de isentar os Estados Unidos da aplicação do imposto mínimo global de 15%. Exorte a Comissão Europeia e os Estados-Membros a manterem uma posição firme na defesa do acordo BEPS 2.0, promovendo a coerência da sua aplicação e recusando a imposição de regimes de exceção."
+ },
+ {
+  "key": "315404:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que solicite à Comissão Europeia uma derrogação ao abrigo da Diretiva 92/83/CEE para isentar do imposto especial de consumo as bebidas espirituosas produzidas a partir de cana-de-açúcar na Região Autónoma da Madeira"
+ },
+ {
+  "key": "356707:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que limite excecionalmente a margem fiscal do Estado nos fertilizantes agrícolas, energia, combustíveis e bens alimentares essenciais",
+  "text": "Recomendaria ao Governo medidas de redução da margem fiscal e parafiscal do Estado incidente sobre fatores essenciais à produção agrícola e apícola, designadamente fertilizantes, energia, combustíveis, transportes. Recomendaria ainda que não se aprovassem medidas de controlo administrativo de preços ou margens que partam da presunção de que a existência de preços elevados corresponde, por si só, à existência de margens abusivas."
+ },
+ {
+  "key": "356404:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Baixar o IVA do gás para 6%",
+  "official": "Reduz o IVA do gás para 6%",
+  "text": "Passaria a aplicar-se a taxa de IVA (imposto sobre o consumo) de 6% a todo o gás, engarrafado ou canalizado. Esta taxa vigoraria apenas durante um ano. Antes do fim desse prazo, o Governo avaliaria se a deve prolongar."
+ },
+ {
+  "key": "356604:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Exigir redução da diferença salarial entre géneros nos benefícios fiscais",
+  "official": "Altera o Estatuto dos Benefícios Fiscais, combatendo a disparidade salarial de género",
+  "text": "Para ter direito a um benefício fiscal, passaria a ser preciso que o aumento da retribuição base anual dos trabalhadores contribua para reduzir a diferença remuneratória mediana (o valor do meio) entre géneros. A lei entraria em vigor com o Orçamento do Estado seguinte à sua publicação."
+ },
+ {
+  "key": "356454:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Aplicar IVA a 0% ao cabaz alimentar, temporariamente",
+  "official": "A presente lei estabelece a aplicação temporária da taxa de 0% do Imposto sobre o Valor Acrescentado (IVA) a um conjunto de bens essenciais, designado por cabaz alimentar",
+  "text": "Os produtos do cabaz alimentar essencial passariam a ter isenção de IVA (imposto sobre o consumo) com direito à dedução (taxa zero): pão, batata, massas, arroz, legumes, frutas, leguminosas, leite e laticínios, carne, peixe, atum em conserva, ovos, azeite, óleos, manteiga e bebidas vegetais. O Governo teria de avaliar e acompanhar o impacto da lei no prazo de 6 meses após a sua entrada em vigor."
+ },
+ {
+  "key": "356877:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Isentar de IRS as compensações pagas a vítimas de abusos sexuais",
+  "official": "Consagra um regime de não tributação aplicável às compensações financeiras atribuídas às vítimas de abusos sexuais",
+  "text": "As compensações financeiras de natureza reparatória atribuídas a vítimas de abusos sexuais ficariam excluídas de tributação em IRS (imposto sobre o rendimento das pessoas), como as indemnizações fixadas por decisão judicial ou arbitral. A regra abrangeria as compensações do mecanismo da Igreja Católica, nos termos do regulamento de 25 de julho de 2024, e as de outros mecanismos de reparação extrajudicial que cumprissem, em conjunto, os requisitos previstos. A lei produziria efeitos com a entrada em vigor do Orçamento do Estado subsequente."
+ },
+ {
+  "key": "356875:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Juntar prazos fiscais e contributivos no dia 20",
+  "official": "Estabelece um calendário comum para cumprimento de obrigações fiscais e contributivas",
+  "text": "Vários prazos fiscais e contributivos passariam a ser harmonizados no dia 20. A declaração de IRS (imposto sobre o rendimento das pessoas) teria de ser enviada até 20 de julho. O ficheiro SAF-T passaria a ser entregue até ao dia 20 do mês seguinte. A lei entraria em vigor a 1 de janeiro de 2027."
+ },
+ {
+  "key": "356947:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Reforçar o Complemento Garantia para a Infância",
+  "official": "Reforça o Complemento Garantia para a Infância, assegurando a aplicação das majorações previstas nas deduções por dependentes em sede de IRS",
+  "text": "As crianças e jovens até aos 17 anos com abono de família passariam a receber a diferença que faltasse para atingir o valor máximo da dedução por dependentes em IRS (imposto sobre o rendimento das pessoas), incluindo as majorações. O Governo ajustaria a regulamentação em 90 dias."
+ },
+ {
+  "key": "356893:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Aumentar a dedução do IRS por cada dependente",
+  "official": "Reforça as deduções à coleta relativas a dependentes em sede de IRS",
+  "text": "A dedução fixa à coleta do IRS (imposto sobre o rendimento das pessoas) por cada dependente seria aumentada. O acréscimo de dedução para o dependente que não ultrapasse três anos de idade até 31 de dezembro do ano a que respeita o imposto também seria aumentado. A lei entraria em vigor com o Orçamento do Estado subsequente à sua publicação."
+ },
+ {
+  "key": "356992:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Criar contas de poupança e investimento isentas de impostos",
+  "official": "Cria e implementa as Contas de Poupanças e Investimentos isentas de impostos",
+  "text": "Passaria a ser possível poupar até 20 mil euros por ano em contas de poupança ou investimento, sem qualquer tributação sobre os ganhos. Cada titular poderia constituir ou reforçar as suas CPI3 até 20.000 euros por ano fiscal, independentemente da distribuição pelas diferentes contas abertas. O sistema de CPI3 seria composto por até cinco contas, no máximo de uma por tipologia. Não poderiam ser aplicadas penalizações ou comissões pela transferência de valores de CPI3."
+ },
+ {
+  "key": "356984:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Criar uma bolsa de habitação e regular o alojamento local",
+  "official": "Promover o Direito à Habitação  (Altera o Decreto-Lei n.º 308/2007, de 3 de setembro, o Decreto-Lei n.º 128/2014, de 29 de agosto, a Lei n.º 56/2023, de 6 de outubro, o Decreto-Lei n.º 97/2026, de 30 de maio de 2026 e Código do Imposto sobre o Rendimento das Pessoas Singulares, aprovado pelo Decreto-Lei n.º 442-A/88, de 30 de novembro)",
+  "text": "Seria criada uma bolsa de habitação, em que seria preponderante a ação do Estado e dos municípios. Voltariam as medidas de regulação do alojamento local nas zonas de pressão habitacional, como a validade quinquenal dos registos e a autorização prévia do condomínio. O benefício fiscal ficaria dependente de a renda ser efetivamente acessível, com base nos limites por tipologia e concelho de uma portaria de 2019. As vítimas de violência doméstica a quem tivesse sido concedido o respetivo estatuto passariam a aceder de forma prioritária ao apoio à renda no âmbito do Porta 65. O objetivo seria promover o acesso ao direito à habitação, alterando vários diplomas."
+ },
+ {
+  "key": "377221:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Baixar o IVA dos combustíveis para a taxa intermédia",
+  "official": "Prevê a redução temporária da taxa de IVA sobre os combustíveis para a taxa intermédia",
+  "text": "Os combustíveis rodoviários, designadamente gasolina e gasóleo, passariam a pagar IVA (imposto sobre o consumo) à taxa intermédia, em vez da taxa normal, durante 12 meses, período que poderia ser renovado. A taxa intermédia aplicar-se-ia às transmissões de gasolina simples e aditivada e de gasóleo simples e aditivado. O Governo avaliaria e acompanharia o impacto da lei no prazo de 6 meses após a sua entrada em vigor."
+ },
+ {
+  "key": "315164:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Baixar as taxas de IRS das pessoas singulares",
+  "official": "Altera o Código do Imposto sobre o Rendimento das Pessoas Singulares",
+  "text": "As taxas de IRS (imposto sobre o rendimento das pessoas) sobre os rendimentos das pessoas singulares passariam a ser mais baixas. As taxas normais iriam de 12,50 % a 48,00 %, conforme o rendimento coletável. A lei entraria em vigor no dia seguinte ao da sua publicação."
+ },
+ {
+  "key": "315354:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Revogar condição de benefício fiscal ligada aos salários médios",
+  "official": "Altera o Estatuto dos Benefícios Fiscais, aprovado em anexo ao Decreto-Lei n. º 215/89, de 1 de julho",
+  "text": "Seria revogada uma norma do Estatuto dos Benefícios Fiscais, que condicionava o benefício fiscal ao nivelamento médio dos salários da empresa. A mudança aplicar-se-ia aos períodos de tributação iniciados em ou depois de 1 de janeiro de 2025."
+ },
+ {
+  "key": "377272:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Autorizar o Governo a baixar o IRS nos seis primeiros escalões",
+  "official": "Autoriza o Governo a alterar o Código do Imposto sobre o Rendimento das Pessoas Singulares, procedendo à redução das taxas gerais aplicáveis aos primeiros seis escalões de rendimento coletável",
+  "text": "O Parlamento autorizaria o Governo a alterar o Código do IRS (imposto sobre o rendimento das pessoas), baixando as taxas dos primeiros seis escalões de rendimento. Essas taxas passariam a ser 12,2 %, 15,2 %, 20,7 %, 23,6 %, 30,6 % e 34,6 %. A autorização duraria 180 dias."
+ },
+ {
+  "key": "377274:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a redução temporária do IVA sobre bens alimentares essenciais, com garantia de repercussão no preço e reforço da redução nas Regiões Autónomas",
+  "text": "A Assembleia recomendaria ao Governo uma redução temporária do IVA sobre um cabaz de bens alimentares essenciais. A redução teria de ser repercutida integralmente no preço de venda, sem aumentos do preço antes de imposto que a anulem."
+ },
+ {
+  "key": "377500:impostos",
+  "line": "impostos",
+  "a": "mais imposto",
+  "b": "menos imposto",
+  "kind": "lei",
+  "title": "Contribuição Extraordinária sobre os Lucros dos Grupos Económicos e Financeiros"
+ },
+ {
+  "key": "141788:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "lei",
+  "title": "Aprova a Lei de Saúde Mental e altera legislação conexa"
+ },
+ {
+  "key": "152438:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "lei",
+  "title": "Cria o Estatuto do Estudante Deslocado Insular",
+  "text": "REGIÃO AUTÓNOMA DA MADEIRA\nASSEMBLEIA LEGISLATIVA\nGabinete do Presidente\nPROPOSTA DE LEI N.º 60/XV/1.ª\nCria o Estatuto do Estudante Deslocado Insular\nO acesso universal à educação foi, desde cedo, uma bandeira distintiva do processo autonómico na Região Autónoma da Madeira. Como tal, tendo estabelecido como meta a generalização do acesso à educação a todos os jovens madeirenses, os sucessivos governos da Região Autónoma da Madeira dotaram todos os concelhos de escolas básicas e secundárias com o objetivo claro de, através do ensino, reduzir assimetrias sociais existentes no nosso território. Procurou-se dotar as novas gerações de madeirenses, nascidas após a conquista da autonomia, das condições necessárias para singrarem e concretizarem, com sucesso, os seus projetos de vida.\nOlhando para a realidade dos estudantes madeirenses colocados no ensino superior, verificamos que, ao longo de várias décadas, houve um aumento do número de jovens madeirenses a frequentar o ensino superior, muitas vezes fora da Região, com custos e dificuldades acrescidas pela sua condição insular.\nSeja pela dificuldade no acesso à habitação, os custos dos transportes aéreos ou rodoviários no local onde se encontram deslocados ou, simplesmente, o valor da propina em cada semestre letivo, ser estudante deslocado das ilhas nunca é, nem nunca foi, uma missão propriamente individual, mas também daqueles que lhe são mais próximos.\nAcarretou, para muitos, muita dedicação e empenho, também das suas famílias, que permitiram a estada destes jovens, por vários anos, em territórios distantes, que muitos nem seq\n[…]\n\nArtigo 1.º Objeto\nO presente diploma procede à criação do Estatuto do Estudante Deslocado Insular e define os requisitos de acesso e os direitos e deveres correspondentes.\nArtigo 2.º Definições\nPara os efeitos do presente diploma, entende-se por: a) «Estudante Deslocado Insular», o estudante, até aos 26 anos de idade, inclusive,\nmatriculado e inscrito em instituição de ensino superior sediada em Portugal Continental ou numa Região Autónoma e aí tendo residência, mas mantendo o domicílio fiscal numa Região Autónoma distinta; b) «Residências de estudantes do ensino superior», os prédios urbanos, mistos ou frações autónomas da propriedade de instituições de ensino superior ou afetos às suas atribuições, destinados a alojamento para estudantes do ensino superior; c) «Instituições de ensino superior», as instituições de ensino universitário e politécnico público e privado, nos termos do regime jurídico das instituições de ensino superior.\n2\nREGIÃO AUTÓNOMA DA MADEIRA\nASSEMBLEIA LEGISLATIVA Gabinete do Presidente\nArtigo 3.º Aplicação\n1 - O presente diploma aplica-se aos estudantes deslocados insulares, matriculados e inscritos em instituição de ensino superior sediada em Portugal Continental ou em Região Autónoma distinta do domicílio fiscal do estudante.\n2 - Os estudantes deslocados, matriculados e inscritos em instituição de ensino superior sediada numa das Regiões Autónomas, mas "
+ },
+ {
+  "key": "121354:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que ponha fim à discriminação de pessoas trans nos rastreios oncológicos para o cancro de mama, colorretal e de colo do útero"
+ },
+ {
+  "key": "121381:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo a criação de canais para queixas de comportamentos de assédio, discriminação e bullying em estabelecimentos de ensino e locais de trabalho, a implementação de códigos de conduta e programas de formação para a prevenção e combate ao assédio",
+  "text": "Projeto de Resolução n.º 19/XV/1.ª Recomenda ao Governo a criação de canais para queixas de comportamentos de assédio,\ndiscriminação e bullying em estabelecimentos de ensino e locais de trabalho, a implementação de códigos de conduta e programas de formação para a prevenção e\ncombate ao assédio\nExposição de motivos\nA Faculdade de Direito da Universidade de Lisboa (FDUL) abriu, de 11 a 25 de março, um canal para receção de denúncias de comportamentos de assédio, discriminação e bullying por parte do corpo docente. Em apenas 11 dias, recebeu, por essa via, 70 denúncias, 50 das quais foram validadas como relevantes. As queixas eram referentes a 31 docentes, ou seja, cerca de 10% do total de professores e assistentes da faculdade, sendo que sete concentraram mais de metade das queixas. Das 50 queixas validades, 29 dizem respeito a casos de assédio moral, 22 de assédio sexual, 8 de práticas discriminatórias de sexismo, 5 de xenofobia e racismo e uma de homofobia. O relatório desta experiência, criada por iniciativa do Conselho Pedagógico, conclui pela existência de “problemas sérios e reiterados de assédio sexual e moral perpetrados por docentes da faculdade”. A direção da faculdade mostrou-se concordante com a criação de um código de conduta de forma a clarificar, determinar e valorar como infrações determinadas condutas.\nRefere-se que “os alvos de xenofobia/racismo terão sido alunos brasileiros, negros ou originários de países africanos de língua oficial portuguesa” e, “no caso do sexismo, todos os casos se referem a discriminação de pessoas do género feminino”[1].\nRelativamente ao que resultará das queixas efetuadas através deste canal e que deram origem ao relatório que será analisado pela Direção da Faculdade ainda não é certo que todas se traduzam em queixas formais e sigam os trâmites existentes para inquéritos disciplinares, uma vez que é a Direção da faculdade que tem poder disciplinar. Todavia, é indubitável a grande importância desta iniciativa, não só para a possível tramitação das queixas apresentadas como para o empoderamento das vítimas e o combate ao silêncio reiterado que resulta deste tipo de crimes, bem como ao combate ao \"sentimento de impunidade\"e \"clima de medo\" que a Associação Académica da FDUL refere existir.\nEsta iniciativa, ainda que embrionária, demonstra pelas inúmeras queixas, num curto período de tempo, a urgência de fazer chegar mecanismos semelhantes a todos os estabelecimentos de ensino, onde as relações de especial poder, como é o caso das relações de docência, conduzem muitas vezes à prática dos crimes em apreço, que na maior parte das vezes não são relatadas pelos alunos por receio de represálias e por descrença no procedimento e procedência das suas queixas.\nDesta forma, é premente a definição de códigos de conduta e de boas práticas produzidas por entidades que se dedicam ao Ensino e a implementação, em consonância com o canal criado, de mecanismos e procedimentos que permitam acompanhar a tramitação de forma tra"
+ },
+ {
+  "key": "121404:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "recomendação",
+  "title": "Uma economia dinâmica para uma sociedade da dignidade: o programa estratégico de desenvolvimento para a sustentabilidade de Portugal.\nRecomenda ao Governo que utilize os Programas de Estabilidade para focar os órgãos de governação na transição para um novo modelo de desenvolvimento, incorporando mais indicadores económicos de longo prazo, incluindo indicadores de desenvolvimento sustentável, dando prioridade aos aspetos mais diretamente ligados ao ambiente, qualidade de vida, felicidade, saúde e bem-estar",
+  "text": "\nProjeto de Resolução n.º 29/XV/1.ª\nUma economia dinâmica para uma sociedade da dignidade: o programa estratégico de desenvolvimento para a sustentabilidade de\nPortugal.\nRecomenda ao Governo que utilize os Programas de Estabilidade para focar os órgãos de governação na transição para um novo modelo de\ndesenvolvimento, incorporando mais indicadores económicos de longo prazo, incluindo indicadores de desenvolvimento sustentável, dando prioridade aos aspetos mais diretamente ligados ao ambiente, qualidade de vida, felicidade,\nsaúde e bem-estar\nO Programa de Estabilidade é um compromisso comum dos estados-membros da União Europeia, legislado pelo Conselho da UE e pelo Parlamento Europeu, no sentido de harmonizar da informação e objetivos orçamentais, económicos e financeiros dos vários países da União, e em particular da zona euro. Desde que foram introduzidos, há cerca de uma década, os Programas de Estabilidade apresentados ao longo dos anos têm-se focado em analisar os vários indicadores macroeconómicos e orçamentais no curto e no médio prazo, e servido de base para políticas que apontam de forma quase exclusiva para os objetivos concretos de cumprimento das regras europeias, nomeadamente as do défice orçamental e da dívida pública.\nO Programa de Estabilidade deve, no entanto, ser parte integrante de uma visão de longo prazo que utilize a análise macroeconómica nele desenvolvida como base para uma estratégia de futuro para a economia do país. Nesse sentido, o [partido] acredita que o programa de estabilidade não deve ser entendido como uma obrigação rotineira a cumprir burocraticamente, muito menos se centrada acriticamente numa perspectiva única de finanças públicas, mas antes servir para uma análise mais abrangente da economia portuguesa e para ajudar a balizar os destinos económicos e financeiros do país em décadas vindouras: só é possível ter verdadeira estabilidade económica com uma estratégia de longo-prazo definida e só é possível executar essa estratégia tendo estabilidade económica.\nEm menos palavras: para o [partido], um programa de estabilidade deve ser um programa estratégico.\n1\nSem sustentabilidade, entendida no seu sentido mais amplo, não pode haver verdadeira estabilidade financeira, e porque sem uma estratégia para um novo modelo de desenvolvimento não pode haver essa necessária estabilidade. Em última análise, os problemas orçamentais e de financiamento de que o estado português padeceu recorrentemente são apenas os sintomas no longo tempo histórico dos verdadeiros problemas subjacentes da economia portuguesa: um desfasamento secular dos níveis de qualificação da nossa força de trabalho quando comparada à das sociedades nossas parceiras, que por sua vez gera uma enorme dificuldade em produzir com mais incorporação de conhecimento e tecnologia e, assim, subir na escala de valor global. Não por acaso, os países mais afetados pela crise da zona euro no início da década anterior foram na sua maioria países com um perfil de exportações"
+ },
+ {
+  "key": "121468:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "recomendação",
+  "title": "Pela remoção dos obstáculos à progressão de docentes para 5º e 7º escalões",
+  "text": "Grupo Parlamentar\nPROJETO DE RESOLUÇÃO Nº 56/XV/1ª\nPELA REMOÇÃO DOS OBSTÁCULOS À PROGRESSÃO DE DOCENTES PARA 5º e 7º ESCALÕES\nA valorização da carreira docente é uma reivindicação dos professores e das professoras e uma necessidade da Escola Pública. A perda de atratividade da profissão docente tem conduzido a um envelhecimento dos quadros e à falta de professores em diversos grupos de recrutamento. A limitação do acesso ao 5.º e 7.º escalões é um dos fatores de desvalorização da carreira. Essa limitação de vagas foi introduzida no Estatuto da Carreira Docente através do Decreto-Lei n.º 75/2010, de 23 de junho e teve continuidade com o Decreto-Lei n.º 41/2012, de 21 de fevereiro. Este mecanismo tornou-se efetivo com a publicação da portaria n.º 29/2018, de 23 de janeiro. Apenas os docentes com menções de Excelente e Muito Bom nos 4º e 6º escalões ficaram dispensados da observância do critério da obtenção de vaga. A limitação do número de vagas não só congelou a progressão na carreira de milhares de docentes, como também introduziu uma distorção nas avaliações. Como refere a Petição n.º 216/XIV/2: “[c]om a anulação das vagas de acesso ao 5.º e 7.º escalões a avaliação do desempenho docente tornar-se-á mais justa, não ficando sujeita à necessidade de artificialmente se produzir avaliações de mérito.” Ao abrigo das disposições constitucionais e regimentais aplicáveis, o Grupo Parlamentar\n1. Proceda, no ano de 2023, à abertura de um número de vagas de acesso ao 5º e 7º escalão igual ao número de docentes que integrem as listas de acesso a estes dois escalões.\nAssembleia da República - Palácio de S. Bento - 1249-068 Lisboa - Telefone: 21 391 7592 Email: bloco.esquerda@be.parlamento.pt - http://parlamento.bloco.org/ 1\n2. Proceda, mediante negociação sindical, à revisão do Estatuto da Carreira Docente de forma a eliminar os obstáculos à progressão da carreira, nomeadamente o critério da obtenção de vaga para acesso ao 5º e 7º escalão.\n3. Proceda à recuperação do tempo de serviço dos docentes que estiveram presos no 4º e 6º escalões nas listas de vagas, para efeitos de contagem do seu tempo de serviço. Assembleia da República, 18 de maio de 2022 As Deputadas e os Deputados do [partido], Joana Mortágua, Pedro Filipe Soares, Mariana Mortágua, Catarina Martins, José Soeiro\nAssembleia da República - Palácio de S. Bento - 1249-068 Lisboa - Telefone: 21 391 7592 Email: bloco.esquerda@be.parlamento.pt - http://parlamento.bloco.org/ 2"
+ },
+ {
+  "key": "121601:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "recomendação",
+  "title": "Pelo direito das crianças e jovens portuguesas e lusodescendentes a um ensino de português de qualidade e gratuito no estrangeiro",
+  "text": "Projecto-Resolução n.º 104/XV/1ª Pelo direito das crianças e jovens portuguesas e lusodescendentes a um ensino de\nportuguês de qualidade e gratuito no estrangeiro\nExposição de motivos O ensino formal da língua portuguesa como língua materna para as crianças e jovens portugueses e lusodescendentes a viver no estrangeiro é matéria primordial para que se possa manter uma saudável e desejável ligação identitária, cultural e social perpetuada através das gerações. Porém, esta ligação que Portugal tem com as crianças e jovens residentes no estrangeiro está hoje claramente prejudicada por políticas de ensino linguístico deficitárias se não mesmo inexistentes, direccionadas às Comunidades Portuguesas no decurso da última década. É sabido que o investimento no ensino de língua portuguesa está hoje mais direccionado para alunos de outras nacionalidades, enquanto língua estrangeira, ou língua de herança como língua segunda ou língua estrangeira em detrimento do ensino de português como língua materna. Estas alterações de fundo nos ensinos básico e secundário no âmbito do ensino de português no Estrangeiro, partiram de alterações efectuadas a partir de 2010 pelo Decreto-Lei n.º 165/2006, de 11 de Agosto, e posteriores alterações, que estabelece o regime jurídico do ensino português no estrangeiro, nomeadamente a implementação do Quadro de Referência para o Ensino de Português no Estrangeiro, bem como a transferência de tutela do Ministério da Educação para o Ministério dos Negócios Estrangeiros.\nA isto acresce a introdução da taxa de inscrição - vulgo propina - obrigatória para os cursos frequentados exclusivamente por alunos portugueses, entre outras medidas erradamente implementadas.\nDiz e bem o Documento Orientador do “Quadro de Referência para o Ensino Português no Estrangeiro”, datado de 2011 coordenado por Maria José Grosso, e cito: “Também no ensino do português a abordagem intercultural é fulcral no sentido de favorecer o desenvolvimento harmonioso da personalidade do aprendente e da sua identidade, que não raramente está dividida entre duas culturas, dando uma resposta à experiência enriquecedora da alteridade em matéria da língua e da cultura”.\nEsta situação levou à mobilização da sociedade civil directamente interessada, que lançou a Petição Pública intitulada “Português para todos! Pelo direito das nossas crianças e jovens a um Ensino de Português no Estrangeiro de qualidade e gratuito” que deu entrada na Assembleia da República no passado dia 27 de Outubro de 2020, com mais de 4500 assinaturas.\nAssim, ao abrigo das disposições procedimentais e regimentais aplicáveis, os Deputados do [partido], recomendam ao governo que:\n1 – Proceda à transferência da tutela do Ensino de Português no Estrangeiro na vertente de língua materna, do Ministério dos Negócios Estrangeiros para o Ministério da Educação, como anteriormente;\n2 – Proceda à revogação da taxa de inscrição para os jovens portugueses e lusodescendentes que venham a frequentar o Ensino de Portug"
+ },
+ {
+  "key": "121524:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que defina as fórmulas de financiamento das despesas das competências no domínio da educação transferidas para os municípios no âmbito do processo de descentralização e que avalie a necessidade de aprovação de um novo regime jurídico do transporte escolar"
+ },
+ {
+  "key": "131658:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "recomendação",
+  "title": "Plano de Regularização Atempada dos Pagamentos em Atraso aos Fornecedores do Serviço Nacional de Saúde",
+  "text": "Projeto de Resolução n.º 127/XV/1.ª\nPLANO DE REGULARIZAÇÃO ATEMPADA DOS PAGAMENTOS EM ATRASO AOS FORNECEDORES DO SERVIÇO NACIONAL DE SAÚDE\nO Governo do [partido], na sua gestão financeira do Serviço Nacional de Saúde (SNS), utiliza, recorrentemente, o atraso administrativo do pagamento de dívidas a fornecedores do SNS muito para além do prazo de pagamento previamente acordado.\nO alargamento unilateral do prazo de pagamento pelo Estado leva a que estes fornecedores, em muitos casos, tenham de esperar largos meses para receberem o pagamento devido pelos bens e serviços que colocaram à disposição do SNS. Naturalmente, isto provoca situações gravosas de constrangimentos e roturas de tesouraria, bem como falta de liquidez essencial para estas empresas – muitas das quais Micro, Pequenas e Médias Empresas – cumprirem, por sua vez, com os seus compromissos financeiros, incluindo pagamentos de salários e pagamentos aos seus próprios fornecedores, alastrando, assim, os efeitos perniciosos do incumprimento contratual sistemático por parte do Estado às famílias e a outras empresas e setores da economia nacional.\nA [partido] considera o uso, pelo Governo, deste expediente orçamental, já de si inaceitável, especialmente perverso em situações de frágil recuperação económica como a atual.\nAnalisando o Programa do Governo, numa tentativa de encontrar medidas e objetivos concretos para solucionar este problema durante a Legislatura que agora se iniciou, deparámo-nos com uma total opacidade nesta matéria. O Governo pura e simplesmente ignorou as dívidas do SNS aos fornecedores, fingindo que o problema não existe e não apresentando quaisquer medidas para o resolver.\nImporta não esquecer que as dívidas na Saúde continuam em valores demasiado elevados, que só vão baixando com injeções extraordinárias de capital.\nDe acordo com o Portal da Transparência do SNS, a evolução da dívida a fornecedores externos, nos últimos 2 anos e meio, tem sido a seguinte:\n Dívida total:  Outubro 2019: € 1.952.873.269,3  Maio 2020: € 1.271.083.744,57  Novembro 2020: € 1.698.306.743,11  Julho 2021: € 2.095.085.085,94  Novembro 2021: € 2.092.175.207,39  Dezembro 2021: € 1.548.862.785,58  Janeiro 2022: € 1.839.240.747,81  Fevereiro 2022: € 1.888.148.270,51  Março 2022: € 2.004.107.467,11  Abril 2022: € 2.160.787.285,17\n Dívida vencida:  Outubro 2019: € 1.238.671.719,82  Maio 2020: € 606.141.293,26  Novembro 2020: € 962.127.733,05  Julho 2021: € 1.276.016.050,8  Novembro 2021: € 1.305.653.353,44  Dezembro 2021: € 631.413.322,87  Janeiro 2022: € 825.303.797,72  Fevereiro 2022: € 871.555.839,96  Março 2022: € 955.083.067,56  Abril 2022: € 1.056.892.494,7\nDe acordo com a APIFARMA, no último ano, as dívidas à indústria farmacêutica têm tido as seguintes oscilações:\n Dívida total:  Fevereiro 2021: 678,6 M€  Julho 2021: 973,1 M€  Agosto 2021: 909,7 M€  Novembro 2021: 1.021,9 M€  Dezembro 2021: 744,6 M€  Janeiro 2022: 706,5 M€  Fevereiro 2022: 702,4 M€  Março 2022: 781,"
+ },
+ {
+  "key": "131692:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que defenda o Ensino de Português como Língua Materna no Estrangeiro",
+  "text": "\nProjeto de Resolução n.º 142/XV\nRecomenda ao Governo que defenda o Ensino de Português como [partido]íngua Materna no Estrangeiro\nA comunidade portuguesa além-fronteiras transmite a cultura portuguesa em todas as suas aceções. É também a [partido]íngua Portuguesa, uma das mais faladas em todo o mundo, que serve de ligação a cada membro da comunidade emigrante à sua terra natal. Apostar na preservação da [partido]íngua e Cultura Portuguesas é para o [partido] um elemento de soberania estratégica do país que não pode ser renegado. Se o ensino da língua portuguesa dentro de fronteiras é essencial para o sentimento de pertença a uma comunidade e para a transmissão de conhecimentos, cultura e saberes, não é de somenos fora de fronteiras.\nO artigo 74º da Constituição da República Portuguesa, relativo ao Ensino, indica que “Na realização da política de ensino incumbe ao Estado assegurar aos filhos dos emigrantes o ensino da língua portuguesa e o acesso à cultura portuguesa”. O ensino do Português como [partido]íngua Materna no Estrangeiro é, assim, a prestação de um serviço público de educação das nossas comunidades e dos lusodescendentes que não deve ser estratificada.\nUrge por isso um olhar estratégico e um investimento por parte do Governo para uma expansão de forma transversal a toda a diáspora do Ensino de Português no Estrangeiro (EPE) como língua materna, de forma a facilitar e tornar acessível o seu acesso. Isto implica garantir um acesso de proximidade e digital, remover as barreiras e desincentivos - nomeadamente financeiros -, investir na promoção e assegurar a sua gestão como parte integrante do sistema de ensino português. Implica também uma estratégia articulada mas com diferenciação clara entre o ensino de Português como língua estrangeira e o ensino de Português como língua materna, o que não tem vindo a acontecer.\nAs alterações introduzidas pelo Decreto-Lei nº 165/2006 de 11 de agosto vieram produzir alterações significativas no Ensino de Português no Estrangeiro, nomeadamente a transferência de tutela do Ministério da Educação para o Ministério dos Negócios Estrangeiros. O [partido] não concorda que a sua tutela esteja incluída no Ministério dos Negócios Estrangeiros. Dentro ou fora do território nacional, o ensino do Português como [partido]íngua Materna deve ser tutelado pela área ministerial que governa a educação. É o momento de pugnar por um regresso da tutela do Ensino de Português no Estrangeiro, vertente de língua materna, ao Ministério da Educação.\nEm dezembro de 2021, o Instituto Camões foi autorizado, através da Resolução de Conselho de Ministros 198/2021, a investir cerca de 17 milhões de euros, com fundos do Plano de Recuperação e Resiliência, no projeto Digitalização do Ensino Português no Estrangeiro. Este valor, segundo declarações do presidente do Instituto Camões, João Ribeiro de Almeida, será sobretudo alocado à rede paralela, para aquisição de equipamentos e reforço dos conteúdos digitais. Embora a digitalização se"
+ },
+ {
+  "key": "131661:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "recomendação",
+  "title": "Registo de Saúde Eletrónico Universal",
+  "text": "Projeto de Resolução n.º 130/XV/1.ª\nREGISTO DE SAÚDE ELETRÓNICO UNIVERSAL\nA prestação de cuidados de saúde requer a recolha de um conjunto significativo de dados dos utentes, que são fundamentais à tomada de decisão clínica. Nestes dados incluemse dados biométricos, exames e análises, estado de saúde, prescrições, diário clínico, entre outros.\nA inexistência destes dados leva a atrasos na administração da terapêutica, exames e análises clínicas pedidas em duplicado, entre outras ineficiências que têm elevados custos e que, no limite, podem conduzir à degradação do estado de saúde dos utentes pelos atrasos causados.\nCom vista a minorar estes problemas, o Serviço Nacional de Saúde (SNS) tem vindo a implementar o Registo de Saúde Eletrónico (RSE), que procura, justamente, garantir que todas as unidades do SNS têm acesso à informação clínica do utente. No entanto, o RSE está circunscrito às unidades do SNS, não sendo possível a operadores externos, como o setor privado ou social, aceder a esses dados. De igual forma, também os operadores do setor privado ou social não garantem a unidades do SNS ou a outros operadores do setor privado ou social, o acesso ao histórico de cuidados que tenham sido prestados nas suas unidades, ainda que os dados sejam efetiva propriedade dos utentes e não das instituições de saúde ou das entidades que os gerem.\nTorna-se, assim, imperioso garantir que existe um acesso universal ao RSE, independente do local de prestação de cuidados de saúde. O acesso universal ao RSE irá permitir uma prestação mais expedita de cuidados de saúde, menores tempos de consulta, maior eficácia na consulta e eliminação de redundâncias como exames duplicados, entre outros benefícios.\nUma prestação de cuidados de saúde que seja eficiente depende da existência de registos clínicos completos, atualizados, precisos e cujo acesso seja ubíquo. Atualmente, esse acesso está condicionado pela natureza jurídica do prestador, estando assim limitada, em muitos casos, a possibilidade de aceder aos dados clínicos do utente.\nA [partido] considera que a criação de um Registo de Saúde Eletrónico Universal permitiria ultrapassar estas limitações, conferindo a efetiva titularidade dos dados aos utentes e garantindo que estes servem os interesses dos mesmos. Neste ponto, reforçamos que os dados são propriedade dos utentes, e é a eles que cabe ceder e revogar permissões de acesso a esses dados que são seus.\nDesta forma, é da maior pertinência, a criação de um Registo de Saúde Eletrónico Universal, transversal a todo o sistema de saúde português (para além do SNS), assente em formatos e arquiteturas abertas, que permita a qualquer prestador aceder aos dados.\nAssim, nos termos constitucionais e regimentais aplicáveis, os Deputados do Grupo Parlamentar\nResolução\nAo abrigo das disposições constitucionais e regimentais aplicáveis, a Assembleia da República delibera recomendar ao Governo que:\nRegulamente o Registo de Saúde Eletrónico Universal e, através da dotação dos resp"
+ },
+ {
+  "key": "131673:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "recomendação",
+  "title": "Salvar e Valorizar o Serviço Nacional de Saúde e valorizar os seus profissionais"
+ },
+ {
+  "key": "141797:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que proceda à avaliação do Regime Jurídico das Instituições de Ensino Superior",
+  "text": "Projeto de Resolução n.º 189/XV/1.ª\nRecomenda ao Governo que proceda à avaliação do Regime Jurídico das Instituições de Ensino Superior\nExposição de motivos\nA avaliação da eficácia dos regimes jurídicos para além de ser um bom princípio passa a urgente no caso do ensino superior quando, por um lado, já o devia ter sido feito legalmente e, por outro, quando os diversos agentes intervenientes assumem a sua premência. A Lei nº 62/2007, de 10 de setembro, que estabelece o regime jurídico das instituições do ensino superior (RJIES), alterou o panorama jurídico das instituições de ensino superior, com o objetivo de contribuir para a modernização do ensino superior português. Uma das novidades consagradas neste diploma de 2007 foi a inclusão de um artigo (185.º) que estipulou uma avaliação da aplicação deste regime jurídico, onde se pode ler que \"a aplicação da presente lei é objeto de avaliação cinco anos após a sua entrada em vigor\".\nApesar desta previsão, a tutela não procedeu a uma avaliação do regime após os cinco anos da sua entrada em vigor, nem em nenhum outro momento até ao dia de hoje. Significa que a avaliação deveria ter sido feita em 2012 e que o incumprimento da lei dura há já uma década. A [partido], para além de considerar a avaliação pertinente, tem encontrado eco desta posição em diversas entidades da área.\nA identificação de áreas onde subsistem deficiências é indispensável para permitir uma ação para mudar, melhorar e atualizar as políticas públicas. No caso do RJIES, torna-se ainda mais necessário quando a própria avaliação do regime está prevista na lei e é motivo de consenso e urgência na comunidade educativa. Assegurar que o Governo adquira uma cultura de avaliação, planeamento e gestão é fundamental para o escrutínio público, constitui-se uma prioridade para a [partido], e deve ser assegurada para garantir a melhoria contínua do sector público em Portugal.\nUma avaliação e consequente revisão do RJIES, deve resultar de um processo participativo que envolva a Assembleia da República, instituições de ensino superior, entidades e organizações representativas e membros da comunidade académica. Urge que se analise a aplicação do regime e o cumprimento dos objetivos a que se propunha quando entrou em vigor. Assim, tendo em consideração o acima exposto, ao abrigo da alínea b) do número 1 do artigo 4.º do Regimento da Assembleia da República, o os Deputados abaixo-assinados do Grupo Parlamentar\nResolução Ao abrigo das disposições constitucionais e regimentais aplicáveis, a Assembleia da República delibera recomendar ao Governo que avalie, com caracter de urgência, através de um processo participativo, o Regime Jurídico das Instituições de Ensino Superior, por forma a garantir o bom funcionamento das Instituições de Ensino Superior.\nPalácio de São Bento, 25 de julho de 2022\nOs Deputados da [partido]:\nCarla Castro Rui Rocha Bernardo Blanco Carlos Guimarães Pinto Joana Cordeiro João Cotrim Figueiredo\nPatrícia Gilvaz Rodrigo Saraiva"
+ },
+ {
+  "key": "131776:publico",
+  "line": "publico",
+  "a": "mais serviço público",
+  "b": "mais privado e social",
+  "kind": "recomendação",
+  "title": "Recomenda ao Governo que coloque em ação o Plano Nacional de Saúde Mental",
+  "text": "Projeto de Resolução n.º 177/XV/1.ª\nRecomenda ao Governo que coloque em ação o Plano Nacional de Saúde Mental\nExposição de motivos\nEm 1946 a Organização Mundial da Saúde (OMS) definiu “saúde” como um estado de completo bem-estar físico, mental e social, que não apenas a ausência de doença ou enfermidade. Desta forma, desde há muito que se conhece a necessidade de analisar o corpo, a mente e até mesmo o contexto social no qual a pessoa se encontra inserida para conceituar melhor o estado de saúde. A situação pandémica que se tem vivido nos últimos dois anos demonstrou a importância da saúde mental e do combate ao estigma associado às doenças do foro psicológico. A esse facto, acresce o impacto que o conflito que se vive na Europa tem vindo a demonstrar na saúde mental dos portugueses que, ainda sem dados concretos, já se tem vindo a sentir na prática clínica, segundo o presidente da Sociedade Portuguesa de Psiquiatria e Saúde Mental (SPPSM). A última edição do Atlas de Saúde Mental1 (Mental Health Atlas) da OMS, que inclui dados de 171 países, fornece uma indicação clara de que a maior atenção dada à saúde mental nos últimos anos ainda não resultou num aumento da escala de serviços mentais de qualidade que estejam alinhados com as reais necessidades. Esta compilação de dados fornecidos por países de todo o mundo sobre políticas de saúde mental é também o mecanismo para monitorar o progresso em direção ao cumprimento das metas do Plano de Ação Integral de Saúde Mental da OMS.\n1 Mental Health ATLAS 2020 (who.int)\nNenhuma das metas para a saúde mental, prestação de serviços de saúde mental em ambientes comunitários, promoção e prevenção da saúde mental e fortalecimento dos sistemas de informação esteve perto de ser alcançada.\nEm 2020, apenas 51% dos 194 Estados-Membros da OMS relataram que a sua política ou plano de saúde mental estava em consonância com os instrumentos internacionais e regionais de direitos humanos, muito aquém da meta de 80%. E apenas 52% dos países cumpriram a meta relativa aos programas de promoção e prevenção de saúde mental, também muito abaixo da meta de 80%.\nAs metas globais registradas no Atlas de Saúde Mental são do Plano de Ação Integral de Saúde Mental da OMS foi estendido para 2030 e inclui novas metas para a inclusão de problemas de saúde mental e apoio psicossocial em planos de preparação para emergências, integração da saúde mental na atenção primária à saúde e pesquisa em saúde mental.\nEm Portugal, as perturbações mentais são, de entre as doenças crónicas, a primeira causa de incapacidade.\nNo preâmbulo do Decreto-Lei n.º 113/2021, de 14 de dezembro, que estabelece os princípios gerais e as regras da organização e funcionamento dos serviços de saúde mental, refere-se que “as perturbações psiquiátricas têm uma prevalência de 22,9%, colocando Portugal num preocupante segundo lugar entre os países europeus, com 60 % destes doentes sem terem acesso a cuidados de saúde mental. Especificamente, a depressão afeta 10% dos por"
+ }
+]

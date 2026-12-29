@@ -1,0 +1,272 @@
+[
+ {
+  "key": "263757:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar programa de eficiência energética das casas."
+ },
+ {
+  "key": "304183:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reflorestar e renaturalizar parque natural ardido."
+ },
+ {
+  "key": "263679:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Antecipa por lei a data da neutralidade climática."
+ },
+ {
+  "key": "263817:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria o crime de ecocídio no Código Penal."
+ },
+ {
+  "key": "263495:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda cumprir a Lei de Bases do Clima."
+ },
+ {
+  "key": "273962:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda investir em fileira de energia renovável e baterias."
+ },
+ {
+  "key": "284008:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda compatibilizar renováveis com proteção ambiental e biodiversidade."
+ },
+ {
+  "key": "304195:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda plano de reflorestação para parque natural."
+ },
+ {
+  "key": "304388:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda proteção de ecossistemas marinhos no plano de energia e clima."
+ },
+ {
+  "key": "263600:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda orçamentação verde e metas sustentáveis no Programa de Estabilidade."
+ },
+ {
+  "key": "315227:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda IVA reduzido para equipamentos de energia renovável."
+ },
+ {
+  "key": "315200:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda proteção da biodiversidade e fim de cortes rasos em áreas classificadas."
+ },
+ {
+  "key": "315425:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda agilizar comunidades de energia renovável e isentá-las de tarifas."
+ },
+ {
+  "key": "356174:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio à reconstrução após fenómenos extremos; sem efeito na linha climática."
+ },
+ {
+  "key": "356258:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Alarga por lei o acesso às comunidades de energia renovável."
+ },
+ {
+  "key": "346011:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda financiar planos climáticos e aprovar orçamentos de carbono."
+ },
+ {
+  "key": "346017:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reafirmar neutralidade em 2045 e aprovar planos climáticos."
+ },
+ {
+  "key": "356239:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda acelerar registo de autoconsumo e comunidades de energia renovável."
+ },
+ {
+  "key": "356211:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda proteger uma zona húmida concreta."
+ },
+ {
+  "key": "356260:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda estratégia nacional com metas para comunidades de energia renovável."
+ },
+ {
+  "key": "315189:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria o crime de ecocídio para emissões nocivas graves."
+ },
+ {
+  "key": "346018:clima",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga o IRS Verde e o artigo da emergência climática na Lei de Bases."
+ },
+ {
+  "key": "346008:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Obriga orçamentos públicos a respeitar as metas climáticas."
+ },
+ {
+  "key": "356070:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda inventário e painéis solares em edifícios públicos."
+ },
+ {
+  "key": "356226:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede avaliação e publicação de dados sobre comunidades de energia; sem mudança de regras."
+ },
+ {
+  "key": "356248:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda proteção de zona húmida e classificação como área protegida local."
+ },
+ {
+  "key": "315423:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Retira limites geográficos e eleva limite de potência do autoconsumo renovável."
+ },
+ {
+  "key": "377410:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede avaliação sobre trabalhadores e clima extremo; sem efeito nas metas."
+ },
+ {
+  "key": "356217:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio financeiro a entidades de proteção animal após tempestade."
+ },
+ {
+  "key": "315579:clima",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria contrato para renováveis e aprovação tácita de licenças de autoconsumo."
+ },
+ {
+  "key": "315056:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda cumprir a Lei de Bases do Clima e restringir óleo de palma."
+ },
+ {
+  "key": "315499:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reflorestação com espécies autóctones."
+ },
+ {
+  "key": "377435:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Dá aos consumidores informação climática nos postos de combustível."
+ },
+ {
+  "key": "315055:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda orçamento de carbono com limite de emissões em 2030."
+ },
+ {
+  "key": "315054:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda eliminar subsídios aos combustíveis fósseis até 2030."
+ },
+ {
+  "key": "315426:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda metas e lei contra poluição luminosa."
+ },
+ {
+  "key": "377503:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Taxa lucros excedentários da energia; não move metas ou regras ambientais."
+ },
+ {
+  "key": "121482:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Despenaliza a morte medicamente assistida em condições definidas."
+ },
+ {
+  "key": "121460:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça no Código Penal a proteção por orientação sexual e identidade de género."
+ },
+ {
+  "key": "131709:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Proíbe e criminaliza práticas de conversão."
+ },
+ {
+  "key": "152029:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça a autodeterminação de género nas escolas."
+ },
+ {
+  "key": "152743:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Criminaliza práticas de conversão de orientação ou identidade de género."
+ },
+ {
+  "key": "172886:costumes",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda condenar lei anti-LGBTI e acolher refugiados LGBTI."
+ },
+ {
+  "key": "121331:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Despenaliza a morte medicamente assistida em condições definidas."
+ },
+ {
+  "key": "121467:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Despenaliza a morte medicamente assistida em condições definidas."
+ }
+]

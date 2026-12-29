@@ -41,6 +41,15 @@ export function createMini(S: Shared): Game & { enter(): void } {
     return mr.miniMoves(pp.lawMoves(true, UNITS, u => au.includes(u), u => one(law.pos[u])));
   };
   const flip = (m: mr.Moves, want: boolean): mr.Moves => Object.fromEntries(Object.entries(m).map(([u, v]) => [u, v === null ? null : want ? v : -v]));
+  /**
+   * The universal score (scoring.ts fitOf, 29-12-2026), the same rule as every game: each answer moves a party +1 (voted like you), 0
+   * (abstained) or −1 (the other way), the author as its own vote (no bonus): «como tu − ao contrário», exactly the counts on screen.
+   * The Sim-habit bias is handled in the deck (mini-rules balancedHalf), not by weighting answers.
+   */
+  const scored = (gs: mr.Given[]) =>
+    pp.ledger(gs.map(g => ({ proof: 'vota' as const, moves: Object.fromEntries(Object.entries(flip(g.cand.moves, g.want)).map(([u, v]) => [u, v === null || v === undefined ? null : Math.sign(v)])) })), UNITS);
+  /** A score as printed: «+3», «−1», «0». */
+  const fmt = (p: number): string => pp.signed(Math.round(p));
   const given = (): mr.Given[] => M.ans.filter(x => x.a !== 'skip').map(x => ({ cand: x.cand, want: x.a === 'F' }));
   /**
    * The questions of a tema key: those written for its life cards, or (an area of the Parliament) every question whose law sits in one of its
@@ -97,17 +106,17 @@ export function createMini(S: Shared): Game & { enter(): void } {
   /** Running read, from the third answer on: the three candidacies closest so far (ties kept, counts only, never «vota X»). The same ledger as the end screen. */
   const running = (): string => {
     const gs = given(); if (gs.length < 5) return '';
-    const sc = pp.ledger(gs.map(g => ({ proof: 'vota' as const, moves: flip(g.cand.moves, g.want) })), UNITS);
+    const sc = scored(gs);
     const order = [...UNITS].filter(u => sc[u].pts !== null).sort((x, y) => pp.keyOf(sc[y]) - pp.keyOf(sc[x]) || UNITS.indexOf(x) - UNITS.indexOf(y));
     if (order.length < 2) return '';
     const cut = Math.max(1, sc[order[Math.min(2, order.length - 1)]].pts as number), top = order.filter(u => (sc[u].pts as number) >= cut).slice(0, 4);
     if (!top.length) return '';
-    return `<p class="mini-run" role="status"><span class="muted">Até agora</span> ${top.map(u => `${chip(u)}<b>${esc(pp.signed(sc[u].pts as number))}</b>`).join(' ')}</p>`;
+    return `<p class="mini-run" role="status"><span class="muted">Até agora</span> ${top.map(u => `${chip(u)}<b>${esc(fmt(sc[u].pts as number))}</b>`).join(' ')}</p>`;
   };
   /** «Mais perto» (S.strip): the same ledger and order as the end screen, from the 3rd real answer. Not drawn (owner 11-12-2026): the
    * answer box («Como tu / Ao contrário») already names the parties after every answer. Kept for reuse. */
   const live = (): string => {
-    const gs = given(), sc = pp.ledger(gs.map(g => ({ proof: 'vota' as const, moves: flip(g.cand.moves, g.want) })), UNITS);
+    const gs = given(), sc = scored(gs);
     return S.strip(UNITS.map(u => ({ u, v: sc[u].pts === null ? null : pp.keyOf(sc[u]) })), { on: gs.length >= 3 });
   };
   const fbView = (): string => {
@@ -131,14 +140,14 @@ export function createMini(S: Shared): Game & { enter(): void } {
   };
 
   const endView = (): string => {
-    const gs = given(), sc = pp.ledger(gs.map(g => ({ proof: 'vota' as const, moves: flip(g.cand.moves, g.want) })), UNITS);
+    const gs = given(), sc = scored(gs);
     const order = [...UNITS].sort((x, y) => pp.keyOf(sc[y]) - pp.keyOf(sc[x]) || UNITS.indexOf(x) - UNITS.indexOf(y));
     const measured = order.filter(u => sc[u].pts !== null);
     if (!gs.length || !measured.length) {
       return `<div class="scr mini">${bar('Rápido e simples', 'resultado')}${endScreen({ sentence: '<p class="dec-k">Sem resultado</p><h2 style="font-size:28px">Respondeste «Não sei» a tudo</h2>', buttons: endButtons(null, 'restart') })}</div>${toast()}`;
     }
     // Ties are never split (owner rule): every party tied for 1st is named, and the proof rows take everyone tied with the 3rd.
-    const top = measured.filter(u => (sc[u].pts as number) === (sc[measured[0]].pts as number)), max = Math.max(1, ...measured.map(u => Math.abs(sc[u].pts as number)));
+    const top = measured.filter(u => (sc[measured[0]].pts as number) - (sc[u].pts as number) < scoring.TIE_FIT), max = Math.max(1, ...measured.map(u => Math.abs(sc[u].pts as number)));
     const count = (u: string) => {
       // A law it proposed and you answered «Não» is against you (−1,25), not «como tu» (playtest 14-12-2026 r3 check: it was counted as written,
       // and «autor» was added to «como tu»). `wrote` = proposed and with you; `wroteNo` = proposed and against you (still «autor» in the proof row).
@@ -151,7 +160,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
     // Each row says what its bar is made of, in words (playtest 14-12-2026 r3: «PS last with no reason», «only party letters, no score»).
     const counts = (u: string): string => { const c = count(u), ab = gs.filter(g => flip(g.cand.moves, g.want)[u] === 0).length;
       return `<small class="rk-c">${[`${c.with_ + c.wrote} como tu`, c.against ? `${c.against} ao contrário` : '', ab ? `${ab} ${ab === 1 ? 'abstenção' : 'abstenções'}` : ''].filter(Boolean).join(' · ')}</small>`; };
-    const rows = order.map(u => { const p = sc[u].pts, w = p === null ? 0 : Math.round((neg ? 50 : 100) * Math.abs(p) / max); return `<li class="${top.includes(u) ? '' : 'out'}">${chip(u)}<span class="tr${neg ? ' two' : ''}"><span class="${p !== null && p < 0 ? 'ng' : ''}" style="width:${w}%"></span></span><span class="v">${p === null ? '—' : esc(pp.signed(p))}</span>${counts(u)}</li>`; });
+    const rows = order.map(u => { const p = sc[u].pts, w = p === null ? 0 : Math.round((neg ? 50 : 100) * Math.abs(p) / max); return `<li class="${top.includes(u) ? '' : 'out'}">${chip(u)}<span class="tr${neg ? ' two' : ''}"><span class="${p !== null && p < 0 ? 'ng' : ''}" style="width:${w}%"></span></span><span class="v">${p === null ? '—' : esc(fmt(p))}</span>${counts(u)}</li>`; });
     // «Não sei» answers are not counted: say so where the count is (playtest 14-12-2026 r4: «nestas 8 perguntas» after 10 answers).
     const sk = M.ans.filter(x => x.a === 'skip').length, skTxt = sk ? ` · ${sk} «Não sei» não ${sk === 1 ? 'conta' : 'contam'}` : '';
     // «As tuas respostas» (owner 16-12-2026): each answer and, on a tap, who voted like you, the other way, in between. Replaces «Porquê».
@@ -171,7 +180,7 @@ export function createMini(S: Shared): Game & { enter(): void } {
       report: S.report(repRows, skipped) + S.notRec,
       go: top,
       buttons: endButtons(null, 'restart'),
-      rules: 'Autor +1,25, como tu +1, abstenção 0, ao contrário −1; «Não sei» não conta. Em regra, um partido não propõe mais de 2 das 10 perguntas.'
+      rules: 'Como tu +1, abstenção 0, ao contrário −1, quem propôs a lei conta como qualquer voto; «Não sei» não conta. Em regra, um partido não propõe mais de 2 das 10 perguntas.'
     })}</div>${toast()}`;
   };
 

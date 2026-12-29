@@ -8,6 +8,7 @@ import * as pp from './percurso-pontos';
 import { one } from './dossier';
 import { pontos } from './pontos';
 import * as cr from './claras-rules';
+import * as scoring from './scoring';
 import { entry, fieldShort } from './vota-tu-entry';
 
 /*
@@ -384,11 +385,11 @@ export function createClaras(S: Shared): Game & { enter(): void } {
     for (const a of allVotes()) { const v = M.ans[`v:${a.law.id}`], p = a.pos[u]; if (v === undefined || a.by.includes(u) || !p || p === 'A') continue; if ((p === 'F') === v) same++; else apart++; }
     return { same, apart };
   }
-  const sg = (v: number | null) => (v === null ? '—' : pp.signed(v));
+  const sg = (v: number | null) => { if (v === null) return '—'; const r = Math.round(v * 10) / 10; return pp.signed(r, Number.isInteger(r) ? 0 : 1); };
   function rankRows(sc: Record<string, pp.Pts>): { order: string[]; top: string[]; rows: string } {
     const f = M.field, order = [...f].sort((x, y) => pp.keyOf(sc[y]) - pp.keyOf(sc[x]) || f.indexOf(x) - f.indexOf(y));
     const measured = order.filter(u => sc[u].pts !== null);
-    const best = measured.length ? sc[measured[0]].pts : null, top = measured.filter(u => sc[u].pts === best); // ties never split (owner rule)
+    const best = measured.length ? sc[measured[0]].pts : null, top = measured.filter(u => (best as number) - (sc[u].pts as number) < scoring.TIE_FIT); // ties never split (owner rule); a gap under TIE_FIT is a tie
     const max = Math.max(1, ...measured.map(u => Math.abs(sc[u].pts as number)));
     const rows = order.map(u => { const p = sc[u].pts; return `<li class="${top.includes(u) ? '' : 'out'}">${chip(u)}<span class="tr"><span style="width:${p === null ? 0 : Math.max(0, Math.round(100 * p / max))}%"></span></span><span class="v">${sg(p)}</span></li>`; }).join('');
     return { order, top, rows };
@@ -509,7 +510,7 @@ export function createClaras(S: Shared): Game & { enter(): void } {
       ${apart.length ? `<div class="ac-split"><p class="ac-split-h">${apart.length === 1 ? '1 proposta' : `${apart.length} propostas`}: um a favor, outro contra</p><ul>${shown.map(row).join('')}</ul>
         ${apart.length > shown.length ? `<button type="button" class="btn wide ac-allsplit" data-act="allsplit">Ver todas <span class="muted">· mais ${apart.length - shown.length}</span></button>` : ''}</div>` : '<p class="muted">Nunca votaram um a favor e o outro contra.</p>'}`;
   }
-  const RULE = '«Dizem e fazem?» junta três provas de cada partido, num dos oito temas do Vota tu (o mesmo cartão que escolhes nos outros jogos), em três rondas seguidas: Dizem, Propõem, Votam. Cada ronda tem 2 ou 3 passos quando há material para isso (um partido sem mais nada fica de fora desse passo; com muito pouco, a ronda tem só 1). «Dizem»: em cada passo, uma frase do programa eleitoral de 2025 de cada partido, palavra por palavra, com a página; só entram frases que não dizem o nome de nenhum partido e que são do tema. «Propõem»: em cada passo, uma proposta que cada partido levou ao Parlamento nesta legislatura (primeiro as leis que passaram, depois as outras leis, depois as recomendações ao Governo, que não são lei); as do Governo contam pela AD; uma proposta de dois partidos só aparece uma vez. «Votam»: até três propostas do tema por passo em que os partidos em jogo votaram uns a favor e outros contra (primeiro as leis), na primeira votação. Os pontos: uma frase com que concordas +1, sem concordar −1; uma proposta em que votavas a favor +1,25, contra −1,25; em cada proposta que votas, quem a propôs ±1,25 e cada outro partido +1 se votou como tu, −1 se ao contrário, 0 se se absteve. Um partido sem frase ou sem proposta num passo não ganha nem perde nesse passo. «Palavra dada»: depois de responderes a uma frase, podes apostar, antes de as cartas virarem, se esse partido teve alguma lei sobre o tema aprovada numa votação nesta legislatura (uma recomendação ao Governo não é lei). A aposta é opcional e não conta para os pontos dos partidos: só diz quantas acertaste. Não é uma recomendação de voto: é a contagem das tuas respostas.';
+  const RULE = '«Dizem e fazem?» junta três provas de cada partido, num dos oito temas do Vota tu (o mesmo cartão que escolhes nos outros jogos), em três rondas seguidas: Dizem, Propõem, Votam. Cada ronda tem 2 ou 3 passos quando há material para isso (um partido sem mais nada fica de fora desse passo; com muito pouco, a ronda tem só 1). «Dizem»: em cada passo, uma frase do programa eleitoral de 2025 de cada partido, palavra por palavra, com a página; só entram frases que não dizem o nome de nenhum partido e que são do tema. «Propõem»: em cada passo, uma proposta que cada partido levou ao Parlamento nesta legislatura (primeiro as leis que passaram, depois as outras leis, depois as recomendações ao Governo, que não são lei); as do Governo contam pela AD; uma proposta de dois partidos só aparece uma vez. «Votam»: até três propostas do tema por passo em que os partidos em jogo votaram uns a favor e outros contra (primeiro as leis), na primeira votação. Os pontos: uma frase com que concordas +1, sem concordar −1; uma proposta em que votavas a favor +2, contra −2; em cada proposta que votas, quem a propôs ±2 e cada outro partido +1 se votou como tu, −1 se ao contrário, 0 se se absteve. Um partido sem frase ou sem proposta num passo não ganha nem perde nesse passo. «Palavra dada»: depois de responderes a uma frase, podes apostar, antes de as cartas virarem, se esse partido teve alguma lei sobre o tema aprovada numa votação nesta legislatura (uma recomendação ao Governo não é lei). A aposta é opcional e não conta para os pontos dos partidos: só diz quantas acertaste. Não é uma recomendação de voto: é a contagem das tuas respostas.';
 
   /** A saved game waits here until the programmes file is in (its sentences need it). */
   let pend: St | null = null;

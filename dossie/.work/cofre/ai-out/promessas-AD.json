@@ -1,0 +1,962 @@
+[
+ {
+  "promise": "AD-p203-2",
+  "vote": "193388",
+  "why": "Aumento do salário mínimo; montante da iniciativa não consta, AD votou contra.",
+  "verdict": "meio"
+ },
+ {
+  "promise": "AD-p017-2",
+  "vote": "193386",
+  "verdict": "coerente",
+  "why": "Reforço do salário mínimo e médio; AD votou a favor."
+ },
+ {
+  "promise": "AD-p076-10",
+  "vote": "139072",
+  "verdict": "coerente",
+  "why": "Recomenda melhorar a inclusão dos pais na educação inclusiva; AD votou a favor."
+ },
+ {
+  "promise": "AD-p134-1",
+  "vote": "140187",
+  "verdict": "meio",
+  "why": "Aumento do SMN para 1020€ em 2026, mais rápido que os 1100€ em 2029; AD votou contra."
+ },
+ {
+  "promise": "AD-p208-2",
+  "vote": "193387",
+  "verdict": "meio",
+  "why": "Aumento do SMN para 1010€; trajetória e meta diferentes da promessa; AD votou contra."
+ },
+ {
+  "promise": "AD-p267-3",
+  "vote": "193053",
+  "verdict": "coerente",
+  "why": "Recomenda a reforma a tempo parcial; AD votou a favor."
+ },
+ {
+  "promise": "AD-p148-2",
+  "vote": "193632",
+  "verdict": "meio",
+  "why": "Reforço de apoio a cuidadores informais (só título); Bolsa de Cuidadores não referida; AD votou contra."
+ },
+ {
+  "promise": "AD-p124-9",
+  "vote": "170905",
+  "verdict": "coerente",
+  "why": "Recomenda criar a especialidade de Medicina Paliativa; AD votou a favor."
+ },
+ {
+  "promise": "AD-p018-11",
+  "vote": "139078",
+  "verdict": "coerente",
+  "why": "Cria a UNEF na PSP; AD votou a favor."
+ },
+ {
+  "promise": "AD-p047-1",
+  "vote": "193388",
+  "verdict": "meio",
+  "why": "Aumento do SMN, sem montante conhecido; a promessa fala de atualização anual de 56,58€; AD votou contra."
+ },
+ {
+  "promise": "AD-p140-3",
+  "vote": "139078",
+  "verdict": "coerente",
+  "why": "Cria a UNEF na PSP; AD votou a favor."
+ },
+ {
+  "promise": "AD-p146-9",
+  "vote": "171387",
+  "verdict": "coerente",
+  "why": "Recomenda benefícios fiscais para empresas com creches; AD votou a favor."
+ },
+ {
+  "promise": "AD-p097-11",
+  "vote": "172652",
+  "verdict": "meio",
+  "why": "Recomenda estratégia contra a poluição luminosa, com metas mais exigentes; AD votou contra."
+ },
+ {
+  "promise": "AD-p183-8",
+  "vote": "140023",
+  "verdict": "meio",
+  "why": "Recomenda valorização dos bombeiros, sem referir o Estatuto; AD absteve-se."
+ },
+ {
+  "promise": "AD-p183-9",
+  "vote": "139720",
+  "verdict": "meio",
+  "why": "Unidade de missão para reorganizar o setor operacional dos bombeiros; AD absteve-se."
+ },
+ {
+  "promise": "AD-p171-6",
+  "vote": "193064",
+  "verdict": "coerente",
+  "why": "Recomenda estratégia para o património da Justiça; AD votou a favor."
+ },
+ {
+  "promise": "AD-p122-6",
+  "vote": "193133",
+  "verdict": "meio",
+  "why": "Recomenda reforço do acesso à PMA no SNS; AD absteve-se."
+ },
+ {
+  "promise": "AD-p047-2",
+  "vote": "193387",
+  "verdict": "meio",
+  "why": "Aumento do SMN para 1010€; a promessa é a atualização de 60,52€ em 2027-2028; AD votou contra."
+ },
+ {
+  "promise": "AD-p124-6",
+  "vote": "193632",
+  "verdict": "meio",
+  "why": "Reforço do apoio a cuidadores informais (só título); formação não referida; AD votou contra."
+ },
+ {
+  "promise": "AD-p123-8",
+  "vote": "139011",
+  "verdict": "coerente",
+  "why": "Recomenda atualizar o Plano Nacional de Vacinação para adultos; AD votou a favor."
+ },
+ {
+  "promise": "AD-p124-7",
+  "vote": "170904",
+  "verdict": "coerente",
+  "why": "Recomenda reforço dos cuidados paliativos pediátricos; AD votou a favor."
+ },
+ {
+  "promise": "AD-p119-5",
+  "vote": "171541",
+  "verdict": "coerente",
+  "why": "Recomenda programa alargado de rastreios oncológicos; AD votou a favor."
+ },
+ {
+  "promise": "AD-p076-12",
+  "vote": "171967",
+  "verdict": "meio",
+  "why": "Recomenda grupo de recrutamento de Português Língua Não Materna; AD votou contra."
+ },
+ {
+  "promise": "AD-p221-4",
+  "vote": "139607",
+  "verdict": "meio",
+  "why": "Reduz IRC e elimina o 1.º escalão da derrama estadual; só em parte igual à promessa; AD votou contra."
+ },
+ {
+  "promise": "AD-p075-3",
+  "vote": "171383",
+  "verdict": "contradiz",
+  "why": "Garante pré-escolar público gratuito e universal; AD votou contra."
+ },
+ {
+  "promise": "AD-p077-7",
+  "vote": "193599",
+  "verdict": "contradiz",
+  "why": "Salvaguarda o ensino artístico especializado e o seu financiamento; AD votou contra."
+ },
+ {
+  "promise": "AD-p170-5",
+  "vote": "171469",
+  "verdict": "sem_relacao",
+  "why": "Carreira de medicina dentária no SNS; a promessa é sobre medicina legal."
+ },
+ {
+  "promise": "AD-p145-2",
+  "vote": "172238",
+  "verdict": "coerente",
+  "why": "Recomenda subir a consignação do IRS para 1,5%; AD votou a favor."
+ },
+ {
+  "promise": "AD-p102-6",
+  "vote": "139642",
+  "verdict": "meio",
+  "why": "Recomenda formação dos agentes do SGIFR; AD absteve-se."
+ },
+ {
+  "promise": "AD-p249-3",
+  "vote": "139670",
+  "verdict": "coerente",
+  "why": "Suspende a reprivatização da TAP; AD votou contra."
+ },
+ {
+  "promise": "AD-p147-8",
+  "vote": "139920",
+  "verdict": "coerente",
+  "why": "Aprova o Estatuto da Pessoa Idosa; AD votou a favor."
+ },
+ {
+  "promise": "AD-p191-7",
+  "vote": "139194",
+  "verdict": "coerente",
+  "why": "Recomenda solução de dois Estados e cessar-fogo; AD votou a favor."
+ },
+ {
+  "promise": "AD-p159-5",
+  "vote": "193374",
+  "verdict": "meio",
+  "why": "Regulamentação do jogo online (só título); AD votou contra."
+ },
+ {
+  "promise": "AD-p097-8",
+  "vote": "172036",
+  "verdict": "meio",
+  "why": "Recomenda valorizar a carreira dos inspetores da IGAMAOT; AD absteve-se."
+ },
+ {
+  "promise": "AD-p077-9",
+  "vote": "160602",
+  "verdict": "meio",
+  "why": "Recomenda atualizar o apoio por turma nos contratos; AD absteve-se."
+ },
+ {
+  "promise": "AD-p170-6",
+  "vote": "139903",
+  "verdict": "sem_relacao",
+  "why": "Carreira de técnico auxiliar de educação nas escolas; não abrange a DGRSP."
+ },
+ {
+  "promise": "AD-p149-9",
+  "vote": "193631",
+  "verdict": "contradiz",
+  "why": "Revisão do Estatuto do Cuidador Informal e reforço de direitos; AD votou contra."
+ },
+ {
+  "promise": "AD-p082-6",
+  "vote": "139676",
+  "verdict": "contradiz",
+  "why": "Recomenda residências públicas para estudantes; AD votou contra."
+ },
+ {
+  "promise": "AD-p119-3",
+  "vote": "170885",
+  "verdict": "contradiz",
+  "why": "Recomenda reforçar cuidados continuados e paliativos; AD votou contra."
+ },
+ {
+  "promise": "AD-p155-10",
+  "vote": "140296",
+  "verdict": "contradiz",
+  "why": "Recomenda avaliar o cumprimento da lei das acessibilidades; AD votou contra."
+ },
+ {
+  "promise": "AD-p120-7",
+  "vote": "139025",
+  "verdict": "coerente",
+  "why": "Recomenda construir o Hospital Central do Algarve; AD votou a favor."
+ },
+ {
+  "promise": "AD-p123-9",
+  "vote": "171542",
+  "verdict": "sem_relacao",
+  "why": "Reforço do rastreio oncológico; a promessa é rastreio não oncológico."
+ },
+ {
+  "promise": "AD-p175-1",
+  "vote": "139137",
+  "verdict": "coerente",
+  "why": "Altera estatutos dos magistrados e a LOSJ; AD votou a favor."
+ },
+ {
+  "promise": "AD-p113-4",
+  "vote": "193463",
+  "verdict": "contradiz",
+  "why": "Recomenda rever a Lei das Finanças das Regiões Autónomas; AD votou contra."
+ },
+ {
+  "promise": "AD-p093-11",
+  "vote": "172148",
+  "verdict": "contradiz",
+  "why": "Alivia limites às comunidades de energia e ao autoconsumo; AD votou contra."
+ },
+ {
+  "promise": "AD-p102-7",
+  "vote": "193638",
+  "verdict": "sem_relacao",
+  "why": "Carreira dos bombeiros sapadores; a promessa é sobre sapadores florestais."
+ },
+ {
+  "promise": "AD-p081-12",
+  "vote": "140101",
+  "verdict": "coerente",
+  "why": "Revê o regime jurídico das instituições de ensino superior; AD votou a favor."
+ },
+ {
+  "promise": "AD-p230-4",
+  "vote": "160617",
+  "verdict": "contradiz",
+  "why": "Recomenda a conta-corrente entre Estado e empresas; AD votou contra."
+ },
+ {
+  "promise": "AD-p146-4",
+  "vote": "171248",
+  "verdict": "contradiz",
+  "why": "Recomenda reforçar o programa Creche Feliz; AD votou contra."
+ },
+ {
+  "promise": "AD-p095-7",
+  "vote": "139614",
+  "verdict": "sem_relacao",
+  "why": "Regime jurídico da cibersegurança; a promessa é sobre partilha de infraestruturas."
+ },
+ {
+  "promise": "AD-p018-6",
+  "vote": "171153",
+  "verdict": "meio",
+  "why": "Reforça ação social no superior, sem tratar da bolsa mínima; AD votou contra."
+ },
+ {
+  "promise": "AD-p195-11",
+  "vote": "193361",
+  "verdict": "sem_relacao",
+  "why": "Estratégia de diplomacia para a IA; a promessa é diplomacia científica."
+ },
+ {
+  "promise": "AD-p121-4",
+  "vote": "170915",
+  "verdict": "sem_relacao",
+  "why": "Equipas pediátricas de paliativos; a promessa é sobre apoio domiciliário."
+ },
+ {
+  "promise": "AD-p162-3",
+  "vote": "172036",
+  "verdict": "sem_relacao",
+  "why": "Carreira dos inspetores da IGAMAOT; a promessa é a atuação coordenada IGF-IGAMAOT."
+ },
+ {
+  "promise": "AD-p145-1",
+  "vote": "140187",
+  "verdict": "sem_relacao",
+  "why": "Aumento do salário mínimo; a promessa é o valor do CSI."
+ },
+ {
+  "promise": "AD-p076-9",
+  "vote": "139073",
+  "verdict": "coerente",
+  "why": "Recomenda rever o Regime Jurídico da Educação Inclusiva; AD votou a favor."
+ },
+ {
+  "promise": "AD-p192-12",
+  "vote": "193361",
+  "verdict": "sem_relacao",
+  "why": "Estratégia de IA e segurança; a promessa é a estratégia digital da UE."
+ },
+ {
+  "promise": "AD-p130-7",
+  "vote": "172025",
+  "verdict": "coerente",
+  "why": "Recomenda cedência de imóveis públicos devolutos; AD votou a favor."
+ },
+ {
+  "promise": "AD-p195-5",
+  "vote": "140398",
+  "verdict": "sem_relacao",
+  "why": "Representação em Taiwan; a promessa é sobre o estatuto do Camões."
+ },
+ {
+  "promise": "AD-p155-9",
+  "vote": "139614",
+  "verdict": "sem_relacao",
+  "why": "Regime da cibersegurança; a promessa é sobre acessibilidades."
+ },
+ {
+  "promise": "AD-p188-2",
+  "vote": "140124",
+  "verdict": "sem_relacao",
+  "why": "Autonomia estratégica europeia na defesa; a promessa é formação em segurança e defesa."
+ },
+ {
+  "promise": "AD-p195-4",
+  "vote": "140398",
+  "verdict": "sem_relacao",
+  "why": "Representação em Taiwan; a promessa é sobre a lei orgânica do Camões."
+ },
+ {
+  "promise": "AD-p124-8",
+  "vote": "170885",
+  "verdict": "meio",
+  "why": "Reforça cuidados continuados e paliativos e articulação com cuidados domiciliários; AD votou contra."
+ },
+ {
+  "promise": "AD-p179-2",
+  "vote": "171794",
+  "verdict": "meio",
+  "why": "Suplemento para o pessoal da UNEF, não a sua criação; AD votou contra."
+ },
+ {
+  "promise": "AD-p153-3",
+  "vote": "139626",
+  "verdict": "sem_relacao",
+  "why": "Autoriza transpor a diretiva de cibersegurança; a promessa é a transparência salarial."
+ },
+ {
+  "promise": "AD-p155-5",
+  "vote": "172143",
+  "verdict": "contradiz",
+  "why": "Recomenda rever legislação sobre crimes de ódio e discriminação; AD votou contra."
+ },
+ {
+  "promise": "AD-p239-7",
+  "vote": "193400",
+  "verdict": "sem_relacao",
+  "why": "Modernização do controlo das pescas; a promessa é a administração pública digital."
+ },
+ {
+  "promise": "AD-p173-11",
+  "vote": "170890",
+  "verdict": "contradiz",
+  "why": "Plano de emergência para a jurisdição administrativa e fiscal; AD votou contra."
+ },
+ {
+  "promise": "AD-p154-8",
+  "vote": "170717",
+  "verdict": "sem_relacao",
+  "why": "Transparência de dados de violência doméstica no RASI; a promessa é o regulamento da BDVMVD."
+ },
+ {
+  "promise": "AD-p221-3",
+  "vote": "139608",
+  "verdict": "contradiz",
+  "why": "Reduz o IRC para 17% e taxa menor para PME; AD votou contra."
+ },
+ {
+  "promise": "AD-p143-4",
+  "vote": "193400",
+  "verdict": "sem_relacao",
+  "why": "Digitalização do controlo das pescas; a promessa é sobre a AIMA."
+ },
+ {
+  "promise": "AD-p149-10",
+  "vote": "182924",
+  "verdict": "contradiz",
+  "why": "Reforça respostas de descanso do cuidador informal; AD votou contra."
+ },
+ {
+  "promise": "AD-p153-6",
+  "vote": "139767",
+  "verdict": "sem_relacao",
+  "why": "Apoio à renda e apoio jurídico a vítimas; a promessa é a teleassistência."
+ },
+ {
+  "promise": "AD-p154-3",
+  "vote": "139767",
+  "verdict": "sem_relacao",
+  "why": "Apoio à renda e apoio jurídico a vítimas; a promessa é a Comissão de Proteção às Vítimas."
+ },
+ {
+  "promise": "AD-p093-13",
+  "vote": "150541",
+  "verdict": "coerente",
+  "why": "Recomenda manter o apoio da botija de gás; AD votou a favor."
+ },
+ {
+  "promise": "AD-p190-2",
+  "vote": "193454",
+  "verdict": "sem_relacao",
+  "why": "Contribuição sobre lucros excedentários da energia; a promessa é cumprir metas climáticas da UE."
+ },
+ {
+  "promise": "AD-p135-3",
+  "vote": "140105",
+  "verdict": "coerente",
+  "why": "Recomenda incentivos à conciliação trabalho-família; AD votou a favor."
+ },
+ {
+  "promise": "AD-p104-4",
+  "vote": "171559",
+  "verdict": "sem_relacao",
+  "why": "Dados do alojamento local; a promessa é partilha de dados entre agricultores."
+ },
+ {
+  "promise": "AD-p097-12",
+  "vote": "139207",
+  "verdict": "contradiz",
+  "why": "Intensifica a proteção dos animais de companhia; AD votou contra."
+ },
+ {
+  "promise": "AD-p171-5",
+  "vote": "170903",
+  "verdict": "sem_relacao",
+  "why": "Pensões da PSP; a promessa é recrutamento na Polícia Judiciária."
+ },
+ {
+  "promise": "AD-p081-11",
+  "vote": "140101",
+  "verdict": "coerente",
+  "why": "Revê o regime jurídico das instituições de ensino superior; AD votou a favor."
+ },
+ {
+  "promise": "AD-p098-2",
+  "vote": "193251",
+  "verdict": "meio",
+  "why": "Atualização do diagnóstico e reforço da rede de CRO; AD absteve-se."
+ },
+ {
+  "promise": "AD-p120-10",
+  "vote": "171469",
+  "verdict": "sem_relacao",
+  "why": "Carreira de médicos dentistas no SNS; a promessa é um programa de saúde oral com privados."
+ },
+ {
+  "promise": "AD-p017-7",
+  "vote": "172022",
+  "verdict": "contradiz",
+  "why": "Alarga a isenção de IMT na compra de casa; AD votou contra."
+ },
+ {
+  "promise": "AD-p204-2",
+  "vote": "193038",
+  "verdict": "contradiz",
+  "why": "Reduz o IRS com dedução específica de 6 mil euros; AD votou contra."
+ },
+ {
+  "promise": "AD-p123-12",
+  "vote": "171478",
+  "verdict": "meio",
+  "why": "Carreira de médico dentista no SNS; só indiretamente reforça a saúde oral; AD votou contra."
+ },
+ {
+  "promise": "AD-p171-4",
+  "vote": "160597",
+  "verdict": "sem_relacao",
+  "why": "Pagamento de trasladação de reclusos; a promessa é a orgânica da DGRSP."
+ },
+ {
+  "promise": "AD-p124-5",
+  "vote": "170881",
+  "verdict": "sem_relacao",
+  "why": "Atualiza apoios às unidades de cuidados continuados; não trata de equipas permanentes."
+ },
+ {
+  "promise": "AD-p085-2",
+  "vote": "193246",
+  "verdict": "meio",
+  "why": "Aprova o Orçamento do Estado 2027; verba da cultura não consta."
+ },
+ {
+  "promise": "AD-p175-13",
+  "vote": "160596",
+  "verdict": "sem_relacao",
+  "why": "Pagamento de trasladação de reclusos; a promessa é a Lei Tutelar Educativa."
+ },
+ {
+  "promise": "AD-p141-2",
+  "vote": "172105",
+  "verdict": "meio",
+  "why": "Reforça garantias nos centros de instalação temporária; a promessa é construir novos centros; AD votou contra."
+ },
+ {
+  "promise": "AD-p076-14",
+  "vote": "171153",
+  "verdict": "meio",
+  "why": "Reforça a ação social no ensino superior; a promessa não indica o nível de ensino; AD votou contra."
+ },
+ {
+  "promise": "AD-p258-1",
+  "vote": "193041",
+  "verdict": "coerente",
+  "why": "Altera os estatutos do Conselho das Finanças Públicas; AD votou a favor."
+ },
+ {
+  "promise": "AD-p131-5",
+  "vote": "139163",
+  "verdict": "meio",
+  "why": "Mobiliza fogos devolutos; instrumento diferente do financiamento da promessa; AD votou contra."
+ },
+ {
+  "promise": "AD-p159-8",
+  "vote": "193153",
+  "verdict": "sem_relacao",
+  "why": "Proteção da maternidade de atletas; a promessa é infraestruturas desportivas."
+ },
+ {
+  "promise": "AD-p268-4",
+  "vote": "140142",
+  "verdict": "sem_relacao",
+  "why": "Semana de 4 dias; a promessa é a reestruturação do IEFP."
+ },
+ {
+  "promise": "AD-p267-5",
+  "vote": "193623",
+  "verdict": "meio",
+  "why": "Reforça direitos dos cuidadores informais (só título); a promessa fala disto como hipótese; AD votou contra."
+ },
+ {
+  "promise": "AD-p159-7",
+  "vote": "193152",
+  "verdict": "meio",
+  "why": "Subvenção a atletas de alto rendimento após o parto; só em parte o apoio da promessa; AD votou contra."
+ },
+ {
+  "promise": "AD-p204-1",
+  "vote": "193038",
+  "verdict": "contradiz",
+  "why": "Reduz o IRS com dedução específica de 6 mil euros; AD votou contra."
+ },
+ {
+  "promise": "AD-p130-5",
+  "vote": "140418",
+  "verdict": "sem_relacao",
+  "why": "Quota de habitação pública em operações urbanísticas; a promessa é isenção de taxas urbanísticas."
+ },
+ {
+  "promise": "AD-p146-5",
+  "vote": "171867",
+  "verdict": "sem_relacao",
+  "why": "Refeições escolares gratuitas; a promessa é universalizar o pré-escolar."
+ },
+ {
+  "promise": "AD-p119-4",
+  "vote": "160598",
+  "verdict": "meio",
+  "why": "Obriga a referenciar para privados quando falham os TMRG; mecanismo diferente do da promessa; AD votou contra."
+ },
+ {
+  "promise": "AD-p179-1",
+  "vote": "171806",
+  "verdict": "coerente",
+  "why": "Recomenda reforço do policiamento de proximidade; AD votou a favor."
+ },
+ {
+  "promise": "AD-p083-6",
+  "vote": "140104",
+  "verdict": "meio",
+  "why": "Altera o regime jurídico do ensino superior; investigação politécnica não referida; AD absteve-se."
+ },
+ {
+  "promise": "AD-p097-5",
+  "vote": "139046",
+  "verdict": "sem_relacao",
+  "why": "Suspensão das dragagens no Sado; a promessa é um programa de avaliação de impacte ambiental."
+ },
+ {
+  "promise": "AD-p146-11",
+  "vote": "172122",
+  "verdict": "meio",
+  "why": "Pesa mais os dependentes no IRS para certas famílias; a promessa é para famílias numerosas; AD votou contra."
+ },
+ {
+  "promise": "AD-p135-2",
+  "vote": "140190",
+  "verdict": "contradiz",
+  "why": "Recomenda salário médio de 2000€ em 2029 e SMN a 1130€; AD votou contra."
+ },
+ {
+  "promise": "AD-p147-3",
+  "vote": "139663",
+  "verdict": "coerente",
+  "why": "Recomenda cursos de preparação para o parto no SNS; AD votou a favor."
+ },
+ {
+  "promise": "AD-p156-8",
+  "vote": "193605",
+  "verdict": "sem_relacao",
+  "why": "Direito de acesso à informação de pessoas com deficiência; a promessa é emprego-formação."
+ },
+ {
+  "promise": "AD-p162-6",
+  "vote": "170698",
+  "verdict": "meio",
+  "why": "Reforça a perda de bens ligados ao crime; AD absteve-se."
+ },
+ {
+  "promise": "AD-p170-2",
+  "vote": "139238",
+  "verdict": "contradiz",
+  "why": "Reforça meios de resolução alternativa de litígios; AD votou contra."
+ },
+ {
+  "promise": "AD-p253-9",
+  "vote": "172148",
+  "verdict": "contradiz",
+  "why": "Alivia limites às comunidades de energia e ao autoconsumo; AD votou contra."
+ },
+ {
+  "promise": "AD-p188-14",
+  "vote": "193130",
+  "verdict": "meio",
+  "why": "Plano de capacitação da Defesa; a simulação não é referida; AD votou contra."
+ },
+ {
+  "promise": "AD-p164-2",
+  "vote": "171466",
+  "verdict": "sem_relacao",
+  "why": "Direito de antena nas rádios locais; a promessa é voto por correspondência."
+ },
+ {
+  "promise": "AD-p122-9",
+  "vote": "193133",
+  "verdict": "meio",
+  "why": "Recomenda reforçar o acesso à PMA e o Banco Público de Gâmetas; AD absteve-se."
+ },
+ {
+  "promise": "AD-p017-9",
+  "vote": "170884",
+  "verdict": "meio",
+  "why": "Melhora cuidados domiciliários; médicos de família não referidos; AD votou contra."
+ },
+ {
+  "promise": "AD-p153-8",
+  "vote": "170769",
+  "verdict": "meio",
+  "why": "Recomenda manter a formação das forças de segurança em violência doméstica; AD votou a favor."
+ },
+ {
+  "promise": "AD-p158-4",
+  "vote": "193367",
+  "verdict": "sem_relacao",
+  "why": "Regula as apostas desportivas online; a promessa é um programa de desporto para todos."
+ },
+ {
+  "promise": "AD-p074-8",
+  "vote": "193020",
+  "verdict": "meio",
+  "why": "Autoriza baixar as taxas dos seis primeiros escalões de IRS; as quotas dos escalões não são referidas; AD votou a favor."
+ },
+ {
+  "promise": "AD-p203-3",
+  "vote": "140190",
+  "verdict": "contradiz",
+  "why": "Recomenda salário médio de 2000€ em 2029; AD votou contra."
+ },
+ {
+  "promise": "AD-p155-6",
+  "vote": "171169",
+  "verdict": "meio",
+  "why": "Recomenda melhorar acesso a produtos de apoio; AD absteve-se."
+ },
+ {
+  "promise": "AD-p165-3",
+  "vote": "193349",
+  "verdict": "sem_relacao",
+  "why": "Gestão democrática do SNS; a promessa é a governação dos municípios."
+ },
+ {
+  "promise": "AD-p175-4",
+  "vote": "170890",
+  "verdict": "sem_relacao",
+  "why": "Plano de emergência para os tribunais administrativos; a promessa é aproximar jurisdições."
+ },
+ {
+  "promise": "AD-p098-1",
+  "vote": "193618",
+  "verdict": "meio",
+  "why": "Prevenção do abandono animal (só título); AD absteve-se."
+ },
+ {
+  "promise": "AD-p135-1",
+  "vote": "193623",
+  "verdict": "meio",
+  "why": "Reforça direitos dos cuidadores informais (só título); AD votou contra."
+ },
+ {
+  "promise": "AD-p264-1",
+  "vote": "140136",
+  "verdict": "sem_relacao",
+  "why": "Recuperação do posicionamento em carreira na função pública; a promessa é o SIADAP."
+ },
+ {
+  "promise": "AD-p154-10",
+  "vote": "160597",
+  "verdict": "sem_relacao",
+  "why": "Pagamento de trasladação de reclusos; a promessa é programas para agressores."
+ },
+ {
+  "promise": "AD-p184-2",
+  "vote": "171347",
+  "verdict": "contradiz",
+  "why": "Obriga as entidades públicas a pagar aos bombeiros em 30 dias; AD votou contra."
+ },
+ {
+  "promise": "AD-p193-6",
+  "vote": "193032",
+  "verdict": "coerente",
+  "why": "Assentimento à deslocação do Presidente à cimeira de Madrid; AD votou a favor."
+ },
+ {
+  "promise": "AD-p262-1",
+  "vote": "193392",
+  "verdict": "contradiz",
+  "why": "Reforça a representação equilibrada de mulheres e homens nas empresas; AD votou contra."
+ },
+ {
+  "promise": "AD-p247-9",
+  "vote": "171738",
+  "verdict": "meio",
+  "why": "Financiamento de veículos de emissões nulas para transporte de crianças, caso particular; AD votou contra."
+ },
+ {
+  "promise": "AD-p100-5",
+  "vote": "139645",
+  "verdict": "contradiz",
+  "why": "Recomenda reflorestação com espécies autóctones; AD votou contra."
+ },
+ {
+  "promise": "AD-p180-7",
+  "vote": "171806",
+  "verdict": "coerente",
+  "why": "Recomenda libertar polícias para o policiamento de proximidade; AD votou a favor."
+ },
+ {
+  "promise": "AD-p141-1",
+  "vote": "172105",
+  "verdict": "meio",
+  "why": "Reforça garantias nos centros de instalação temporária; a promessa é uma revisão de sentido diferente; AD votou contra."
+ },
+ {
+  "promise": "AD-p100-8",
+  "vote": "171696",
+  "verdict": "meio",
+  "why": "Recomenda apoio às raças autóctones e mais certificação DOP; AD votou contra."
+ },
+ {
+  "promise": "AD-p109-4",
+  "vote": "171401",
+  "verdict": "sem_relacao",
+  "why": "Apoio a bens alimentares e cartões sociais; a promessa é circuitos curtos do pescado."
+ },
+ {
+  "promise": "AD-p194-5",
+  "vote": "171967",
+  "verdict": "sem_relacao",
+  "why": "Grupo de recrutamento de Português Língua Não Materna; a promessa é o ensino português no estrangeiro."
+ },
+ {
+  "promise": "AD-p075-2",
+  "vote": "171386",
+  "verdict": "contradiz",
+  "why": "Integra a educação até aos 3 anos no sistema educativo; AD votou contra."
+ },
+ {
+  "promise": "AD-p161-1",
+  "vote": "139166",
+  "verdict": "coerente",
+  "why": "Regulamenta o lobbying com registo de transparência; AD votou a favor."
+ },
+ {
+  "promise": "AD-p105-12",
+  "vote": "171696",
+  "verdict": "meio",
+  "why": "Recomenda apoio às raças autóctones e mais certificação DOP; AD votou contra."
+ },
+ {
+  "promise": "AD-p228-3",
+  "vote": "140414",
+  "verdict": "meio",
+  "why": "Autoriza rever o licenciamento urbanístico; avaliações regulares não referidas; AD votou a favor."
+ },
+ {
+  "promise": "AD-p131-1",
+  "vote": "140414",
+  "verdict": "meio",
+  "why": "Autoriza rever o licenciamento urbanístico; taxas não referidas; AD votou a favor."
+ },
+ {
+  "promise": "AD-p102-1",
+  "vote": "171697",
+  "verdict": "contradiz",
+  "why": "Inclui o gado asinino no programa de redução de carga combustível; AD votou contra."
+ },
+ {
+  "promise": "AD-p089-1",
+  "vote": "160623",
+  "verdict": "meio",
+  "why": "Reafirma neutralidade carbónica em 2045; a promessa indica 2050; AD votou contra."
+ },
+ {
+  "promise": "AD-p077-5",
+  "vote": "182986",
+  "verdict": "sem_relacao",
+  "why": "Direitos dos docentes do ensino particular; a promessa é apoio a famílias carenciadas."
+ },
+ {
+  "promise": "AD-p097-4",
+  "vote": "182838",
+  "verdict": "sem_relacao",
+  "why": "Simplex municipal para contratação pública; a promessa é portal de licenciamento."
+ },
+ {
+  "promise": "AD-p094-2",
+  "vote": "170719",
+  "verdict": "meio",
+  "why": "Recomenda elaborar a Estratégia Industrial Verde; AD absteve-se."
+ },
+ {
+  "promise": "AD-p231-2",
+  "vote": "140437",
+  "verdict": "sem_relacao",
+  "why": "Eliminação de propinas no superior; a promessa é custos de comissões e escrituras."
+ },
+ {
+  "promise": "AD-p183-10",
+  "vote": "193252",
+  "verdict": "sem_relacao",
+  "why": "Equipas de resgate animal nos bombeiros; a promessa é a profissionalização da primeira intervenção."
+ },
+ {
+  "promise": "AD-p230-6",
+  "vote": "171347",
+  "verdict": "meio",
+  "why": "Pagamento a 30 dias só para bombeiros, a promessa é para todas as entidades; AD votou contra."
+ },
+ {
+  "promise": "AD-p149-6",
+  "vote": "139038",
+  "verdict": "meio",
+  "why": "Recomenda acelerar vagas em respostas sociais para idosos; AD absteve-se."
+ },
+ {
+  "promise": "AD-p149-4",
+  "vote": "139926",
+  "verdict": "meio",
+  "why": "Regime de apoio a idosos com programas; teleassistência pode não constar; AD votou contra."
+ },
+ {
+  "promise": "AD-p164-1",
+  "vote": "140279",
+  "verdict": "sem_relacao",
+  "why": "Parecer sobre diretiva de direito de voto em eleições locais; a promessa é o voto aos 16 anos."
+ },
+ {
+  "promise": "AD-p243-5",
+  "vote": "139238",
+  "verdict": "meio",
+  "why": "Reforça meios de resolução alternativa de litígios no mercado financeiro; AD votou contra."
+ },
+ {
+  "promise": "AD-p123-5",
+  "vote": "139012",
+  "verdict": "sem_relacao",
+  "why": "Valorização dos farmacêuticos no SNS; a promessa é a prestação de serviços."
+ },
+ {
+  "promise": "AD-p172-4",
+  "vote": "193605",
+  "verdict": "sem_relacao",
+  "why": "Acesso à informação de pessoas com deficiência; a promessa é estratégia digital da Justiça."
+ },
+ {
+  "promise": "AD-p123-6",
+  "vote": "140425",
+  "verdict": "sem_relacao",
+  "why": "Internato médico; a promessa é o internato de enfermagem."
+ },
+ {
+  "promise": "AD-p248-7",
+  "vote": "171713",
+  "verdict": "sem_relacao",
+  "why": "Títulos de transporte intermodais; a promessa são direitos dos passageiros."
+ },
+ {
+  "promise": "AD-p096-2",
+  "vote": "139228",
+  "verdict": "meio",
+  "why": "Preservação da Quinta dos Ingleses e apoio municipal; espaços verdes só em parte; AD votou contra."
+ },
+ {
+  "promise": "AD-p266-4",
+  "vote": "171873",
+  "verdict": "sem_relacao",
+  "why": "Dias de férias para dadores de sangue; a promessa é flexibilidade e compra de férias."
+ }
+]

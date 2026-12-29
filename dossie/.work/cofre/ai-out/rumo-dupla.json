@@ -1,0 +1,596 @@
+[
+ {
+  "key": "131778:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita o aumento das rendas ao coeficiente de 2021."
+ },
+ {
+  "key": "151990:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede medidas que limitem o peso da prestação do crédito à habitação para as famílias."
+ },
+ {
+  "key": "151985:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reduz o IVA de obras de eficiência hídrica; não é sobre arrendar ou construir."
+ },
+ {
+  "key": "152590:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Permite reforçar verbas municipais para arrendamento acessível, alojamento estudantil e arrendamento jovem."
+ },
+ {
+  "key": "314802:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda mobilizar fogos devolutos para habitação."
+ },
+ {
+  "key": "263735:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga o adicional ao IMI, baixando imposto sobre proprietários."
+ },
+ {
+  "key": "315557:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga crédito bonificado para comprar casa; apoio à compra no mercado."
+ },
+ {
+  "key": "356623:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede relatório anual sobre habitações municipais; transparência, não muda regras."
+ },
+ {
+  "key": "356985:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Imóveis públicos sem uso passam às câmaras ou são vendidos; mais habitação pública possível."
+ },
+ {
+  "key": "131785:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda regular a instalação de centrais fotovoltaicas em zonas florestais."
+ },
+ {
+  "key": "121423:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda plano de rios despoluídos e mais controlo da poluição."
+ },
+ {
+  "key": "314516:clima",
+  "side": "neutro",
+  "strength": null,
+  "why": "Limita trabalho em calor extremo; é proteção laboral, não política de emissões."
+ },
+ {
+  "key": "356239:clima",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda acelerar autoconsumo e comunidades de energia renovável."
+ },
+ {
+  "key": "152029:costumes",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça a autodeterminação de género nas escolas."
+ },
+ {
+  "key": "273917:costumes",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estatuto de um conselho de procriação medicamente assistida; sem alargar nem limitar acesso."
+ },
+ {
+  "key": "121330:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Elimina os vistos gold."
+ },
+ {
+  "key": "152062:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede avaliação de acordos com Hong Kong; sem mudar regras de entrada."
+ },
+ {
+  "key": "314756:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção social de trabalhadores do MNE; não é sobre imigração."
+ },
+ {
+  "key": "315208:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria unidade policial de estrangeiros e fronteiras com poder de afastamento coercivo."
+ },
+ {
+  "key": "315075:imigracao",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda suspender pedidos de reagrupamento familiar de imigrantes."
+ },
+ {
+  "key": "152678:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz taxas de tributação autónoma sobre rendas."
+ },
+ {
+  "key": "152383:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Elimina obstáculo no imposto sobre veículos híbridos, baixando imposto."
+ },
+ {
+  "key": "152568:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aplica IVA de 6% às obras de reabilitação de habitação."
+ },
+ {
+  "key": "233245:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Atualiza automaticamente os escalões do IRS, reduzindo imposto; regras sobre excesso de receita."
+ },
+ {
+  "key": "304359:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Autoriza taxas reduzidas de IVA em serviços culturais e semelhantes."
+ },
+ {
+  "key": "314746:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Altera limites de restituição de IVA às IPSS, em favor das instituições."
+ },
+ {
+  "key": "377275:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Retira o ISP da base do IVA nos combustíveis."
+ },
+ {
+  "key": "356892:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aumenta o limite de dedução de despesas de educação no IRS."
+ },
+ {
+  "key": "315331:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a isenção de IMT na habitação própria permanente."
+ },
+ {
+  "key": "315797:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Autoriza incentivos fiscais à construção, venda e arrendamento de habitação."
+ },
+ {
+  "key": "315164:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa as taxas de IRS."
+ },
+ {
+  "key": "152311:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estratégia e bolsa de investigação sobre endometriose; não mexe em público versus privado."
+ },
+ {
+  "key": "172842:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda construir um hospital público em Barcelos."
+ },
+ {
+  "key": "151882:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a gratuitidade de creches ao setor privado e social, com livre escolha."
+ },
+ {
+  "key": "152718:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Caminha para ensino superior público gratuito, reduzindo propinas."
+ },
+ {
+  "key": "172904:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Provas de aferição digitais; questão pedagógica, sem meios nem privados."
+ },
+ {
+  "key": "131671:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Iguala remuneração de enfermeiros com contrato individual aos da função pública."
+ },
+ {
+  "key": "172940:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria Provedor da Criança; não mexe em serviços públicos ou privados."
+ },
+ {
+  "key": "152472:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede reforço de cuidados de saúde públicos no concelho de Peniche."
+ },
+ {
+  "key": "151915:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça bolsas e apoio social a estudantes do ensino superior público."
+ },
+ {
+  "key": "152631:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos de maternidade e paternidade; não é sobre serviços públicos ou privados."
+ },
+ {
+  "key": "172867:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Converter salas de jardim de infância em creches; sem distinguir público e privado."
+ },
+ {
+  "key": "121493:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Vincula docentes precários na escola pública."
+ },
+ {
+  "key": "243285:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda investir em medicina geral e familiar e cuidados primários."
+ },
+ {
+  "key": "152068:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Ensino de português no estrangeiro; fora do SNS e escola pública nacional."
+ },
+ {
+  "key": "263585:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reposição de paridade na carreira de enfermagem."
+ },
+ {
+  "key": "314810:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda valorizar e rever o rácio de pessoal não docente nas escolas."
+ },
+ {
+  "key": "284074:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede reforço dos centros públicos de procriação medicamente assistida."
+ },
+ {
+  "key": "314779:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda aumentar a capacidade cirúrgica do SNS."
+ },
+ {
+  "key": "314480:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção da grávida e informação sobre redes de apoio; não é sobre SNS ou privados."
+ },
+ {
+  "key": "263715:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda construir o Hospital do Oeste, público."
+ },
+ {
+  "key": "314863:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda valorizar docentes da escola pública e reduzir pressão sobre eles."
+ },
+ {
+  "key": "314453:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reduz a componente letiva dos docentes de pré-escolar e 1.º ciclo."
+ },
+ {
+  "key": "314553:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Recomenda retomar e ampliar parcerias público-privadas na saúde."
+ },
+ {
+  "key": "304222:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Altera a lei da interrupção voluntária da gravidez; não é sobre serviços públicos."
+ },
+ {
+  "key": "314635:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Fundo para inovação e inclusão pedagógica no ensino superior; sem público versus privado."
+ },
+ {
+  "key": "377337:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Faz cessar a nova orgânica do INEM, serviço público de emergência."
+ },
+ {
+  "key": "315721:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda valorizar o pessoal não docente das escolas."
+ },
+ {
+  "key": "377427:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Prevê eleger os presidentes das ULS, unidades públicas do SNS."
+ },
+ {
+  "key": "356330:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direito de antena das rádios locais; fora do SNS e escola."
+ },
+ {
+  "key": "315722:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reorganiza o ensino superior em universitário e politécnico; sem público versus privado."
+ },
+ {
+  "key": "377420:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção de advogados em assistência a filho e luto; fora do tema."
+ },
+ {
+  "key": "356435:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar rastreios oncológicos e resposta do sistema de saúde."
+ },
+ {
+  "key": "315295:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça direitos de acompanhamento no parto e no internamento hospitalar."
+ },
+ {
+  "key": "377265:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda reforçar cuidados de saúde materna no SNS."
+ },
+ {
+  "key": "356492:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda mais vagas em creche com liberdade de escolha das famílias."
+ },
+ {
+  "key": "315921:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Torna gratuitas as propinas do 1.º ciclo e limita as restantes."
+ },
+ {
+  "key": "315857:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede avaliar comparticipação de dispositivos de autodiagnóstico; apenas um estudo."
+ },
+ {
+  "key": "315142:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede estudo de viabilidade de comparticipação especial; só estudo."
+ },
+ {
+  "key": "356947:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça prestação às crianças ligada ao IRS; não é sobre serviços públicos."
+ },
+ {
+  "key": "315457:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Passe gratuito para jovens até aos 30 anos; transportes, fora do tema."
+ },
+ {
+  "key": "121460:seguranca",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça proteção penal da orientação sexual e identidade de género."
+ },
+ {
+  "key": "152348:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Torna o crime de violação crime público, reforçando a perseguição penal."
+ },
+ {
+  "key": "253366:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Revê compensação por trabalho suplementar na PSP; sem mais agentes nem poderes."
+ },
+ {
+  "key": "152094:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reconhecer a Rússia como patrocinador de terrorismo; política externa."
+ },
+ {
+  "key": "152591:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça proteção de denunciantes de crimes ambientais; não muda penas nem poderes policiais."
+ },
+ {
+  "key": "314397:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estratégia nacional anticorrupção; sem mudar penas ou poderes policiais."
+ },
+ {
+  "key": "273957:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Plano contra tráfico de seres humanos e financiamento de ONG; sem mudar penas."
+ },
+ {
+  "key": "356197:seguranca",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede suspender partilha de informações policiais com o ICE por direitos fundamentais."
+ },
+ {
+  "key": "315566:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga licença e subsídio a vítimas de violência doméstica; apoio social."
+ },
+ {
+  "key": "356754:seguranca",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede regime que permita às plataformas detetar abuso sexual de menores online."
+ },
+ {
+  "key": "356585:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Admite castração química e proibições de trabalhar com menores para agressores sexuais."
+ },
+ {
+  "key": "377477:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Relações comerciais com territórios ocupados e mandados do TPI; política externa."
+ },
+ {
+  "key": "121437:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita o trabalho temporário e reforça direitos dos trabalhadores."
+ },
+ {
+  "key": "152582:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Aumenta a informação nos recibos de vencimento."
+ },
+ {
+  "key": "173144:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comparticipação de leites especiais; apoio de saúde, não é regra laboral."
+ },
+ {
+  "key": "152677:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Assegura pagamento de suplemento a oficiais de justiça."
+ },
+ {
+  "key": "152200:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos dos consumidores contra vendas obrigatórias; não é laboral."
+ },
+ {
+  "key": "173113:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Projeto de política fiscal; não muda regras laborais nem salário mínimo."
+ },
+ {
+  "key": "263740:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga tarifas sociais de energia; não é regra laboral."
+ },
+ {
+  "key": "263576:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comparticipação de suplementos para doença de Crohn; não é laboral."
+ },
+ {
+  "key": "314514:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda remunerar estágios clínicos de enfermagem."
+ },
+ {
+  "key": "356840:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda garantia pública de emprego, com remuneração nunca abaixo do salário mínimo."
+ },
+ {
+  "key": "315048:trabalho",
+  "side": "a",
+  "strength": "forte",
+  "why": "Subsídio de doença a 100% e sem período de espera em doença oncológica."
+ },
+ {
+  "key": "356448:trabalho",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda benefícios fiscais às empresas que criem creches."
+ },
+ {
+  "key": "377276:trabalho",
+  "side": "neutro",
+  "strength": null,
+  "why": "IVA zero em alimentos; sem efeito em regras laborais."
+ },
+ {
+  "key": "315550:trabalho",
+  "side": "b",
+  "strength": "forte",
+  "why": "Permite às empresas deduzir em IRC apoios a creche, reduzindo custos de empregador."
+ },
+ {
+  "key": "315812:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda convergir a lei da função pública com o Código do Trabalho."
+ },
+ {
+  "key": "357004:trabalho",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda levantamento de condições e mais inspeções no setor têxtil."
+ }
+]

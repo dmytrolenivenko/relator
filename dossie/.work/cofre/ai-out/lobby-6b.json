@@ -1,0 +1,272 @@
+[
+ {
+  "n": 829,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Nada a opor; considera que reflete a vontade da população e os valores locais."
+ },
+ {
+  "n": 832,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Nada a opor à elevação de Punhe a vila, após consultar o município."
+ },
+ {
+  "n": 835,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Congratula-se e pede regulamentação do direito ao esquecimento, com correções sobre prazos e decreto-lei."
+ },
+ {
+  "n": 838,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede quadro claro e coerente, ajustes técnicos e pelo menos noventa dias para os bancos se adaptarem."
+ },
+ {
+  "n": 839,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Aponta problemas jurídicos e técnicos: âmbito do crédito profissional e lista de patologias; sugere ajustes."
+ },
+ {
+  "n": 840,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Descreve o projeto e pede que tenha em conta o decreto-lei do Governo entretanto aprovado."
+ },
+ {
+  "n": 841,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Considera a proposta importante para a dignidade das pessoas com doença e contra o estigma."
+ },
+ {
+  "n": 842,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Comentários técnicos: questiona referências no preâmbulo e pede clarificar regras sobre seguro de vida e mutuários."
+ },
+ {
+  "n": 843,
+  "type": "ordem",
+  "stance": "a_favor",
+  "ask": "Considera a iniciativa muito meritória; exige confidencialidade clínica e que o médico não seja mero certificador."
+ },
+ {
+  "n": 844,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Assembleia Municipal pronunciou-se favoravelmente e por unanimidade sobre elevar a Silveira a vila."
+ },
+ {
+  "n": 845,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Câmara pronunciou-se favoravelmente e por unanimidade sobre elevar a Silveira a vila."
+ },
+ {
+  "n": 848,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Apresenta estudo sobre o impacto do capital de risco; pede estender incentivos a todos os fundos e previsibilidade."
+ },
+ {
+  "n": 849,
+  "type": "empresa",
+  "stance": "neutro",
+  "ask": "Não tem comentários: os fundos em causa estão fora do seu âmbito de atuação."
+ },
+ {
+  "n": 850,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Parecer técnico sobre o SIFIDE II; recomenda clarificação para atingir simplificação, coerência e eficácia."
+ },
+ {
+  "n": 851,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Defende o impacto positivo do capital de risco; pede manter o SIFIDE II para fundos de investimento."
+ },
+ {
+  "n": 852,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede prorrogação por pelo menos cinco anos, relatório anual público e garantias sobre regras internacionais."
+ },
+ {
+  "n": 853,
+  "type": "ordem",
+  "stance": "a_favor",
+  "ask": "Concorda globalmente com a prorrogação e com o fim da aplicação indireta; sugere ajustes no regime."
+ },
+ {
+  "n": 854,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Concorda com várias alterações mas alerta para o impacto do fim da aplicação indireta via fundos."
+ },
+ {
+  "n": 855,
+  "type": "ong",
+  "stance": "neutro",
+  "ask": "Sem tempo para análise; envia a sua tomada de posição geral sobre habitação."
+ },
+ {
+  "n": 856,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Vê medidas muito positivas para a oferta de habitação e propõe nova redação sobre reinvestimento no IRS."
+ },
+ {
+  "n": 857,
+  "type": "outro",
+  "stance": "a_favor",
+  "ask": "Total acordo com a proposta de lei, tal como apresentada."
+ },
+ {
+  "n": 858,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Congratula-se, mas a matéria não é da competência das freguesias; não emite parecer."
+ },
+ {
+  "n": 859,
+  "type": "outro",
+  "stance": "a_favor",
+  "ask": "Total acordo com a proposta de lei, tal como apresentada."
+ },
+ {
+  "n": 860,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Defende ligar o benefício fiscal a preços e rendas moderados; avalia riscos e eficácia das medidas."
+ },
+ {
+  "n": 861,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Concorda com incentivar a oferta, mas pede foco em segmento mais acessível e monitorização dos resultados."
+ },
+ {
+  "n": 862,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Reconhece a relevância, mas diz que falta regulação, limites às rendas e estabilidade nos contratos."
+ },
+ {
+  "n": 863,
+  "type": "outro",
+  "stance": "alteracoes",
+  "ask": "Congratula-se com a proposta mas pede benefícios definitivos ou de prazo mais longo para o arrendamento."
+ },
+ {
+  "n": 864,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Apoia o objetivo e pede clarificar conceitos urbanísticos, prazos e tratamento de contratos entre entidades relacionadas."
+ },
+ {
+  "n": 865,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "IVA reduzido pode reforçar a oferta, mas não basta sem reformas sobre solo e licenciamento."
+ },
+ {
+  "n": 866,
+  "type": "outro",
+  "stance": "neutro",
+  "ask": "Nada a opor nem a acrescentar à iniciativa."
+ },
+ {
+  "n": 867,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Acolhe favoravelmente; pede regras claras, calendário definitivo, previsibilidade fiscal e simplificação administrativa."
+ },
+ {
+  "n": 868,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Vê aspetos positivos mas espera melhorias para favorecer quem tem mais dificuldade em aceder à habitação."
+ },
+ {
+  "n": 869,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Vê medidas positivas mas diz que a proposta precisa de amadurecimento e não reúne condições para parecer favorável."
+ },
+ {
+  "n": 870,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Pede incentivos à oferta com proteção financeira ao consumidor e estabilidade da política fiscal."
+ },
+ {
+  "n": 871,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Propõe um tipo de fundo imobiliário para arrendamento acessível, com regime fiscal próprio."
+ },
+ {
+  "n": 872,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Matéria de política fiscal fora das suas atribuições; sem observações."
+ },
+ {
+  "n": 873,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Relatório técnico sobre o impacto orçamental das medidas de habitação, sem tomar posição."
+ },
+ {
+  "n": 874,
+  "type": "ong",
+  "stance": "neutro",
+  "ask": "Sem tempo para análise específica; envia a sua tomada de posição geral sobre habitação."
+ },
+ {
+  "n": 875,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Vê medidas muito positivas para a oferta de habitação e propõe nova redação sobre reinvestimento no IRS."
+ },
+ {
+  "n": 876,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Congratula-se, mas a matéria não é da competência das freguesias; não emite parecer."
+ },
+ {
+  "n": 877,
+  "type": "outro",
+  "stance": "contra",
+  "ask": "Parecer negativo: diz que as medidas agravam a crise e penalizam os proprietários."
+ },
+ {
+  "n": 878,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Avalia que os apoios devem ter contrapartidas verificáveis e mobilizar o parque existente; aponta robustez de cada medida."
+ },
+ {
+  "n": 880,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Vê as medidas como passo certo mas insuficiente; pede regulação, limites às rendas e estabilidade contratual."
+ },
+ {
+  "n": 881,
+  "type": "empresa",
+  "stance": "contra",
+  "ask": "Defende aumentar a oferta, não penalizar proprietários; rejeita limites às rendas e várias medidas fiscais."
+ },
+ {
+  "n": 882,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Observações sobre eficácia; pede incentivos fiscais também para projeto e fiscalização de obra na reconversão de imóveis."
+ }
+]

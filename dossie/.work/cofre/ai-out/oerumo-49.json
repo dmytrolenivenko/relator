@@ -1,0 +1,302 @@
+[
+ {
+  "key": "2027-28076:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Repõe preço na rotulagem dos medicamentos; não muda o peso entre público e privado."
+ },
+ {
+  "key": "2027-28078:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Alarga incentivos de fixação no SNS a mais carreiras, mas só manda rever."
+ },
+ {
+  "key": "2027-28079:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Contratação de profissionais de saúde em cuidados primários do SNS, com rácios nacionais."
+ },
+ {
+  "key": "2027-28081:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Dispensa de trabalho para dadores de sangue; sem efeito na linha."
+ },
+ {
+  "key": "2027-28082:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça apoio à deslocação de todos os professores colocados em zonas carenciadas."
+ },
+ {
+  "key": "2027-28083:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Retira limites financeiros aos indicadores de prescrição; não altera meios nem privados."
+ },
+ {
+  "key": "2027-28086:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Acaba taxas moderadoras e torna gratuito o transporte não urgente no SNS."
+ },
+ {
+  "key": "2027-28089:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça verbas das ULS para a profilaxia pré-exposição do VIH."
+ },
+ {
+  "key": "2027-28091:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Põe em funcionamento gabinetes públicos de saúde oral já instalados."
+ },
+ {
+  "key": "2027-28092:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria subsídio de risco para profissionais de saúde, sem custo adicional."
+ },
+ {
+  "key": "2027-28093:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Suplemento remuneratório para médicos de saúde pública em disponibilidade permanente."
+ },
+ {
+  "key": "2027-28095:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia uma unidade de oncologia num único hospital público."
+ },
+ {
+  "key": "2027-28097:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforço de segurança em contexto universitário; fora desta linha."
+ },
+ {
+  "key": "2027-28098:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça meios humanos e tecnológicos nas ULS para utentes surdos."
+ },
+ {
+  "key": "2027-28100:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia a construção de um centro de inovação numa única ULS."
+ },
+ {
+  "key": "2027-28101:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria percurso de saúde mental perinatal em todas as ULS."
+ },
+ {
+  "key": "2027-28102:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reverte entregas de hospitais públicos a entidades sociais; gestão pública."
+ },
+ {
+  "key": "2027-28105:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Medicamentos gratuitos no SNS e farmácias para idosos, crónicos e carenciados."
+ },
+ {
+  "key": "2027-28108:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Paga retroativos de progressão aos enfermeiros do setor público."
+ },
+ {
+  "key": "2027-28109:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Exclui dívidas do SNS de uma lei de pagamentos; efeito técnico incerto."
+ },
+ {
+  "key": "2027-28111:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria novo centro público de procriação assistida e bancos públicos de gâmetas."
+ },
+ {
+  "key": "2027-28112:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Plano de recuperação das instalações do instituto público das dependências."
+ },
+ {
+  "key": "2027-28116:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria equipas de cuidados paliativos pediátricos em todo o país, com contratações."
+ },
+ {
+  "key": "2027-28119:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Contrata médicos e enfermeiros para a ULS de uma única região."
+ },
+ {
+  "key": "2027-28120:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Revoga modelo de urgências regionais; sem efeito claro entre público e privado."
+ },
+ {
+  "key": "2027-28122:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualiza complemento de alojamento de estudantes; não é saúde nem escola pública."
+ },
+ {
+  "key": "2027-28125:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Valoriza a carreira e salários dos técnicos auxiliares de saúde do SNS."
+ },
+ {
+  "key": "2027-28127:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Contrata técnicos na segurança social, fora do SNS e das escolas."
+ },
+ {
+  "key": "2027-28130:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Valoriza carreira e condições dos técnicos de diagnóstico do SNS."
+ },
+ {
+  "key": "2027-28131:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Apoio financeiro a farmácias privadas em territórios de baixa densidade."
+ },
+ {
+  "key": "2027-28133:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Valoriza a carreira dos técnicos superiores de saúde do SNS."
+ },
+ {
+  "key": "2027-28135:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Mais médicos para juntas médicas e reforço de apoios a doentes específicos."
+ },
+ {
+  "key": "2027-28137:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça contratação estável no SNS, reduzindo o recurso a prestadores externos."
+ },
+ {
+  "key": "2027-28139:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria dedicação exclusiva no SNS com 50% de majoração salarial."
+ },
+ {
+  "key": "2027-28142:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Garante medicamentos e cuidados gratuitos ou baratos para uma doença rara."
+ },
+ {
+  "key": "2027-28146:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Ajusta horários de transporte de doentes oncológicos; sem efeito na linha."
+ },
+ {
+  "key": "2027-28147:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga cheques para consultas de psicologia e nutrição a toda a população."
+ },
+ {
+  "key": "2027-28148:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça apoio a doentes de ELA e equipas comunitárias de paliativos."
+ },
+ {
+  "key": "2027-28149:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria 16 equipas e 90 camas anuais de paliativos no SNS."
+ },
+ {
+  "key": "2027-28150:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Sobe 5% preços de genéricos; não altera a linha público/privado."
+ },
+ {
+  "key": "2027-28151:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Campanhas de literacia e prevenção em saúde; sem efeito na linha."
+ },
+ {
+  "key": "2027-28152:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Garante rede de urgências básicas públicas, uma por concelho."
+ },
+ {
+  "key": "2027-28154:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Consigna receita de imposto a saúde, sem destino claro."
+ },
+ {
+  "key": "2027-28158:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Consigna parte da receita do tabaco a políticas de saúde."
+ },
+ {
+  "key": "2027-28161:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Garante oferta pública de ensino secundário em todos os concelhos."
+ },
+ {
+  "key": "2027-28162:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria incentivos de desempenho para profissionais das unidades comunitárias do SNS."
+ },
+ {
+  "key": "2027-28165:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa de literacia sobre fertilidade; sem efeito claro na linha."
+ },
+ {
+  "key": "2027-28167:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça em 4 milhões a verba do instituto público das dependências."
+ },
+ {
+  "key": "2027-28171:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Altera critérios de vistos de investimento; fora da linha público/privado."
+ },
+ {
+  "key": "2027-28172:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça em cerca de 20 milhões a verba do instituto público de saúde."
+ }
+]

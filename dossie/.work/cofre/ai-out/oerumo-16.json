@@ -1,0 +1,302 @@
+[
+ {
+  "key": "2026-23467:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Eleva limites de deduções de IRS para famílias com três ou mais dependentes."
+ },
+ {
+  "key": "2026-23468:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Baixa a retenção na fonte, que só altera a tesouraria."
+ },
+ {
+  "key": "2026-23469:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aumenta a dedução de IRS das despesas de saúde."
+ },
+ {
+  "key": "2026-23470:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Dedução de 30% de encargos com habitação em IRS."
+ },
+ {
+  "key": "2026-23471:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Dedução de IRS de 40% dos encargos com lares."
+ },
+ {
+  "key": "2026-23472:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa a taxa liberatória de IRS sobre rendimentos de capitais."
+ },
+ {
+  "key": "2026-23473:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IRS dos rendimentos de arrendamentos de longa duração."
+ },
+ {
+  "key": "2026-23474:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa as taxas da derrama estadual sobre grandes lucros."
+ },
+ {
+  "key": "2026-23475:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Aumenta a dedução fiscal por idade em planos de poupança."
+ },
+ {
+  "key": "2026-23476:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Isenta de IVA bens cedidos por entidades beneficiárias de donativos."
+ },
+ {
+  "key": "2026-23477:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Eletricidade e gás natural passam à taxa reduzida de IVA."
+ },
+ {
+  "key": "2026-23478:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Refeições takeaway passam à taxa reduzida de IVA."
+ },
+ {
+  "key": "2026-23480:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga o adicional de IUC sobre veículos a gasóleo."
+ },
+ {
+  "key": "2026-23511:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Tributa fundos de investimento que hoje quase não pagam IRC."
+ },
+ {
+  "key": "2026-23512:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Sobe para 28% a tributação de rendimentos de fundos imobiliários."
+ },
+ {
+  "key": "2026-23515:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa a taxa geral de IRC para 17%."
+ },
+ {
+  "key": "2026-23518:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede execução de uma contribuição já existente e destino da receita."
+ },
+ {
+  "key": "2026-23553:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Só afeta o destino da receita do imposto sobre bebidas açucaradas."
+ },
+ {
+  "key": "2026-23592:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria um imposto sobre grandes fortunas."
+ },
+ {
+  "key": "2026-23594:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa gradualmente a taxa normal de IVA."
+ },
+ {
+  "key": "2026-23595:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa gradualmente a taxa normal de IVA."
+ },
+ {
+  "key": "2026-23596:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a exclusão de mais-valias de imóveis quando se reinveste."
+ },
+ {
+  "key": "2026-23598:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Tributa mais-valias de criptoativos sem privilégios."
+ },
+ {
+  "key": "2026-23599:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Taxa reduzida de IVA para objetos de arte e antiguidades."
+ },
+ {
+  "key": "2026-23600:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Tributa mais-valias de criptoativos sem privilégios."
+ },
+ {
+  "key": "2026-23603:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Rendimentos de propriedade intelectual passam a tributação mais favorável."
+ },
+ {
+  "key": "2026-23605:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Torna o IRC progressivo e agrava a derrama estadual sobre grandes lucros."
+ },
+ {
+  "key": "2026-23614:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Dedução de IRS de 30% do IVA suportado pelas famílias."
+ },
+ {
+  "key": "2026-23617:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Taxa reduzida de IVA para pneus recauchutados."
+ },
+ {
+  "key": "2026-23619:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Aplica taxa reduzida de IVA a objetos de arte e bens em segunda mão."
+ },
+ {
+  "key": "2026-23624:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria um imposto sobre grandes fortunas."
+ },
+ {
+  "key": "2026-23655:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Dedução de IRS até 100 euros em assinaturas de jornais e revistas."
+ },
+ {
+  "key": "2026-23664:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Exclui de tributação mais-valias da casa própria quando se reinveste."
+ },
+ {
+  "key": "2026-23665:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Taxa reduzida de IVA em refeições escolares."
+ },
+ {
+  "key": "2026-23666:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Taxa reduzida de IVA na entrada em feiras agrícolas."
+ },
+ {
+  "key": "2026-23667:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Isenta de imposto destilados caseiros para consumo próprio."
+ },
+ {
+  "key": "2026-23668:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Sobe o limite da isenção de IUC para o mesmo beneficiário."
+ },
+ {
+  "key": "2026-23679:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga as deduções de IRS de encargos com habitação."
+ },
+ {
+  "key": "2026-23684:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Taxa reduzida de IVA para reparações de aparelhos e telemóveis."
+ },
+ {
+  "key": "2026-23688:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Taxa reduzida de IVA para iluminação pública."
+ },
+ {
+  "key": "2026-23702:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Taxa reduzida de IVA para frutos de casca rija."
+ },
+ {
+  "key": "2026-23703:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Restauração passa à taxa intermédia de IVA."
+ },
+ {
+  "key": "2026-23705:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Taxa zero de IVA em produtos do cabaz alimentar em 2026."
+ },
+ {
+  "key": "2026-23707:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Acaba a contribuição das micro e pequenas empresas de tecnologias da saúde."
+ },
+ {
+  "key": "2026-23710:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga a dedução de IVA a certos veículos de mercadorias."
+ },
+ {
+  "key": "2026-23729:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Restauração passa à taxa intermédia de IVA."
+ },
+ {
+  "key": "2026-23808:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Dedução de IRS de despesas com publicações periódicas."
+ },
+ {
+  "key": "2026-23819:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Dedução de 30% de encargos com habitação em IRS."
+ },
+ {
+  "key": "2026-23825:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Aumenta a dedução fiscal por idade em planos de poupança."
+ },
+ {
+  "key": "2026-23861:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa a taxa geral de IRC para 18%."
+ }
+]

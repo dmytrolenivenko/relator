@@ -1,0 +1,812 @@
+[
+ {
+  "n": 0,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Apoia o projeto; sugere só ajustes pontuais, como vagas mínimas em equipamentos para vítimas."
+ },
+ {
+  "n": 1,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Acolhe o reforço da proteção das vítimas e pede cumprimento das obrigações internacionais."
+ },
+ {
+  "n": 2,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Partilha reflexões de psicólogo; posição sobre o projeto não é clara no excerto."
+ },
+ {
+  "n": 3,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Aplaude o reforço de direitos; pede abordagem mais ampla que inclua a violência sexual."
+ },
+ {
+  "n": 4,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Propõe redação para a teleassistência e o apoio psicossocial às vítimas."
+ },
+ {
+  "n": 5,
+  "type": "ordem",
+  "stance": "neutro",
+  "ask": "Contributo geral sobre violência doméstica; sem posição concreta sobre o projeto."
+ },
+ {
+  "n": 6,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Quer proteção prioritária às vítimas; compensações às empresas devem vir do Orçamento do Estado."
+ },
+ {
+  "n": 7,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Observações jurídicas técnicas sobre vários artigos; sem posição global."
+ },
+ {
+  "n": 8,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Congratula-se com os projetos, mas pede meios humanos e financeiros para a lei resultar."
+ },
+ {
+  "n": 9,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia tornar públicos os crimes sexuais; pede dever de encaminhamento das vítimas para apoio."
+ },
+ {
+  "n": 10,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia tornar públicos os crimes sexuais; pede dever de encaminhamento das vítimas para apoio."
+ },
+ {
+  "n": 11,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Aceita baixar o IVA do gás de botija, mas quer incluir também o gás canalizado."
+ },
+ {
+  "n": 12,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Defende IVA reduzido nas telecomunicações, mas pede travar atualizações automáticas de preços com fidelização."
+ },
+ {
+  "n": 13,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Reivindica há anos IVA de 6% no gás e na eletricidade."
+ },
+ {
+  "n": 14,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Reivindica há anos IVA de 6% em todas as componentes da fatura de energia."
+ },
+ {
+  "n": 15,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia o reforço da proteção; sugere juízes de turno nos tribunais de família."
+ },
+ {
+  "n": 16,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Aplaude o reforço de direitos; pede abordagem mais ampla que inclua a violência sexual."
+ },
+ {
+  "n": 17,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Propõe redação para a teleassistência e o apoio psicossocial às vítimas."
+ },
+ {
+  "n": 18,
+  "type": "ordem",
+  "stance": "neutro",
+  "ask": "Contributo geral sobre violência doméstica; sem posição concreta sobre o projeto."
+ },
+ {
+  "n": 19,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Quer proteção prioritária às vítimas; compensações às empresas devem vir do Orçamento do Estado."
+ },
+ {
+  "n": 20,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Observações jurídicas técnicas sobre vários artigos; sem posição global."
+ },
+ {
+  "n": 21,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Congratula-se com os projetos, mas pede meios humanos e financeiros para a lei resultar."
+ },
+ {
+  "n": 22,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Apresenta texto de substituição que mantém regime de proteção na gravidez e parto e revoga a Lei 33/2025."
+ },
+ {
+  "n": 23,
+  "type": "ong",
+  "stance": "contra",
+  "ask": "Defende a Lei da violência obstétrica, com base em evidência; posição inferida do texto."
+ },
+ {
+  "n": 25,
+  "type": "ong",
+  "stance": "neutro",
+  "ask": "Lista de referências sobre violência obstétrica; posição explícita não consta do excerto."
+ },
+ {
+  "n": 26,
+  "type": "ong",
+  "stance": "neutro",
+  "ask": "Declaração em audição sobre o papel das doulas e a Lei 33/2025; posição não explícita."
+ },
+ {
+  "n": 27,
+  "type": "outro",
+  "stance": "alteracoes",
+  "ask": "Pede salvaguardas para apátridas e crianças nascidas em Portugal na lei da nacionalidade."
+ },
+ {
+  "n": 28,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Aceita a nova unidade da PSP, mas pede suplemento especial para os polícias nela colocados."
+ },
+ {
+  "n": 29,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Defende imigrantes como direito humano; pede alterações ao regime de estrangeiros (posição inferida)."
+ },
+ {
+  "n": 30,
+  "type": "ordem",
+  "stance": "contra",
+  "ask": "Considera o projeto sem mérito e materialmente inconstitucional."
+ },
+ {
+  "n": 31,
+  "type": "ong",
+  "stance": "contra",
+  "ask": "Expressa preocupações de direitos humanos sobre a proibição de ocultação do rosto."
+ },
+ {
+  "n": 32,
+  "type": "empresa",
+  "stance": "contra",
+  "ask": "Pediu à Comissão Europeia que intervenha por possível violação do direito de autor da UE."
+ },
+ {
+  "n": 33,
+  "type": "empresa",
+  "stance": "contra",
+  "ask": "Editora musical opõe-se às exceções à reprodução de partituras e pede mais fiscalização."
+ },
+ {
+  "n": 34,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Propõe redação que permita cópias de trabalho de partituras sem arruinar bandas filarmónicas."
+ },
+ {
+  "n": 35,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Propõe regime proporcional que permita a cópia de trabalho e mantenha licenciamento para o resto."
+ },
+ {
+  "n": 37,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Quer regime equilibrado para a reprodução de partituras na prática musical."
+ },
+ {
+  "n": 38,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Pede soluções equilibradas que protejam autores sem prejudicar as coletividades."
+ },
+ {
+  "n": 40,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Nada a opor; considera pertinente a representação do setor da rádio no Conselho Nacional de Cultura."
+ },
+ {
+  "n": 41,
+  "type": "empresa",
+  "stance": "neutro",
+  "ask": "Parecer sobre outro projeto (rádio no Conselho Nacional de Cultura); nada sobre esta iniciativa."
+ },
+ {
+  "n": 42,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Alerta que as exceções parecem violar o direito da UE e devem ser adaptadas."
+ },
+ {
+  "n": 43,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia regime que clarifique a cópia de trabalho de partituras sem enfraquecer direitos de autor."
+ },
+ {
+  "n": 44,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Parecer técnico sobre o enquadramento legal; sem posição própria sobre o mérito."
+ },
+ {
+  "n": 45,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Abstém-se de emitir parecer: a matéria não cabe nas atribuições da ERC."
+ },
+ {
+  "n": 46,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Concorda com apoiar bandas e escolas, mas pede políticas públicas e repertório livre."
+ },
+ {
+  "n": 47,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Defende IVA reduzido em equipamentos renováveis e de climatização eficiente."
+ },
+ {
+  "n": 48,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Defende IVA reduzido em equipamentos renováveis e de climatização eficiente."
+ },
+ {
+  "n": 49,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Saúda a atualização da lei, mas tem reservas quanto a eliminar a taxa de espectro."
+ },
+ {
+  "n": 50,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Pede mais bandas e modos de operação para radioamadores das categorias 2 e 3."
+ },
+ {
+  "n": 51,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Defende IVA reduzido em equipamentos renováveis e de climatização eficiente."
+ },
+ {
+  "n": 52,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Aceita a distribuição eletrónica; pede entrada em vigor quase imediata em vez de 90 dias."
+ },
+ {
+  "n": 53,
+  "type": "sindicato",
+  "stance": "a_favor",
+  "ask": "Vê reforço de transparência; pede que a entrada em vigor seja imediata."
+ },
+ {
+  "n": 54,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Quer a gestão dos tribunais com juízes presidentes, sem interferência de DGAJ ou IGFEJ."
+ },
+ {
+  "n": 55,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Propõe alterações; formação de magistrados deve ficar sempre no Centro de Estudos Judiciários."
+ },
+ {
+  "n": 56,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Considera que a transposição da diretiva reforça a eficácia e a competitividade da cibersegurança."
+ },
+ {
+  "n": 57,
+  "type": "empresa",
+  "stance": "a_favor",
+  "ask": "Defende lugar do setor da rádio no Conselho Nacional de Cultura."
+ },
+ {
+  "n": 58,
+  "type": "publico",
+  "stance": "a_favor",
+  "ask": "Vê como muito positiva a inclusão do representante da rádio e a correção da referência à ERC."
+ },
+ {
+  "n": 59,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Apresenta texto de substituição para a lei da violência obstétrica, com estudo e conselho novo."
+ },
+ {
+  "n": 61,
+  "type": "ong",
+  "stance": "neutro",
+  "ask": "Lista de referências sobre violência obstétrica; posição explícita não consta do excerto."
+ },
+ {
+  "n": 62,
+  "type": "ong",
+  "stance": "neutro",
+  "ask": "Declaração em audição sobre o papel das doulas e a Lei 33/2025; posição não explícita."
+ },
+ {
+  "n": 63,
+  "type": "empresa",
+  "stance": "contra",
+  "ask": "Editora musical opõe-se às exceções à reprodução de partituras e pede mais fiscalização."
+ },
+ {
+  "n": 64,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Propõe redação que permita cópias de trabalho de partituras sem arruinar bandas filarmónicas."
+ },
+ {
+  "n": 65,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Propõe regime proporcional que permita a cópia de trabalho e mantenha licenciamento para o resto."
+ },
+ {
+  "n": 67,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Quer regime equilibrado para a reprodução de partituras na prática musical."
+ },
+ {
+  "n": 68,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Pede soluções equilibradas que protejam autores sem prejudicar as coletividades."
+ },
+ {
+  "n": 70,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Nada a opor às propostas sobre o Conselho Nacional de Cultura; nada específico sobre partituras."
+ },
+ {
+  "n": 71,
+  "type": "empresa",
+  "stance": "neutro",
+  "ask": "Parecer sobre outro projeto (rádio no Conselho Nacional de Cultura); nada sobre esta iniciativa."
+ },
+ {
+  "n": 72,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Alerta que as exceções parecem violar o direito da UE e devem ser adaptadas."
+ },
+ {
+  "n": 73,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia regime que clarifique a cópia de trabalho de partituras sem enfraquecer direitos de autor."
+ },
+ {
+  "n": 74,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Parecer técnico sobre o enquadramento legal; sem posição própria sobre o mérito."
+ },
+ {
+  "n": 75,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Abstém-se de emitir parecer: a matéria não cabe nas atribuições da ERC."
+ },
+ {
+  "n": 76,
+  "type": "academico",
+  "stance": "alteracoes",
+  "ask": "Concorda com apoiar bandas e escolas, mas pede políticas públicas e repertório livre."
+ },
+ {
+  "n": 77,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Compositor pede cuidado com equívocos e mais fiscalização do cumprimento da lei de direitos de autor."
+ },
+ {
+  "n": 78,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Pede que a proposta suprima as restrições de 2018 sobre qualificações profissionais."
+ },
+ {
+  "n": 79,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Apoia a proteção das vítimas; pede que matérias de família sejam tratadas nos diplomas próprios."
+ },
+ {
+  "n": 80,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede alargar o mecenato, por exemplo ligando-o à autorização de residência por investimento cultural."
+ },
+ {
+  "n": 81,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Vê o mecenato como útil à produção independente; pede incluir o audiovisual em vários artigos."
+ },
+ {
+  "n": 82,
+  "type": "ong",
+  "stance": "neutro",
+  "ask": "Fundação apresenta considerações sobre o estatuto; posição não visível no excerto."
+ },
+ {
+  "n": 83,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede que a imprensa regional e local possa receber mecenato e match funding."
+ },
+ {
+  "n": 84,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Vê o projeto como o mais adequado, mas pede apoios equivalentes para as artes performativas."
+ },
+ {
+  "n": 85,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede alterações para o mecenato mobilizar capital privado em escala."
+ },
+ {
+  "n": 86,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Parecer técnico dentro das atribuições; remete ajustes para a especialidade."
+ },
+ {
+  "n": 87,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Parecer técnico com sugestões de pormenor sobre o regime; sem posição global."
+ },
+ {
+  "n": 88,
+  "type": "publico",
+  "stance": "a_favor",
+  "ask": "Considera globalmente positivo o projeto por autonomizar o mecenato cultural."
+ },
+ {
+  "n": 89,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Saúda o estatuto autónomo mas considera as alterações insuficientes para o espetáculo ao vivo."
+ },
+ {
+  "n": 90,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Saúda o estatuto autónomo mas considera as alterações insuficientes para o espetáculo ao vivo."
+ },
+ {
+  "n": 91,
+  "type": "outro",
+  "stance": "alteracoes",
+  "ask": "Saúda a revisão; sugere transmissibilidade de créditos fiscais e incentivos ao mercado primário."
+ },
+ {
+  "n": 92,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Propõe melhorias jurídicas, fiscais, de procedimento e de transparência do mecenato."
+ },
+ {
+  "n": 93,
+  "type": "empresa",
+  "stance": "a_favor",
+  "ask": "Considera o estatuto relevante para a sustentabilidade do setor cultural."
+ },
+ {
+  "n": 94,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Reconhece o problema da habitação; pede medidas fiscais e não fiscais com programa regional."
+ },
+ {
+  "n": 96,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Recomenda atualizar limites dos PPR, com medidas complementares e salvaguardas."
+ },
+ {
+  "n": 97,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Aplaude o reforço de direitos; pede abordagem mais ampla que inclua a violência sexual."
+ },
+ {
+  "n": 98,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Propõe redação para a teleassistência e o apoio psicossocial às vítimas."
+ },
+ {
+  "n": 99,
+  "type": "ordem",
+  "stance": "neutro",
+  "ask": "Contributo geral sobre violência doméstica; sem posição concreta sobre o projeto."
+ },
+ {
+  "n": 100,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Quer proteção prioritária às vítimas; compensações às empresas devem vir do Orçamento do Estado."
+ },
+ {
+  "n": 101,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Observações jurídicas técnicas sobre vários artigos; sem posição global."
+ },
+ {
+  "n": 102,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Congratula-se com os projetos, mas pede meios humanos e financeiros para a lei resultar."
+ },
+ {
+  "n": 103,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Aplaude o reforço de direitos; pede abordagem mais ampla que inclua a violência sexual."
+ },
+ {
+  "n": 104,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Propõe redação para a teleassistência e o apoio psicossocial às vítimas."
+ },
+ {
+  "n": 105,
+  "type": "ordem",
+  "stance": "neutro",
+  "ask": "Contributo geral sobre violência doméstica; sem posição concreta sobre o projeto."
+ },
+ {
+  "n": 106,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Quer proteção prioritária às vítimas; compensações às empresas devem vir do Orçamento do Estado."
+ },
+ {
+  "n": 107,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Observações jurídicas técnicas sobre vários artigos; sem posição global."
+ },
+ {
+  "n": 108,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Congratula-se com os projetos, mas pede meios humanos e financeiros para a lei resultar."
+ },
+ {
+  "n": 109,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Vê boas bases para democratizar a energia renovável; pede compatibilidade urbanística e proteção contratual."
+ },
+ {
+  "n": 110,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Cooperativa de energia dá contributos por artigo; pede que a tarifa não custe ao produtor."
+ },
+ {
+  "n": 111,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Pede uniformizar ou isentar as taxas de licenciamento municipais das centrais renováveis."
+ },
+ {
+  "n": 112,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Partilha reflexões de psicólogo; posição sobre o projeto não é clara no excerto."
+ },
+ {
+  "n": 113,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Aplaude o reforço de direitos; pede abordagem mais ampla que inclua a violência sexual."
+ },
+ {
+  "n": 114,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Propõe redação para a teleassistência e o apoio psicossocial às vítimas."
+ },
+ {
+  "n": 115,
+  "type": "ordem",
+  "stance": "neutro",
+  "ask": "Contributo geral sobre violência doméstica; sem posição concreta sobre o projeto."
+ },
+ {
+  "n": 116,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Quer proteção prioritária às vítimas; compensações às empresas devem vir do Orçamento do Estado."
+ },
+ {
+  "n": 117,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Observações jurídicas técnicas sobre vários artigos; sem posição global."
+ },
+ {
+  "n": 118,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Congratula-se com os projetos, mas pede meios humanos e financeiros para a lei resultar."
+ },
+ {
+  "n": 119,
+  "type": "pessoa",
+  "stance": "neutro",
+  "ask": "texto ilegível ou sem posição"
+ },
+ {
+  "n": 120,
+  "type": "empresa",
+  "stance": "contra",
+  "ask": "Manifesta grande preocupação com a Assembleia alterar o decreto-lei da aguardente vínica."
+ },
+ {
+  "n": 121,
+  "type": "empresa",
+  "stance": "contra",
+  "ask": "Manifesta grande preocupação com a Assembleia alterar o decreto-lei da aguardente vínica."
+ },
+ {
+  "n": 122,
+  "type": "pessoa",
+  "stance": "a_favor",
+  "ask": "Apoia o projeto: aguardente da região do Douro reforça o Vinho do Porto."
+ },
+ {
+  "n": 123,
+  "type": "pessoa",
+  "stance": "a_favor",
+  "ask": "Defende que o Douro produz uvas suficientes para a aguardente exigida pelo projeto."
+ },
+ {
+  "n": 124,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Propõe ao Orçamento verbas para coletividades, incluindo 100 milhões para regularizar edifícios associativos."
+ },
+ {
+  "n": 125,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Pede medidas de proteção dos inquilinos e de regulação do arrendamento no Orçamento."
+ },
+ {
+  "n": 126,
+  "type": "outro",
+  "stance": "neutro",
+  "ask": "texto ilegível ou sem posição"
+ },
+ {
+  "n": 127,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Pede reforma antecipada para pessoas com deficiência e carreiras contributivas longas."
+ },
+ {
+  "n": 128,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Recomenda que o Orçamento cumpra a Convenção dos Direitos das Pessoas com Deficiência."
+ },
+ {
+  "n": 129,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Propõe 16 medidas prioritárias para a mobilidade ativa e em bicicleta."
+ },
+ {
+  "n": 130,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Reivindica melhores pensões e apoios às associações de reformados no Orçamento."
+ },
+ {
+  "n": 131,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Pede mais prazo para reinvestir mais-valias da habitação e crédito bonificado a famílias vulneráveis."
+ },
+ {
+  "n": 132,
+  "type": "pessoa",
+  "stance": "alteracoes",
+  "ask": "Pede subsídio ou ajudas de custo para funcionários públicos deslocados a mais de 100 km."
+ },
+ {
+  "n": 133,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Pede ao Orçamento reforço dos cuidados paliativos, incluindo os pediátricos."
+ },
+ {
+  "n": 134,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Pede isentar sindicatos de custas judiciais em ações em nome dos trabalhadores."
+ },
+ {
+  "n": 135,
+  "type": "sindicato",
+  "stance": "alteracoes",
+  "ask": "Pede corrigir diferenças de tratamento da PSP face a outras forças."
+ },
+ {
+  "n": 136,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Pede medidas de regulação do arrendamento e proteção dos inquilinos no Orçamento."
+ },
+ {
+  "n": 137,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Considera insuficientes as deduções fiscais ao arrendamento; propõe quatro medidas."
+ },
+ {
+  "n": 138,
+  "type": "outro",
+  "stance": "alteracoes",
+  "ask": "Propõe medidas de confiança para proprietários e investidores no arrendamento."
+ },
+ {
+  "n": 139,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Propõe 16 medidas prioritárias para a mobilidade ativa e em bicicleta."
+ },
+ {
+  "n": 140,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Pede mais financiamento às associações de bombeiros e aos subsídios do INEM."
+ },
+ {
+  "n": 141,
+  "type": "empresa",
+  "stance": "contra",
+  "ask": "Diz que o Orçamento não permite ao SNS cumprir a missão; pede pelo menos 16 mil milhões."
+ }
+]

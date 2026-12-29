@@ -1,0 +1,272 @@
+[
+ {
+  "key": "233245:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regula o uso do excesso de receita e atualiza escalões; não muda taxas diretamente."
+ },
+ {
+  "key": "233268:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda combater evasão e elisão fiscal, aumentando a receita cobrada."
+ },
+ {
+  "key": "151849:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Transposição técnica e reforço de controlo nos impostos especiais de consumo."
+ },
+ {
+  "key": "152216:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria incentivos fiscais para start-ups e tributação mais leve de opções e I&D."
+ },
+ {
+  "key": "152561:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Alarga uma isenção de Imposto do Selo."
+ },
+ {
+  "key": "152599:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita a isenção de IRC a fundos imobiliários que cumpram condição de arrendamento."
+ },
+ {
+  "key": "263808:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga contribuição extraordinária sobre alojamento local e elimina obstáculos fiscais."
+ },
+ {
+  "key": "273924:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Altera o IVA de caixa, sem texto que diga em que sentido."
+ },
+ {
+  "key": "263810:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de IMT e Imposto de Selo a compra de casa por jovens."
+ },
+ {
+  "key": "284024:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Transpõe tributação mínima global de 15% para grandes grupos multinacionais."
+ },
+ {
+  "key": "314434:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Transposição técnica do regime de isenção de IVA das pequenas empresas."
+ },
+ {
+  "key": "273925:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Altera o IRC na dupla tributação económica, sem texto sobre o sentido."
+ },
+ {
+  "key": "263601:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede transparência e envolvimento do Parlamento no uso de receita extraordinária."
+ },
+ {
+  "key": "263673:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda acompanhar consensos internacionais sobre tributar grandes fortunas."
+ },
+ {
+  "key": "263726:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Complemento de alojamento para estudantes; não altera impostos."
+ },
+ {
+  "key": "263525:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Baixa a tributação autónoma das rendas e permite descontar rendas pagas."
+ },
+ {
+  "key": "263736:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga o coeficiente de qualidade e conforto, reduzindo o IMI."
+ },
+ {
+  "key": "263737:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IVA da eletricidade para 6%."
+ },
+ {
+  "key": "263742:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IVA no fornecimento de eletricidade."
+ },
+ {
+  "key": "263753:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz a taxa de IVA da eletricidade."
+ },
+ {
+  "key": "314550:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aumenta o limite da isenção de IVA, isentando mais empresas."
+ },
+ {
+  "key": "314586:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga dispensa de declaração de IRS e mínimo de existência a independentes."
+ },
+ {
+  "key": "263800:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Medidas fiscais para dinamizar o mercado de capitais, em regra aliviando a tributação."
+ },
+ {
+  "key": "304359:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Transposição técnica de diretiva sobre taxas de IVA e bens em segunda mão."
+ },
+ {
+  "key": "263825:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede apenas mais divulgação de uma isenção de IMI já existente."
+ },
+ {
+  "key": "304169:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda alargar a dedução de juros do crédito à habitação no IRS."
+ },
+ {
+  "key": "263559:impostos",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria contribuição especial sobre transações financeiras para paraísos fiscais."
+ },
+ {
+  "key": "263608:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Nova tabela de IRS: alivia escalões médios e baixos, mas efeito líquido pouco claro."
+ },
+ {
+  "key": "263575:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aplica a taxa reduzida de IVA aos atos médico-veterinários."
+ },
+ {
+  "key": "263609:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Nova tabela de IRS com taxas menores em baixo e maiores no topo; efeito líquido pouco claro."
+ },
+ {
+  "key": "314509:impostos",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Elimina a isenção de IVA dos toureiros."
+ },
+ {
+  "key": "314504:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Reforma antecipada de enfermeiros e alteração do IRS; efeito fiscal pouco claro."
+ },
+ {
+  "key": "314554:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz a retenção mínima de IRS e revoga pagamentos por conta."
+ },
+ {
+  "key": "314593:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Aumenta o limite de volume de negócios para isenção de IVA."
+ },
+ {
+  "key": "314645:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Impede contratação pública com entidades em paraísos fiscais; não muda impostos."
+ },
+ {
+  "key": "314753:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Permite às IPSS recuperar o IVA de equipamento médico."
+ },
+ {
+  "key": "263602:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz as taxas de IRS até ao 8.º escalão."
+ },
+ {
+  "key": "304151:impostos",
+  "side": "neutro",
+  "strength": null,
+  "why": "Designa o fiscal único da ERC; não é matéria de impostos."
+ },
+ {
+  "key": "314751:impostos",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Recomenda adequar a recuperação de IVA às necessidades das IPSS."
+ },
+ {
+  "key": "263610:impostos",
+  "side": "incerto",
+  "strength": null,
+  "why": "Nova tabela de IRS com taxas menores em baixo e maiores no topo; efeito líquido pouco claro."
+ },
+ {
+  "key": "263534:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Elimina o IMT na habitação própria e o Imposto do Selo imobiliário."
+ },
+ {
+  "key": "263653:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a dedução de despesas com habitação no IRS."
+ },
+ {
+  "key": "263656:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz as taxas de tributação autónoma sobre rendas de arrendamento."
+ },
+ {
+  "key": "263747:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IVA da energia e das telecomunicações."
+ },
+ {
+  "key": "294126:impostos",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga o IVA de caixa a mais empresas e protege créditos incobráveis."
+ }
+]

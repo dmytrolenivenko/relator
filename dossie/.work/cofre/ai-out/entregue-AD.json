@@ -1,0 +1,386 @@
+[
+ {
+  "promise": "AD-p221-3",
+  "law": "315386",
+  "verdict": "cumpre",
+  "why": "Taxas gerais de IRC a 17% em 2028 e 15% para PME nos primeiros 50 mil euros, como prometido."
+ },
+ {
+  "promise": "AD-p082-6",
+  "law": "315822",
+  "verdict": "sem_relacao",
+  "why": "Regime de estudantes com necessidades especiais; não constrói nem requalifica residências universitárias."
+ },
+ {
+  "promise": "AD-p204-1",
+  "law": "377272",
+  "verdict": "cumpre",
+  "why": "Autoriza baixar as taxas dos seis primeiros escalões de IRS, com taxas concretas."
+ },
+ {
+  "promise": "AD-p253-9",
+  "law": "315579",
+  "verdict": "parcial",
+  "why": "Deferimento tácito e contrato para renováveis; cobre autoconsumo, mas não UPP nem comunidades de energia."
+ },
+ {
+  "promise": "AD-p184-2",
+  "law": "356382",
+  "verdict": "parcial",
+  "why": "Juros de mora automáticos após 30 ou 60 dias; regra geral, não é um plano para os bombeiros."
+ },
+ {
+  "promise": "AD-p113-4",
+  "law": "315360",
+  "verdict": "sem_relacao",
+  "why": "Trata da representação das Regiões Autónomas na formação profissional; não altera a Lei de Finanças Regionais."
+ },
+ {
+  "promise": "AD-p173-11",
+  "law": "356383",
+  "verdict": "sem_relacao",
+  "why": "Transpõe diretivas de cooperação; sem relação com a jurisdição administrativa e fiscal."
+ },
+ {
+  "promise": "AD-p093-11",
+  "law": "315579",
+  "verdict": "parcial",
+  "why": "Deferimento tácito de licenças de autoconsumo; acelera só parte, sem tratar de comunidades de energia."
+ },
+ {
+  "promise": "AD-p230-4",
+  "law": "377352",
+  "verdict": "sem_relacao",
+  "why": "Orçamento do Estado sem sumário disponível; não se verifica a conta-corrente com o Estado."
+ },
+ {
+  "promise": "AD-p204-2",
+  "law": "315164",
+  "verdict": "parcial",
+  "why": "Baixa as taxas de IRS; o sumário não indica os montantes de 500 milhões nem de 2 mil milhões."
+ },
+ {
+  "promise": "AD-p097-12",
+  "law": "356610",
+  "verdict": "parcial",
+  "why": "Proíbe acorrentamento permanente e alojamento em varandas; reforça só parte da legislação sobre maus-tratos."
+ },
+ {
+  "promise": "AD-p017-7",
+  "law": "346022",
+  "verdict": "sem_relacao",
+  "why": "Programa de respostas sociais para altas hospitalares; nada sobre IMT, selo ou garantia na primeira casa."
+ },
+ {
+  "promise": "AD-p102-1",
+  "law": "315508",
+  "verdict": "sem_relacao",
+  "why": "Apoio às vítimas de incêndios; não trata da prevenção estrutural nem da carga combustível."
+ },
+ {
+  "promise": "AD-p155-5",
+  "law": "315307",
+  "verdict": "sem_relacao",
+  "why": "Lei sobre violência obstétrica; não trata de discriminação ou crimes de ódio contra minorias."
+ },
+ {
+  "promise": "AD-p075-3",
+  "law": "356523",
+  "verdict": "sem_relacao",
+  "why": "Gratuitidade da assistência pessoal a pessoas com deficiência; nada sobre pré-escolar dos 3 anos."
+ },
+ {
+  "promise": "AD-p119-3",
+  "law": "356139",
+  "verdict": "sem_relacao",
+  "why": "Direitos na transição pediátrica; não reforça a rede de cuidados continuados e paliativos."
+ },
+ {
+  "promise": "AD-p075-2",
+  "law": "315537",
+  "verdict": "sem_relacao",
+  "why": "Revisão do regime do ensino superior; nada sobre integrar os 0-3 anos na Educação."
+ },
+ {
+  "promise": "AD-p155-10",
+  "law": "356639",
+  "verdict": "sem_relacao",
+  "why": "Lei do Tribunal de Contas; não trata de fiscalização das normas de acessibilidade."
+ },
+ {
+  "promise": "AD-p170-2",
+  "law": "315595",
+  "verdict": "sem_relacao",
+  "why": "Execução do regulamento de criptoativos; não trata de meios alternativos de resolução de litígios."
+ },
+ {
+  "promise": "AD-p262-1",
+  "law": "315347",
+  "verdict": "sem_relacao",
+  "why": "Lei eleitoral dos Açores (braille); nada sobre diversidade nos conselhos de administração."
+ },
+ {
+  "promise": "AD-p149-9",
+  "law": "315877",
+  "verdict": "sem_relacao",
+  "why": "Procedimento do estatuto de apátrida; sem relação com o Estatuto do Cuidador Informal."
+ },
+ {
+  "promise": "AD-p149-10",
+  "law": "315508",
+  "verdict": "sem_relacao",
+  "why": "Apoio a vítimas de incêndios; nada sobre apoio ou descanso a cuidadores."
+ },
+ {
+  "promise": "AD-p077-7",
+  "law": "315537",
+  "verdict": "sem_relacao",
+  "why": "Revisão do regime do ensino superior; não trata do ensino artístico especializado."
+ },
+ {
+  "promise": "AD-p135-2",
+  "law": "315877",
+  "verdict": "sem_relacao",
+  "why": "Estatuto de apátrida; nada sobre salário médio."
+ },
+ {
+  "promise": "AD-p146-4",
+  "law": "346022",
+  "verdict": "sem_relacao",
+  "why": "Programa de altas hospitalares; nada sobre creches ou Creche Feliz."
+ },
+ {
+  "promise": "AD-p203-3",
+  "law": "315354",
+  "verdict": "sem_relacao",
+  "why": "Revoga norma de benefício fiscal ligada aos salários; não estabelece meta para o salário médio."
+ },
+ {
+  "promise": "AD-p100-5",
+  "law": "315219",
+  "verdict": "sem_relacao",
+  "why": "Regras de corte de árvores em áreas classificadas; não aumenta áreas arborizadas com espécies autóctones."
+ },
+ {
+  "promise": "AD-p018-11",
+  "law": "315161",
+  "verdict": "cumpre",
+  "why": "Cria a Unidade Nacional de Estrangeiros e Fronteiras na PSP, como prometido."
+ },
+ {
+  "promise": "AD-p140-3",
+  "law": "315161",
+  "verdict": "cumpre",
+  "why": "Cria a UNEF na PSP, como prometido."
+ },
+ {
+  "promise": "AD-p179-2",
+  "law": "315161",
+  "verdict": "cumpre",
+  "why": "Cria a UNEF na PSP, como prometido."
+ },
+ {
+  "promise": "AD-p085-2",
+  "law": "377352",
+  "verdict": "sem_relacao",
+  "why": "Orçamento do Estado sem sumário disponível; não se verifica a meta para a cultura."
+ },
+ {
+  "promise": "AD-p081-12",
+  "law": "315537",
+  "verdict": "parcial",
+  "why": "Revê o regime jurídico das instituições de ensino superior; o sumário não indica se reforça a autonomia."
+ },
+ {
+  "promise": "AD-p147-8",
+  "law": "315368",
+  "verdict": "cumpre",
+  "why": "Aprova o Estatuto da Pessoa Idosa, como prometido."
+ },
+ {
+  "promise": "AD-p175-1",
+  "law": "315260",
+  "verdict": "cumpre",
+  "why": "Altera os estatutos dos magistrados e a Lei da Organização do Sistema Judiciário."
+ },
+ {
+  "promise": "AD-p183-8",
+  "law": "315509",
+  "verdict": "parcial",
+  "why": "Reforça direitos e regalias dos bombeiros; não trata da integração nos quadros das associações."
+ },
+ {
+  "promise": "AD-p047-1",
+  "law": "356383",
+  "verdict": "sem_relacao",
+  "why": "Transposição de diretivas de cooperação judiciária; nada sobre valores de atualização."
+ },
+ {
+  "promise": "AD-p047-2",
+  "law": "356383",
+  "verdict": "sem_relacao",
+  "why": "Transposição de diretivas de cooperação judiciária; nada sobre valores de atualização."
+ },
+ {
+  "promise": "AD-p171-4",
+  "law": "345994",
+  "verdict": "sem_relacao",
+  "why": "Transporte de reclusos falecidos; não revê a estrutura orgânica da DGRSP."
+ },
+ {
+  "promise": "AD-p175-13",
+  "law": "315378",
+  "verdict": "sem_relacao",
+  "why": "Trasladação de reclusos; não revê a Lei Tutelar Educativa nem os centros educativos."
+ },
+ {
+  "promise": "AD-p074-8",
+  "law": "377272",
+  "verdict": "sem_relacao",
+  "why": "Autoriza descer taxas de IRS; nada sobre quotas nos escalões docentes."
+ },
+ {
+  "promise": "AD-p161-1",
+  "law": "315257",
+  "verdict": "cumpre",
+  "why": "Define regras, sanções e registo público de lobistas, como prometido."
+ },
+ {
+  "promise": "AD-p153-3",
+  "law": "315261",
+  "verdict": "sem_relacao",
+  "why": "Autoriza transpor a diretiva de cibersegurança; não trata de transparência salarial."
+ },
+ {
+  "promise": "AD-p074-7",
+  "law": "315743",
+  "verdict": "sem_relacao",
+  "why": "Reposiciona docentes por tempo de serviço; não revê o Estatuto da Carreira Docente."
+ },
+ {
+  "promise": "AD-p154-10",
+  "law": "345994",
+  "verdict": "sem_relacao",
+  "why": "Paga trasladação de reclusos; nada sobre programas para agressores."
+ },
+ {
+  "promise": "AD-p124-7",
+  "law": "356139",
+  "verdict": "sem_relacao",
+  "why": "Transição pediátrica; não reforça a rede de cuidados paliativos."
+ },
+ {
+  "promise": "AD-p146-7",
+  "law": "356947",
+  "verdict": "parcial",
+  "why": "Reforça o Complemento Garantia para a Infância; vai no sentido da redução da pobreza infantil."
+ },
+ {
+  "promise": "AD-p083-6",
+  "law": "315722",
+  "verdict": "parcial",
+  "why": "Define ciclo de doutoramento nas universidades politécnicas; cobre só parte da promessa."
+ },
+ {
+  "promise": "AD-p162-6",
+  "law": "335944",
+  "verdict": "cumpre",
+  "why": "Transpõe a diretiva sobre perda de bens, com perda autónoma e alargada."
+ },
+ {
+  "promise": "AD-p076-10",
+  "law": "315103",
+  "verdict": "sem_relacao",
+  "why": "Inclusão de estudantes no ensino superior; não trata da participação dos pais na escolha do percurso."
+ },
+ {
+  "promise": "AD-p220-2",
+  "law": "315354",
+  "verdict": "sem_relacao",
+  "why": "Revoga norma de um benefício fiscal; não reduz nem racionaliza a despesa fiscal em geral."
+ },
+ {
+  "promise": "AD-p131-1",
+  "law": "315798",
+  "verdict": "sem_relacao",
+  "why": "Autoriza rever o licenciamento urbanístico; sumário não indica redução de taxas de urbanização."
+ },
+ {
+  "promise": "AD-p170-6",
+  "law": "356107",
+  "verdict": "sem_relacao",
+  "why": "Carreira de medicina dentária no SNS; nada sobre a carreira de assistente operacional da DGRSP."
+ },
+ {
+  "promise": "AD-p230-5",
+  "law": "356382",
+  "verdict": "parcial",
+  "why": "Juros de mora automáticos e limite aos pagamentos em atraso; sem o pagamento compulsório prometido."
+ },
+ {
+  "promise": "AD-p228-3",
+  "law": "315798",
+  "verdict": "sem_relacao",
+  "why": "Autoriza rever o licenciamento urbanístico; não prevê avaliações regulares da simplificação."
+ },
+ {
+  "promise": "AD-p130-8",
+  "law": "315797",
+  "verdict": "parcial",
+  "why": "Autoriza incentivos fiscais à construção e reabilitação; regime autorizado, sem medidas concretas ainda."
+ },
+ {
+  "promise": "AD-p080-2",
+  "law": "315822",
+  "verdict": "sem_relacao",
+  "why": "Regime para estudantes com necessidades especiais; a quota ASE da promessa é outra matéria."
+ },
+ {
+  "promise": "AD-p131-2",
+  "law": "356854",
+  "verdict": "parcial",
+  "why": "IVA reduzido em reabilitação urbana em áreas delimitadas; menos abrangente que a promessa."
+ },
+ {
+  "promise": "AD-p172-3",
+  "law": "315509",
+  "verdict": "sem_relacao",
+  "why": "Apoio judiciário a bombeiros; não trata de validar honorários de advogados."
+ },
+ {
+  "promise": "AD-p074-11",
+  "law": "315743",
+  "verdict": "sem_relacao",
+  "why": "Reposiciona docentes; não constrói referencial de avaliação do desempenho."
+ },
+ {
+  "promise": "AD-p175-5",
+  "law": "345994",
+  "verdict": "sem_relacao",
+  "why": "Pagamento de trasladações de reclusos; não cria escola de formação prisional."
+ },
+ {
+  "promise": "AD-p165-6",
+  "law": "315340",
+  "verdict": "sem_relacao",
+  "why": "Cria registo de lobbying; não reforça as competências da Assembleia da República em geral."
+ },
+ {
+  "promise": "AD-p086-1",
+  "law": "346039",
+  "verdict": "parcial",
+  "why": "Autoriza o Governo a rever o mecenato; só autoriza, e o resultado não consta do sumário."
+ },
+ {
+  "promise": "AD-p189-3",
+  "law": "315441",
+  "verdict": "parcial",
+  "why": "Transportes gratuitos para antigos combatentes; vai no sentido do apoio, sem avaliar outros apoios."
+ },
+ {
+  "promise": "AD-p102-7",
+  "law": "315508",
+  "verdict": "parcial",
+  "why": "Cria equipas de sapadores florestais; cobre só parte do programa."
+ }
+]

@@ -1,0 +1,272 @@
+[
+ {
+  "key": "131684:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Medidas para fixar e aumentar profissionais no SNS"
+ },
+ {
+  "key": "131760:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Contratação de psicólogos para escolas públicas"
+ },
+ {
+  "key": "141798:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Retira limites de vagas no ensino superior particular e cooperativo"
+ },
+ {
+  "key": "151845:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Agrava penas penais; fora desta linha"
+ },
+ {
+  "key": "151864:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Ajusta regime de dedicação plena para reter médicos no SNS"
+ },
+ {
+  "key": "151882:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga creche gratuita ao setor privado"
+ },
+ {
+  "key": "151969:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Medidas administrativas das escolas sobre identidade de género; fora desta linha"
+ },
+ {
+  "key": "151902:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alojamento de estudantes; tema de habitação"
+ },
+ {
+  "key": "151904:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Programa para atrair e fixar professores na escola pública"
+ },
+ {
+  "key": "151930:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reparação de acidentes de trabalho; fora desta linha"
+ },
+ {
+  "key": "151925:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acesso a juntas médicas; questão administrativa"
+ },
+ {
+  "key": "152029:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Identidade de género na escola; fora desta linha"
+ },
+ {
+  "key": "151941:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Crédito bonificado à habitação; tema de habitação"
+ },
+ {
+  "key": "151943:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Manuais gratuitos para todos; não muda público ou privado"
+ },
+ {
+  "key": "152080:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Prazos de prescrição de crimes; fora desta linha"
+ },
+ {
+  "key": "152199:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Informação laboral aos trabalhadores; fora desta linha"
+ },
+ {
+  "key": "152201:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comparticipação de medicamentos e óculos; não muda prestador"
+ },
+ {
+  "key": "152264:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio à compra de casa por jovens; tema de habitação"
+ },
+ {
+  "key": "152267:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio ao arrendamento jovem; tema de habitação"
+ },
+ {
+  "key": "152272:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Evita discriminação na carreira docente; sem mudar meios"
+ },
+ {
+  "key": "152408:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Adoção; fora desta linha"
+ },
+ {
+  "key": "152326:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Estatuto de risco e penosidade para profissionais do SNS"
+ },
+ {
+  "key": "152415:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça acesso a cuidados de saúde e faltas justificadas"
+ },
+ {
+  "key": "152474:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Produção de medicamentos pelo Laboratório Nacional do Medicamento"
+ },
+ {
+  "key": "152514:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Regras de turmas e funcionamento das escolas, com mais condições"
+ },
+ {
+  "key": "152524:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Garante consultas de psicologia e nutrição nos centros de saúde do SNS"
+ },
+ {
+  "key": "152642:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Habitação para jovens; tema de habitação"
+ },
+ {
+  "key": "152663:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Serviços mínimos nos transportes; fora desta linha"
+ },
+ {
+  "key": "152718:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Propinas do ensino superior; fora do SNS e escola básica"
+ },
+ {
+  "key": "152749:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Privacidade escolar; fora desta linha"
+ },
+ {
+  "key": "172859:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Permite às IPSS recuperar IVA em equipamento médico"
+ },
+ {
+  "key": "173175:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Licença parental; fora desta linha"
+ },
+ {
+  "key": "173099:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos de trabalhadores-estudantes; fora desta linha"
+ },
+ {
+  "key": "173120:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Comparticipação do Estado em tratamentos termais"
+ },
+ {
+  "key": "173152:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Rendimentos de estudantes-trabalhadores; fora desta linha"
+ },
+ {
+  "key": "173187:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Valoriza as escolas públicas de ensino artístico"
+ },
+ {
+  "key": "173143:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Composição de juntas médicas; questão administrativa"
+ },
+ {
+  "key": "233246:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Baixa o IRS jovem; não mexe em público ou privado"
+ },
+ {
+  "key": "233235:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Contrata docentes e identifica respostas públicas no ensino artístico"
+ },
+ {
+  "key": "233228:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Rotulagem de tabaco; fora desta linha"
+ },
+ {
+  "key": "173095:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Perdão de penas a jovens; fora desta linha"
+ },
+ {
+  "key": "173016:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Transpõe diretiva sobre abuso de crianças; fora desta linha"
+ },
+ {
+  "key": "173060:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Licença de maternidade em ilhas; fora desta linha"
+ },
+ {
+  "key": "152221:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estratégia para doença; não muda quem presta o serviço"
+ },
+ {
+  "key": "152291:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda atualizar salários dos professores"
+ }
+]

@@ -1,0 +1,272 @@
+[
+ {
+  "n": 590,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Parecer favorável, por unanimidade, à elevação de Vermoil a vila."
+ },
+ {
+  "n": 591,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Junta de Freguesia emite parecer favorável, por unanimidade, à elevação de Vermoil a vila."
+ },
+ {
+  "n": 592,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Criar o município deve atender à vontade das populações e órgãos de Fátima e Ourém."
+ },
+ {
+  "n": 593,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Não se pronuncia; cabe aos órgãos autárquicos envolvidos apreciar a criação do município."
+ },
+ {
+  "n": 597,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Reconhece a identidade de Fátima, mas pede esclarecer sustentabilidade financeira antes de decisão definitiva."
+ },
+ {
+  "n": 598,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Parecer técnico-científico: coleiras de choque e estranguladoras prejudicam o bem-estar; apoia a proibição."
+ },
+ {
+  "n": 599,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Matéria técnica; a ANMP não se pronuncia sobre o conteúdo."
+ },
+ {
+  "n": 600,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Apoia a proibição de venda e uso de coleiras de choque e estranguladoras."
+ },
+ {
+  "n": 601,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Parecer jurídico-veterinário que propõe reforçar a redação, o comércio online e a fiscalização."
+ },
+ {
+  "n": 602,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Concorda com o objetivo; propõe alterações sobre métodos de treino, formação de treinadores e transição."
+ },
+ {
+  "n": 603,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Descreve os efeitos aversivos das coleiras e as evidências científicas; posição final pouco clara no excerto."
+ },
+ {
+  "n": 604,
+  "type": "ordem",
+  "stance": "contra",
+  "ask": "Parecer desfavorável: prefere regular em vez de proibir; defende as cercas invisíveis."
+ },
+ {
+  "n": 605,
+  "type": "empresa",
+  "stance": "alteracoes",
+  "ask": "Subscreve a proteção animal, mas defende regulação técnica do uso por profissionais formados."
+ },
+ {
+  "n": 608,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Pede harmonização com a regra europeia e o regime de animais de companhia; propõe nova redação."
+ },
+ {
+  "n": 609,
+  "type": "ong",
+  "stance": "contra",
+  "ask": "Parecer desfavorável: prémio de 697 e 1500 euros é insuficiente; pede reafetar verbas a bolsas e alojamento."
+ },
+ {
+  "n": 610,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Considera positiva a consagração em lei do prémio salarial; pede políticas de habitação e emprego."
+ },
+ {
+  "n": 611,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Critica prazo curto e várias soluções, como o incidente de arquivamento; pede manter o regime atual."
+ },
+ {
+  "n": 612,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Aponta problemas formais e de conflito entre jurisdições; recomenda reponderar o dever de reposição."
+ },
+ {
+  "n": 614,
+  "type": "autarquia",
+  "stance": "contra",
+  "ask": "Não concorda com a proposta atual; pede incluir as freguesias e proteção jurídica proporcional."
+ },
+ {
+  "n": 616,
+  "type": "autarquia",
+  "stance": "alteracoes",
+  "ask": "Apoia a reforma pela celeridade no investimento local; exige reforço de meios do Tribunal de Contas."
+ },
+ {
+  "n": 617,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Parecer crítico sobre pontos da proposta, com declaração de voto discordante; posição global pouco clara."
+ },
+ {
+  "n": 618,
+  "type": "publico",
+  "stance": "alteracoes",
+  "ask": "Pede enquadrar a reforma na nova Lei de Enquadramento Orçamental e reforçar o controlo interno."
+ },
+ {
+  "n": 619,
+  "type": "empresa",
+  "stance": "a_favor",
+  "ask": "Considera a proposta globalmente positiva, sobretudo a redução da fiscalização prévia."
+ },
+ {
+  "n": 620,
+  "type": "publico",
+  "stance": "neutro",
+  "ask": "Foca a cooperação com o Tribunal de Contas e pede reforço de meios da IGF."
+ },
+ {
+  "n": 621,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Pronuncia-se favoravelmente: reforma necessária, com ganhos de celeridade e mais exigências de controlo interno."
+ },
+ {
+  "n": 623,
+  "type": "ordem",
+  "stance": "neutro",
+  "ask": "Não faz contributo; tema nunca foi questionado à OCC pelos contabilistas."
+ },
+ {
+  "n": 624,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Análise técnica e simulação de custos de apoios às famílias, sem posição expressa."
+ },
+ {
+  "n": 625,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Prefere transferências diretas progressivas a deduções fiscais; pede articulação com estratégia de combate à pobreza infantil."
+ },
+ {
+  "n": 626,
+  "type": "ong",
+  "stance": "a_favor",
+  "ask": "Alinhamento globalmente positivo com os direitos da criança; apoio útil mas não suficiente."
+ },
+ {
+  "n": 627,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Concorda com o sentido, mas aponta instabilidade legislativa e benefício sobretudo à classe média."
+ },
+ {
+  "n": 628,
+  "type": "academico",
+  "stance": "neutro",
+  "ask": "Análise técnica e simulação de custos de apoios às famílias, sem posição expressa."
+ },
+ {
+  "n": 629,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Deduções de IRS favorecem famílias com maior rendimento e não combatem a pobreza infantil; pede apoio direto."
+ },
+ {
+  "n": 630,
+  "type": "ong",
+  "stance": "alteracoes",
+  "ask": "Reconhece a intenção, mas tem reservas: depende de coleta de IRS e cessa aos 6 anos."
+ },
+ {
+  "n": 631,
+  "type": "empresa",
+  "stance": "a_favor",
+  "ask": "Parecer favorável: restabelece segurança jurídica e confiança na reabilitação urbana."
+ },
+ {
+  "n": 632,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Parecer favorável à interpretação autêntica da verba 2.23 do IVA."
+ },
+ {
+  "n": 633,
+  "type": "ordem",
+  "stance": "a_favor",
+  "ask": "Concorda com a clarificação proposta, por segurança jurídica e proteção da confiança."
+ },
+ {
+  "n": 634,
+  "type": "ordem",
+  "stance": "alteracoes",
+  "ask": "Propõe alternativas de redação sobre a regularização do IVA e a prova ao adquirente."
+ },
+ {
+  "n": 635,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Nada a opor, desde que integrados os pareceres dos municípios respetivos."
+ },
+ {
+  "n": 636,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Câmara aprova por maioria parecer favorável à elevação da Póvoa de Lanhoso a cidade."
+ },
+ {
+  "n": 637,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Assembleia Municipal aprova parecer favorável à elevação da Póvoa de Lanhoso a cidade."
+ },
+ {
+  "n": 640,
+  "type": "autarquia",
+  "stance": "neutro",
+  "ask": "Retira parecer anterior sem objeção e segue a vontade da Junta de Freguesia visada."
+ },
+ {
+  "n": 643,
+  "type": "autarquia",
+  "stance": "a_favor",
+  "ask": "Parecer favorável à elevação de Alvorninha a Vila Histórica."
+ },
+ {
+  "n": 645,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Conclui que Alvorninha cumpre os requisitos legais para a categoria de vila histórica."
+ },
+ {
+  "n": 647,
+  "type": "academico",
+  "stance": "a_favor",
+  "ask": "Parecer técnico-científico a favor de proibir o acorrentamento permanente e o confinamento em espaços exíguos."
+ },
+ {
+  "n": 648,
+  "type": "autarquia",
+  "stance": "contra",
+  "ask": "Parecer desfavorável: prefere reforçar a fiscalização das regras existentes e teme mais abandono."
+ }
+]

@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2027-26122",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Reforça em 2 milhões o orçamento da Agência Portuguesa do Ambiente para monitorizar resíduos urbanos."
+ },
+ {
+  "key": "2027-26124",
+  "kind": "despesa",
+  "eur": 1500000,
+  "basis": "declarado",
+  "what": "Cria programa de 1,5 milhões para a Serra da Estrela e apoio à pastorícia."
+ },
+ {
+  "key": "2027-26125",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Transfere 3 milhões do Fundo Ambiental para o ICNF, sem novo total."
+ },
+ {
+  "key": "2027-26133",
+  "kind": "despesa",
+  "eur": 25000000,
+  "basis": "declarado",
+  "what": "Reforça a Lusa com 25 milhões do Ministério das Finanças."
+ },
+ {
+  "key": "2027-26134",
+  "kind": "despesa",
+  "eur": 50000000,
+  "basis": "declarado",
+  "what": "Transfere 50 milhões para a RTP como serviço público."
+ },
+ {
+  "key": "2027-26136",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Cria programa de apoio à comunicação social regional e local com 10 milhões iniciais."
+ },
+ {
+  "key": "2027-26142",
+  "kind": "despesa",
+  "eur": 1500000,
+  "basis": "declarado",
+  "what": "Até 1,5 milhões para uma bolsa de advogados de escala para vítimas de violência doméstica."
+ },
+ {
+  "key": "2027-26145",
+  "kind": "despesa",
+  "eur": 2500000,
+  "basis": "declarado",
+  "what": "Até 2,5 milhões para estratégia de prevenção e saída da prostituição."
+ },
+ {
+  "key": "2027-26148",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Até 2 milhões para adiantar indemnizações a vítimas de crimes."
+ },
+ {
+  "key": "2027-26149",
+  "kind": "despesa",
+  "eur": 1500000,
+  "basis": "declarado",
+  "what": "1,5 milhões para apoio às organizações não governamentais de mulheres."
+ },
+ {
+  "key": "2027-26150",
+  "kind": "despesa",
+  "eur": 6000000,
+  "basis": "declarado",
+  "what": "Aumenta em 6 milhões a verba das redes de apoio a vítimas de violência e tráfico."
+ },
+ {
+  "key": "2027-26152",
+  "kind": "despesa",
+  "eur": 400000,
+  "basis": "deduzido",
+  "what": "Fixa a dotação do plano de literacia mediática em 1 milhão, contra 600 mil atuais."
+ },
+ {
+  "key": "2027-26159",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Programa nacional de bicicletas partilhadas municipais com 5 milhões."
+ },
+ {
+  "key": "2027-26161",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Reforça em 2 milhões o programa de saúde sexual e reprodutiva."
+ },
+ {
+  "key": "2027-26164",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Exige relatório de avaliação para benefícios fiscais acima de 10 milhões; sem efeito próprio."
+ },
+ {
+  "key": "2027-26166",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Atribui 10 milhões à agência da ONU para refugiados palestinianos."
+ },
+ {
+  "key": "2027-26167",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Cria programa de intercâmbio «Férias para Todos» com 1 milhão."
+ },
+ {
+  "key": "2027-26175",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Atribui 10 milhões à agência da ONU para refugiados palestinianos."
+ },
+ {
+  "key": "2027-26189",
+  "kind": "despesa",
+  "eur": 4560000,
+  "basis": "declarado",
+  "what": "Sobe o suplemento de renda de casa da guarda prisional; custo estimado 4,56 milhões por ano."
+ },
+ {
+  "key": "2027-26191",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Limita a renovação de contratos de tarefa e avença no SNS; sem montante próprio."
+ },
+ {
+  "key": "2027-26192",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Até 3 milhões para comprar 100 viaturas celulares prisionais."
+ },
+ {
+  "key": "2027-26193",
+  "kind": "despesa",
+  "eur": 1350000,
+  "basis": "declarado",
+  "what": "Até 1,35 milhões para advogados de escala nas prisões."
+ },
+ {
+  "key": "2027-26195",
+  "kind": "despesa",
+  "eur": 7000000,
+  "basis": "declarado",
+  "what": "7 milhões para reposicionar remuneratoriamente funcionários judiciais."
+ },
+ {
+  "key": "2027-26197",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Até 5 milhões para informática da justiça e substituir o Citius."
+ },
+ {
+  "key": "2027-26198",
+  "kind": "despesa",
+  "eur": 25000000,
+  "basis": "declarado",
+  "what": "25 milhões para recuperar o tempo de serviço dos oficiais de justiça."
+ },
+ {
+  "key": "2027-26207",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Obriga a continuar e alargar a distribuição gratuita de produtos de higiene menstrual, sem montante."
+ },
+ {
+  "key": "2027-26214",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Move até 1 milhão dentro da justiça para obras no hospital prisional."
+ },
+ {
+  "key": "2027-26234",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Verba de 1 milhão do orçamento do IPDJ para o associativismo estudantil; origem pouco clara."
+ },
+ {
+  "key": "2027-26240",
+  "kind": "despesa",
+  "eur": 12000000,
+  "basis": "declarado",
+  "what": "12 milhões para combater o tráfico de seres humanos em várias entidades."
+ },
+ {
+  "key": "2027-26244",
+  "kind": "despesa",
+  "eur": 14500000,
+  "basis": "declarado",
+  "what": "14,5 milhões para mediadores e professores de português para imigrantes nas escolas."
+ },
+ {
+  "key": "2027-26253",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Revoga partes do benefício fiscal à participação em fundos de investimento e I&D (SIFIDE)."
+ },
+ {
+  "key": "2027-26256",
+  "kind": "mais_receita",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Taxa de IMT de 10% e 20% para compradores não residentes em zonas de pressão urbanística."
+ },
+ {
+  "key": "2027-26259",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Fundo Ambiental dá 1 milhão ao plano de conservação dos polinizadores."
+ },
+ {
+  "key": "2027-26260",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria categoria de utilidade pública para jornalismo sem fins lucrativos; efeito financeiro não indicado."
+ },
+ {
+  "key": "2027-26261",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Atribui 10 milhões ao INE para modernizar e divulgar estatísticas."
+ },
+ {
+  "key": "2027-26278",
+  "kind": "despesa",
+  "eur": 2000000,
+  "basis": "declarado",
+  "what": "Linha de 2 milhões na RTP para gravar e difundir espetáculos de artistas emergentes."
+ },
+ {
+  "key": "2027-26293",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Reforça em 3 milhões o acolhimento no sistema de asilo."
+ },
+ {
+  "key": "2027-26295",
+  "kind": "despesa",
+  "eur": 50000000,
+  "basis": "declarado",
+  "what": "Programa de 50 milhões para municípios recuperarem a gestão pública da água."
+ },
+ {
+  "key": "2027-26301",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Garante financiamento para proteção da Ria de Aveiro, cheias e erosão, sem montante próprio."
+ },
+ {
+  "key": "2027-26305",
+  "kind": "mais_receita",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Nova taxa de ISP de 500 € por 1000 litros no querosene da aviação privada; cerca de 10 milhões por ano."
+ }
+]

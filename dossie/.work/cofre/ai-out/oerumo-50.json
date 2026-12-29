@@ -1,0 +1,302 @@
+[
+ {
+  "key": "2027-28178:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria grupo de trabalho para rever a lista de doenças crónicas."
+ },
+ {
+  "key": "2027-28198:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria subsídio de risco para profissionais de saúde, sem custo adicional."
+ },
+ {
+  "key": "2027-28201:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alívio contributivo a jovens agricultores; fora da linha."
+ },
+ {
+  "key": "2027-28204:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Vagas gratuitas em creches para filhos de militares; sem efeito na linha."
+ },
+ {
+  "key": "2027-28211:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Análise de suicídios e psicólogos nas forças de segurança; fora da linha."
+ },
+ {
+  "key": "2027-28215:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Isenta pequenas empresas de contribuição; não muda o peso público/privado."
+ },
+ {
+  "key": "2027-28227:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cheque e-book para jovens de 18 anos; sem relação com a linha."
+ },
+ {
+  "key": "2027-28230:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa de transporte escolar alternativo; sem efeito na linha."
+ },
+ {
+  "key": "2027-28231:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Modernização da Biblioteca Nacional; fora da linha."
+ },
+ {
+  "key": "2027-28234:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Casas modulares para estudantes com rendas controladas; fora da linha público/privado."
+ },
+ {
+  "key": "2027-28235:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Obriga o Governo a cumprir o financiamento da reabilitação de escolas."
+ },
+ {
+  "key": "2027-28236:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reafeta verbas da educação; destino e efeito pouco claros."
+ },
+ {
+  "key": "2027-28238:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estudo e projeto-piloto de apoio a materiais do ensino superior."
+ },
+ {
+  "key": "2027-28239:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Cria urgência de medicina dentária no SNS em um hospital por distrito."
+ },
+ {
+  "key": "2027-28240:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria cheque saúde mental para consultas fora do SNS quando faltam respostas."
+ },
+ {
+  "key": "2027-28241:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reforça cobrança a estrangeiros não residentes; não altera público/privado."
+ },
+ {
+  "key": "2027-28243:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia a requalificação do bloco operatório de um hospital público."
+ },
+ {
+  "key": "2027-28244:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça formação de professores contra indisciplina nas escolas públicas."
+ },
+ {
+  "key": "2027-28245:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Prepara plano de reabertura de urgência básica num hospital."
+ },
+ {
+  "key": "2027-28246:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Garante dispensa de medicamentos em proximidade nos serviços do SNS."
+ },
+ {
+  "key": "2027-28247:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Autoriza medidas de valorização salarial da carreira docente."
+ },
+ {
+  "key": "2027-28248:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regulamenta sistemas locais que articulam cuidados públicos, sociais e privados."
+ },
+ {
+  "key": "2027-28250:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Relatório anual sobre camas; só informação."
+ },
+ {
+  "key": "2027-28254:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estratégia de informação sobre menopausa; sem efeito na linha."
+ },
+ {
+  "key": "2027-28261:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regula dívida de subsistemas de saúde a um serviço regional."
+ },
+ {
+  "key": "2027-28265:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Altera estatuto docente para equiparar componente letiva, com financiamento."
+ },
+ {
+  "key": "2027-28266:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Contribuição da indústria farmacêutica; não altera público/privado."
+ },
+ {
+  "key": "2027-28273:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "IVA de serviços de assistência domiciliária e creche; fora da linha."
+ },
+ {
+  "key": "2027-28277:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Garante contratação de trabalhadores nas instituições públicas de ensino superior."
+ },
+ {
+  "key": "2027-28286:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Elimina vagas para progressão na carreira docente, com financiamento."
+ },
+ {
+  "key": "2027-28287:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Revê e financia o apoio a docentes deslocados."
+ },
+ {
+  "key": "2027-28288:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Altera critérios de vistos de investimento; fora da linha público/privado."
+ },
+ {
+  "key": "2027-28306:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Integra o internato médico na carreira médica do SNS."
+ },
+ {
+  "key": "2027-28308:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Elimina contribuições da indústria farmacêutica e de dispositivos médicos; sem peso público/privado."
+ },
+ {
+  "key": "2027-28309:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Elimina contribuições da indústria farmacêutica e de dispositivos médicos; sem peso público/privado."
+ },
+ {
+  "key": "2027-28335:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Plano de pagamento de dívidas de subsistemas a um serviço regional."
+ },
+ {
+  "key": "2027-28337:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda financiamento do instituto de emergência médica por prémios de seguros."
+ },
+ {
+  "key": "2026-23217:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Formação anticorrupção na Administração Pública; não mexe em penas nem poderes policiais."
+ },
+ {
+  "key": "2026-23219:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cooperação entre inspeções e polícias; não muda penas nem poderes."
+ },
+ {
+  "key": "2026-23222:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Seguros habitação e violência doméstica; não toca em penas nem poderes."
+ },
+ {
+  "key": "2026-23226:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio de habitação a vítimas; fora da linha de penas e poderes."
+ },
+ {
+  "key": "2026-23227:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Kits para vítimas no SNS; não muda penas nem poderes."
+ },
+ {
+  "key": "2026-23309:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Verba ou obra para meios policiais, prisões ou tribunais; não muda crimes nem poderes."
+ },
+ {
+  "key": "2026-23313:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Verba ou obra para meios policiais, prisões ou tribunais; não muda crimes nem poderes."
+ },
+ {
+  "key": "2026-23321:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Verba ou obra para meios policiais, prisões ou tribunais; não muda crimes nem poderes."
+ },
+ {
+  "key": "2026-23370:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Verba ou obra para meios policiais, prisões ou tribunais; não muda crimes nem poderes."
+ },
+ {
+  "key": "2026-23375:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Verba ou obra para meios policiais, prisões ou tribunais; não muda crimes nem poderes."
+ },
+ {
+  "key": "2026-23376:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Formação de magistrados; não altera penas nem poderes."
+ },
+ {
+  "key": "2026-23377:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Verba ou obra para meios policiais, prisões ou tribunais; não muda crimes nem poderes."
+ },
+ {
+  "key": "2026-23378:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Verba ou obra para meios policiais, prisões ou tribunais; não muda crimes nem poderes."
+ }
+]

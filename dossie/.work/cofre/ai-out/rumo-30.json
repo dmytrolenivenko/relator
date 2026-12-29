@@ -1,0 +1,272 @@
+[
+ {
+  "key": "315139:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede hospital com gestão pública, sem parceria público-privada, e reforço do SNS no Algarve."
+ },
+ {
+  "key": "315128:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Comparticipação e isenção de taxas para uma doença rara; não muda público/privado."
+ },
+ {
+  "key": "315184:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Revisão da lista de doenças profissionais; fora desta linha."
+ },
+ {
+  "key": "315144:publico",
+  "side": "incerto",
+  "strength": null,
+  "why": "Pede construir hospital nos termos já definidos, sem dizer se é público ou privado."
+ },
+ {
+  "key": "315199:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede mais formação, horas e escolas bilingues de LGP no ensino público."
+ },
+ {
+  "key": "315210:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede mais docentes, técnicos e apoios na escola pública."
+ },
+ {
+  "key": "315265:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Otimiza o trabalho de enfermeiros especialistas no SNS; sem meios novos."
+ },
+ {
+  "key": "315358:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede atualizar apoios financeiros às escolas privadas com contrato do Estado."
+ },
+ {
+  "key": "315327:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede continuidade da urgência pediátrica do SNS e contratação de pediatras."
+ },
+ {
+  "key": "315318:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Regulamenta direitos na gravidez e parto; fora desta linha."
+ },
+ {
+  "key": "315334:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede contratar profissionais e manter urgência pediátrica do SNS aberta 24h."
+ },
+ {
+  "key": "315476:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede corrigir contagem do tempo de serviço de professores; pelo título."
+ },
+ {
+  "key": "315424:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Programa de escolas solares; fora desta linha."
+ },
+ {
+  "key": "315477:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede carreira especial para pessoal de apoio educativo das escolas."
+ },
+ {
+  "key": "315554:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Projeto-piloto de unidade de maternidade; sem mais meios nem privados."
+ },
+ {
+  "key": "315581:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Posição em negociação europeia sobre vigilância de conteúdos; fora desta linha."
+ },
+ {
+  "key": "315720:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede corrigir injustiças na carreira dos professores."
+ },
+ {
+  "key": "315721:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Valorização do pessoal não docente e competências das autarquias; efeito vago."
+ },
+ {
+  "key": "315572:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Plano de unidades de maternidade no SNS; organização, sem mais meios claros."
+ },
+ {
+  "key": "315646:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Bloqueio de ignição por álcool em transportes; fora desta linha."
+ },
+ {
+  "key": "346009:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede rede pública de ensino artístico e reforço da educação inclusiva pública."
+ },
+ {
+  "key": "346016:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Composição dos conselhos de administração dos hospitais; governação."
+ },
+ {
+  "key": "356166:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede reforço e consolidação da rede de cuidados paliativos."
+ },
+ {
+  "key": "356927:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Estratégia de natalidade com instrumentos fiscais; fora desta linha."
+ },
+ {
+  "key": "315251:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Clarifica o estatuto público de instituições de ensino superior; técnico."
+ },
+ {
+  "key": "315863:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda funcionamento das juntas médicas de incapacidade; fora desta linha."
+ },
+ {
+  "key": "315924:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Valoriza a carreira médica do SNS, com mais tempo reconhecido e formação."
+ },
+ {
+  "key": "315893:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Cria um provedor das crianças; fora desta linha."
+ },
+ {
+  "key": "345970:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Recrutamento de dirigentes do SNS por concurso; governação."
+ },
+ {
+  "key": "315920:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Diferimento do pagamento de propinas; fora desta linha."
+ },
+ {
+  "key": "346000:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Concursos para dirigentes do SNS; governação."
+ },
+ {
+  "key": "345995:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda a composição das administrações do SNS; governação."
+ },
+ {
+  "key": "356232:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Subsídio de doença a 100%; fora desta linha."
+ },
+ {
+  "key": "356225:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Reembolso de despesas de funeral; fora desta linha."
+ },
+ {
+  "key": "356148:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Faltas pagas para cuidar de familiares; fora desta linha."
+ },
+ {
+  "key": "356283:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio a viagens de estudantes das regiões autónomas; fora desta linha."
+ },
+ {
+  "key": "356242:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Abono de família para vítimas de violência doméstica; fora desta linha."
+ },
+ {
+  "key": "356331:publico",
+  "side": "a",
+  "strength": "forte",
+  "why": "Integra a medicina dentária na carreira médica do SNS."
+ },
+ {
+  "key": "377249:publico",
+  "side": "b",
+  "strength": "forte",
+  "why": "Obriga e financia pessoal não docente nos colégios privados com apoio do Estado."
+ },
+ {
+  "key": "377351:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos processuais de advogados; fora desta linha."
+ },
+ {
+  "key": "377427:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Eleição de presidentes das administrações das ULS; governação, sem texto."
+ },
+ {
+  "key": "377436:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Direitos de advogados na parentalidade; fora desta linha."
+ },
+ {
+  "key": "315102:publico",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede mais psicólogos e terapeutas nas escolas públicas."
+ },
+ {
+  "key": "315666:publico",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede atualizar o apoio a contratos com escolas privadas e cooperativas."
+ },
+ {
+  "key": "315915:publico",
+  "side": "neutro",
+  "strength": null,
+  "why": "Limite e redução de propinas no ensino superior público; fora desta linha."
+ }
+]

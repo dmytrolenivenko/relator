@@ -1,0 +1,962 @@
+[
+ {
+  "promise": "PCP-p013-1",
+  "vote": "193388",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda aumentar o salário mínimo, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p067-5",
+  "vote": "193388",
+  "verdict": "coerente",
+  "why": "A iniciativa aumenta o salário mínimo nacional, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p053-5",
+  "vote": "193387",
+  "verdict": "coerente",
+  "why": "A iniciativa aumenta o salário mínimo para 1010 euros, no sentido da promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p067-12",
+  "vote": "171069",
+  "verdict": "coerente",
+  "why": "A iniciativa reforça o subsídio de doença em doenças crónicas e oncológicas, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p066-2",
+  "vote": "193364",
+  "verdict": "coerente",
+  "why": "A iniciativa reforça a rede de redução de riscos e minimização de danos; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p019-1",
+  "vote": "182819",
+  "verdict": "coerente",
+  "why": "A iniciativa proíbe o Estado de recorrer à arbitragem em litígios administrativos e fiscais; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p056-3",
+  "vote": "138999",
+  "verdict": "coerente",
+  "why": "A iniciativa fecha grandes superfícies e centros comerciais aos domingos e feriados; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p073-13",
+  "vote": "140245",
+  "verdict": "coerente",
+  "why": "A iniciativa alarga a antecipação da pensão por deficiência a quem tem 55 anos e 60% de incapacidade; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p014-7",
+  "vote": "171382",
+  "verdict": "coerente",
+  "why": "A iniciativa cria uma rede pública de creches gratuitas no sistema educativo; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p104-10",
+  "vote": "193610",
+  "verdict": "meio",
+  "why": "A iniciativa recomenda apoio ao povo palestiniano e reconhecimento do seu Estado, como a promessa; o PCP absteve-se."
+ },
+ {
+  "promise": "PCP-p077-3",
+  "vote": "193599",
+  "verdict": "meio",
+  "why": "A iniciativa financia o ensino artístico especializado e salvaguarda uma academia; só em parte é uma rede pública. O PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p067-11",
+  "vote": "140240",
+  "verdict": "coerente",
+  "why": "A iniciativa alarga a antecipação da pensão de velhice por deficiência, uma das revisões prometidas; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p072-1",
+  "vote": "182913",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda controlar os preços de bens e serviços essenciais; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p053-3",
+  "vote": "140139",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda a revogação do SIADAP, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p036-11",
+  "vote": "182887",
+  "verdict": "coerente",
+  "why": "A iniciativa elimina o IVA cobrado sobre o ISP, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p074-3",
+  "vote": "193632",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda reforçar o apoio aos cuidadores informais; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p081-2",
+  "vote": "140437",
+  "verdict": "coerente",
+  "why": "A iniciativa elimina propinas, taxas e emolumentos no ensino superior público; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p091-3",
+  "vote": "193387",
+  "verdict": "coerente",
+  "why": "A iniciativa aumenta o salário mínimo nacional, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p036-8",
+  "vote": "139607",
+  "verdict": "coerente",
+  "why": "A iniciativa baixa o IRC e elimina um escalão da derrama estadual, o contrário da promessa; o PCP votou contra."
+ },
+ {
+  "promise": "PCP-p056-2",
+  "vote": "140140",
+  "verdict": "coerente",
+  "why": "A iniciativa consagra 25 dias úteis de férias, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p072-5",
+  "vote": "193068",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa recomenda passe gratuito para jovens até 30 anos; a promessa é passe gratuito para maiores de 65 anos."
+ },
+ {
+  "promise": "PCP-p095-5",
+  "vote": "160597",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa obriga a DGRSP a pagar trasladações e transportes; não reverte a fusão das duas direções-gerais."
+ },
+ {
+  "promise": "PCP-p073-7",
+  "vote": "140246",
+  "verdict": "coerente",
+  "why": "A iniciativa torna gratuitos os atestados multiuso de incapacidade, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p019-7",
+  "vote": "182919",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda financiamento estável e adequado da RTP; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p077-1",
+  "vote": "171385",
+  "verdict": "coerente",
+  "why": "A iniciativa inclui as creches no sistema educativo, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p079-3",
+  "vote": "171382",
+  "verdict": "coerente",
+  "why": "A iniciativa cria uma rede pública de creches, no sentido das metas prometidas; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p080-2",
+  "vote": "171869",
+  "verdict": "coerente",
+  "why": "A iniciativa propõe refeições escolares gratuitas, parte da gratuitidade prometida; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p019-4",
+  "vote": "172009",
+  "verdict": "contradiz",
+  "why": "A iniciativa alarga a competência dos julgados de paz, como a promessa; o PCP votou contra."
+ },
+ {
+  "promise": "PCP-p078-7",
+  "vote": "171967",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda um grupo de recrutamento de Português Língua Não Materna; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p099-2",
+  "vote": "193043",
+  "verdict": "meio",
+  "why": "A iniciativa aprova as Grandes Opções 2026-2029; o texto fornecido não mostra se tratam da Polícia Nacional. O PCP votou contra."
+ },
+ {
+  "promise": "PCP-p014-3",
+  "vote": "150541",
+  "verdict": "meio",
+  "why": "A iniciativa mantém a Botija de Gás Solidária para famílias vulneráveis; não fixa o preço em 20 euros. O PCP absteve-se."
+ },
+ {
+  "promise": "PCP-p067-8",
+  "vote": "172467",
+  "verdict": "coerente",
+  "why": "A iniciativa repõe a idade legal de reforma aos 65 anos, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p075-1",
+  "vote": "172410",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda mobilizar o património público para habitação, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p076-7",
+  "vote": "139092",
+  "verdict": "coerente",
+  "why": "A iniciativa faz cessar o regime fiscal dos residentes não habituais, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p090-5",
+  "vote": "193068",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa recomenda passe gratuito para jovens; a promessa é acesso gratuito a equipamentos culturais."
+ },
+ {
+  "promise": "PCP-p013-4",
+  "vote": "139755",
+  "verdict": "coerente",
+  "why": "A iniciativa cria o subsídio de refeição no setor privado, não inferior ao da função pública; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p079-1",
+  "vote": "171386",
+  "verdict": "coerente",
+  "why": "A iniciativa integra a educação até aos 3 anos numa rede universal e gratuita; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p078-20",
+  "vote": "182986",
+  "verdict": "coerente",
+  "why": "A iniciativa aproxima as condições dos docentes do ensino particular às do público; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p067-13",
+  "vote": "172467",
+  "verdict": "coerente",
+  "why": "A iniciativa revoga penalizações do fator de sustentabilidade, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p053-4",
+  "vote": "172218",
+  "verdict": "coerente",
+  "why": "A iniciativa integra na Administração Pública os contratados do PRR com funções permanentes; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p015-6",
+  "vote": "171063",
+  "verdict": "meio",
+  "why": "A iniciativa cria controlo de rendas só dos novos contratos; a promessa inclui contratos em vigor. Só em parte."
+ },
+ {
+  "promise": "PCP-p069-6",
+  "vote": "140187",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa recomenda o salário mínimo de 1020 euros; a promessa é um aumento de 7,5% com mínimo de 70 euros em 2024."
+ },
+ {
+  "promise": "PCP-p087-2",
+  "vote": "182919",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda financiamento estável da RTP, no sentido da promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p065-3",
+  "vote": "170914",
+  "verdict": "coerente",
+  "why": "A iniciativa reforça a Rede Nacional de Cuidados Paliativos, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p078-6",
+  "vote": "139071",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda contratar docentes e técnicos para a educação inclusiva; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p020-1",
+  "vote": "139188",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda reconhecer o Estado da Palestina, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p091-4",
+  "vote": "171248",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda aumentar as vagas gratuitas em creche; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p053-1",
+  "vote": "140191",
+  "verdict": "meio",
+  "why": "A iniciativa recomenda subir o salário mínimo; a promessa é um aumento geral de 15% e pelo menos 150 euros. Só em parte."
+ },
+ {
+  "promise": "PCP-p061-1",
+  "vote": "193384",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa recomenda subir o salário mínimo para 1100 euros; a promessa é repor a contratação coletiva."
+ },
+ {
+  "promise": "PCP-p055-1",
+  "vote": "193386",
+  "verdict": "contradiz",
+  "why": "A iniciativa visa reforçar o salário médio e o mínimo, como a promessa; o PCP votou contra."
+ },
+ {
+  "promise": "PCP-p073-10",
+  "vote": "140246",
+  "verdict": "coerente",
+  "why": "A iniciativa renova automaticamente atestados multiuso quando a incapacidade não varia; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p013-5",
+  "vote": "140187",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa recomenda o salário mínimo de 1020 euros; a promessa é uma atualização extraordinária das reformas."
+ },
+ {
+  "promise": "PCP-p100-3",
+  "vote": "193246",
+  "verdict": "meio",
+  "why": "A iniciativa é o Orçamento do Estado para 2027; o texto fornecido não mostra se financia a proteção civil. O PCP votou contra."
+ },
+ {
+  "promise": "PCP-p084-6",
+  "vote": "171867",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda refeições escolares gratuitas no pré-escolar e 1.º ciclo; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p018-5",
+  "vote": "193452",
+  "verdict": "meio",
+  "why": "A iniciativa taxa os lucros dos grupos económicos e financeiros; a promessa é um fundo público financiado por essa tributação. Só em parte."
+ },
+ {
+  "promise": "PCP-p088-6",
+  "vote": "171867",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata de refeições escolares gratuitas; a promessa é o ensino de português no estrangeiro."
+ },
+ {
+  "promise": "PCP-p062-4",
+  "vote": "139043",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata do reconhecimento das profissões de desgaste rápido; a promessa é o acompanhamento médico regular dos trabalhadores."
+ },
+ {
+  "promise": "PCP-p091-9",
+  "vote": "139767",
+  "verdict": "meio",
+  "why": "A iniciativa dá apoio à renda e apoio jurídico a vítimas de violência doméstica; não prevê equipas multidisciplinares. Só em parte."
+ },
+ {
+  "promise": "PCP-p065-2",
+  "vote": "160625",
+  "verdict": "coerente",
+  "why": "A iniciativa consagra a gestão democrática no SNS, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p033-1",
+  "vote": "160617",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda a conta-corrente entre o Estado e as empresas, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p065-13",
+  "vote": "139746",
+  "verdict": "meio",
+  "why": "A iniciativa cria um programa para comportamentos aditivos sem substância; só em parte inclui a atividade física prometida."
+ },
+ {
+  "promise": "PCP-p036-1",
+  "vote": "139158",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa baixa a tributação do arrendamento; a promessa é reduzir as taxas de IRS dos rendimentos baixos e intermédios."
+ },
+ {
+  "promise": "PCP-p072-4",
+  "vote": "139033",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda criar uma rede pública de lares, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p013-3",
+  "vote": "140141",
+  "verdict": "coerente",
+  "why": "A iniciativa fixa as 35 horas semanais e 7 diárias sem perda de salário; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p075-12",
+  "vote": "172402",
+  "verdict": "meio",
+  "why": "A iniciativa apoia imóveis devolutos arrendados com renda condicionada, como a promessa; o PCP absteve-se."
+ },
+ {
+  "promise": "PCP-p069-1",
+  "vote": "172210",
+  "verdict": "meio",
+  "why": "A iniciativa alarga a licença parental inicial; só em parte coincide com a licença de 60 dias prometida. O PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p064-8",
+  "vote": "139233",
+  "verdict": "meio",
+  "why": "A iniciativa garante médico e enfermeiro de família só a crianças e jovens; a promessa abrange toda a população."
+ },
+ {
+  "promise": "PCP-p017-4",
+  "vote": "193359",
+  "verdict": "coerente",
+  "why": "A iniciativa cria o Instituto Nacional para a Computação Avançada, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p103-1",
+  "vote": "193604",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa institui o Dia Nacional da Comunicação; nada tem a ver com impostos europeus."
+ },
+ {
+  "promise": "PCP-p088-2",
+  "vote": "160615",
+  "verdict": "coerente",
+  "why": "A iniciativa reforça a educação inclusiva na escola pública; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p070-4",
+  "vote": "140191",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa recomenda o salário mínimo de 965 euros; a promessa é um aumento de 70 euros numa componente base de 2024."
+ },
+ {
+  "promise": "PCP-p065-8",
+  "vote": "171472",
+  "verdict": "coerente",
+  "why": "A iniciativa cria a carreira especial de medicina dentária no SNS, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p070-6",
+  "vote": "139033",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda uma rede pública de lares, parte da rede de equipamentos prometida; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p014-4",
+  "vote": "171378",
+  "verdict": "meio",
+  "why": "A iniciativa baixa o IVA dos combustíveis e do gás, não da eletricidade e telecomunicações. Só em parte."
+ },
+ {
+  "promise": "PCP-p078-5",
+  "vote": "139070",
+  "verdict": "meio",
+  "why": "A iniciativa reduz alunos por turma só nas turmas com alunos com necessidades específicas; a promessa é geral. Só em parte."
+ },
+ {
+  "promise": "PCP-p053-2",
+  "vote": "140107",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda um acelerador de carreiras equivalente à recuperação do tempo de serviço; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p077-2",
+  "vote": "171383",
+  "verdict": "coerente",
+  "why": "A iniciativa garante oferta gratuita e universal de educação pré-escolar, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p071-10",
+  "vote": "140315",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa recomenda estatísticas sobre pessoas com deficiência; a promessa é um sistema de estatísticas da Segurança Social."
+ },
+ {
+  "promise": "PCP-p067-6",
+  "vote": "172471",
+  "verdict": "meio",
+  "why": "A iniciativa antecipa a pensão sem penalização para longas carreiras, como a promessa; o PCP absteve-se."
+ },
+ {
+  "promise": "PCP-p058-2",
+  "vote": "140311",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata do regime laboral e de aposentação das profissões da saúde; a promessa menciona a contribuição patronal acrescida."
+ },
+ {
+  "promise": "PCP-p097-6",
+  "vote": "171116",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa muda como se definem as prioridades da política criminal; não trata de bagatelas penais."
+ },
+ {
+  "promise": "PCP-p071-1",
+  "vote": "139035",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda o programa PARES Quarta Geração para a rede de equipamentos sociais; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p081-4",
+  "vote": "139676",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda financiar residências públicas para estudantes, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p018-6",
+  "vote": "193452",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa taxa lucros de grupos económicos e financeiros; não trata da gestão da água."
+ },
+ {
+  "promise": "PCP-p090-2",
+  "vote": "140441",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda ensino superior tendencialmente gratuito, reduzindo propinas; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p094-6",
+  "vote": "172009",
+  "verdict": "contradiz",
+  "why": "A iniciativa alarga as competências dos julgados de paz, como a promessa; o PCP votou contra."
+ },
+ {
+  "promise": "PCP-p078-13",
+  "vote": "139908",
+  "verdict": "meio",
+  "why": "A iniciativa valoriza os trabalhadores da educação; só em parte garante a integração dos precários nos quadros."
+ },
+ {
+  "promise": "PCP-p019-6",
+  "vote": "193219",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda um modelo nacional de financiamento dos corpos de bombeiros; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p058-3",
+  "vote": "139042",
+  "verdict": "meio",
+  "why": "A iniciativa recomenda um levantamento das profissões de desgaste rápido, como a promessa; o PCP absteve-se."
+ },
+ {
+  "promise": "PCP-p069-4",
+  "vote": "172123",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda aumentar todas as pensões em 50 euros em 2026; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p078-14",
+  "vote": "139898",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda contar todo o tempo de serviço dos professores, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p014-2",
+  "vote": "172226",
+  "verdict": "coerente",
+  "why": "A iniciativa valoriza e universaliza o abono de família, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p057-4",
+  "vote": "172469",
+  "verdict": "coerente",
+  "why": "A iniciativa repõe a reforma sem penalização aos 65 anos ou 40 de carreira e antecipa-a para turnos; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p067-9",
+  "vote": "170859",
+  "verdict": "meio",
+  "why": "A iniciativa prolonga o subsídio de desemprego só nos concelhos afetados por tempestades; a promessa é geral. Só em parte."
+ },
+ {
+  "promise": "PCP-p098-6",
+  "vote": "171781",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata de saúde mental nas Forças Armadas; a promessa é a participação dos militares na gestão do IASFA."
+ },
+ {
+  "promise": "PCP-p072-2",
+  "vote": "139921",
+  "verdict": "meio",
+  "why": "A iniciativa cria a Carta dos Direitos dos Reformados; não prevê as linhas de financiamento prometidas. Só em parte."
+ },
+ {
+  "promise": "PCP-p076-4",
+  "vote": "182982",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda que a Caixa não repercuta subidas do BCE no crédito à habitação; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p096-2",
+  "vote": "193018",
+  "verdict": "meio",
+  "why": "A iniciativa autoriza alterar a lista de países com regime fiscal favorável; só em parte é a proibição prometida. O PCP absteve-se."
+ },
+ {
+  "promise": "PCP-p015-4",
+  "vote": "193605",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata do acesso à informação e comunicação; a promessa é sobre equipamentos de apoio a pessoas com deficiência."
+ },
+ {
+  "promise": "PCP-p048-7",
+  "vote": "139056",
+  "verdict": "meio",
+  "why": "A iniciativa propõe fundir a APA e o ICNF, não reforçá-los; o PCP votou contra."
+ },
+ {
+  "promise": "PCP-p079-2",
+  "vote": "171384",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa torna gratuito o acompanhamento das atividades das crianças nas creches; não garante vagas dos 0 aos 3 anos."
+ },
+ {
+  "promise": "PCP-p069-11",
+  "vote": "140253",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa baixa a idade da pensão para pessoas com incapacidade; a promessa trata de quem atingiu a idade normal de reforma."
+ },
+ {
+  "promise": "PCP-p076-11",
+  "vote": "171556",
+  "verdict": "coerente",
+  "why": "A iniciativa repõe regras do alojamento local em zonas de pressão habitacional, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p069-5",
+  "vote": "193049",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda aumentar as pensões mais baixas, no sentido da promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p081-6",
+  "vote": "139908",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa valoriza trabalhadores da educação nas escolas; a promessa é integrar docentes convidados no ensino superior."
+ },
+ {
+  "promise": "PCP-p015-1",
+  "vote": "140440",
+  "verdict": "meio",
+  "why": "A iniciativa torna gratuito o 1.º ciclo e limita as propinas dos outros; a promessa é eliminá-las em todos os ciclos."
+ },
+ {
+  "promise": "PCP-p081-3",
+  "vote": "171148",
+  "verdict": "meio",
+  "why": "A iniciativa dá acesso a bolsas aos trabalhadores-estudantes; só em parte aumenta o número de elegíveis."
+ },
+ {
+  "promise": "PCP-p075-13",
+  "vote": "172025",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa cede imóveis devolutos do Estado; a promessa é posse administrativa de imóveis devolutos de privados."
+ },
+ {
+  "promise": "PCP-p084-1",
+  "vote": "193604",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa institui o Dia Nacional da Comunicação; não cria programa de apoio às bandas filarmónicas."
+ },
+ {
+  "promise": "PCP-p082-6",
+  "vote": "171889",
+  "verdict": "coerente",
+  "why": "A iniciativa substitui bolsas de investigação por contratos de trabalho, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p070-7",
+  "vote": "139032",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa cria rede pública de apoio aos idosos; a promessa é reforçar as equipas da Segurança Social."
+ },
+ {
+  "promise": "PCP-p082-7",
+  "vote": "193246",
+  "verdict": "meio",
+  "why": "A iniciativa é o Orçamento do Estado para 2027; o texto fornecido não mostra se dota a Cultura com 1%. O PCP votou contra."
+ },
+ {
+  "promise": "PCP-p061-5",
+  "vote": "193605",
+  "verdict": "meio",
+  "why": "A iniciativa recomenda medidas de acesso à informação para pessoas com deficiência; só em parte é uma estratégia de inclusão."
+ },
+ {
+  "promise": "PCP-p099-3",
+  "vote": "139015",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa cria a carreira de Técnico Secretário Clínico; não trata do Secretário-geral do Sistema de Segurança Interna."
+ },
+ {
+  "promise": "PCP-p081-12",
+  "vote": "193395",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa apoia a adequação ambiental de explorações pecuárias; a promessa é parcerias de investigação aplicada com PME."
+ },
+ {
+  "promise": "PCP-p031-1",
+  "vote": "182891",
+  "verdict": "meio",
+  "why": "A iniciativa propõe preço máximo e limite de margem nos combustíveis; a promessa não indica o produto. Só em parte."
+ },
+ {
+  "promise": "PCP-p087-5",
+  "vote": "170867",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa recomenda um fundo de resgate agrícola; o texto da promessa não indica o setor do apoio."
+ },
+ {
+  "promise": "PCP-p088-7",
+  "vote": "171869",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa propõe refeições escolares gratuitas; a promessa é eliminar propinas e manuais escolares gratuitos."
+ },
+ {
+  "promise": "PCP-p071-5",
+  "vote": "171119",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa reforça direitos das amas do ISS; a promessa é admitir trabalhadores no Instituto da Segurança Social."
+ },
+ {
+  "promise": "PCP-p083-7",
+  "vote": "172329",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda levantamento e programa plurianual de salvaguarda do património cultural; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p087-4",
+  "vote": "171863",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda valorizar a Lusa e reforçar a sua independência; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p095-1",
+  "vote": "193143",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda requalificar as prisões, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p064-12",
+  "vote": "171036",
+  "verdict": "coerente",
+  "why": "A iniciativa acaba com a privatização no SNS, e as USF seriam de gestão pública; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p100-2",
+  "vote": "193224",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda um Programa Nacional de Resiliência Sísmica, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p076-10",
+  "vote": "172029",
+  "verdict": "meio",
+  "why": "A iniciativa recomenda travar a especulação na habitação; o texto não mostra se limita compras por fundos. O PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p057-1",
+  "vote": "140141",
+  "verdict": "coerente",
+  "why": "A iniciativa fixa as 35 horas semanais e 7 diárias, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p099-1",
+  "vote": "171806",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda reforçar o policiamento de proximidade; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p100-6",
+  "vote": "171780",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa cria voluntariado jovem para a defesa; a promessa é um estatuto social do bombeiro."
+ },
+ {
+  "promise": "PCP-p075-11",
+  "vote": "172402",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa cria apoio a imóveis devolutos com renda condicionada; não altera o cálculo da renda condicionada."
+ },
+ {
+  "promise": "PCP-p079-6",
+  "vote": "171383",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa alarga a rede pública de pré-escolar; não trata das condições para a sesta."
+ },
+ {
+  "promise": "PCP-p078-8",
+  "vote": "139071",
+  "verdict": "meio",
+  "why": "A iniciativa recomenda contratar docentes e técnicos para a educação inclusiva; não cria o grupo de recrutamento prometido."
+ },
+ {
+  "promise": "PCP-p019-5",
+  "vote": "171806",
+  "verdict": "coerente",
+  "why": "A iniciativa recomenda reforçar o policiamento de proximidade, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p065-10",
+  "vote": "139664",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa cria Unidades de Cuidados na Maternidade; a promessa é reforçar as Unidades de Cuidados na Comunidade."
+ },
+ {
+  "promise": "PCP-p067-14",
+  "vote": "140308",
+  "verdict": "coerente",
+  "why": "A iniciativa cria um estatuto de risco e penosidade para profissionais de saúde; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p051-2",
+  "vote": "172293",
+  "verdict": "coerente",
+  "why": "A iniciativa cria o enquadramento das regiões administrativas, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p052-1",
+  "vote": "172669",
+  "verdict": "meio",
+  "why": "A iniciativa apoia empresas afetadas pelas tempestades; só em parte é o apoio às MPME prometido."
+ },
+ {
+  "promise": "PCP-p078-15",
+  "vote": "140014",
+  "verdict": "meio",
+  "why": "A iniciativa valoriza a carreira docente; o texto não mostra a vinculação com 3 anos de serviço. Só em parte."
+ },
+ {
+  "promise": "PCP-p078-18",
+  "vote": "171071",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa paga a 100% o subsídio de doença oncológica; a promessa é a mobilidade por doença dos professores."
+ },
+ {
+  "promise": "PCP-p067-15",
+  "vote": "172226",
+  "verdict": "coerente",
+  "why": "A iniciativa universaliza e valoriza o abono de família, como a promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p081-5",
+  "vote": "140146",
+  "verdict": "coerente",
+  "why": "A iniciativa revoga o regime fundacional e cria gestão democrática; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p035-5",
+  "vote": "171372",
+  "verdict": "meio",
+  "why": "A iniciativa devolve o IVA de bens essenciais a famílias de baixos rendimentos; só em parte é o alívio fiscal prometido. O PCP absteve-se."
+ },
+ {
+  "promise": "PCP-p043-3",
+  "vote": "182911",
+  "verdict": "coerente",
+  "why": "A iniciativa cria preços máximos para combustíveis, parte da promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p073-6",
+  "vote": "140247",
+  "verdict": "meio",
+  "why": "A iniciativa muda o funcionamento das juntas médicas; só em parte é a celeridade prometida. O PCP absteve-se."
+ },
+ {
+  "promise": "PCP-p052-2",
+  "vote": "182990",
+  "verdict": "meio",
+  "why": "A iniciativa recomenda salários dignos para educadores de infância; só em parte é a contratação em todos os serviços."
+ },
+ {
+  "promise": "PCP-p067-17",
+  "vote": "193159",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa trata da maternidade e amamentação das atletas; a promessa é licença de maternidade de 6 meses."
+ },
+ {
+  "promise": "PCP-p016-5",
+  "vote": "139184",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa muda a representação da rádio no Conselho Nacional de Cultura; não cria o Serviço Público de Cultura."
+ },
+ {
+  "promise": "PCP-p029-2",
+  "vote": "172673",
+  "verdict": "coerente",
+  "why": "A iniciativa dá a tutela do ICNF só ao Ministério do Ambiente, o contrário da promessa; o PCP votou contra."
+ },
+ {
+  "promise": "PCP-p078-3",
+  "vote": "171151",
+  "verdict": "coerente",
+  "why": "A iniciativa alarga o acesso à ação social escolar no ensino superior, no sentido da promessa; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p030-2",
+  "vote": "193612",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa recomenda um fundo para a reconstrução de Gaza; a promessa é reconstruir a marinha de comércio."
+ },
+ {
+  "promise": "PCP-p099-5",
+  "vote": "171796",
+  "verdict": "meio",
+  "why": "A iniciativa dá o suplemento de missão à GNR, PSP e guarda prisional, no sentido da promessa; o PCP absteve-se."
+ },
+ {
+  "promise": "PCP-p065-1",
+  "vote": "170911",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa reforça cuidados paliativos pediátricos; a promessa é criar Sistemas Locais de Saúde."
+ },
+ {
+  "promise": "PCP-p016-1",
+  "vote": "171357",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa aumenta o subsídio de funeral; a promessa é alargar a gratuitidade aos maiores de 65 anos."
+ },
+ {
+  "promise": "PCP-p024-1",
+  "vote": "171492",
+  "verdict": "meio",
+  "why": "A iniciativa promove um debate sobre a regionalização, como a promessa; o PCP absteve-se."
+ },
+ {
+  "promise": "PCP-p091-10",
+  "vote": "139767",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa dá apoio à renda e apoio jurídico a vítimas; a promessa é programas para agressores."
+ },
+ {
+  "promise": "PCP-p092-4",
+  "vote": "139086",
+  "verdict": "coerente",
+  "why": "A iniciativa suspende o reagrupamento familiar, o contrário da promessa; o PCP votou contra."
+ },
+ {
+  "promise": "PCP-p077-4",
+  "vote": "160613",
+  "verdict": "coerente",
+  "why": "A iniciativa propõe plano de investimento e atualiza o modelo de financiamento da educação; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p069-12",
+  "vote": "140240",
+  "verdict": "meio",
+  "why": "A iniciativa alarga a antecipação da pensão por deficiência; o texto não mostra eliminação do fator de sustentabilidade."
+ },
+ {
+  "promise": "PCP-p075-8",
+  "vote": "172029",
+  "verdict": "coerente",
+  "why": "A iniciativa propõe proteger inquilinos, rever o arrendamento urbano e travar a especulação; o PCP votou a favor."
+ },
+ {
+  "promise": "PCP-p069-3",
+  "vote": "193035",
+  "verdict": "sem_relacao",
+  "why": "A iniciativa baixa as taxas de IRS; a promessa é um valor mensal para um apoio a mulheres."
+ },
+ {
+  "promise": "PCP-p091-2",
+  "vote": "140106",
+  "verdict": "meio",
+  "why": "A iniciativa recomenda debater a conciliação na concertação social; só em parte limita o trabalho por turnos. O PCP absteve-se."
+ }
+]

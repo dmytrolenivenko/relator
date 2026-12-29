@@ -107,16 +107,42 @@ export const likeKey = key;
 export const minLaws = (counted: number): number => Math.max(MIN_NAME, Math.ceil(counted / 2));
 
 /**
- * The unit(s) closest to a set of answers: the best (n + 1) / (m + 2), all that share it (an honest tie, never a coin toss), with their counts.
- * Null with fewer than MIN_NAME answers that count: a name on two cards says nothing. A unit that voted on fewer than half of them is never named.
+ * The universal score of every game (scoring.ts fitOf, written again here because this file imports types only, and pinned against it
+ * in tools/test/vota-tu-universal.test.mjs): per law +1 voted like the answer, 0 abstained (or a candidacy split), −1 the other way:
+ * «como tu − ao contrário». Only Sim / Não count. null = never measured.
+ */
+export const TIE_FIT = 0.5;
+export function fitsOf(units: readonly string[], items: readonly { law: Pick<Law, 'pos'>; a: Ans }[]): Record<string, number | null> {
+  const said = items.filter(x => x.a === 'F' || x.a === 'C');
+  const r: Record<string, number | null> = {};
+  for (const u of units) {
+    let f = 0, any = false;
+    for (const x of said) {
+      const raw = x.law.pos[u], ps = typeof raw === 'string' ? raw.split('|') : [];
+      const v = ps.map(p => one(x.a, p)).filter((t): t is 0 | 1 | 2 => t !== null);
+      if (!v.length) continue;
+      any = true;
+      const s = v.every(t => t === 2) ? 1 : v.every(t => t === 0) ? -1 : 0;
+      f += s;
+    }
+    r[u] = any ? f : null;
+  }
+  return r;
+}
+
+/**
+ * The unit(s) closest to a set of answers by the universal score (fitsOf), all within TIE_FIT of the best (an honest tie, never a coin
+ * toss), with their counts. Null with fewer than MIN_NAME answers that count: a name on two cards says nothing. A unit that voted on fewer
+ * than half of them is never named.
  */
 export function closestOf(units: readonly string[], items: readonly { law: Pick<Law, 'pos'>; a: Ans }[]): { codes: string[]; like: Like } | null {
   const counted = items.filter(x => x.a !== 'skip').length;
   if (counted < MIN_NAME) return null;
-  const rows = units.map(u => ({ u, like: likeOf(u, items) })).filter(r => r.like.m >= minLaws(counted));
+  const fit = fitsOf(units, items);
+  const rows = units.map(u => ({ u, like: likeOf(u, items), f: fit[u] })).filter(r => r.like.m >= minLaws(counted) && r.f !== null);
   if (!rows.length) return null;
-  const best = Math.max(...rows.map(r => key(r.like)));
-  const top = rows.filter(r => Math.abs(key(r.like) - best) < 1e-9);
+  const best = Math.max(...rows.map(r => r.f as number));
+  const top = rows.filter(r => best - (r.f as number) < TIE_FIT);
   return { codes: top.map(r => r.u), like: top[0].like };
 }
 

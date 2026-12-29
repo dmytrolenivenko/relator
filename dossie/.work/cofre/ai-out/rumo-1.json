@@ -1,0 +1,272 @@
+[
+ {
+  "key": "152805:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita rendas e alojamento local, reforça habitação pública e proteção dos inquilinos."
+ },
+ {
+  "key": "152072:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Aprova programa nacional de habitação pública."
+ },
+ {
+  "key": "151851:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita a atualização das rendas em 2023 e apoia inquilinos."
+ },
+ {
+  "key": "141791:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede mais meios ao instituto público de habitação."
+ },
+ {
+  "key": "152490:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede que terrenos públicos sirvam habitação pública e não especulação."
+ },
+ {
+  "key": "152703:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede levantamento do parque habitacional do Estado."
+ },
+ {
+  "key": "121375:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Isenta de IMI a habitação própria permanente."
+ },
+ {
+  "key": "121555:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Reforça a proteção de inquilinos sem contrato escrito."
+ },
+ {
+  "key": "121565:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Altera o arrendamento para proteger inquilinos e proibir discriminação."
+ },
+ {
+  "key": "121568:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Liberaliza o arrendamento para aumentar a oferta privada e a confiança dos senhorios."
+ },
+ {
+  "key": "131775:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria regime próprio de proteção de arrendatários de espaços não habitacionais."
+ },
+ {
+  "key": "131778:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Protege a habitação contra a inflação, limitando aumentos de rendas."
+ },
+ {
+  "key": "151872:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga apoio à renda dos jovens, sem mexer nas regras."
+ },
+ {
+  "key": "151902:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga alojamento estudantil; efeito misto sem direção clara."
+ },
+ {
+  "key": "151912:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Protege devedores da subida de juros do crédito à habitação."
+ },
+ {
+  "key": "151941:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Crédito bonificado para os jovens comprarem casa."
+ },
+ {
+  "key": "151980:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Obriga bancos a oferecer prestações constantes e a renegociar créditos."
+ },
+ {
+  "key": "152206:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Protege a habitação própria dos encargos do crédito, limitando os bancos."
+ },
+ {
+  "key": "152264:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio à compra de casa pelos jovens."
+ },
+ {
+  "key": "152267:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga o apoio ao arrendamento jovem."
+ },
+ {
+  "key": "152499:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda a sede do instituto de habitação."
+ },
+ {
+  "key": "152651:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz o IVA da construção e reabilitação."
+ },
+ {
+  "key": "152642:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pacote misto de apoios a jovens: alojamento, renda e compra."
+ },
+ {
+  "key": "152652:casa",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Desconta rendas pagas nas rendas recebidas para efeitos de IRS."
+ },
+ {
+  "key": "152678:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Reduz a tributação autónoma das rendas, beneficiando senhorios."
+ },
+ {
+  "key": "152804:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Agrava o IMI dos prédios devolutos."
+ },
+ {
+  "key": "162807:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga isenção de IMT na compra de casa."
+ },
+ {
+  "key": "172856:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Dá ao instituto público meios para construir 100.000 casas."
+ },
+ {
+  "key": "172866:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Impõe controlo de rendas."
+ },
+ {
+  "key": "172864:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Obriga a reservar 25% da construção para renda condicionada."
+ },
+ {
+  "key": "193213:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Taxa temporária à banca para financiar apoios à habitação."
+ },
+ {
+  "key": "263381:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita o aumento das rendas em 2024."
+ },
+ {
+  "key": "263391:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Alarga apoios, trava encargos e protege a casa de família da penhora."
+ },
+ {
+  "key": "151982:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda proteger o direito à habitação e o crédito das famílias."
+ },
+ {
+  "key": "151990:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda medidas urgentes de alívio do crédito à habitação."
+ },
+ {
+  "key": "151989:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda um teto ao spread do crédito à habitação da CGD."
+ },
+ {
+  "key": "152063:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Revisão do PRR, transparência e estudo de verbas."
+ },
+ {
+  "key": "172925:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Recomenda um travão à subida da prestação do crédito."
+ },
+ {
+  "key": "121428:casa",
+  "side": "b",
+  "strength": "forte",
+  "why": "Clarifica o regime para manter o alojamento local em frações habitacionais."
+ },
+ {
+  "key": "121556:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Alarga a duração mínima dos contratos de arrendamento."
+ },
+ {
+  "key": "151960:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Limita a variação da taxa de esforço no crédito à habitação."
+ },
+ {
+  "key": "151993:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga a isenção de IMT na compra de casa própria."
+ },
+ {
+  "key": "152266:casa",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio à compra da primeira casa."
+ },
+ {
+  "key": "152205:casa",
+  "side": "a",
+  "strength": "forte",
+  "why": "Proíbe penhora e execução de hipoteca da habitação própria."
+ },
+ {
+  "key": "152268:casa",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cria gabinetes municipais de apoio à habitação."
+ }
+]

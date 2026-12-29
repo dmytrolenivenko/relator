@@ -1,0 +1,302 @@
+[
+ {
+  "key": "2026-23590:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Revisão salarial de funcionários de serviços externos, sem relação com a linha."
+ },
+ {
+  "key": "2026-23836:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção social de funcionários de serviços externos do ministério, fora da linha."
+ },
+ {
+  "key": "2026-23971:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção social de funcionários de serviços externos do ministério, fora da linha."
+ },
+ {
+  "key": "2026-24074:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Regulariza vínculos precários de mediadores socioculturais da agência de migrações."
+ },
+ {
+  "key": "2026-24212:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga o regime de autorização de residência para investimento."
+ },
+ {
+  "key": "2026-24294:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção social de funcionários de serviços externos do ministério, fora da linha."
+ },
+ {
+  "key": "2026-24359:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Posicionamento remuneratório de chefias de serviços externos, sem relação com a linha."
+ },
+ {
+  "key": "2026-24368:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Subsídio de alimentação de funcionários de serviços externos, fora da linha."
+ },
+ {
+  "key": "2026-24593:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualização de abonos de funcionários em serviços externos, fora da linha."
+ },
+ {
+  "key": "2026-24597:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção social de funcionários do ministério, fora da linha."
+ },
+ {
+  "key": "2026-24602:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Negociação salarial de chefias de serviços externos, fora da linha."
+ },
+ {
+  "key": "2026-24606:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Plano de saúde mental para funcionários do ministério, fora da linha."
+ },
+ {
+  "key": "2026-24876:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa de mentoria e integração escolar de alunos migrantes."
+ },
+ {
+  "key": "2026-24915:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Plano contra o assédio no ministério, fora da linha."
+ },
+ {
+  "key": "2026-24969:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Inscrição na segurança social de funcionários de serviços externos, fora da linha."
+ },
+ {
+  "key": "2026-25071:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Verba para ensino de português a crianças migrantes recém-chegadas."
+ },
+ {
+  "key": "2026-25090:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Prova de língua para nacionalidade passa a ser trimestral."
+ },
+ {
+  "key": "2026-25106:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa que integra académicos e artistas refugiados."
+ },
+ {
+  "key": "2026-25130:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Contributo financeiro a agência internacional, não altera regras em Portugal."
+ },
+ {
+  "key": "2026-25135:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça em 3 milhões o acolhimento no sistema de asilo."
+ },
+ {
+  "key": "2026-25250:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa digital para educação inclusiva de alunos migrantes."
+ },
+ {
+  "key": "2026-25290:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Campanha de divulgação da provedoria dos utentes da agência de migrações."
+ },
+ {
+  "key": "2026-25322:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Sistema eletrónico multilingue para processos da agência de migrações."
+ },
+ {
+  "key": "2027-25483:imigracao",
+  "side": "b",
+  "strength": "forte",
+  "why": "Revoga o regime de autorização de residência para investimento."
+ },
+ {
+  "key": "2027-25604:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Plano contra o assédio no ministério, fora da linha."
+ },
+ {
+  "key": "2027-25675:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção social de funcionários de serviços externos, fora da linha."
+ },
+ {
+  "key": "2027-25677:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Programa que integra académicos e artistas refugiados."
+ },
+ {
+  "key": "2027-25694:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Inspeção sanitária de cereais importados, sem relação com imigração."
+ },
+ {
+  "key": "2027-25910:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Regulariza vínculos precários de mediadores socioculturais da agência de migrações."
+ },
+ {
+  "key": "2027-26093:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Registo voluntário de lusodescendentes, sem alterar regras de nacionalidade."
+ },
+ {
+  "key": "2027-26175:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Contributo financeiro a agência internacional, não altera regras em Portugal."
+ },
+ {
+  "key": "2027-26235:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Concurso para 200 vagas permanentes na agência de migrações."
+ },
+ {
+  "key": "2027-26237:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Integra nos quadros trabalhadores e mediadores do organismo de migrações."
+ },
+ {
+  "key": "2027-26238:imigracao",
+  "side": "a",
+  "strength": "forte",
+  "why": "Mantém os valores de taxas de residência e vistos de trabalho."
+ },
+ {
+  "key": "2027-26293:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reforça em 3 milhões o acolhimento no sistema de asilo."
+ },
+ {
+  "key": "2027-26300:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Financia aconselhamento jurídico a requerentes de proteção internacional."
+ },
+ {
+  "key": "2027-26351:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção social de funcionários de serviços externos, fora da linha."
+ },
+ {
+  "key": "2027-26413:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Suplemento remuneratório a polícias, sem novos agentes ou poderes."
+ },
+ {
+  "key": "2027-26523:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualização de abonos de funcionários em serviços externos, fora da linha."
+ },
+ {
+  "key": "2027-26530:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Proteção social de funcionários de serviços externos, fora da linha."
+ },
+ {
+  "key": "2027-26531:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualização salarial de funcionários de serviços externos, fora da linha."
+ },
+ {
+  "key": "2027-26658:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Prova de língua para nacionalidade passa a ser trimestral."
+ },
+ {
+  "key": "2027-26661:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Publicação de dados estatísticos sobre proteção internacional."
+ },
+ {
+  "key": "2027-26670:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Campanha de divulgação da provedoria dos utentes da agência de migrações."
+ },
+ {
+  "key": "2027-26673:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Garante verba para ensino de português a migrantes recém-chegados."
+ },
+ {
+  "key": "2027-26905:imigracao",
+  "side": "neutro",
+  "strength": null,
+  "why": "Avaliação de condições laborais de serviços externos, sem relação com a linha."
+ },
+ {
+  "key": "2027-27056:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Integra mediadores socioculturais no mapa de pessoal da agência de migrações."
+ },
+ {
+  "key": "2027-27058:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Cinco milhões para modernizar sistemas da agência de migrações."
+ },
+ {
+  "key": "2027-27061:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reativa atendimento telefónico e videoconferência na agência de migrações."
+ },
+ {
+  "key": "2027-27065:imigracao",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Reativa atendimento telefónico e videoconferência na agência de migrações."
+ }
+]

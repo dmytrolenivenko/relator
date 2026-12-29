@@ -108,6 +108,7 @@ test('tagsOfTitle: the reviewed examples land on the right cards, several tags a
   assert.deepEqual(V.tagsOfTitle('Altera o regime do arrendamento urbano'), ['casa']);
   assert.deepEqual(V.tagsOfTitle('Consagra o acesso à pensão de velhice aos 65 anos ou aos 40 anos de carreira contributiva'), ['pensoes']);
   assert.deepEqual(V.tagsOfTitle('Reduz o IRC e elimina o primeiro escalão da Derrama Estadual'), ['impostos']);
+  assert.deepEqual(V.tagsOfTitle('Procede à redução da taxa de IVA aplicável aos atos médicos veterinários'), ['impostos']); // not Saúde: animals
   assert.deepEqual(V.tagsOfTitle('Cria o Programa Nacional de Deseucaliptização'), []);
   assert.ok(V.tagsOfTitle('Aprova a Carta dos Direitos da Pessoa Idosa').includes('pensoes'));
   assert.ok(!V.tagsOfTitle('Assegura a execução do Regulamento (UE) 2024/886, no que diz respeito às transferências a crédito imediatas em euro').includes('salario'), 'a bank transfer is not the cost of living');

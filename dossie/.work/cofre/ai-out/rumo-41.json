@@ -1,0 +1,272 @@
+[
+ {
+  "key": "315764:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria crimes e sanções por violar medidas restritivas da UE"
+ },
+ {
+  "key": "315442:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede desclassificação de arquivos; não muda regras penais"
+ },
+ {
+  "key": "315526:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede designação de organização como terrorista; sem mudar a lei portuguesa"
+ },
+ {
+  "key": "315581:seguranca",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede mandado judicial prévio para deteção de conteúdos, limitando vigilância"
+ },
+ {
+  "key": "345965:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede divulgação parcial de um plano; sem efeito penal"
+ },
+ {
+  "key": "356197:seguranca",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede suspender partilha de informação policial com entidade estrangeira"
+ },
+ {
+  "key": "356187:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Atualiza tabela de remuneração de serviços remunerados"
+ },
+ {
+  "key": "356870:seguranca",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede reforço de meios no combate ao tráfico de seres humanos"
+ },
+ {
+  "key": "315034:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Apoio social a vítimas; não mexe em penas nem poderes"
+ },
+ {
+  "key": "315104:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria crime de invasão de imóvel com pena de prisão"
+ },
+ {
+  "key": "315166:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Proíbe ocultar o rosto em espaços públicos"
+ },
+ {
+  "key": "356242:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Abono de família para vítimas; sem efeito penal"
+ },
+ {
+  "key": "377351:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Suspensão de processos por doença ou parentalidade de advogados"
+ },
+ {
+  "key": "356167:seguranca",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede projetos-piloto, formação e reforço de atuação das forças de segurança"
+ },
+ {
+  "key": "356141:seguranca",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede contratação urgente de meios humanos para processos de violência doméstica"
+ },
+ {
+  "key": "356178:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede reconhecimento internacional como terrorista; sem mudar regras nacionais"
+ },
+ {
+  "key": "356359:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Análise dos suicídios nas forças de segurança"
+ },
+ {
+  "key": "356618:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Relatório separa os crimes de ódio; só estatística"
+ },
+ {
+  "key": "356579:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Subsídio de risco para seguranças privados; pagamento, não poderes"
+ },
+ {
+  "key": "356731:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Prevenção do suicídio nas forças de segurança"
+ },
+ {
+  "key": "356735:seguranca",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Liberta polícias para policiamento de proximidade, mais agentes na rua"
+ },
+ {
+  "key": "357049:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede inclusão numa lista de terroristas da UE; sem mudar regras nacionais"
+ },
+ {
+  "key": "357090:seguranca",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede auditoria e requalificação das prisões, melhorando condições dos reclusos"
+ },
+ {
+  "key": "315047:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Torna públicos crimes sexuais, processo avança sem queixa"
+ },
+ {
+  "key": "315090:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Assistência e isenção de custas às vítimas"
+ },
+ {
+  "key": "315189:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria o crime de ecocídio"
+ },
+ {
+  "key": "315267:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Torna a violação crime público"
+ },
+ {
+  "key": "315305:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Torna crimes sexuais públicos, sem depender de queixa"
+ },
+ {
+  "key": "315566:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga licença e subsídio de vítimas; apoio social"
+ },
+ {
+  "key": "315580:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Alarga licença e apoios a vítimas; apoio social"
+ },
+ {
+  "key": "315575:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria crimes de gravação e partilha de imagens íntimas, com prisão"
+ },
+ {
+  "key": "356083:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Perda de bens a favor do Estado mesmo sem condenação"
+ },
+ {
+  "key": "356134:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Restringe a suspensão provisória, afastando alternativas ao processo"
+ },
+ {
+  "key": "356162:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Dá à polícia poder de afastar o denunciado de casa"
+ },
+ {
+  "key": "356136:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Cria crime autónomo de feminicídio com pena de 15 a 25 anos"
+ },
+ {
+  "key": "356280:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Muda quem define prioridades da política criminal; efeito sem direção clara"
+ },
+ {
+  "key": "356718:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Presume lícito o uso de arma de fogo pelas polícias"
+ },
+ {
+  "key": "356720:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Dá à Polícia Municipal poder de deter em flagrante"
+ },
+ {
+  "key": "356842:seguranca",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Obriga prestadores a cumprir ordens de prova eletrónica em processos penais"
+ },
+ {
+  "key": "335944:seguranca",
+  "side": "b",
+  "strength": "forte",
+  "why": "Alarga a perda de bens a favor do Estado mesmo sem condenação"
+ },
+ {
+  "key": "315288:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Seguros cobrem realojamento de vítimas; sem efeito penal"
+ },
+ {
+  "key": "356306:seguranca",
+  "side": "a",
+  "strength": "fraca",
+  "why": "Pede mecanismo de avaliação do impacto da política criminal nos direitos humanos"
+ },
+ {
+  "key": "356362:seguranca",
+  "side": "b",
+  "strength": "fraca",
+  "why": "Pede reforço de efetivos da PSP e reabertura de esquadras no Porto"
+ },
+ {
+  "key": "356419:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Pede classificação internacional como terrorista; sem mudar regras nacionais"
+ },
+ {
+  "key": "356394:seguranca",
+  "side": "neutro",
+  "strength": null,
+  "why": "Acreditação técnica de laboratório forense"
+ }
+]

@@ -1,0 +1,282 @@
+[
+ {
+  "key": "2026-24163",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Campanha nacional de esterilização de animais com dotação de 5 milhões de euros."
+ },
+ {
+  "key": "2026-24169",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Verba de 3 milhões para campanha institucional sobre riscos dos jogos sociais."
+ },
+ {
+  "key": "2026-24171",
+  "kind": "despesa",
+  "eur": 12000000,
+  "basis": "declarado",
+  "what": "Fixa em 12 milhões a despesa do Fundo de Emergência Municipal."
+ },
+ {
+  "key": "2026-24177",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Garante funcionamento e alargamento das equipas comunitárias de saúde mental, sem valor indicado."
+ },
+ {
+  "key": "2026-24182",
+  "kind": "despesa",
+  "eur": 150000000,
+  "basis": "declarado",
+  "what": "Retoma o Programa 3C com dotação global de 150 milhões até 2030."
+ },
+ {
+  "key": "2026-24194",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Programa de apoio à comunicação social regional e local, com 10 milhões iniciais."
+ },
+ {
+  "key": "2026-24202",
+  "kind": "despesa",
+  "eur": 24175056,
+  "basis": "deduzido",
+  "what": "Reforça o orçamento de referência dos bombeiros e isenta ISP dos seus veículos."
+ },
+ {
+  "key": "2026-24203",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Move verba dentro do orçamento da Justiça para advogados de escala a vítimas."
+ },
+ {
+  "key": "2026-24207",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Transfere 1 milhão para a CIG apoiar organizações não-governamentais de mulheres."
+ },
+ {
+  "key": "2026-24208",
+  "kind": "sem_custo",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Move até 2 milhões dentro da Justiça para adiantamento de indemnizações a vítimas."
+ },
+ {
+  "key": "2026-24209",
+  "kind": "despesa",
+  "eur": 2500000,
+  "basis": "declarado",
+  "what": "Até 2,5 milhões para estratégia de saída da prostituição."
+ },
+ {
+  "key": "2026-24217",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Linha de 10 milhões no Fundo Ambiental para viaturas elétricas de transporte de crianças."
+ },
+ {
+  "key": "2026-24220",
+  "kind": "despesa",
+  "eur": 80000000,
+  "basis": "declarado",
+  "what": "Reforço até 80 milhões para a CP compensar perdas do Passe Ferroviário Verde."
+ },
+ {
+  "key": "2026-24224",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Programa de apoio a condomínios residenciais com dotação de 15 milhões."
+ },
+ {
+  "key": "2026-24225",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Transfere 15 milhões para o Metropolitano de Lisboa."
+ },
+ {
+  "key": "2026-24226",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Transfere 15 milhões para a Transtejo e Soflusa."
+ },
+ {
+  "key": "2026-24228",
+  "kind": "despesa",
+  "eur": 60000000,
+  "basis": "declarado",
+  "what": "Verba acrescida de 60 milhões para passe gratuito a maiores de 65 anos."
+ },
+ {
+  "key": "2026-24229",
+  "kind": "despesa",
+  "eur": 25000000,
+  "basis": "declarado",
+  "what": "Verba acrescida de 25 milhões para não aumentar os passes."
+ },
+ {
+  "key": "2026-24238",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Contratos-programa para financiar os Laboratórios do Estado, sem valor indicado."
+ },
+ {
+  "key": "2026-24242",
+  "kind": "despesa",
+  "eur": 30000000,
+  "basis": "declarado",
+  "what": "Transfere 30 milhões para o Instituto do Mar e da Atmosfera."
+ },
+ {
+  "key": "2026-24243",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Transfere 10 milhões para o Instituto Nacional de Investigação Agrária."
+ },
+ {
+  "key": "2026-24244",
+  "kind": "despesa",
+  "eur": 1000000,
+  "basis": "declarado",
+  "what": "Transfere 1 milhão para o Instituto Hidrográfico."
+ },
+ {
+  "key": "2026-24245",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Transfere 10 milhões para o Laboratório Nacional de Energia e Geologia."
+ },
+ {
+  "key": "2026-24247",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Transfere 10 milhões para o Laboratório Nacional de Engenharia Civil."
+ },
+ {
+  "key": "2026-24248",
+  "kind": "despesa",
+  "eur": 10000000,
+  "basis": "declarado",
+  "what": "Programa Escolas Solares com aviso de 10 milhões para autarquias."
+ },
+ {
+  "key": "2026-24249",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Reforça incentivos aos genéricos para quota de 55%, sem custo indicado."
+ },
+ {
+  "key": "2026-24254",
+  "kind": "despesa",
+  "eur": 8000000,
+  "basis": "declarado",
+  "what": "Investimento de 8 milhões para projetos do Novo Hospital do Oeste."
+ },
+ {
+  "key": "2026-24258",
+  "kind": "despesa",
+  "eur": 18000000,
+  "basis": "declarado",
+  "what": "Reforço de pelo menos 18 milhões para a Mata Nacional de Leiria."
+ },
+ {
+  "key": "2026-24259",
+  "kind": "despesa",
+  "eur": 3000000,
+  "basis": "declarado",
+  "what": "Requalificação do Palácio dos Condes da Lousã, valor total não inferior a 3 milhões."
+ },
+ {
+  "key": "2026-24260",
+  "kind": "despesa",
+  "eur": 15000000,
+  "basis": "declarado",
+  "what": "Dotação de 15 milhões para expropriar terrenos na Cova da Moura."
+ },
+ {
+  "key": "2026-24264",
+  "kind": "despesa",
+  "eur": 24000000,
+  "basis": "deduzido",
+  "what": "Três centros de saúde na Amadora, com dotações de 12, 6 e 6 milhões."
+ },
+ {
+  "key": "2026-24267",
+  "kind": "despesa",
+  "eur": 5000000,
+  "basis": "declarado",
+  "what": "Atribui 5 milhões para o nó dos Caniços na A1."
+ },
+ {
+  "key": "2026-24280",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Início da construção do hospital da Póvoa de Varzim e Vila do Conde, sem valor."
+ },
+ {
+  "key": "2026-24292",
+  "kind": "despesa",
+  "eur": 250000,
+  "basis": "declarado",
+  "what": "Reforço de 250 mil euros para o Conselho das Comunidades Portuguesas."
+ },
+ {
+  "key": "2026-24323",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Início da substituição das fragatas da Marinha, sem valor próprio indicado."
+ },
+ {
+  "key": "2026-24326",
+  "kind": "despesa",
+  "eur": 190000000,
+  "basis": "declarado",
+  "what": "Cria fundo de garantia da mobilidade aérea dotado de 190 milhões."
+ },
+ {
+  "key": "2026-24342",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Financia a construção de escola EB 2,3 em Lagos, sem valor próprio indicado."
+ },
+ {
+  "key": "2026-24353",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Majora em 10% as transferências aos municípios com bombeiros voluntários, sem valor."
+ },
+ {
+  "key": "2026-24365",
+  "kind": "incerto",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Cria plataforma nacional de registo de arrendatários municipais, sem custo indicado."
+ },
+ {
+  "key": "2026-24370",
+  "kind": "despesa",
+  "eur": null,
+  "basis": "nenhum",
+  "what": "Lança concursos para construir o IP3 como autoestrada, sem valor próprio indicado."
+ }
+]
