@@ -21,6 +21,7 @@ import { BIO_URL, GROUPS_URL, REGISTER_URL, partyCardItems, registerDate } from 
 import { closestItems, contestedItems, lawItems, profileItems, proposalItems } from './activity-receipts';
 import { InitiativeListComponent } from './initiative-list.component';
 import { PartyThemesComponent } from './party-themes.component';
+import { PartyDossieComponent } from './party-dossie.component';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/site/party-colors';
 import { VoteListComponent } from './vote-list.component';
 import { LIST_PAGE } from '../../core/site/list-page';
@@ -36,7 +37,7 @@ const isSingle = (x: Position | null | undefined): boolean => x === 'F' || x ===
 @Component({
   selector: 'vp-party',
   standalone: true,
-  imports: [OrowComponent, OrowNameComponent, SectionHeadComponent, L3HeadComponent, TabsComponent, RouterLink, SourceChipComponent, TermComponent, StatStripComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent, NgTemplateOutlet, PartyThemesComponent, FollowButtonComponent],
+  imports: [OrowComponent, OrowNameComponent, SectionHeadComponent, L3HeadComponent, TabsComponent, RouterLink, SourceChipComponent, TermComponent, StatStripComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent, NgTemplateOutlet, PartyThemesComponent, PartyDossieComponent, FollowButtonComponent],
   // The party's colour (--pc): the stripe by its name and its own bars (party-colors.ts, "cores indicativas").
   host: { '[style.--pc]': 'pc()' },
   templateUrl: './party.component.html',

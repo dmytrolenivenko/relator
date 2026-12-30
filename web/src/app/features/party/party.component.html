@@ -36,6 +36,9 @@
     }
   </section>
 
+  <!-- The party in 8 questions (owner, 29-12-2026, plano-cofre-tres-partes.md 3): the cofre's public part, same template for every party; no block without cofre.json. -->
+  @if (p.inParliament) { <section id="em-8-perguntas" tabindex="-1" aria-labelledby="dossie-title"><vp-party-dossie [code]="p.code" /></section> }
+
   @if (activityFile(); as f) {
   @if (p.inParliament) {
   @if (activity(); as a) {
