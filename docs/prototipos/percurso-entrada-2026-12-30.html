@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O teu percurso · entrada como os jogos</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== FRAME (tokens copied from web/src/styles.css :root) ===== */
+:root{
+  --bg:#FFFFFF;--band:#F5F7F5;--surface:#FFFFFF;--ink:#1C2621;--muted:#56625B;--line:#DDE2DE;--line-strong:#C9D1CC;
+  --green:#046A38;--green-2:#669467;--green-soft:#EEF5F0;--green-line:#CFE5D5;--vt-green-2:#03552D;
+  --red:#DA291C;--yellow:#FFD500;--none:#C2C8C4;--rest:#8B958E;--band-2:#E7ECE8;
+  --pos-f:#4E783D;--pos-c:#C0392B;--hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --frame:#ECEFED;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--frame);line-height:1.5;font-size:16px}
+button{font-family:inherit}
+.ctl{position:sticky;top:0;z-index:100;background:#1C2621;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl b{font-weight:600;margin:0 4px 0 8px}
+.ctl button{border:1px solid #4a5650;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px}
+.ctl button[aria-pressed=true]{background:#fff;color:#1C2621;border-color:#fff}
+.note{max-width:900px;margin:14px auto 0;padding:0 16px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.stage{display:flex;justify-content:center;padding:16px 16px 60px}
+.dev{background:var(--bg);width:100%;max-width:1000px;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:24px 32px 32px;container-type:inline-size}
+.dev.phone{max-width:390px;padding:16px}
+/* ===== END FRAME ===== */
+
+/* ===== copied from vota-tu.component.css (base) ===== */
+.vt .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 16px;border-radius:6px;font-weight:600;font-size:15px;cursor:pointer;border:1px solid var(--line-strong);background:var(--bg);color:var(--green)}
+.vt .btn:hover{border-color:var(--green);box-shadow:var(--hover-ring)}
+.vt .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.vt .btn.primary:hover{background:var(--vt-green-2);box-shadow:none}
+.vt .btn.wide{width:100%}
+.vt .kick{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:0}
+.vt .tnum{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-style:normal;font-weight:700}
+
+/* ===== copied from vota-tu-entry.css: the shell every game uses ===== */
+.vt{--ent-spring:cubic-bezier(.3,1.45,.5,1);--ent-out:cubic-bezier(.2,.8,.2,1)}
+.vt .ent-in{max-width:680px;margin:0 auto;display:grid;align-content:start;width:100%}
+.vt .ent-h{display:flex;gap:14px;align-items:flex-start;margin:2px 0 12px}
+.vt .ent-emb{flex:none;width:52px;height:52px;border-radius:14px;background:var(--band);display:grid;place-items:center}
+.vt .ent-emb svg{width:40px;height:40px;fill:#fff;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vt .ent-h h1{font-size:26px;line-height:1.2;margin:2px 0 0}
+.vt .ent-lead{margin:4px 0 0;color:var(--muted);font-size:16px}
+.vt .ent-steps{display:flex;align-items:center;margin:0 0 22px}
+.vt .ent-st{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.vt .ent-st:disabled{cursor:default}
+.vt .ent-st span{width:28px;height:28px;border-radius:50%;border:2px solid var(--line-strong);display:grid;place-items:center;font-size:13px;background:var(--bg);transition:background-color .3s,border-color .3s,color .3s}
+.vt .ent-st.on{color:var(--ink)}
+.vt .ent-st.on span{border-color:var(--green);background:var(--green);color:#fff}
+.vt .ent-st.done{color:var(--green)}
+.vt .ent-st.done span{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.vt .ent-ln{flex:1;height:2px;background:var(--line-strong);margin:0 10px;position:relative;overflow:hidden;min-width:12px}
+.vt .ent-ln::after{content:"";position:absolute;inset:0;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ent-out)}
+.vt .ent-ln.done::after{transform:scaleX(1)}
+@container (max-width:480px){.vt .ent-st b{display:none}.vt .ent-st.on b{display:inline}}
+.vt .ent-pane.enter{animation:ent-enter .28s var(--ent-out)}
+@keyframes ent-enter{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.vt .ent-s{font-size:21px;line-height:1.2;margin:0 0 4px}
+.vt .ent-hint{margin:0 0 10px;color:var(--muted);font-size:16px}
+.vt .ent-hint b{color:var(--ink)}
+.vt .ent-mode{display:inline-flex;background:var(--band);border-radius:10px;padding:3px;margin:0 0 6px}
+.vt .ent-mode button{border:0;background:none;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:15px;color:var(--muted);transition:background-color .2s,color .2s}
+.vt .ent-mode button[aria-pressed="true"]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.vt .ent-mode-l{margin:6px 0 12px;font-size:16px;color:var(--muted)}
+.vt .ent-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.vt .ent-sl{border:1.5px dashed var(--line-strong);border-radius:12px;min-height:54px;display:flex;align-items:center;gap:8px;padding:6px 10px;color:var(--muted);font-size:13px;line-height:1.2}
+.vt .ent-sl .k{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--band-2);color:var(--muted)}
+.vt .ent-sl .ic{display:grid;flex:none;color:var(--green)}
+.vt .ent-sl.f{border:1px solid var(--green);background:var(--green-soft);color:var(--ink);font-weight:600}
+.vt .ent-sl.f .k{background:var(--green);color:#fff}
+.vt .ent-sl.new{animation:ent-slot .42s var(--ent-spring)}
+@keyframes ent-slot{from{transform:translateY(-12px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+@container (max-width:480px){.vt .ent-slots{grid-template-columns:1fr}.vt .ent-sl{min-height:44px}}
+.vt .ent-nav{display:flex;gap:10px;margin-top:22px;padding:12px 0 4px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg);z-index:4}
+.vt .ent-cta{flex:1;min-width:0}
+.vt .ent-cta .btn{min-width:12ch;transition:background-color .2s,transform .12s}
+.vt .ent-cta .btn:active:not(:disabled){transform:scale(.98)}
+.vt .ent-cta .btn.primary:disabled{background:var(--line);border-color:var(--line);color:var(--muted);cursor:default}
+.vt .ent-status{margin:10px 0 0;text-align:center;font-size:15px;color:var(--muted)}
+/* the party pills of Rápido e simples (owner 11-12-2026: parties look like buttons) */
+.vt .ent-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.vt .ent-lg{border:1px solid var(--line-strong);background:var(--bg);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;min-height:44px;font-size:16px;font-weight:700;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06);transition:border-color .2s,background-color .2s,color .2s,transform .15s,opacity .2s}
+.vt .ent-lg:hover:not(:disabled){border-color:var(--green)}
+.vt .ent-lg:active:not(:disabled){transform:scale(.96)}
+.vt .ent-lg i{width:12px;height:12px;border-radius:50%;background:var(--none);transition:background-color .3s,transform .3s var(--ent-spring)}
+.vt .ent-lg.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg));box-shadow:inset 0 0 0 1px var(--c)}
+.vt .ent-lg.on i{background-color:var(--c);transform:scale(1.2)}
+.vt .ent-lg:disabled{opacity:.45;cursor:default}
+@container (max-width:560px){.vt .ent-legend{gap:8px 6px}.vt .ent-lg{padding:8px 12px}}
+/* the shared theme cards */
+.vt .ent-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.vt .ent-card{position:relative;display:flex;flex-direction:column;min-height:136px;padding:14px 14px 13px;border:0;border-radius:12px;background:var(--band-2);color:var(--ink);text-align:left;cursor:pointer;overflow:hidden;transition:background-color .25s,color .25s}
+.vt .ent-card>b{margin-top:auto;font-size:16px;font-weight:700;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.vt .ent-card em{font-style:normal;font-size:24px;font-weight:800;line-height:1}
+.vt .ent-card .top{display:flex;align-items:flex-start;justify-content:space-between;min-height:46px}
+.vt .ent-card:hover:not(:disabled):not([aria-pressed="true"]){background:var(--line-strong)}
+.vt .ent-card[aria-pressed="true"]{background:var(--green-soft);color:var(--green)}
+.vt .ent-card:disabled{cursor:default;background:var(--band);color:var(--muted)}
+@container (max-width:560px){.vt .ent-cards{grid-template-columns:1fr 1fr;gap:8px}.vt .ent-card{min-height:118px;padding:12px}.vt .ent-card>b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.vt *,.vt *::before,.vt *::after{transition-duration:.01s!important;animation-duration:.01s!important}}
+
+/* =====================================================================================================
+ * O TEU PERCURSO · its own pickers, in the same family. The game's picture is THE MAP (you in the middle,
+ * the parties around you), so every step draws on it: a pin «tu», the map's ring, a theme on the ring.
+ * ===================================================================================================== */
+
+/* Step 1 «Em quem votarias hoje?»: ten flat discs; the picked one gets the «tu» pin. «Ainda não sei» first, dashed. */
+.vt .pc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 8px;padding-top:8px;max-width:520px;margin:0 auto}
+.vt .pc-v{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:inherit}
+.vt .pc-v .dc{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:color-mix(in srgb,var(--c) 22%,#fff);transition:background-color .25s,transform .35s var(--ent-spring)}
+.vt .pc-v.none .dc{background:var(--bg);border:2px dashed var(--line-strong);color:var(--rest);font-size:22px;font-weight:700}
+.vt .pc-v b{font-size:15px;line-height:1.2;color:var(--muted);transition:color .2s}
+.vt .pc-v.none b{font-size:13px;font-weight:600;text-align:center}
+.vt .pc-v:hover:not([aria-pressed="true"]) .dc{background:color-mix(in srgb,var(--c) 38%,#fff);transform:translateY(-3px)}
+.vt .pc-v.none:hover:not([aria-pressed="true"]) .dc{background:var(--band)}
+.vt .pc-v[aria-pressed="true"] .dc{background:var(--c)}
+.vt .pc-v.none[aria-pressed="true"] .dc{background:var(--ink);border-color:var(--ink);color:#fff}
+.vt .pc-v[aria-pressed="true"] b{color:var(--ink)}
+.vt .pc-pin{position:absolute;right:-6px;top:-6px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #fff;transform:scale(0);transition:transform .2s var(--ent-out)}
+.vt .pc-pin svg{width:15px;height:15px}
+.vt .pc-v[aria-pressed="true"] .pc-pin{transform:scale(1);transition:transform .4s .05s var(--ent-spring)}
+.vt .pc-v.none .pc-pin{display:none}
+.vt .pc-v:focus-visible{outline:none}
+.vt .pc-v:focus-visible .dc{outline:2px solid var(--green);outline-offset:3px}
+
+/* Step 2 «Com quem jogas?»: the map. You in the middle, five places on one ring (all at the same distance: nothing hints). */
+.vt .pc-map{display:block;width:100%;max-width:420px;margin:4px auto 0;overflow:visible}
+.vt .pc-map .rg{fill:none;stroke:var(--line);stroke-width:1.5}
+.vt .pc-map .slot{fill:var(--bg);stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:4 4}
+.vt .pc-map .slot.need{stroke:var(--rest)}
+.vt .pc-map .you circle{fill:var(--ink)}
+.vt .pc-map .you text{fill:#fff;font-size:13px;font-weight:800}
+.vt .pc-map .pt{transform-box:fill-box;transform-origin:center}
+.vt .pc-map .pt circle{fill:var(--c);transition:fill .45s}
+.vt .pc-map .pt text{fill:#fff;font-size:11px;font-weight:800;transition:opacity .2s}
+.vt .pc-map .pt .num{opacity:0;font-size:14px}
+.vt .pc-map .pt.new{animation:pc-in .5s var(--ent-spring)}
+@keyframes pc-in{from{transform:scale(0)}to{transform:none}}
+.vt .pc-map .lk{stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:2 4}
+.vt .pc-map .cnt{font-size:14px;font-weight:700;fill:var(--muted)}
+.vt .pc-map .cnt tspan.b{font-size:20px;fill:var(--ink)}
+/* the masks fall on (opening): every dot the same grey, a number instead of a name, one after another */
+.vt .pc-map.masked .pt circle{fill:var(--rest);transition-delay:calc(var(--k) * 110ms)}
+.vt .pc-map.masked .pt .cd{opacity:0;transition-delay:calc(var(--k) * 110ms)}
+.vt .pc-map.masked .pt .num{opacity:1;transition:opacity .25s calc(var(--k) * 110ms + .15s)}
+
+/* Step 3 «O que queres mudar?»: the shared cards; the percurso's mark is the theme's icon on the map's ring, the ring closes when picked. */
+.vt .pc-cm{position:relative;width:46px;height:46px;display:grid;place-items:center}
+.vt .pc-cm svg.r{position:absolute;inset:0;width:46px;height:46px;transform:rotate(-90deg)}
+.vt .pc-cm .r circle{fill:none;stroke-width:2.5}
+.vt .pc-cm .r .bg{stroke:var(--line-strong);stroke-dasharray:3 4}
+.vt .pc-cm .r .fg{stroke:var(--green);stroke-dasharray:132;stroke-dashoffset:132;transition:stroke-dashoffset .5s var(--ent-out)}
+.vt .ent-card[aria-pressed="true"] .pc-cm .r .fg{stroke-dashoffset:0}
+.vt .ent-card[aria-pressed="true"] .pc-cm .r .bg{opacity:0}
+.vt .pc-cm .ic{display:grid;color:var(--ink);transition:color .25s}
+.vt .ent-card[aria-pressed="true"] .pc-cm .ic{color:var(--green)}
+
+/* The opening + act 1's cover with the percurso's own act line (copied from vota-tu.component.css .pt-line) */
+.vt .pc-open{display:grid;place-items:center;min-height:420px;cursor:pointer;border:0;background:none;width:100%;padding:0}
+.vt .pc-open .pc-map{max-width:360px;transform:scale(1.15)}
+.vt .pt-line{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));position:relative;color:var(--ink)}
+.vt .pt-line::before{content:"";position:absolute;left:calc(50% / var(--n,6));right:calc(50% / var(--n,6));top:15px;height:2px;background:currentColor;opacity:.22}
+.vt .pt-line li{position:relative;display:grid;justify-items:center;gap:6px;text-align:center;min-width:0}
+.vt .pt-n{position:relative;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--bg);color:var(--muted);box-shadow:inset 0 0 0 2px var(--line-strong)}
+.vt .pt-t{font-size:12px;line-height:1.2;opacity:.7}
+.vt .pt-line li.done .pt-n{background:var(--green);color:#fff;box-shadow:none}
+.vt .pt-line li.now .pt-n{background:var(--yellow);color:var(--ink);box-shadow:0 0 0 5px rgba(255,255,255,.25);animation:pt-pulse 1.8s ease-in-out infinite}
+.vt .pt-line li.now .pt-t{opacity:1;font-weight:700}
+@keyframes pt-pulse{50%{box-shadow:0 0 0 9px rgba(230,194,0,.18)}}
+@container (max-width:559px){.vt .pt-t{display:none}.vt .pt-line li.now .pt-t{display:block;position:absolute;top:38px;white-space:nowrap}.vt .pt-line:has(li.now){padding-bottom:20px}.vt .pt-line li:first-child.now .pt-t{left:0}}
+.vt .pc-cover{text-align:center;animation:ent-enter .3s var(--ent-out)}
+.vt .pc-cover h2{font-size:26px;margin:4px 0 4px}
+.vt .pc-cover p.t{margin:0 0 6px;color:var(--muted)}
+.vt .pc-cover .pc-map{max-width:300px}
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<p class="note"><b>O teu percurso · entrada como os jogos.</b> O mesmo esqueleto de todos os jogos (cabeçalho, barra de passos, uma pergunta por ecrã, Voltar + um botão). A marca própria do percurso é <b>o mapa</b>: tu ao centro, os partidos à tua volta. 1 · Em quem votarias hoje («Ainda não sei» primeiro). 2 · Com quem jogas (3 a 5, sem «Todos»). 3 · Temas (1 a 3). Depois as cores apagam-se e entra a barra dos 6 atos que o percurso já tem. Sem contagens de leis nos temas (o protótipo não as tem).</p>
+<div class="stage"><div class="dev" id="dev"></div></div>
+
+<script>
+/* real data: 2025 chamber (seats), Relator colours (core/site/party-colors.ts), life cards (vida.ts), areas (core/site/themes.ts), icons (entry-icons.ts) */
+const PARTIES = [['AD','Aliança Democrática','#E57001'],['CH','Chega','#1F2A6B'],['PS','Partido Socialista','#C03D96'],['IL','Iniciativa Liberal','#169BCD'],['L','Livre','#7C9C00'],['PCP','Partido Comunista Português','#C4121A'],['BE','Bloco de Esquerda','#8E1537'],['PAN','Pessoas–Animais–Natureza','#405112'],['JPP','Juntos pelo Povo','#1A9479']].map(([code,name,color]) => ({code,name,color}));
+const LIFE = [['casa','Casa'],['saude','Saúde'],['salario','Trabalho e custo de vida'],['impostos','Impostos'],['pensoes','Reforma e idosos'],['filhos','Filhos e escola'],['seguranca','Segurança e justiça'],['imigracao','Imigração']];
+const STD = [['saude','Saúde'],['trabalho','Trabalho e proteção social'],['educacao','Educação e ciência'],['cultura','Cultura, comunicação e desporto'],['economia','Economia'],['habitacao','Infraestruturas e habitação'],['agricultura','Agricultura e pescas'],['defesa','Defesa'],['justica','Justiça, direitos e segurança'],['ambiente','Ambiente e energia'],['financas','Finanças e administração pública'],['externos','Assuntos externos e europeus'],['reforma','Reforma do Estado e poder local']];
+const LINES = {casa:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',saude:'<path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20Z"/>',trab:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',imp:'<circle cx="12" cy="12" r="9"/><path d="m9 15 6-6"/><circle cx="9.3" cy="9.3" r=".9"/><circle cx="14.7" cy="14.7" r=".9"/>',ref:'<circle cx="10" cy="5" r="2"/><path d="M10 8v6l-3 6M10 14l3 6M10 10l5 2M17 12v8"/>',filhos:'<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4Z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6Z"/>',seg:'<path d="M12 3 20 6v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6Z"/>',imig:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',cultura:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',economia:'<path d="M4 20V11M10 20V4M16 20v-7M2 20h20"/>',agricultura:'<path d="M12 21V8"/><path d="M12 12c-4 0-6-2-6-6 4 0 6 2 6 6ZM12 16c4 0 6-2 6-6-4 0-6 2-6 6Z"/>',defesa:'<path d="m12 3 2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.5l-5.4 2.9 1.2-6L3.4 9.3l6-.7Z"/>',justica:'<path d="M12 4v16M5 20h14M5 7h14"/><path d="m7 7-3 7a3 3 0 0 0 6 0ZM17 7l-3 7a3 3 0 0 0 6 0Z"/>',ambiente:'<path d="M5 19c0-8 5-13 15-14 0 10-5 15-13 14Z"/><path d="M5 19c3-5 6-8 10-10"/>',externos:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/>',reforma:'<path d="m3 9 9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/>'};
+const LINE_OF = {casa:'casa',saude:'saude',salario:'trab',impostos:'imp',pensoes:'ref',filhos:'filhos',seguranca:'seg',imigracao:'imig',habitacao:'casa',educacao:'filhos',financas:'imp',trabalho:'trab',justica:'justica',cultura:'cultura',economia:'economia',agricultura:'agricultura',defesa:'defesa',ambiente:'ambiente',externos:'externos',reforma:'reforma'};
+const icon = (k, s = 24) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LINES[LINE_OF[k]]}</svg>`;
+const TICK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+const USER = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.4 3.8-7.4 8.5-7.4s8.5 3 8.5 7.4Z"/></svg>';
+/* the percurso's emblem, in the six emblems' style (48 × 48, ink stroke on white): you in the middle, a ring, three places */
+const EMBLEM = '<circle cx="24" cy="24" r="15" fill="none" stroke-dasharray="3 3.5"/><circle cx="24" cy="24" r="5.5" fill="#1C2621"/><circle cx="24" cy="9" r="4.5"/><circle cx="37" cy="31.5" r="4.5"/><circle cx="11" cy="31.5" r="4.5"/>';
+const MIN = 3, MAX = 5, TMAX = 3, SLOT_LABEL = ['O mais importante', 'Opcional', 'Opcional'];
+const STEPS = ['Hoje', 'Partidos', 'Temas'];
+
+const S = { step: 0, vote: null, field: [], seat: {}, life: true, themes: [], fresh: null, enter: false, act: false };
+let dev = 'pc';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+const P = c => PARTIES.find(p => p.code === c);
+
+/* the field: places stay put when another comes in or goes out; today's party comes in by itself (it counts as one of the 3 to 5) */
+const freeSeat = () => { const u = new Set(Object.values(S.seat)); let k = 0; while (u.has(k)) k++; return k; };
+const add = c => { if (S.field.includes(c) || S.field.length >= MAX) return false; S.field.push(c); S.seat[c] = freeSeat(); return true; };
+const drop = c => { S.field = S.field.filter(x => x !== c); delete S.seat[c]; };
+function setVote(v) {
+  const old = S.vote && S.vote !== 'none' ? S.vote : null;
+  if (old && old !== v) drop(old);
+  S.vote = v;
+  if (v !== 'none' && !S.field.includes(v)) { if (S.field.length >= MAX) drop(S.field[S.field.length - 1]); add(v); }
+}
+
+/* ---------- the map ---------- */
+const CX = 160, CY = 112, R = 74;
+const seatXY = k => { const a = (-90 + k * 72) * Math.PI / 180; return [CX + R * Math.cos(a), CY + R * Math.sin(a)]; };
+let order = null;
+function mapSvg({ count = true, fresh = null, masked = false, cls = '' } = {}) {
+  const used = new Set(Object.values(S.seat));
+  const slots = !count ? "" : [0, 1, 2, 3, 4].map(k => { if (used.has(k)) return ''; const [x, y] = seatXY(k); return `<circle class="slot${k < MIN ? ' need' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17"/>`; }).join('');
+  const dots = S.field.map(c => { const p = P(c), [x, y] = seatXY(S.seat[c]), k = masked ? order.indexOf(c) : 0;
+    return `<g class="pt${fresh === c ? ' new' : ''}" style="--c:${p.color};--k:${k}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="19"/><text class="cd" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle">${esc(c)}</text>${masked ? `<text class="num" x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle">${k + 1}</text>` : ''}</g>`; }).join('');
+  const n = S.field.length;
+  return `<svg class="pc-map ${cls}" viewBox="0 0 320 ${count ? 236 : 206}" role="img" aria-label="O mapa: tu ao centro, ${pl(n, 'partido', 'partidos')} à tua volta">
+    <circle class="rg" cx="${CX}" cy="${CY}" r="${R}"/><circle class="rg" cx="${CX}" cy="${CY}" r="${R / 2}" opacity=".6"/>
+    ${slots}${dots}<g class="you"><circle cx="${CX}" cy="${CY}" r="20"/><text x="${CX}" y="${CY + 4.5}" text-anchor="middle">Tu</text></g>
+    ${count ? `<text class="cnt" x="${CX}" y="228" text-anchor="middle"><tspan class="b">${n}</tspan> de ${MAX}</text>` : ''}</svg>`;
+}
+
+/* ---------- the three panes ---------- */
+function paneVote() {
+  const v = (key, label, color, isNone) => `<button type="button" class="pc-v${isNone ? ' none' : ''}" data-act="vote" data-arg="${key}" aria-pressed="${S.vote === key}" aria-label="${esc(label)}" style="--c:${color}"><span class="dc">${isNone ? '?' : ''}<span class="pc-pin">${USER}</span></span><b>${esc(isNone ? 'Ainda não sei' : key)}</b></button>`;
+  return `<h2 class="ent-s">Em quem votarias hoje?</h2><p class="ent-hint">Fica só neste aparelho. No fim, vês se mudou.</p>
+    <div class="pc-grid" role="group" aria-label="Em quem votarias hoje">${v('none', 'Ainda não sei', 'transparent', true)}${PARTIES.map(p => v(p.code, p.name, p.color)).join('')}</div>`;
+}
+function paneField() {
+  const full = S.field.length >= MAX;
+  return `<h2 class="ent-s">Com quem jogas?</h2><p class="ent-hint">De <b>${MIN}</b> a <b>${MAX}</b> partidos em que estás a pensar.</p>${mapSvg({ fresh: S.fresh })}
+    <div class="ent-legend" role="group" aria-label="Com quem jogas">${PARTIES.map(p => { const on = S.field.includes(p.code);
+      return `<button type="button" class="ent-lg${on ? ' on' : ''}" data-act="p" data-arg="${p.code}" aria-pressed="${on}" aria-label="${esc(p.name)}" style="--c:${p.color}" ${!on && full ? 'disabled' : ''}><i></i>${esc(p.code)}</button>`; }).join('')}</div>`;
+}
+function paneThemes() {
+  const list = S.life ? LIFE : STD, picked = S.themes.map(k => list.find(t => t[0] === k));
+  const slots = `<div class="ent-slots" role="list" aria-label="A ordem dos teus temas">${[0, 1, 2].map(n => { const t = picked[n];
+    return t ? `<div class="ent-sl f${S.fresh === t[0] ? ' new' : ''}" role="listitem"><span class="k">${n + 1}</span><span class="ic">${icon(t[0], 20)}</span><span>${esc(t[1])}</span></div>` : `<div class="ent-sl" role="listitem"><span class="k">${n + 1}</span><span>${SLOT_LABEL[n]}</span></div>`; }).join('')}</div>`;
+  const ring = '<svg class="r" viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="21"/><circle class="fg" cx="23" cy="23" r="21"/></svg>';
+  return `<h2 class="ent-s">O que queres mudar?</h2><p class="ent-hint">Até <b>${TMAX}</b>. O primeiro conta mais.</p>
+    <div class="ent-mode" role="group" aria-label="Que temas"><button type="button" data-act="mode" data-arg="life" aria-pressed="${S.life}">A tua vida</button><button type="button" data-act="mode" data-arg="std" aria-pressed="${!S.life}">Temas do Parlamento</button></div>
+    <p class="ent-mode-l">${S.life ? 'Assuntos do dia a dia.' : 'Áreas do Parlamento.'}</p>${slots}
+    <div class="ent-cards" role="group" aria-label="Temas">${list.map(([k, label]) => { const i = S.themes.indexOf(k), on = i >= 0;
+      return `<button type="button" class="ent-card" data-act="t" data-arg="${k}" aria-pressed="${on}" ${!on && S.themes.length >= TMAX ? 'disabled' : ''}><span class="top"><span class="pc-cm">${ring}<span class="ic">${icon(k)}</span></span><em>${on ? i + 1 : ''}</em></span><b>${esc(label)}</b></button>`; }).join('')}</div>`;
+}
+
+/* ---------- the status and the one CTA (wording as entryStatus: singular tu, says what is missing) ---------- */
+function status() {
+  if (S.step === 0) return S.vote ? { ok: true, cta: 'Seguir: com quem jogas' } : { ok: false, cta: 'Escolhe uma opção', say: '' };
+  if (S.step === 1) { const n = S.field.length; return n >= MIN ? { ok: true, cta: 'Seguir: os temas' } : { ok: false, cta: `Escolhe mais ${pl(MIN - n, 'partido', 'partidos')}` }; }
+  return S.themes.length ? { ok: true, cta: 'Começar o percurso' } : { ok: false, cta: 'Escolhe pelo menos 1 tema' };
+}
+const stepOk = n => n === 0 ? !!S.vote : n === 1 ? S.field.length >= MIN : S.themes.length > 0;
+
+function header() {
+  return `<header class="ent-h"><span class="ent-emb" aria-hidden="true"><svg viewBox="0 0 48 48">${EMBLEM}</svg></span><div><p class="kick">15 min · O teu percurso</p><h1>Quem vota como tu?</h1>${S.step === 0 && !S.act ? '<p class="ent-lead">6 atos, do que queres mudar até ao resultado.</p>' : ''}</div></header>`;
+}
+function render() {
+  const el = document.getElementById('dev'); el.className = 'dev' + (dev === 'phone' ? ' phone' : '');
+  if (S.act) { el.innerHTML = `<div class="vt"><div class="ent-in">${header()}${cover()}</div></div>`; return; }
+  const cur = S.step, st = status();
+  const steps = `<div class="ent-steps">${STEPS.map((l, n) => `${n ? `<i class="ent-ln${cur >= n ? ' done' : ''}"></i>` : ''}<button type="button" class="ent-st ${n < cur ? 'done' : n === cur ? 'on' : ''}" data-act="step" data-arg="${n}" ${n === cur || [...Array(n).keys()].every(stepOk) ? '' : 'disabled'}><span>${n < cur ? TICK : n + 1}</span><b>${l}</b></button>`).join('')}</div>`;
+  const pane = cur === 0 ? paneVote() : cur === 1 ? paneField() : paneThemes();
+  el.innerHTML = `<div class="vt"><div class="ent-in">${header()}${steps}<div class="ent-pane${S.enter ? ' enter' : ''}">${pane}</div>
+    <div class="ent-nav">${cur > 0 ? '<button type="button" class="btn" data-act="back">Voltar</button>' : ''}<div class="ent-cta"><button type="button" class="btn primary wide" data-act="next" ${st.ok ? '' : 'disabled'}>${st.cta}</button></div></div></div></div>`;
+  S.fresh = null; S.enter = false;
+}
+
+/* ---------- the opening (≈1.5 s, tap to skip) and act 1's cover ---------- */
+const ACTS = ['O que prometem', 'O que queres', 'Como votaram', 'Linhas vermelhas', 'Caem as máscaras', 'O teu resultado'];
+function cover() {
+  return `<div class="pc-cover"><ol class="pt-line" style="--n:6" aria-label="Os 6 atos">${ACTS.map((t, k) => `<li class="${k === 0 ? 'now' : ''}"><span class="pt-n">${k + 1}</span><span class="pt-t">${t}</span></li>`).join('')}</ol>
+    <p class="kick">Ato 1 de 6 · 3 min</p><h2>O que prometem</h2><p class="t">Frases, sem partido. Qual assinavas?</p>${mapSvg({ count: false, masked: true, cls: 'masked' })}
+    <div class="ent-nav" style="border:0"><div class="ent-cta"><button type="button" class="btn primary wide" data-act="reset">Começar (fim do protótipo: recomeça)</button></div></div></div>`;
+}
+let openT = 0;
+function start() {
+  order = [...S.field]; for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const el = document.getElementById('dev');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { S.act = true; return render(); }
+  el.innerHTML = `<div class="vt"><div class="ent-in"><button type="button" class="pc-open" data-act="skip" aria-label="Saltar a abertura">${mapSvg({ count: false, masked: true })}</button></div></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => el.querySelector('.pc-map').classList.add('masked')));
+  openT = setTimeout(() => { S.act = true; render(); }, 1500);
+}
+
+/* ---------- taps ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled || !document.getElementById('dev').contains(b)) return;
+  const a = b.dataset.act, arg = b.dataset.arg;
+  if (a === 'vote') { setVote(arg); render(); }
+  else if (a === 'p') { if (S.field.includes(arg)) drop(arg); else if (add(arg)) S.fresh = arg; render(); }
+  else if (a === 'mode') { const life = arg === 'life'; if (life !== S.life) { S.life = life; S.themes = []; } render(); }
+  else if (a === 't') { const i = S.themes.indexOf(arg); if (i >= 0) S.themes.splice(i, 1); else if (S.themes.length < TMAX) { S.themes.push(arg); S.fresh = arg; } render(); }
+  else if (a === 'next') { if (S.step === 2) start(); else { S.step++; S.enter = true; render(); } }
+  else if (a === 'back') { S.step--; S.enter = true; render(); }
+  else if (a === 'step') { S.step = +arg; S.enter = true; render(); }
+  else if (a === 'skip') { clearTimeout(openT); S.act = true; render(); }
+  else if (a === 'reset') reset();
+});
+function reset() { Object.assign(S, { step: 0, vote: null, field: [], seat: {}, life: true, themes: [], act: false }); render(); }
+
+const ctl = document.getElementById('ctl');
+function drawCtl() {
+  ctl.innerHTML = `<b>Ecrã</b><button data-d="pc" aria-pressed="${dev === 'pc'}">PC</button><button data-d="phone" aria-pressed="${dev === 'phone'}">Telemóvel</button>
+    <b>Ir para</b><button data-j="1">1 Hoje</button><button data-j="2">2 Partidos</button><button data-j="3">3 Temas</button><button data-j="4">Abertura</button><button data-j="0">Recomeçar</button>`;
+}
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.d) { dev = b.dataset.d; location.hash = dev; drawCtl(); return render(); }
+  const j = +b.dataset.j; if (!j) return reset();
+  S.act = false;
+  if (j >= 2 && !S.vote) setVote('none');
+  if (j >= 3) for (const c of ['PS', 'AD', 'L']) if (S.field.length < MIN) add(c);
+  if (j >= 4 && !S.themes.length) S.themes = S.life ? ['casa', 'saude'] : ['saude'];
+  if (j === 4) { S.step = 2; return start(); }
+  S.step = j - 1; render();
+});
+if (location.hash === '#phone') dev = 'phone';
+drawCtl(); render();
+</script>
+</body>
+</html>
