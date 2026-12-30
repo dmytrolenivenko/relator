@@ -73,6 +73,12 @@ export const routes: Routes = withThemes([
   { path: 'vota-tu/finalistas', redirectTo: 'vota-tu' },
   { path: 'vota-tu/adivinha', redirectTo: 'vota-tu' },
   { path: 'vota-tu/antigo', redirectTo: 'vota-tu' },
+  // «Esquerda ou direita?» (plano-cofre-tres-partes.md step 5): a values test, parties placed by the Chapel Hill survey only.
+  {
+    path: 'vota-tu/esquerda-ou-direita',
+    loadComponent: () => import('./features/vota-tu/lado.component').then(m => m.LadoComponent),
+    title: 'Relator.pt · Esquerda ou direita?'
+  },
   {
     path: 'vota-tu/registo',
     loadComponent: () => import('./features/vota-tu/registo.component').then(m => m.RegistoComponent),

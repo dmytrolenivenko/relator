@@ -27,6 +27,11 @@ export const DEFENDEM = {
   text: 'Programas, propostas e votos, tema a tema.'
 } as const;
 
+/** «Esquerda ou direita?»: a values test on its own page (plano-cofre-tres-partes.md step 5), a line under «Antes de decidir». */
+export const LADO = {
+  href: '/vota-tu/esquerda-ou-direita', name: 'Esquerda ou direita?', text: '18 perguntas do dia a dia · 4 min'
+} as const;
+
 /** The games in the order the hub shows them; the first one is tagged «Começa aqui». */
 export const ALL_GAMES: readonly VtGame[] = [
   { id: 'mini', name: 'Rápido e simples', ask: 'O que decidiram sobre a tua vida?', text: '10 leis reais. Sim ou Não.', min: 3, rule: 'Votou como tu +1, absteve-se 0, votou ao contrário −1.' },

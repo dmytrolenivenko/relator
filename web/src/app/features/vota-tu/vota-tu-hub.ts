@@ -1,7 +1,7 @@
 import { Game, Shared } from './vota-tu-shared';
 import { actOf } from './vota-tu-percurso';
 import { CITIZEN, phoneShape, pontos } from './pontos';
-import { ALL_GAMES, DEFENDEM, PERCURSO, VtGame } from './catalogo';
+import { ALL_GAMES, DEFENDEM, LADO, PERCURSO, VtGame } from './catalogo';
 import { REGISTO_KEY } from '../../core/reader/registo-rules';
 
 /** Is there any answer in this browser's voting record? (The record itself is RegistoService's; this only asks whether it exists.) */
@@ -98,6 +98,7 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
         <section class="dr-s" aria-labelledby="dr-jog"><div class="dr-sh"><h2 id="dr-jog">Jogos</h2></div>
           <div class="dr-games">${ALL_GAMES.map(tile).join('')}</div></section>
         <section class="dr-s" aria-labelledby="dr-per"><div class="dr-sh"><h2 id="dr-per">Antes de decidir</h2></div><div class="dr-lines">
+            <a class="dr-line" href="${LADO.href}"><span class="pk" aria-hidden="true">↔</span><span class="t"><b>${LADO.name}</b><span>${LADO.text}</span></span><span class="go" aria-hidden="true">→</span></a>
             <a class="dr-line" href="/explicador/"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Como funciona o Parlamento</b><span>4 histórias curtas · 4 min</span></span><span class="go" aria-hidden="true">→</span></a>
             <a class="dr-line" href="/explicador/4-voto.html"><span class="pk" aria-hidden="true">✓</span><span class="t"><b>Como se vota</b><span>Animação · 2 min</span></span><span class="go" aria-hidden="true">→</span></a>
             <button type="button" class="dr-line" data-act="open" data-arg="primeira"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Posso votar?</b><span>6 perguntas da CNE · 1 min</span></span><span class="go" aria-hidden="true">→</span></button></div></section>
