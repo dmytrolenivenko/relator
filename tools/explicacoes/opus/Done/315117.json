@@ -1,0 +1,29 @@
+{
+ "id": "315117",
+ "tituloSimples": "Criar um círculo nacional de compensação de 30 deputados nas eleições legislativas",
+ "cardText": "Os votos de todo o país passariam a contar também para eleger 30 deputados num círculo nacional de compensação, para aproximar os lugares de cada partido da sua votação nacional.",
+ "hoje": "Os 230 deputados da Assembleia da República são eleitos por círculos distritais e regionais, com o método de D'Hondt (a regra que transforma votos em lugares). Segundo quem propõe, muitos votos nos círculos mais pequenos ficam sem representação, e os partidos com apoio disperso pelo país perdem com isso.",
+ "oQueMudaria": [
+  "Seria criado um círculo nacional de compensação com 30 deputados. Os círculos do território nacional elegeriam 196 deputados e o total continuaria a ser de 230.",
+  "Cada círculo do território nacional teria, no mínimo, dois deputados.",
+  "Os 30 lugares seriam distribuídos pelo método de D'Hondt, com base nos votos nacionais. Seriam descontados os lugares que cada partido já tivesse obtido nos outros círculos.",
+  "Os candidatos do círculo nacional teriam de ser também candidatos noutro círculo.",
+  "Quem fosse eleito num círculo distrital e no nacional ficaria com o lugar distrital. A vaga nacional passaria para o candidato seguinte da lista nacional."
+ ],
+ "quemSeriaAfetado": "Os eleitores de todo o país, incluindo os que votam em círculos com menos deputados, e os partidos que concorrem às eleições legislativas.",
+ "porque": "Quem propõe diz que o sistema atual deixa milhares de votos perdidos. Diz também que o círculo de compensação tornaria mais proporcional a relação entre votos e deputados, sem perder a ligação às regiões.",
+ "quando": "A lei começaria a valer no dia seguinte ao da sua publicação.",
+ "naPratica": "Um eleitor vota num partido que não elege ninguém no seu distrito.\nHoje: esse voto não ajuda a eleger nenhum deputado.\nCom esta lei: o voto contaria também para distribuir os 30 lugares do círculo nacional.\nDiferença: o voto poderia ajudar o partido a eleger deputados, se a votação nacional chegasse para isso.",
+ "sha256": "bdc6b6a1bc3a8dabe8d16390aa926b2b8649d6231b406b92a5dd2a054918619b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-30",
+  "reason": "Put the changes in the conditional, attributed the criticism of today's system, explained D'Hondt, and untangled the sentence on the 196 and 230 seats.",
+  "strict": false
+ }
+}

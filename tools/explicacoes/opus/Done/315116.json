@@ -1,0 +1,25 @@
+{
+ "id": "315116",
+ "tituloSimples": "Recomendar ao Governo a privatização total da TAP",
+ "cardText": "A TAP e as empresas do grupo deixariam de pertencer ao Estado, que venderia toda a sua participação. É uma recomendação ao Governo, para aliviar os contribuintes.",
+ "hoje": "O Estado é dono da totalidade da TAP. Segundo quem propõe, a empresa teve lucros recentes, mas a nacionalização e o dinheiro público lá colocado trouxeram custos elevados aos contribuintes.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que fizesse todos os esforços para vender a totalidade da participação do Estado na TAP e em todas as empresas do grupo."
+ ],
+ "quemSeriaAfetado": "O Governo, através da área das finanças, a TAP e as empresas do grupo. Também os contribuintes, segundo quem propõe.",
+ "porque": "Quem propõe diz que o Estado deve concentrar-se nas suas funções essenciais. Diz também que a venda evitaria que os contribuintes continuassem a suportar os encargos e os riscos financeiros da empresa.",
+ "quando": "A proposta não fixa prazos para a venda.",
+ "naPratica": "O caso é o da própria TAP.\nHoje: a empresa pertence ao Estado, que suporta os seus riscos financeiros.\nSe o Governo seguir a recomendação: tentaria vender toda a participação do Estado na companhia e no grupo.\nDiferença: concluída a venda, o Estado deixaria de ser dono da empresa. A recomendação não obriga o Governo a vender.",
+ "sha256": "f35bc898126dc4724c385979040ee5f1284898a6ee61549432e66aaa62dcbfa6",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-30",
+  "reason": "Card now opens with the effect, today's costs are attributed to the proposer, and heavy wording (alienar, desonerar, encetar) is replaced by plain words.",
+  "strict": false
+ }
+}

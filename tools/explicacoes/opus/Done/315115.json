@@ -1,0 +1,29 @@
+{
+ "id": "315115",
+ "tituloSimples": "Recomendar ao Governo mudanças na gestão das unidades de saúde públicas",
+ "cardText": "As unidades de saúde do SNS teriam mais autonomia de gestão, processos administrativos mais simples e uma gestão orientada para resultados, se o Governo seguir esta recomendação.",
+ "hoje": "Muitos hospitais públicos são geridos como empresas públicas (EPE). Seguem as regras atuais de escolha dos administradores, de financiamento e de funcionamento administrativo.",
+ "oQueMudaria": [
+  "O Governo reveria as regras de escolha e avaliação dos administradores hospitalares, com critérios transparentes e contratos de gestão com indicadores de desempenho.",
+  "Os processos administrativos e financeiros seriam simplificados, por exemplo nos contratos públicos e nas regras sobre compromissos de despesa e pagamentos em atraso.",
+  "A autonomia de gestão seria reforçada com projetos-piloto, em que as unidades teriam organização autónoma e responderiam pelos resultados.",
+  "Seriam alargados os centros de responsabilidade integrada, para dar às equipas mais autonomia na organização dos cuidados aos doentes.",
+  "O financiamento passaria, aos poucos, a ter em conta os resultados em saúde e o valor gerado para os utentes."
+ ],
+ "quemSeriaAfetado": "Os gestores das unidades de saúde do SNS, as equipas clínicas e os utentes.",
+ "porque": "Quem propõe diz que os gestores públicos precisam de autonomia, instrumentos e incentivos adequados para uma gestão mais eficiente e de qualidade.",
+ "quando": "A proposta não fixa prazos. Recomenda uma aplicação por fases, com projetos-piloto se for adequado.",
+ "naPratica": "Um hospital público quer contratar serviços clínicos urgentes.\nHoje: segue os procedimentos administrativos gerais, o que pode atrasar a resposta.\nSe o Governo seguir a recomendação: teria regras mais simples e rápidas, mantendo o controlo público.\nDiferença: a contratação poderia demorar menos. A recomendação não obriga o Governo a mudar as regras.",
+ "sha256": "a95a2ff549ea9c7d32e594d4681bb87a91b26275dccecb3815e16f2eced4c80b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-30",
+  "reason": "Card now opens with the health units, repeated 'Recomenda-se' is cut, technical terms are put in plain words, and the example states a real difference.",
+  "strict": false
+ }
+}

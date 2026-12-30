@@ -1,0 +1,28 @@
+{
+ "id": "315113",
+ "tituloSimples": "Recomendar ao Governo melhores carreiras e salários para os farmacêuticos do SNS",
+ "cardText": "Os farmacêuticos do Serviço Nacional de Saúde teriam salários e carreira revistos, todo o tempo de serviço contado e contratos precários regularizados, se o Governo seguir esta recomendação.",
+ "hoje": "Quem propõe diz que faltam farmacêuticos no Serviço Nacional de Saúde e que há contratos precários. Aponta também problemas no acesso à especialidade e à carreira.",
+ "oQueMudaria": [
+  "O Governo valorizaria as condições de trabalho, a carreira e os salários dos farmacêuticos do SNS.",
+  "Na negociação coletiva, seriam revistas as tabelas salariais e contado todo o tempo de serviço, qualquer que fosse o tipo de contrato.",
+  "Seria resolvida a situação dos farmacêuticos contratados após 1 de março de 2020 que não conseguem aceder à especialidade. Seria também tratada a questão do reconhecimento de títulos da Ordem dos Farmacêuticos.",
+  "Seriam abertos concursos para contratar farmacêuticos, de acordo com as necessidades dos serviços, e regularizados os contratos precários."
+ ],
+ "quemSeriaAfetado": "Os farmacêuticos que trabalham no Serviço Nacional de Saúde e os utentes.",
+ "porque": "Quem propõe diz que estes profissionais têm um papel decisivo na segurança dos tratamentos e na gestão dos medicamentos. Diz também que enfrentam precariedade e piores condições de trabalho.",
+ "quando": "A proposta não fixa prazos.",
+ "naPratica": "Uma farmacêutica trabalha num hospital do SNS com um contrato precário.\nHoje: continua nessa situação, que quem propõe diz ser um problema no SNS.\nSe o Governo seguir a recomendação: o contrato seria regularizado e todo o seu tempo de serviço seria contado.\nDiferença: passaria a ter um vínculo regular e o tempo de serviço reconhecido. A recomendação não obriga o Governo.",
+ "sha256": "c698367ed877ab48c8e32f4fa6887b184ffb6738091aa3a5b1a861280ad9aabe",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-30",
+  "reason": "Removed the item that repeated the title, made the card concrete, clarified the specialty item without settling its details, and gave the example a real case.",
+  "strict": false
+ }
+}

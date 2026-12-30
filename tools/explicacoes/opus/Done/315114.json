@@ -1,0 +1,29 @@
+{
+ "id": "315114",
+ "tituloSimples": "Recomendar ao Governo mais apoio aos doentes com epidermólise bolhosa",
+ "cardText": "Os doentes com epidermólise bolhosa, doença rara que causa bolhas e feridas, teriam medicamentos e materiais gratuitos ou de baixo custo, transportes mais baratos e apoio psicológico, recomenda-se ao Governo.",
+ "hoje": "A epidermólise bolhosa é uma doença rara de origem genética que causa bolhas e feridas. As famílias têm custos elevados com medicamentos, materiais e deslocações.",
+ "oQueMudaria": [
+  "Os medicamentos e materiais indispensáveis ao tratamento seriam gratuitos ou de baixo custo. Seriam entregues no hospital ou perto de casa, ou pagos em parte pelo Estado.",
+  "O acesso a cuidados especializados seria facilitado e os custos com transportes seriam reduzidos.",
+  "Seriam criados protocolos de diagnóstico e intervenção imediata, para evitar o agravamento da doença.",
+  "Os profissionais de saúde teriam mais formação e o acompanhamento seria feito com maior proximidade.",
+  "Doentes, cuidadores e famílias teriam apoio psicológico e social, com atenção especial a crianças e adolescentes."
+ ],
+ "quemSeriaAfetado": "Os doentes com epidermólise bolhosa, as suas famílias e cuidadores, e os profissionais de saúde.",
+ "porque": "Quem propõe diz que a doença é complexa e traz custos muito elevados. Diz também que exige respostas urgentes nos medicamentos, nos transportes e no apoio especializado.",
+ "quando": "A proposta não fixa uma data. É uma recomendação ao Governo.",
+ "naPratica": "Uma família tem uma criança com epidermólise bolhosa e vive longe do hospital.\nHoje: tem custos elevados com materiais e deslocações.\nSe o Governo seguir a recomendação: teria medicamentos e materiais gratuitos ou de baixo custo, transportes mais baratos e apoio psicológico.\nDiferença: a família gastaria menos e teria mais apoio. A recomendação não obriga o Governo a agir.",
+ "sha256": "cc5f80ea29eaa9a9a99c0a3425170b0352c4af1587c223234c9f62a3f2dc83c5",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-30",
+  "reason": "The card promised free medicines while the body says free or low-cost; aligned it, and made the wording plainer and conditional.",
+  "strict": false
+ }
+}

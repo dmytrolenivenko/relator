@@ -1,0 +1,29 @@
+{
+ "id": "315038",
+ "tituloSimples": "Criar um regime de dedicação exclusiva e rever carreiras no Serviço Nacional de Saúde",
+ "cardText": "Médicos e enfermeiros do Serviço Nacional de Saúde poderiam aderir à dedicação exclusiva, com mais 50% na base salarial. O Governo teria 30 dias para começar a negociar as carreiras dos profissionais de saúde.",
+ "hoje": "Segundo quem propõe, há profissionais de saúde desmotivados e a sair do Serviço Nacional de Saúde. Aponta como causas a falta de valorização profissional e as condições de trabalho.",
+ "oQueMudaria": [
+  "O Governo teria 30 dias para começar a negociar com as estruturas dos trabalhadores. Seriam negociados salários, progressão na carreira sem quotas, correção de situações consideradas injustas, integração de trabalhadores precários e melhores horários.",
+  "Seria criado um programa de regresso ao Serviço Nacional de Saúde, focado em médicos e enfermeiros que saíram nos últimos 10 anos.",
+  "O tempo passado fora contaria para a carreira de quem regressasse, mas sem ultrapassar quem ficou.",
+  "Médicos e enfermeiros poderiam aderir à dedicação exclusiva. Teriam mais 50% na base salarial, mais dias de férias e preferência em concursos, mas não poderiam trabalhar no setor privado ou social.",
+  "A dedicação exclusiva poderia ser alargada a outras profissões de saúde com falta de profissionais."
+ ],
+ "quemSeriaAfetado": "Os profissionais de saúde das instituições públicas do Serviço Nacional de Saúde, em especial médicos e enfermeiros, incluindo os que saíram e queiram voltar.",
+ "porque": "Quem propõe diz que estas medidas são urgentes para fixar profissionais, garantir o acesso à saúde e manter os serviços públicos a funcionar, perante o que considera ser desinvestimento.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação. Os efeitos financeiros dependeriam do Orçamento do Estado. As negociações teriam de começar em 30 dias.",
+ "naPratica": "Um médico do Serviço Nacional de Saúde pondera aderir à dedicação exclusiva.\nHoje: trabalha com o regime e o salário atuais.\nCom esta lei: se aderisse, teria mais 50% na base salarial e mais dias de férias, mas não poderia trabalhar no setor privado ou social.\nDiferença: ganharia mais, em troca de trabalhar em exclusivo para o serviço público. Se não aderisse, este regime não se aplicaria.",
+ "sha256": "2b9ee2781d16b3af2681bf60fd763eec8ff9a1dc2e1bd45474c261a3ed6c134b",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-30",
+  "reason": "The card gave the 50% regime to all health professionals while the body gives it to doctors and nurses with possible extension; also removed value words, repetition and an incomplete ban in the example.",
+  "strict": false
+ }
+}

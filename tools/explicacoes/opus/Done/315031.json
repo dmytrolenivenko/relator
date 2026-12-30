@@ -1,0 +1,29 @@
+{
+ "id": "315031",
+ "tituloSimples": "Criar uma comissão temporária para verificar os mandatos dos deputados eleitos",
+ "cardText": "Os mandatos dos deputados eleitos para a XVII Legislatura seriam verificados por uma comissão parlamentar temporária. A comissão faria um relatório, incluindo as substituições de deputados, para ser votado no Plenário.",
+ "hoje": "Quando começa uma nova legislatura, é preciso verificar os poderes dos deputados eleitos, ou seja, validar os seus mandatos. Essa verificação é feita por uma comissão parlamentar.",
+ "oQueMudaria": [
+  "Seria criada uma comissão temporária para verificar os poderes dos deputados eleitos, composta por deputados de vários partidos.",
+  "A comissão funcionaria até ser constituída a comissão parlamentar com competência nesta matéria.",
+  "A comissão elegeria a sua Mesa (quem dirige os trabalhos) e escolheria um relator, o deputado encarregado do relatório.",
+  "O relatório seria votado no Plenário. Declararia a verificação dos poderes e indicaria as substituições de deputados, por suspensão do mandato ou a pedido.",
+  "O relatório incluiria os factos que contassem para essa verificação e terminaria com um parecer formal."
+ ],
+ "quemSeriaAfetado": "Os deputados eleitos para a XVII Legislatura e os candidatos não eleitos que os possam substituir.",
+ "porque": "Quem propõe diz que pretende dar seguimento ao apuramento geral dos resultados da Comissão Nacional de Eleições e organizar o início da nova legislatura.",
+ "quando": "A comissão seria constituída a 3 de junho de 2025 e funcionaria até existir a comissão definitiva.",
+ "naPratica": "Um deputado eleito pede para ser substituído no início da legislatura.\nHoje: os mandatos e as substituições têm de ser verificados, mas a comissão definitiva ainda não existe.\nCom esta resolução: a comissão temporária analisaria o caso e incluiria a substituição no relatório a votar no Plenário.\nDiferença: haveria uma comissão para tratar destes casos até existir a definitiva.",
+ "sha256": "0e6f08e829e53a26a4308f82d737d0eb4c01552046c1e1f3b3c613ce5509a08e",
+ "made": {
+  "by": "gemini-3.5-flash-lite",
+  "reviewedBy": "Claude (Opus)",
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "fixed",
+  "on": "2026-12-30",
+  "reason": "Replaced parliamentary jargon with plain words, turned noun phrases into sentences and explained what verifying powers means, using only the package's facts.",
+  "strict": false
+ }
+}
