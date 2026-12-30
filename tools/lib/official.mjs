@@ -214,10 +214,13 @@ export async function arDataset(page) {
 }
 
 /** Every JSON file in the newest legislature's folder of a dataset page, in the folder's order. */
-export async function arFolder(page) {
+export async function arFolder(page, leg = null) {
   const pageUrl = `${AR}/Cidadania/Paginas/${page}.aspx`;
   const html = (await download(pageUrl)).toString('utf8');
-  const folder = html.match(/title="Pasta ([^"]+ Legislatura)"[^>]*href="([^"]+)"/);
+  // The newest legislature is the first folder; a named one (the cofre's closed XV and XVI) is looked up by its title.
+  const folder = leg ? [...html.matchAll(/title="Pasta ([^"]+ Legislatura)"[^>]*href="([^"]+)"/g)].find(m => m[1] === `${leg} Legislatura`)
+    : html.match(/title="Pasta ([^"]+ Legislatura)"[^>]*href="([^"]+)"/);
+  if (leg && !folder) throw new Error(`No folder «${leg} Legislatura» on ${page} (${pageUrl}).`);
   if (!folder) {
     // The page answered (HTTP 200) but lists no folders. On 28 Oct 2026 this was parlamento.pt's file area being down:
     // the page said "Caminho não encontrado". Say which of the two it is, so the log tells a site outage from a layout change.

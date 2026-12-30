@@ -60,5 +60,3 @@ tools/explicacoes/motor/.cache/
 web/public/ia/
 tools/perguntas/shots/
 
-# The public party dossier (dossie/tools/cofre/publico.mjs) stays local until it updates by itself (plano-cofre-tres-partes.md step 4).
-web/public/data/cofre.json

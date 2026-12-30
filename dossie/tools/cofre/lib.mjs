@@ -8,7 +8,8 @@ import path from 'node:path';
 export const HOME = path.resolve(import.meta.dirname, '../..');
 export const SITE = path.resolve(HOME, '..');
 export const DATA = path.join(SITE, 'web/public/data');
-export const WORK = path.join(HOME, '.work/cofre');
+// COFRE_WORK: the daily data step (tools/cofre.mjs) works on a temporary copy, so the committed analyses are never rewritten on a runner.
+export const WORK = process.env.COFRE_WORK ? path.resolve(process.env.COFRE_WORK) : path.join(HOME, '.work/cofre');
 export const DOCS = path.join(HOME, 'docs/cofre');
 fs.mkdirSync(WORK, { recursive: true }); fs.mkdirSync(DOCS, { recursive: true });
 

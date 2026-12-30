@@ -11,6 +11,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DATA, WORK, UNIT, UNITS, readJson } from './lib.mjs';
+import { assertCofre } from './publico-gate.mjs';
+
+// VP_OUT_DIR: where the data run writes (tools/run.mjs); by hand, the site's data folder.
+const OUT = process.env.VP_OUT_DIR ? path.resolve(process.env.VP_OUT_DIR) : DATA;
+/** The newest day any AI-read item carries (ai-in/*.json): «read by AI up to» on the lines that use it. */
+const aiAsOf = fs.readdirSync(path.join(WORK, 'ai-in')).reduce((max, f) => {
+  for (const m of fs.readFileSync(path.join(WORK, 'ai-in', f), 'utf8').matchAll(/"(?:date|d|data)":\s*"(\d{4}-\d{2}-\d{2})/g)) if (m[1] > max) max = m[1];
+  return max;
+}, '');
+const ptDay = iso => iso ? `${iso.slice(8, 10)}-${iso.slice(5, 7)}-${iso.slice(0, 4)}` : 'data desconhecida';
 
 const W = f => readJson(path.join(WORK, f));
 const aiIn = f => readJson(path.join(WORK, 'ai-in', f));
@@ -117,8 +127,11 @@ const out = {
   units: UNITS, unitOf: UNIT,
   sources: activity.sources.filter(s => s.id.startsWith('ar-iniciativas')),
   axes,
-  lines: LINES.map(l => ({ ...l, src: { source: activity.sources.find(s => s.id.startsWith('ar-iniciativas')).id, field: 'Cofre do Relator.pt (análises em dossie/)', rule: l.rule + (l.ai ? ' Inclui uma leitura por IA.' : '') } }))
+  lines: LINES.map(l => ({ ...l, src: { source: activity.sources.find(s => s.id.startsWith('ar-iniciativas')).id, field: 'Cofre do Relator.pt (análises em dossie/)', rule: l.rule + (l.ai ? ` Inclui uma leitura por IA, feita até ${ptDay(aiAsOf)}; os casos mais recentes entram quando forem lidos.` : '') } })),
+  aiAsOf
 };
-fs.writeFileSync(path.join(DATA, 'cofre.json'), JSON.stringify(out));
-console.log(`cofre.json: ${LINES.length} linhas, ${UNITS.length} candidaturas, ${(fs.statSync(path.join(DATA, 'cofre.json')).size / 1024).toFixed(1)} KB`);
+assertCofre(out);
+fs.mkdirSync(OUT, { recursive: true });
+fs.writeFileSync(path.join(OUT, 'cofre.json'), JSON.stringify(out));
+console.log(`cofre.json: ${LINES.length} linhas, ${UNITS.length} candidaturas, IA até ${aiAsOf}, ${(fs.statSync(path.join(OUT, 'cofre.json')).size / 1024).toFixed(1)} KB`);
 for (const l of LINES) console.log(l.q.padEnd(28), UNITS.map(u => `${u}=${l.by[u].v ?? '–'}`).join(' '));
