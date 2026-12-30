@@ -14,7 +14,10 @@ export const DOCS = path.join(HOME, 'docs/cofre');
 fs.mkdirSync(WORK, { recursive: true }); fs.mkdirSync(DOCS, { recursive: true });
 
 export const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
-export const data = f => readJson(path.join(DATA, f));
+// In a data run (VP_OUT_DIR = tools/run.mjs's staging folder) the JSON of earlier steps is read from there, so every file cites one version.
+const STAGED = process.env.VP_OUT_DIR ? path.resolve(process.env.VP_OUT_DIR) : null;
+export const dataPath = f => (STAGED && fs.existsSync(path.join(STAGED, f)) ? path.join(STAGED, f) : path.join(DATA, f));
+export const data = f => readJson(dataPath(f));
 const rawList = f => { const j = readJson(f); return Array.isArray(j) ? j : Object.values(j)[0]; };
 const newest = re => fs.readdirSync(path.join(DATA, 'raw')).filter(f => re.test(f)).map(f => path.join(DATA, 'raw', f))
   .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs)[0];

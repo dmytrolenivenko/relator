@@ -13,7 +13,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { AR_LICENCE, AR_LICENCE_URL, LIVE_DIR, arDataset, download, fact, fetchOrKept, keepRaw, parseJson, writeOut } from './lib/official.mjs';
+import { AR_LICENCE, AR_LICENCE_URL, LIVE_DIR, OUT_DIR, arDataset, download, fact, fetchOrKept, keepRaw, parseJson, writeOut } from './lib/official.mjs';
 import { AGENDA_RULE, plenarySittings } from './lib/ordem-do-dia.mjs';
 
 const ID = 'ar-agenda';
@@ -31,7 +31,9 @@ if (unreadable.length) throw new Error(`Agenda: ${unreadable.length} sitting(s) 
 
 // Initiatives the site has its own page for (activity.json); missing file = none (the home then links parlamento.pt).
 let known = new Set();
-try { known = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(LIVE_DIR, 'activity.json'), 'utf8')).initiatives ?? {})); } catch { /* first run */ }
+// This run's activity.json (the staging folder) when votes.mjs wrote one, else the published one.
+const activityFile = [path.join(OUT_DIR, 'activity.json'), path.join(LIVE_DIR, 'activity.json')].find(f => fs.existsSync(f));
+try { known = new Set(Object.keys(JSON.parse(fs.readFileSync(activityFile, 'utf8')).initiatives ?? {})); } catch { /* first run */ }
 for (const d of days) for (const p of d.points) for (const it of p.items) it.page = known.has(it.bid);
 
 writeOut('ordem-do-dia.json', {

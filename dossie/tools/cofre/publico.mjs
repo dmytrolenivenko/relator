@@ -10,7 +10,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { DATA, WORK, UNIT, UNITS, readJson } from './lib.mjs';
+import { DATA, WORK, UNIT, UNITS, data, readJson } from './lib.mjs';
 import { assertCofre } from './publico-gate.mjs';
 
 // VP_OUT_DIR: where the data run writes (tools/run.mjs); by hand, the site's data folder.
@@ -121,7 +121,7 @@ const LINES = [
     rule: 'Pareceres e contributos enviados ao Parlamento sobre iniciativas da XVII legislatura; uma leitura por IA diz se o remetente pede aprovação ou rejeição. Percentagem dos votos do partido iguais ao que pediram empresas e sindicatos.' }
 ];
 
-const activity = readJson(path.join(DATA, 'activity.json'));
+const activity = data('activity.json');
 const out = {
   generatedAt: new Date().toISOString(),
   units: UNITS, unitOf: UNIT,

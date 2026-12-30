@@ -8,7 +8,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { WORK, DATA, UNITS, loadLegislature, readJson, norm, pct, write } from './lib.mjs';
+import { WORK, DATA, UNITS, data, loadLegislature, readJson, norm, pct, write } from './lib.mjs';
 
 const TYPES = ['empresa', 'sindicato', 'ordem', 'ong', 'autarquia', 'publico', 'academico', 'pessoa', 'outro'];
 const STANCES = ['a_favor', 'alteracoes', 'contra', 'neutro'];
@@ -45,7 +45,7 @@ const outcome = Object.fromEntries(TYPES.map(t => { const D = TB.filter(d => d.t
 const voted = new Map(); for (const d of docs) if (d.vote) voted.set(d.ini, d.vote); const base = { n: voted.size, passed: [...voted.values()].filter(v => passed(v.result)).length };
 const topBills = [...new Map(clear.map(d => [d.ini, d.title]))].map(([ini, title]) => ({ ini, title, docs: clear.filter(d => d.ini === ini).length })).sort((a, b) => b.docs - a.docs).slice(0, 5);
 // EU Transparency Register: exact match on normalised full name or acronym
-const EU = readJson(path.join(DATA, 'registo-ue.json')).rows;
+const EU = data('registo-ue.json').rows; // this run's copy in a data run (lib.mjs dataPath)
 const key = s => norm(s).replace(/\s+/g, ' ').trim();
 const euBy = new Map(); for (const r of EU) for (const s of [r.name?.replace(/^\*/, ''), r.acronym]) if (s && key(s).length >= 3) euBy.set(key(s), r);
 const acr = w => (w.match(/\(([^)]+)\)/) || w.match(/\b([A-Z]{3,})\b/) || [])[1];
