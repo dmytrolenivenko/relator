@@ -114,6 +114,16 @@ jobs:
         with:
           ref: release
           persist-credentials: false
+      # The home PC runner finds programs only in its own .path list, written once at set-up from the Windows PATH, which has Git\cmd
+      # but not Git\bin: every bash step failed with «bash: command not found» (28-29 Dec 2026). cmd is always found (ComSpec), so it
+      # adds Git Bash for the rest of the job; the runner looks the shell up with these folders first. GitHub machines skip it.
+      - name: 'Git Bash on the PC runner'
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          if not exist "C:\Program Files\Git\bin\bash.exe" (echo ::error::Git Bash not found in C:\Program Files\Git\bin: install Git for Windows & exit /b 1)
+          echo C:\Program Files\Git\bin>> "%GITHUB_PATH%"
+          echo C:\Program Files\Git\usr\bin>> "%GITHUB_PATH%"
 
       - uses: actions/setup-node@v4
         with:

@@ -29,6 +29,14 @@ jobs:
           ref: release
           persist-credentials: false
           sparse-checkout: tools
+      # The home PC runner lacks Git Bash in its .path list (see deploy-prod.yml, «Git Bash on the PC runner»): cmd adds it for the job.
+      - name: 'Git Bash on the PC runner'
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          if not exist "C:\Program Files\Git\bin\bash.exe" (echo ::error::Git Bash not found in C:\Program Files\Git\bin: install Git for Windows & exit /b 1)
+          echo C:\Program Files\Git\bin>> "%GITHUB_PATH%"
+          echo C:\Program Files\Git\usr\bin>> "%GITHUB_PATH%"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
