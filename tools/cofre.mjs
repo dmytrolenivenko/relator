@@ -35,16 +35,17 @@ for (const leg of ['XV', 'XVI']) {
   if (!f) throw new Error(`No Iniciativas file in the «${leg} Legislatura» folder.`);
   const buf = await download(f.url);
   JSON.parse(buf.toString('utf8').replace(/^\uFEFF/, '')); // a broken download stops here, before it is kept
-  fs.writeFileSync(file, buf);
+  fs.writeFileSync(`${file}.part`, buf);
+  fs.renameSync(`${file}.part`, file);
   console.log(`cofre: Iniciativas ${leg} downloaded (${(buf.length / 1e6).toFixed(0)} MB), kept for later runs.`);
 }
 
 // 2. A temporary copy of the committed analyses and AI readings.
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'cofre-'));
-fs.cpSync(COMMITTED, work, { recursive: true });
 const env = { ...process.env, COFRE_WORK: work, VP_OUT_DIR: OUT_DIR };
 
 try {
+  fs.cpSync(COMMITTED, work, { recursive: true });
   // 3. The counting scripts on today's data, then the 8 lines (gated).
   for (const s of SCRIPTS) {
     console.log(`cofre: ${s}`);

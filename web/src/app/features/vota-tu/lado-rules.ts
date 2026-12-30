@@ -12,16 +12,16 @@ export type Axis = 'eco' | 'soc';
 export interface LadoQuestion { ax: Axis; q: string; o: readonly [string, string, string, string, string] }
 
 export const QUESTIONS: readonly LadoQuestion[] = [
-  { ax: 'eco', q: 'O Estado tem mais 1000 € por pessoa para gastar.', o: ['Contrata médicos e professores e sobe salários no Estado.', 'Melhora os serviços públicos que já existem.', 'Paga dívida.', 'Baixa o IRS da classe média.', 'Baixa o IRS a todos e corta na despesa.'] },
-  { ax: 'soc', q: 'Para haver menos assaltos num bairro, o que resulta mais?', o: ['Emprego, escola e casas dignas: o resto vem por si.', 'Mais apoio social e polícia de proximidade.', 'Polícia e apoio social em partes iguais.', 'Mais polícia na rua.', 'Polícia com mais poderes e penas mais duras.'] },
+  { ax: 'eco', q: 'O Estado tem mais 1000 € por pessoa para gastar.', o: ['Contrata médicos e professores e sobe salários no Estado.', 'Melhora os serviços públicos que já existem.', 'Metade nos serviços, metade a pagar dívida.', 'Baixa o IRS da classe média.', 'Baixa o IRS a todos e corta na despesa.'] },
+  { ax: 'soc', q: 'Para haver menos assaltos num bairro, o que resulta mais?', o: ['Emprego, escola e casa: a polícia não é a resposta.', 'Mais apoio social e polícia de proximidade.', 'Polícia e apoio social em partes iguais.', 'Mais polícia na rua.', 'Polícia com mais poderes e penas mais duras.'] },
   { ax: 'eco', q: 'Uma empresa quer poder despedir com menos custos.', o: ['Não: devia ser mais difícil despedir do que é hoje.', 'Não: as regras de hoje estão bem.', 'Só em empresas pequenas ou em crise.', 'Sim, se o trabalhador receber uma boa indemnização.', 'Sim: quem contrata deve poder despedir.'] },
-  { ax: 'soc', q: 'Portugal precisa de gente para trabalhar.', o: ['Portas abertas: quem vem trabalhar deve poder ficar.', 'Facilitar a entrada legal e legalizar quem já cá está.', 'Entra quem vier com contrato ou visto de trabalho.', 'Só pequenas quotas, onde faltam pessoas.', 'Travar a imigração e mandar embora quem está ilegal.'] },
+  { ax: 'soc', q: 'Imigrantes que vêm trabalhar para Portugal.', o: ['Portas abertas: quem vem trabalhar deve poder ficar.', 'Facilitar a entrada legal e legalizar quem já cá está.', 'Entra quem vier com contrato ou visto de trabalho.', 'Só pequenas quotas, onde faltam pessoas.', 'Travar a imigração e mandar embora quem está ilegal.'] },
   { ax: 'eco', q: 'Sobra dinheiro nas contas do Estado.', o: ['Sobe já salários e pensões.', 'Investe em casas, hospitais e escolas.', 'Uma parte investe, outra paga dívida.', 'Paga dívida.', 'Baixa impostos.'] },
   { ax: 'soc', q: 'Alguém rouba pela terceira vez.', o: ['Ajuda a sair da pobreza ou da droga, sem prisão.', 'Pena curta, com programa de reinserção.', 'A pena que a lei já prevê.', 'Pena mais pesada por ser reincidente.', 'Prisão longa, sem saídas antecipadas.'] },
   { ax: 'eco', q: 'Alguém herda 1 milhão de euros.', o: ['Imposto alto: ninguém deve herdar fortunas sem pagar.', 'Imposto moderado acima de um certo valor.', 'Só paga se não for para filhos ou cônjuge.', 'Sem imposto na família; os outros pagam pouco.', 'Nunca: esse dinheiro já pagou impostos.'] },
-  { ax: 'soc', q: 'Uma pessoa com doença terminal quer morrer com ajuda médica.', o: ['A decisão é dela, e o SNS deve garantir.', 'Sim, com regras apertadas e vários médicos.', 'Primeiro cuidados paliativos para todos; depois logo se vê.', 'Não: dar cuidados paliativos, não a morte.', 'Nunca: a vida é sagrada.'] },
+  { ax: 'soc', q: 'Uma pessoa com doença terminal quer morrer com ajuda médica.', o: ['A decisão é dela, e o SNS deve garantir.', 'Sim, com regras apertadas e vários médicos.', 'Primeiro cuidados paliativos para todos; depois logo se vê.', 'Não: dar cuidados paliativos, não a morte.', 'Nunca: um médico não deve ajudar a morrer.'] },
   { ax: 'eco', q: 'As rendas sobem 30% num ano.', o: ['Pôr um teto às rendas.', 'Muitas mais casas públicas a renda barata.', 'Apoio à renda para quem precisa.', 'Menos regras e impostos para construir.', 'Deixar o mercado funcionar: o preço acerta.'] },
-  { ax: 'soc', q: 'Um imigrante vive cá há 5 anos, trabalha e paga impostos.', o: ['Já devia ser português, sem mais condições.', 'Deve poder pedir a nacionalidade.', 'Mais alguns anos e um teste de português.', 'Dez anos, teste de língua e de cultura.', 'Ser português é só para filhos de portugueses.'] },
+  { ax: 'soc', q: 'Um imigrante vive cá há 5 anos, trabalha e paga impostos.', o: ['Já devia ser português, sem mais condições.', 'Deve poder pedir a nacionalidade.', 'Mais alguns anos e um teste de português.', 'Dez anos, teste de língua e de cultura.', 'Não: a nacionalidade não se ganha por anos de residência.'] },
   { ax: 'eco', q: 'Um hospital privado opera mais depressa, pago pelo Estado.', o: ['Não: o dinheiro do SNS é só para o SNS.', 'Só em último caso, enquanto o SNS não chega.', 'Sim, se ficar mais barato ao Estado.', 'Sim: o doente escolhe onde é operado.', 'O Estado paga um seguro e cada um escolhe o hospital.'] },
   { ax: 'soc', q: 'Um adulto fuma um charro em casa.', o: ['É lá com ele: a canábis devia ser legal e vendida.', 'É lá com ele: nem crime nem multa.', 'Não é crime, mas não se deve facilitar.', 'Devia pagar multa.', 'Devia voltar a ser crime.'] },
   { ax: 'eco', q: 'Uma família quer o filho numa escola privada.', o: ['Paga a família, e devia haver menos privadas.', 'Paga a família: o dinheiro público é da escola pública.', 'O Estado paga só onde não houver escola pública.', 'O Estado paga uma parte.', 'Cada família recebe um cheque para a escola que quiser.'] },
@@ -41,15 +41,31 @@ export type Answer = number | 'x';
 /** 0…4 → −1…+1; Tanto faz / no answer → null. */
 export const value = (a: Answer | undefined): number | null => (a === undefined || a === 'x' ? null : (a - 2) / 2);
 
+/** Answers that count on one axis (not «Tanto faz»). */
+export const answeredOn = (answers: Readonly<Record<number, Answer>>, ax: Axis): number => QUESTIONS.filter((q, i) => q.ax === ax && value(answers[i]) !== null).length;
+/** Fewer answers than this on an axis: no place there («sem respostas suficientes»). */
+export const MIN_ANSWERS = 3;
+/** A stored answer is kept only if it is one this test can give (0…4 or «Tanto faz») for one of its questions. */
+export function cleanAnswers(raw: unknown): Record<number, Answer> {
+  const out: Record<number, Answer> = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    const i = Number(k);
+    if (Number.isInteger(i) && i >= 0 && i < QUESTIONS.length && (v === 'x' || (Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 4))) out[i] = v as Answer;
+  }
+  return out;
+}
+
 /** Your place on one axis: the mean of your answers there, −1…+1; null when you answered none of its questions. */
 export function axisOf(answers: Readonly<Record<number, Answer>>, ax: Axis): number | null {
   const v = QUESTIONS.map((q, i) => (q.ax === ax ? value(answers[i]) : null)).filter((x): x is number => x !== null);
   return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null;
 }
 
-/** −1…+1 → the words; the bands are the same for you and for every party. */
+/** −1…+1 → the words, for each axis on its own (never averaged: left on economia and right on sociedade is not «centro»). */
 export function sideLabel(v: number): string {
-  return v < -0.8 ? 'esquerda radical' : v < -0.55 ? 'esquerda' : v < -0.15 ? 'centro-esquerda' : v <= 0.15 ? 'centro' : v <= 0.55 ? 'centro-direita' : v <= 0.8 ? 'direita' : 'direita radical';
+  // Five bands, no «radical» (testers 30-12-2026: read as an insult when you pick the end answers).
+  return v < -0.6 ? 'esquerda' : v < -0.2 ? 'centro-esquerda' : v <= 0.2 ? 'centro' : v <= 0.6 ? 'centro-direita' : 'direita';
 }
 
 /**
@@ -65,5 +81,5 @@ export const partyPlace = (u: string): { eco: number; soc: number } | null => {
   return c ? { eco: (c[0] - 5) / 5, soc: (c[1] - 5) / 5 } : null;
 };
 
-export const RULE_LADO = '18 perguntas do dia a dia, 9 sobre economia e 9 sobre sociedade, sem leis nem partidos. Cada resposta vale de −1 (esquerda) a +1 (direita); as respostas aparecem misturadas, para a posição no ecrã não dizer o lado. «Tanto faz» não conta. O teu lugar em cada eixo é a média das tuas respostas. Os partidos são colocados só pelo inquérito a especialistas Chapel Hill 2024 (economia: lrecon; sociedade: galtan; 0–10 passa a −1…+1; AD = PSD e CDS-PP pesados pelos deputados); o JPP não está no inquérito. Não é uma recomendação de voto.';
+export const RULE_LADO = 'Cada resposta vale de −1 (esquerda) a +1 (direita), e aparecem misturadas. «Tanto faz» não conta. O teu lugar em economia e em sociedade é a média das tuas respostas. Os partidos estão onde os põe um inquérito a especialistas universitários de vários países (Chapel Hill, 2024); o JPP não está nele.';
 export const STORE_KEY = 'relator.lado.v1';

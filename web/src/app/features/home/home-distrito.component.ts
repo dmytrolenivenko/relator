@@ -29,18 +29,18 @@ interface Dot { x: number; y: number; color: string; name: string }
       <h2 id="distrito-title">Quem te representa?</h2>
       <label class="pick">Onde votas
         <select [value]="district() ?? ''" (change)="choose($any($event.target).value)">
-          <option value="" disabled [selected]="!district()">Escolher</option>
+          <option value="" disabled [selected]="!chosen()">Escolher</option>
           @for (d of districts(); track d) { <option [value]="d" [selected]="d === district()">{{ d }}</option> }
         </select>
       </label>
     </div>
-    @if (district(); as dist) {
+    @if (chosen(); as dist) {
       <div class="body">
-        <svg class="arch" [attr.viewBox]="arch().box" role="img" [attr.aria-label]="mine().length + ' deputados eleitos em ' + dist">
+        <svg class="arch" [attr.viewBox]="arch().box" role="img" [attr.aria-label]="mine().length + ' deputados em funções por ' + dist">
           @for (d of arch().dots; track $index) { <circle [attr.cx]="d.x" [attr.cy]="d.y" r="7.5" [attr.fill]="d.color"><title>{{ d.name }}</title></circle> }
         </svg>
         <div class="who">
-          <p class="count" role="status"><b>{{ mine().length }}</b> {{ mine().length === 1 ? 'deputado eleito' : 'deputados eleitos' }} em {{ dist }}
+          <p class="count" role="status"><b>{{ mine().length }}</b> {{ mine().length === 1 ? 'deputado em funções' : 'deputados em funções' }} por {{ dist }}
             <vp-src [items]="receipt()" title="Deputados do círculo" /></p>
           <ul class="parties">
             @for (g of groups(); track g.code) {
@@ -61,7 +61,7 @@ interface Dot { x: number; y: number; color: string; name: string }
     :host { display: grid; gap: 20px; }
     .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
     h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.08; letter-spacing: -.02em; }
-    .pick { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+    .pick { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
     .pick select { min-width: 220px; font-size: 16px; }
     .body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 28px; align-items: center; }
     .arch { width: 100%; max-width: 420px; height: auto; justify-self: center; }
@@ -97,6 +97,8 @@ export class HomeDistritoComponent {
 
   /** The parties in the hemicycle's order (parties.json), so the small arch reads like the big one. */
   private readonly order = computed(() => (this.parties()?.parties ?? []).filter(p => p.inParliament).map(p => p.code));
+  /** The saved district, only while it is one of the list's (else the picker shows «Escolher»). */
+  readonly chosen = computed(() => { const d = this.district(); return d && this.districts().includes(d) ? d : null; });
   readonly mine = computed(() => {
     const o = this.order(), rank = (c: string) => { const i = o.indexOf(c); return i < 0 ? o.length : i; };
     return this.counted().filter(d => d.district.value === this.district())
@@ -135,7 +137,7 @@ export class HomeDistritoComponent {
   /** The one receipt: the count and where it comes from (the deputies' official district field). */
   readonly receipt = computed<ReceiptItem[]>(() => {
     const first = this.counted().find(d => d.district.value === this.district());
-    return first ? [{ label: `Deputados eleitos em ${this.district()}`, value: String(this.mine().length), src: first.district.src }] : [];
+    return first ? [{ label: `Deputados em funções por ${this.district()}`, value: String(this.mine().length), src: first.district.src }] : [];
   });
 
   readonly allFollowed = computed(() => this.mine().length > 0 && this.mine().every(d => this.follow.has('deputado', d.id)));

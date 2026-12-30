@@ -41,15 +41,15 @@ export const STEPS = [
   { script: 'influence.mjs', args: BIG, outputs: ['influencia.json', 'plenario.json'], what: 'Influência: hearings, audiences, opinions, consultations; motions and elections (plenario.json)' },
   { script: 'eu-register.mjs', args: BIG, outputs: ['registo-ue.json'], what: 'EU transparency register' },
   // Reads activity.json (votes.mjs) only to mark the initiatives the site has a page for; without it every item links parlamento.pt.
-  // The party page's «Em 8 perguntas»: reruns the cofre's counting scripts on this run's Iniciativas XVII (votes.mjs) and Requerimentos
-  // XVII (deputies-activity.mjs) copies, on a temporary copy of dossie/.work/cofre; publico-gate.mjs stops it on anything odd.
-  { script: 'cofre.mjs', args: BIG, needs: ['votes.mjs', 'deputies-activity.mjs'], outputs: ['cofre.json'], what: 'the party dossier in 8 questions (the cofre\'s analyses rerun on today\'s data; AI readings as committed)' },
   { script: 'ordem-do-dia.mjs', args: [], outputs: ['ordem-do-dia.json'], what: 'the next plenary sittings and what is on them (parlamento.pt: Agenda Parlamentar)' },
   // Reads only JSON of the steps above (deputados/respostas.json, influencia.json, votes.json), no raw/ copies: no `needs`.
   { script: 'governo.mjs', args: [], outputs: ['governo.json'], what: 'the Government: who holds each ministry, since when, before (portugal.gov.pt) + questions answered and hearings' },
   // The register of law texts (E3): every new text downloaded once and recorded, plus the AI summaries made before 2026-11-18 (no AI
   // call since: Haiku off). The Gemini explanation job reads this file. No step gets an API key any more (`keys` stays for a future one).
-  { script: 'resumos.mjs', args: BIG, outputs: ['resumos.json'], what: 'Register of the law texts (link, pages, SHA-256) for the Gemini explanations; no AI call' }
+  { script: 'resumos.mjs', args: BIG, outputs: ['resumos.json'], what: 'Register of the law texts (link, pages, SHA-256) for the Gemini explanations; no AI call' },
+  // The party page's «Em 8 perguntas»: reruns the cofre's counting scripts on this run's Iniciativas XVII (votes.mjs) and Requerimentos
+  // XVII (deputies-activity.mjs) copies, and resumos.json (resumos.mjs), on a temporary copy of dossie/.work/cofre; publico-gate.mjs stops it on anything odd.
+  { script: 'cofre.mjs', args: BIG, needs: ['votes.mjs', 'deputies-activity.mjs', 'resumos.mjs'], outputs: ['cofre.json'], what: 'the party dossier in 8 questions (the cofre\'s analyses rerun on today\'s data; AI readings as committed)' }
 ];
 
 /** The first step in `step.needs` that did not pass in this run (`passed`: the scripts that did), or null. */

@@ -59,3 +59,15 @@ test('agenda: a day it cannot read is reported; a file that is not a list stops;
   assert.throws(() => plenarySittings({ events: [] }), /not a list/);
   assert.throws(() => readPoints(esc('<p><strong>1 - Caf&zzz;</strong></p>')), /Undecoded HTML entity/);
 });
+
+test('agenda: letter-suffixed numbers, a number outside the bold, notes never titles, common named entities', () => {
+  assert.deepEqual(readLabel('Projeto de Resolução n.º 5-A/XVII/2.ª (PSD/CDS-PP)'), { kind: 'Projeto de Resolução', number: '5-A/XVII', party: 'PSD/CDS-PP' });
+  const points = readPoints(esc([
+    '<p>3 - <strong>Debate de urg&ecirc;ncia</strong></p>',
+    link(1, 'Projeto de Lei n.&ordm; 9/XVII/2.&ordf; (L)'),
+    '<p>Notas: cada grupo tem 5 min &ndash; &laquo;regra&raquo;</p>'
+  ].join('')));
+  assert.equal(points[0].heading, 'Debate de urgência');
+  assert.equal(points[0].n, 3);
+  assert.equal(points[0].items[0].title, null);
+});

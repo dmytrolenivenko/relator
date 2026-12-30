@@ -7,6 +7,8 @@ export interface CofreCell { v: number | null; text: string; n: number; axis?: s
 export interface CofreLine {
   id: string;
   q: string;
+  /** One fixed sentence of context, the same for every party (who the line favours), shown when the line is opened. */
+  note?: string;
   /** Strip ends (null on «lado», whose ends are the topic's own two sides). */
   lo: string | null;
   hi: string | null;

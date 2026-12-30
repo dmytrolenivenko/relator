@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T17:56:05.797Z",
+  "generatedAt": "2026-12-30T10:09:23.344Z",
   "legislature": "XVII",
   "sources": [
     {
-      "id": "ar-agenda:7233309aa727",
+      "id": "ar-agenda:d93a666360ae",
       "name": "Assembleia da República · Agenda Parlamentar",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DABoletimInformativo.aspx",
       "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=00c7966f-1df5-4523-b857-5db37fa2c1be&fich=AgendaParlamentar_json.txt&Inline=true",
@@ -11,14 +11,14 @@
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "AgendaParlamentar_json.txt",
-      "copy": "data/raw/7233309aa727-AgendaParlamentar_json.txt",
-      "bytes": 128484,
-      "sha256": "7233309aa7279fa9b88eeef57a45fd6a7e87aa03722a535b7074b4610630aeb3",
-      "fetchedAt": "2026-12-29T17:56:05.762Z"
+      "copy": "data/raw/d93a666360ae-AgendaParlamentar_json.txt",
+      "bytes": 148871,
+      "sha256": "d93a666360ae1fcbb0709d3ffbca674aa6dbc758045712d55a45cc7c3a85518f",
+      "fetchedAt": "2026-12-30T10:09:23.300Z"
     }
   ],
   "src": {
-    "source": "ar-agenda:7233309aa727",
+    "source": "ar-agenda:d93a666360ae",
     "field": "Agenda Parlamentar[] (SectionId 4: EventStartDate, EventStartTime, ReuNumero, InternetText)",
     "rule": "Registos do ficheiro Agenda Parlamentar com SectionId 4 («Plenário»): dia (EventStartDate), hora (EventStartTime) e número da reunião (ReuNumero). Do texto da ordem do dia (InternetText) copiam-se, sem alterações, os pontos numerados e, em cada ponto, as iniciativas com ligação à página oficial (BID da ligação, a designação e o título no parágrafo seguinte). As tabelas de tempos e as notas ficam de fora. «Há votações» = um ponto cujo título começa por «Votações». Só os dias de hoje em diante aparecem no site."
   },

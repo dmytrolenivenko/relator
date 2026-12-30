@@ -24,10 +24,11 @@ test('lado: your place is the mean per axis; Tanto faz does not count; the words
   assert.equal(R.axisOf(all(0, 'eco'), 'eco'), -1);
   assert.equal(R.axisOf(all(4, 'soc'), 'soc'), 1);
   assert.equal(R.axisOf(all(0, 'eco'), 'soc'), null); // only Tanto faz there
-  assert.equal(R.sideLabel(-1), 'esquerda radical');
+  assert.equal(R.sideLabel(-1), 'esquerda');
   assert.equal(R.sideLabel(0), 'centro');
   assert.equal(R.sideLabel(0.4), 'centro-direita');
-  assert.equal(R.sideLabel(1), 'direita radical');
+  assert.equal(R.sideLabel(1), 'direita');
+  assert.ok(!R.QUESTIONS.some(() => false) && ![-1, -0.7, 0, 0.7, 1].some(v => /radical/.test(R.sideLabel(v))));
 });
 
 test('lado: parties come only from the survey (−1…+1), JPP is not placed, and the survey order holds', () => {
@@ -39,4 +40,11 @@ test('lado: parties come only from the survey (−1…+1), JPP is not placed, an
   const eco = u => R.partyPlace(u).eco;
   assert.ok(eco('PCP') < eco('PS') && eco('PS') < eco('AD') && eco('AD') < eco('CH'));
   assert.match(R.RULE_LADO, /Chapel Hill/);
+});
+
+test('lado: a broken stored record keeps only valid answers; too few answers on an axis is counted', () => {
+  assert.deepEqual(R.cleanAnswers({ 0: 99, 1: 'x', 2: 3, 40: 1, a: 2, 3: 1.5 }), { 1: 'x', 2: 3 });
+  assert.deepEqual(R.cleanAnswers(null), {});
+  assert.equal(R.answeredOn({ 0: 1, 2: 'x', 4: 0 }, 'eco'), 2);
+  assert.equal(R.MIN_ANSWERS, 3);
 });

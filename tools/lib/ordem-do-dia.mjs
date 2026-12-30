@@ -27,7 +27,7 @@ const plain = (html, where) => assertDecoded(text(decode(html.replace(/<br\s*\/?
 
 /** «Projeto de Lei n.º 850/XVII/2.ª (BE)» → { kind, number, party }; a label it cannot read keeps its kind whole, number null. */
 export function readLabel(label) {
-  const m = /^(.+?)\s+n\.?\s*º\s*(\d+)\/([IVXLC]+)(?:\/\d+\.?\s*ª)?\s*(?:\(([^)]+)\))?/i.exec(label);
+  const m = /^(.+?)\s+n\.?\s*º\s*(\d+(?:-[A-Z])?)\/([IVXLC]+)(?:\/\d+\.?\s*ª)?\s*(?:\(([^)]+)\))?/i.exec(label);
   if (!m) return { kind: label, number: null, party: null };
   return { kind: m[1], number: `${m[2]}/${m[3]}`, party: m[4] ? m[4].trim() : null };
 }
@@ -60,14 +60,14 @@ export function readPoints(escaped, where = 'agenda') {
     }
     // Bold = the paragraph opens with <strong>/<b>, after any <br> or <span …> wrappers («<br><strong>2 - Debate setorial…»).
     const bold = /^(?:\s|<br\s*\/?>|<span\b[^>]*>)*<(strong|b)\b/i.test(inner);
-    if (bold && !LEAD.test(line) && !TIME.test(line)) {
+    if ((bold || (NUMBERED.test(line) && !open)) && !LEAD.test(line) && !TIME.test(line)) {
       open = null;
       const num = NUMBERED.exec(line);
       const heading = num ? num[2] : line;
       if (points.at(-1)?.heading !== heading) points.push({ n: num ? Number(num[1]) : null, heading, items: [] });
       continue;
     }
-    if (open && !open.title && !bold) { open.title = line; open = null; continue; }
+    if (open && !open.title && !bold && !LEAD.test(line)) { open.title = line; open = null; continue; }
     open = null;
   }
   return points.filter(p => p.heading || p.items.length);

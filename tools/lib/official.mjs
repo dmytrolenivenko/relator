@@ -166,6 +166,8 @@ export const decode = s => s
   .replace(/&#(\d+);/g, (_, n) => n === '160' ? ' ' : String.fromCodePoint(Number(n)))
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => n.toLowerCase() === 'a0' ? ' ' : String.fromCodePoint(parseInt(n, 16)))
   .replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&ordm;/g, 'º').replace(/&ordf;/g, 'ª')
+  .replace(/&sect;/g, '§').replace(/&ndash;/g, '–').replace(/&mdash;/g, '—').replace(/&laquo;/g, '«').replace(/&raquo;/g, '»').replace(/&hellip;/g, '…').replace(/&euro;/g, '€').replace(/&deg;/g, '°')
+  .replace(/&lsquo;|&rsquo;/g, '’').replace(/&ldquo;|&rdquo;/g, '"').replace(/&middot;/g, '·')
   .replace(/&([a-z])(acute|grave|circ|tilde|cedil|uml);/gi, (_, c, m) =>
     c.normalize('NFD') + ({ acute: '́', grave: '̀', circ: '̂', tilde: '̃', cedil: '̧', uml: '̈' })[m.toLowerCase()])
   .replace(/&amp;/g, '&')

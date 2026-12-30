@@ -13,7 +13,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { WORK, RAW, readJson, write, norm, tagsOf, UNIT, UNITS } from './lib.mjs';
+import { HOME, WORK, RAW, readJson, write, norm, tagsOf, UNIT, UNITS } from './lib.mjs';
 import { EXTRA } from './temas-regras.mjs';
 import { LINES, linesOf, aiLine } from './rumo-regras.mjs';
 import { lineTopics } from './oe-rumo-pack.mjs';
@@ -28,7 +28,7 @@ for (const f of packs) for (const r of readJson(path.join(dir, f))) AI[r.key] = 
 const PF = path.join(dir, 'rumo-peso.json'), PESO = fs.existsSync(PF) ? Object.fromEntries(readJson(PF).map(r => [r.key, r])) : {};
 const PW = { alto: 3, medio: 2, baixo: 1 };
 // Hand review (docs/cofre/rumo-revisao.json) overrides an inconsistent AI weight, with its reason.
-const REV = path.join(path.dirname(WORK), '../docs/cofre/rumo-revisao.json');
+const REV = path.join(HOME, 'docs/cofre/rumo-revisao.json'); // from HOME, not WORK: the daily run works in a temp folder (tools/cofre.mjs)
 if (fs.existsSync(REV)) for (const [k, r] of Object.entries(readJson(REV).peso || {})) PESO[k] = { ...PESO[k], peso: r.peso, why: r.porque };
 const GOVOF = { XV: 'PS', XVI: 'AD', XVII: 'AD' };
 const PER = { XV: '2022–24', XVI: '2024–', XVII: '2024–' };

@@ -54,11 +54,11 @@ const WEEKDAY = fmt({ weekday: 'short' }), MONTH = fmt({ month: 'short' });
                     <li class="item">
                       @if (l.under) { <span class="under">{{ l.under }}</span> }
                       <span class="row">
-                        @if (l.item.party) { <span class="ptag"><i [style.background]="color(l.item.party)"></i>{{ author(l.item.party) }}</span> }
+                        @if (l.item.party) { <span class="ptag"><i [style.background]="tagColor(l.item.party)"></i>{{ author(l.item.party) }}</span> }
                         @if (l.item.page) {
-                          <a [routerLink]="['/iniciativa', l.item.bid]">{{ l.item.title ?? l.item.kind + ' ' + l.item.number }}</a>
+                          <a [routerLink]="['/iniciativa', l.item.bid]">{{ label(l.item) }}</a>
                         } @else {
-                          <a [href]="official(l.item.bid)" target="_blank" rel="noopener">{{ l.item.title ?? l.item.kind + ' ' + l.item.number }} <span class="ext">↗</span></a>
+                          <a [href]="official(l.item.bid)" target="_blank" rel="noopener">{{ label(l.item) }} <span class="ext">· parlamento.pt</span></a>
                         }
                       </span>
                     </li>
@@ -72,7 +72,7 @@ const WEEKDAY = fmt({ weekday: 'short' }), MONTH = fmt({ month: 'short' });
                   </button>
                 }
                 @if (d.votes) {
-                  <span class="votes"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Há votações</span>
+                  <span class="votes"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ d.voteWords }}</span>
                 }
               </div>
             </div>
@@ -87,23 +87,23 @@ const WEEKDAY = fmt({ weekday: 'short' }), MONTH = fmt({ month: 'short' });
     h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.08; letter-spacing: -.02em; }
     .days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .day { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 0 0; border-top: 2px solid var(--ink); }
-    .date { display: grid; justify-items: center; line-height: 1.1; color: var(--muted); font-size: 13px; text-transform: lowercase; }
+    .date { display: grid; justify-items: center; line-height: 1.1; color: var(--muted); font-size: 14px; text-transform: lowercase; }
     .date b { font-size: 30px; line-height: 1; color: var(--ink); letter-spacing: -.02em; }
     .date .time { margin-top: 6px; font-variant-numeric: tabular-nums; color: var(--ink); }
     .what { display: grid; gap: 10px; min-width: 0; }
     .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
     .moment { font-weight: 600; font-size: 15px; line-height: 1.35; }
     .item { display: grid; gap: 3px; }
-    .under { font-size: 12px; color: var(--muted); }
+    .under { font-size: 13px; color: var(--muted); }
     .row { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
     .row .ptag { flex: none; }
     .row a { color: var(--ink); font-size: 15px; line-height: 1.35; text-decoration-color: var(--line-strong); text-underline-offset: 3px;
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .row a:hover { color: var(--green); }
-    .ext { font-size: 12px; color: var(--muted); }
+    .ext { font-size: 13px; color: var(--muted); white-space: nowrap; }
     .foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .more { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 4px 0; cursor: pointer; }
-    .votes { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink); }
+    .more { font: 600 14px var(--sans); color: var(--green); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+    .votes { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 600; color: var(--ink); }
     .votes svg { width: 15px; height: 15px; }
     @media (max-width: 900px) { .days { grid-template-columns: 1fr; gap: 4px; } }
     @media (max-width: 720px) { .more { min-height: 44px; } }
@@ -114,9 +114,10 @@ export class HomeAgendaComponent {
   readonly color = partyColor;
   readonly open = signal<ReadonlySet<string>>(new Set());
 
-  readonly days = computed<AgendaDay[]>(() => {
+  readonly days = computed<(AgendaDay & { voteWords: string })[]>(() => {
     const today = isoToday();
-    return (this.file()?.days ?? []).filter(d => d.date >= today && d.points.length).slice(0, DAYS);
+    return (this.file()?.days ?? []).filter(d => d.date >= today && d.points.length).slice(0, DAYS)
+      .map(d => ({ ...d, voteWords: d.points.find(p => /^Vota[çc][õo]es/i.test(p.heading ?? ''))?.heading ?? 'Votações' }));
   });
 
   readonly receipt = computed<ReceiptItem[]>(() => {
@@ -137,7 +138,10 @@ export class HomeAgendaComponent {
   more(d: AgendaDay): number { return Math.max(0, this.lines(d).length - ITEMS); }
   toggle(id: string): void { const s = new Set(this.open()); s.has(id) ? s.delete(id) : s.add(id); this.open.set(s); }
 
+  /** Colour of a joint author («PSD/CDS-PP»): its first party. */
+  tagColor(code: string): string { return partyColor(code.split('/')[0]); }
   author(code: string): string { return code === 'GOV' ? 'Governo' : code; }
+  label(it: AgendaItem): string { return it.title ?? [it.kind, it.number].filter(Boolean).join(' '); }
   official(bid: string): string { return `https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=${bid}`; }
   weekday(iso: string): string { return WEEKDAY.format(at(iso)).replace('.', ''); }
   month(iso: string): string { return MONTH.format(at(iso)).replace('.', ''); }

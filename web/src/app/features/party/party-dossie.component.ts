@@ -22,11 +22,12 @@ interface Dot { u: string; x: number; me: boolean }
     @if (view(); as v) {
       <vp-section-head id="dossie-title" title="Em 8 perguntas" [src]="receipts()" [srcTitle]="'O partido em 8 perguntas: ' + v.unit"
         [note]="v.unit !== code() ? 'como ' + v.unit + ' (PSD + CDS-PP)' : null" />
+      <p class="legend"><i class="me" [style.background]="color(v.unit)"></i>{{ v.unit }} · <i></i>os outros partidos. Toca numa pergunta para os ver a todos.</p>
       <ol class="lines">
         @for (l of v.lines; track l.line.id) {
           <li class="line" [class.open]="open() === l.line.id">
             <button type="button" class="row" [attr.aria-expanded]="open() === l.line.id" [attr.aria-controls]="'dl-' + l.line.id" (click)="toggle(l.line.id)">
-              <span class="q">{{ l.line.q }}@if (l.line.ai) {<abbr class="ai" title="Inclui uma leitura por IA">IA</abbr>}</span>
+              <span class="q">{{ l.line.q }}@if (l.line.ai) {<span class="ai">com IA</span>}</span>
               <span class="say">{{ l.line.by[v.unit].text }}</span>
               @if (l.dots.length) {
                 <span class="strip" aria-hidden="true">
@@ -39,6 +40,7 @@ interface Dot { u: string; x: number; me: boolean }
             </button>
             @if (open() === l.line.id) {
               <div class="od" [id]="'dl-' + l.line.id">
+                @if (l.line.note) { <p class="ctx">{{ l.line.note }}</p> }
                 @if (l.line.id === 'lado') {
                   <ul class="axes">
                     @for (a of v.axes; track a.axis.id) {
@@ -74,13 +76,17 @@ interface Dot { u: string; x: number; me: boolean }
       gap: 2px 20px; align-items: center; padding: 12px 4px; background: none; border: 0; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
     .row:hover .q { color: var(--green); }
     .q { grid-area: q; font-weight: 700; font-size: 15px; }
-    .ai { margin-left: 6px; font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 3px; padding: 0 3px; text-decoration: none; vertical-align: 2px; }
+    .legend { margin: 0 0 8px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); display: inline-block; }
+    .legend i.me { width: 12px; height: 12px; }
+    .ctx { margin: 0; font-size: 14px; font-weight: 600; }
+    .ai { margin-left: 6px; font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 3px; padding: 0 3px; text-decoration: none; vertical-align: 2px; }
     .say { grid-area: say; font-size: 15px; line-height: 1.4; }
     .strip { grid-area: strip; position: relative; height: 14px; display: block; }
     .track { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--line); border-radius: 1px; }
     .strip i { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--line-strong); }
     .strip i.me { width: 14px; height: 14px; margin: -7px 0 0 -7px; box-shadow: 0 0 0 2px var(--surface, #fff); z-index: 1; }
-    .ends { grid-area: ends; display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); }
+    .ends { grid-area: ends; display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
     .chev { grid-area: chev; width: 16px; height: 16px; color: var(--muted); transition: transform .2s var(--ease-move, ease); }
     .open .chev { transform: rotate(180deg); }
     .od { padding: 4px 4px 16px; display: grid; gap: 12px; }
@@ -111,7 +117,8 @@ export class PartyDossieComponent {
     const lines = f.lines.map(line => {
       const axis = line.id === 'lado' ? f.axes.find(a => a.id === line.by[unit].axis) : undefined;
       const vals = axis ? axis.by : Object.fromEntries(f.units.map(u => [u, line.by[u]?.v ?? null]));
-      const order = [...f.units].sort((a, b) => (line.by[b]?.v ?? -Infinity) - (line.by[a]?.v ?? -Infinity));
+      // The hemicycle's order, never a ranking (tester Jessica, 30-12-2026: a list sorted by value reads as a league table).
+      const order = f.units;
       return { line, order, dots: line.by[unit].v === null ? [] : dots(f.units, vals, unit, axis ? 'axis' : line.scale),
         lo: axis ? axis.a : line.lo, hi: axis ? axis.b : line.hi };
     });
