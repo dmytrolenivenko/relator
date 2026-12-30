@@ -51,6 +51,8 @@ try {
     execFileSync(process.execPath, [...process.execArgv, path.join(DOSSIE, 'tools', 'cofre', `${s}.mjs`)], { env, stdio: ['ignore', 'ignore', 'inherit'] });
   }
   execFileSync(process.execPath, [path.join(DOSSIE, 'tools', 'cofre', 'publico.mjs')], { env, stdio: 'inherit' });
+  // The internal weekly report's one line (plano step 6), for the job log: what waits for a person or for the AI. Writes nothing.
+  execFileSync(process.execPath, [path.join(DOSSIE, 'tools', 'cofre', 'semana.mjs')], { env: { ...env, SEMANA_DRY: '1' }, stdio: 'inherit' });
 } finally {
   fs.rmSync(work, { recursive: true, force: true });
 }
