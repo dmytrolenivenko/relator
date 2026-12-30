@@ -1,0 +1,30 @@
+{
+ "id": "356264",
+ "tituloSimples": "Recomendar tarifas mínimas e comissões mais baixas para estafetas e motoristas de TVDE",
+ "cardText": "Estafetas e motoristas de TVDE (transporte pedido por aplicação) passariam a ter tarifas mínimas por serviço, e as plataformas ficariam com 15% de cada viagem, no máximo. É uma recomendação ao Governo.",
+ "hoje": "Os motoristas de TVDE (transporte de passageiros pedido por aplicação) pedem que as comissões das plataformas desçam de 25% para 15%. Desde 2023, a lei do trabalho facilita o reconhecimento de um contrato de trabalho a quem trabalha para plataformas.",
+ "oQueMudaria": [
+  "O Governo é aconselhado a fixar tarifas mínimas: 3 euros mais um valor por quilómetro em cada entrega, e 4,25 euros em cada transporte de passageiros. O valor por quilómetro não é indicado.",
+  "A comissão das plataformas teria um máximo de 15% do valor da viagem. No transporte de passageiros, as plataformas teriam também de pagar um valor pelo percurso até ao cliente.",
+  "Cada plataforma teria de ter um espaço físico de atendimento em cada capital de distrito onde trabalhe.",
+  "O Governo promoveria reuniões entre plataformas e representantes dos trabalhadores, cursos de português gratuitos e apoio a quem queira criar cooperativas.",
+  "O Governo garantiria o respeito pelos direitos laborais e reforçaria a fiscalização, com uma campanha contra a fraude nos impostos e nas contribuições para a Segurança Social."
+ ],
+ "quemSeriaAfetado": "Os estafetas e os motoristas de TVDE. Também as plataformas de entregas e de transporte e as empresas intermediárias que trabalham com elas.",
+ "porque": "Quem propõe diz que estes trabalhadores passam longas horas ligados às aplicações, ganham pouco e não têm férias pagas nem proteção no desemprego. Diz também que são bloqueados sem verdadeiro direito de defesa.",
+ "quando": "A proposta não marca prazos. As mudanças dependeriam de o Governo seguir a recomendação e avançar com a revisão da lei do TVDE.",
+ "naPratica": "Um motorista de TVDE faz uma viagem de 20 €, com uma comissão de 25%.\nHoje: 20 € × 25% = 5 € para a plataforma.\nSe o Governo seguir a recomendação: 20 € × 15% = 3 €, no máximo.\nDiferença: menos 2 € de comissão nessa viagem. A recomendação não obriga o Governo.",
+ "sha256": "364883a137b2ce1e6b1e6c757d6a28f029a3ca136c3c627f1db8f9281bbecf05",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "The articles settle the amounts: 3 euros plus a per-kilometre value for deliveries (value not given), and a 4,25 euro minimum per passenger service with no per-kilometre part mentioned.",
+  "lane": "source",
+  "strict": false
+ }
+}

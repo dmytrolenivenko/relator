@@ -1,0 +1,30 @@
+{
+ "id": "356228",
+ "tituloSimples": "Recomendar ao Governo uma assembleia de cidadãos para avaliar a regionalização",
+ "cardText": "Cem cidadãos de todo o país avaliariam as leis sobre as regiões administrativas e entregariam um relatório ao Parlamento em seis meses. É uma recomendação ao Governo, para criar esta assembleia até ao final de 2026.",
+ "hoje": "A Constituição prevê regiões administrativas no continente desde 1976. Desde 1997, criá-las depende de uma lei e do voto favorável dos cidadãos em consulta direta. Uma lei de 1998 criou 8 regiões, mas o referendo de 8 de novembro desse ano rejeitou a regionalização.",
+ "oQueMudaria": [
+  "O Parlamento recomendaria ao Governo que criasse uma Assembleia Cidadã para a Regionalização, com cem cidadãos, representativa do território nacional.",
+  "A seleção teria em conta a idade, a região, o género e a situação sociodemográfica. Participar não poderia prejudicar direitos, como os do trabalho.",
+  "O Governo definiria a duração da assembleia e a frequência das reuniões, com tempo suficiente para uma discussão informada.",
+  "A assembleia teria apoio técnico, incluindo jurídico e de redação de leis, e espaços públicos cedidos para se reunir.",
+  "Os cidadãos avaliariam se a lei-quadro das regiões administrativas e a lei que as criou são adequadas e atuais. Depois, entregariam um relatório ao Parlamento."
+ ],
+ "quemSeriaAfetado": "Os cem cidadãos selecionados. O Governo, que criaria a assembleia, e o Parlamento, que receberia o relatório.",
+ "porque": "Quem propõe diz que a assembleia aproximaria os cidadãos do Estado e permitiria um debate informado. Diz também que, com regiões administrativas, a resposta às tempestades de janeiro e fevereiro teria sido mais coordenada e rápida.",
+ "quando": "A assembleia seria criada até ao final de 2026. O relatório seria entregue no prazo de seis meses, a contar do início do seu funcionamento.",
+ "naPratica": "Uma trabalhadora é selecionada para a assembleia.\nHoje: não tem este espaço para discutir a regionalização.\nSe o Governo seguir a recomendação: participaria nas reuniões, com apoio técnico e sem perder direitos no trabalho.\nDiferença: ajudaria a preparar um relatório para o Parlamento.\nA recomendação não obriga o Governo nem cria regiões.",
+ "sha256": "a0935bc4913a182ab6fe92c0e796711ba8d322a41762cda7be0b4b6321e91fb6",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "Written from the official text; 56/91 and 19/98 are only law numbers, left out because the writing rules ban them, and both laws are described by subject.",
+  "lane": "source",
+  "strict": false
+ }
+}

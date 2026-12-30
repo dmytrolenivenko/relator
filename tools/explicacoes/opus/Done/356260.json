@@ -1,0 +1,30 @@
+{
+ "id": "356260",
+ "tituloSimples": "Recomendar ao Governo uma estratégia nacional para as comunidades de energia renovável",
+ "cardText": "Recomendação: as comunidades que produzem e partilham energia renovável teriam uma estratégia nacional, com metas, e entrariam nos programas de habitação pública, cooperativa e a custos controlados.",
+ "hoje": "As Comunidades de Energia Renovável juntam cidadãos, autarquias e entidades locais para produzir e gerir energia. Estão previstas no Decreto-Lei n.º 15/2022. Segundo o texto, cerca de 20% da população declara não conseguir aquecer bem a casa no inverno.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo uma estratégia nacional para estas comunidades. Teria metas de participação, de cobertura do território e de contributo para reduzir a pobreza energética.",
+  "Recomendaria incluí-las nas políticas de habitação, por exemplo na habitação pública, cooperativa e a custos controlados. Os moradores poderiam produzir energia em conjunto, para consumo próprio, e partilhá-la.",
+  "Recomendaria articular as políticas de energia, clima e coesão territorial, incluindo estas comunidades nos planos de energia e de clima.",
+  "Recomendaria reforçar o papel das autarquias e das comunidades intermunicipais (associações de municípios), por exemplo com competências, financiamento e apoio técnico.",
+  "Recomendaria acompanhar e avaliar os resultados, com indicadores de participação, inclusão social e pobreza energética. O Governo apresentaria também um relatório anual à Assembleia, com medidas, resultados e dificuldades."
+ ],
+ "quemSeriaAfetado": "Quem quer participar nestas comunidades, incluindo famílias com menores rendimentos, arrendatários e moradores em condomínios ou em habitação pública, cooperativa ou a custos controlados. Também o Governo, as autarquias e as comunidades intermunicipais.",
+ "porque": "Quem propõe diz que os custos iniciais, a adesão complexa e a dependência de decisões do condomínio afastam muitas pessoas. Diz também que, sem intervenção pública, estas comunidades podem beneficiar sobretudo quem tem mais capacidade económica.",
+ "quando": "O texto não fixa um prazo para a estratégia. O relatório à Assembleia seria anual.",
+ "naPratica": "Uma família vive em habitação pública e quer partilhar energia solar com os vizinhos.\nHoje: pode não ter acesso, por limitações do edifício ou falta de modelos adequados.\nSe o Governo seguir a recomendação: os programas de habitação pública passariam a promover a produção e a partilha de energia.\nDiferença: a família poderia vir a ter essa opção. A recomendação não obriga o Governo.",
+ "sha256": "f83278dcb4cbe27d86e901905a3a162e2372bcee75ecc96d06ca5b22736d7d04",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "Clear recommendation with six points; every one is covered, and the 20% figure and Decreto-Lei 15/2022 are kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

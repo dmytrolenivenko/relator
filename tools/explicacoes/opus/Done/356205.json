@@ -1,0 +1,28 @@
+{
+ "id": "356205",
+ "tituloSimples": "Recomendar ao Governo que vigie os preços de bens essenciais nas zonas das tempestades",
+ "cardText": "Os preços dos bens essenciais passariam a ser vigiados pela ASAE, a autoridade que fiscaliza a segurança alimentar e económica, nos concelhos em situação de calamidade devido às tempestades. É uma recomendação ao Governo.",
+ "hoje": "Depois da tempestade Kristin e das depressões seguintes, o Governo decretou situação de calamidade em 69 concelhos. Já decorrem ações de fiscalização aos serviços e materiais de construção.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que mandasse a ASAE vigiar também os preços dos bens essenciais. A ASAE é a autoridade que fiscaliza a segurança alimentar e económica.",
+  "Essa vigilância seria feita dentro das ações de fiscalização já em curso aos serviços e materiais de construção.",
+  "A medida abrangeria os territórios em calamidade, declarada pela Resolução do Conselho de Ministros n.º 15-B/2026, de 30 de janeiro, e os que foram acrescentados depois."
+ ],
+ "quemSeriaAfetado": "As famílias que vivem nos concelhos em situação de calamidade. Também a ASAE, que faria a vigilância, e quem vende bens essenciais nessas zonas.",
+ "porque": "Quem propõe diz que é preciso evitar a especulação de preços. Diz também que a destruição de bens e a quebra de rendimentos já pesam muito sobre as famílias destas zonas.",
+ "quando": "A proposta não indica uma data de início nem de fim.",
+ "naPratica": "Uma família vive num concelho em situação de calamidade e compra bens essenciais numa loja local.\nHoje: a fiscalização em curso referida na proposta incide sobre serviços e materiais de construção.\nSe o Governo seguir a recomendação: a ASAE vigiaria também os preços dos bens essenciais nesse concelho.\nDiferença: a fiscalização em curso passaria a incluir esses preços. A recomendação não obriga o Governo.",
+ "sha256": "f0ebfe164e6e99e9ad360b2e8a48a64c18bb3544d02f57bd15817eb41421f624",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "Short, clear recommendation; all figures and dates kept, including the resolution number 15-B/2026 and its date.",
+  "lane": "source",
+  "strict": false
+ }
+}

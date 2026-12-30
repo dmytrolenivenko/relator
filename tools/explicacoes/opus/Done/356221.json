@@ -1,0 +1,31 @@
+{
+ "id": "356221",
+ "tituloSimples": "Recomendar mais apoio para reconstruir casas danificadas pelas tempestades",
+ "cardText": "As famílias com casas inabitáveis ou destruídas pelas tempestades poderiam ter um apoio adicional às obras, até 200 000 euros em caso de perda total, mesmo fora das zonas de calamidade. É uma recomendação ao Governo.",
+ "hoje": "O apoio já criado para recuperar casas vai até 10 000 euros. Os concelhos fora da declaração de calamidade não têm acesso aos mesmos apoios, embora alguns também tenham pessoas desalojadas.",
+ "oQueMudaria": [
+  "O Governo garantiria alojamento temporário digno e a reconstrução ou reabilitação da casa permanente, dentro ou fora das zonas de calamidade.",
+  "Haveria um apoio adicional para casas inabitáveis, próprias ou arrendadas com contrato válido, onde a pessoa vive. Cobriria parte de obras estruturais que custem mais de 10 000 e até 50 000 euros.",
+  "Na perda total, o apoio iria até 200 000 euros por casa, com licença de utilização ou documento equivalente. Casas por regularizar teriam acompanhamento técnico.",
+  "O valor dependeria do rendimento, da vulnerabilidade e do peso das despesas da casa. Seguros e outros apoios públicos para o mesmo fim seriam descontados.",
+  "Outro programa apoiaria obras em equipamentos sociais e de saúde de instituições de solidariedade e autarquias, com prioridade para lares e centros de saúde.",
+  "Construtoras teriam benefícios fiscais se pelo menos 50% da faturação anual viesse de obras nos concelhos afetados. Haveria também formação, centros logísticos, apoio psicológico e mais meios para analisar candidaturas."
+ ],
+ "quemSeriaAfetado": "As famílias desalojadas ou com casas danificadas pelas tempestades. Também instituições de solidariedade, autarquias e empresas de construção.",
+ "porque": "Quem propõe diz que há danos acima dos 10 000 euros já previstos e famílias excluídas por viverem fora das zonas de calamidade. Diz também que muitas casas não tinham seguro contra tempestades ou inundações.",
+ "quando": "Os benefícios fiscais seriam para 2026 e 2027. As outras medidas não têm data.",
+ "naPratica": "Uma família sem seguro tem a casa inabitável e precisa de obras estruturais de 30 000 €.\nHoje: o apoio já criado vai até 10 000 €.\nSe o Governo seguir a recomendação: poderia pedir um apoio adicional, calculado segundo o rendimento e descontando o que já recebeu.\nDiferença: passa a haver apoio para obras acima de 10 000 €. A recomendação não obriga o Governo.",
+ "sha256": "d77fd8074dc385cea000c9f0da33c1683ef5956ec94f3341440d812e10f650b8",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "The text is clear: 10 000 to 50 000 euros is the cost of the works, up to 200 000 euros is the aid for total loss, and the tax benefits require 50% of turnover.",
+  "lane": "source",
+  "strict": false
+ }
+}

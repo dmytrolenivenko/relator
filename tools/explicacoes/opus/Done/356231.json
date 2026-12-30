@@ -1,0 +1,28 @@
+{
+ "id": "356231",
+ "tituloSimples": "Passar Moura e Barrancos da isenção de portagens da A2 para a da A6",
+ "cardText": "Quem tem residência ou sede em Moura e Barrancos passaria a estar abrangido pela isenção de portagens na A6, entre o nó A2/A6/A13 e Caia, e deixaria de estar na A2.",
+ "hoje": "A Lei n.º 73-A/2025 prevê isenção de portagens em troços da A6 e da A2 para quem tem residência ou sede em certas zonas. Moura e Barrancos pertencem ao Baixo Alentejo e, por isso, estão na zona da A2.",
+ "oQueMudaria": [
+  "Moura e Barrancos passariam a contar para a isenção na A6, entre o nó A2/A6/A13 e Caia. Juntavam-se ao Alto Alentejo e ao Alentejo Central, que já estão nessa zona.",
+  "Os dois municípios deixariam de contar para a isenção na A2, entre o nó A2/A6/A13 e Almodôvar. O resto do Baixo Alentejo e o Alentejo Litoral continuariam abrangidos.",
+  "Os troços com isenção e as restantes regras ficariam iguais."
+ ],
+ "quemSeriaAfetado": "As pessoas com residência e as empresas ou outras entidades com sede nos municípios de Moura e de Barrancos.",
+ "porque": "Quem propõe diz que a divisão estatística do território não corresponde às deslocações reais destes concelhos, que usam tipicamente a A6. Diz também que a troca corrige a lei sem criar um novo benefício.",
+ "quando": "A mudança começaria a valer no dia seguinte ao da publicação da lei. Segundo quem propõe, a isenção depende ainda de regras do Governo e de um dispositivo eletrónico associado à matrícula.",
+ "naPratica": "Uma pessoa que vive em Moura usa a A6 e, às vezes, a A2, nos troços abrangidos.\nHoje: a lei inclui-a na isenção da A2, mas não na da A6.\nCom esta lei: ficaria incluída na isenção da A6, mas não na da A2.\nDiferença: troca a isenção de uma autoestrada pela da outra, não fica com as duas.",
+ "sha256": "1064862c92631b76bf1ba5619eea10b9aed98ded1ce5604bffaf0068c343a92c",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "Clear text with one territorial change to the toll exemption; the reference to Lei 73-A/2025 and the start date are kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

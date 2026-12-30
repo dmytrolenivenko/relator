@@ -1,0 +1,31 @@
+{
+ "id": "356195",
+ "tituloSimples": "Criar uma agência pública para coordenar a reconstrução após as tempestades de 2026",
+ "cardText": "As zonas do país com danos significativos das tempestades de janeiro e fevereiro de 2026 passariam a ter uma agência pública a coordenar a reconstrução, com um programa de pelo menos 6 500 milhões de euros.",
+ "hoje": "Depois da tempestade Kristin, o Governo criou uma equipa para reconstruir a região Centro. As tempestades seguintes atingiram também outras zonas.",
+ "oQueMudaria": [
+  "Seria criada a agência pública Recuperar Portugal, com sede em Leiria. Coordenaria a reconstrução nas zonas com danos significativos das tempestades de janeiro e fevereiro de 2026, mesmo sem declaração de calamidade.",
+  "A equipa da região Centro passaria a abranger todos os territórios afetados.",
+  "A agência faria o Programa Reconstruir Melhor, para áreas como habitação, saúde e emprego. O Parlamento teria de o aprovar, e seria revisto todos os anos.",
+  "O programa teria pelo menos 6 500 milhões de euros, inscritos no Orçamento do Estado, para executar em cinco anos. Poderia incluir fundos europeus, empréstimos e verbas municipais.",
+  "A agência duraria cinco anos. O Governo poderia renová-la por mais cinco, após avaliação independente. Teria de haver tarefas complexas por acabar, ou danos significativos de um novo fenómeno extremo, nesse período, que outros organismos não pudessem tratar.",
+  "A agência teria de divulgar na Internet, regularmente, planos, apoios e resultados."
+ ],
+ "quemSeriaAfetado": "As populações, os setores económicos e as autarquias das zonas afetadas.",
+ "porque": "Quem propõe diz que a resposta necessária é maior do que a missão dada à equipa da região Centro, em território, meios e tempo.",
+ "quando": "A lei começaria a valer no dia seguinte à publicação. Uma comissão instalaria a agência durante 2027, a partir de 1 de janeiro. O programa teria de ser feito em 120 dias desde esse início. Os cinco anos contariam desde a publicação dos estatutos da agência.",
+ "naPratica": "Uma freguesia fora da região Centro teve danos significativos nas tempestades.\nHoje: a equipa de reconstrução foi criada para a região Centro.\nCom esta lei: a freguesia ficaria abrangida pela agência.\nDiferença: a agência coordenaria também a reconstrução dessa freguesia.",
+ "sha256": "8f664750d7bbdc8a3c1503e8e12157145ec8cac7e2991e6eb5c381065510c43f",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "The text states both rules: the two alternative renewal conditions, and the 120 days counted from when the installing commission starts work.",
+  "lane": "source",
+  "strict": false
+ }
+}

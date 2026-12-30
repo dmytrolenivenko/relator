@@ -1,0 +1,31 @@
+{
+ "id": "356214",
+ "tituloSimples": "Criar regras para a venda, os contratos e a publicidade dos cartões de saúde",
+ "cardText": "Os cartões de saúde teriam de avisar que não são nem substituem um seguro. Quem contratasse à distância poderia cancelar e reaver tudo se não recebesse o contrato em 15 dias, enquanto este não chegasse.",
+ "hoje": "Os cartões de saúde dão descontos em cuidados de saúde, mas não são seguros. Quem propõe diz que não têm lei própria.",
+ "oQueMudaria": [
+  "Antes de começar a vender, a empresa teria de avisar a Direção-Geral do Consumidor e depositar lá o contrato.",
+  "O cliente teria de receber o contrato escrito, no máximo em 15 dias se contratasse à distância. Passado esse prazo, enquanto não o recebesse, poderia cancelar e reaver tudo.",
+  "Sem outro prazo combinado, o contrato duraria um ano, renovável. Qualquer das partes poderia travar a renovação, por escrito, pelo menos 30 dias antes. O cliente reaveria o valor do tempo não usado.",
+  "Publicidade e contratos não poderiam usar palavras como «seguro», «cobertura» ou «plano de saúde». Teriam de dizer: «Este produto não é um seguro de saúde nem substitui um seguro de saúde».",
+  "A empresa teria de informar por escrito, antes do contrato, sobre preços, limites e prestadores. Se falhasse e isso afetasse a decisão, o cliente poderia cancelar até 30 dias após receber o contrato, reavendo tudo.",
+  "Seria proibido discriminar por deficiência ou risco agravado de saúde, ou entre saúde física e mental. Os dados do cliente ficariam em segredo. Falhar estas obrigações daria multa, de valor não indicado."
+ ],
+ "quemSeriaAfetado": "Os clientes de cartões de saúde, as entidades privadas que os vendem, como bancos, seguradoras e clínicas, e quem faz a publicidade.",
+ "porque": "Quem propõe diz que há muitas queixas sobre cancelamentos, devoluções e confusão com seguros.",
+ "quando": "Começaria a valer no primeiro dia do segundo mês depois de ser publicada.",
+ "naPratica": "Uma pessoa adere por telefone a um cartão. Passados mais de 15 dias, não recebeu o contrato.\nHoje: estes cartões não têm lei própria.\nCom esta lei: poderia cancelar enquanto o contrato não chegasse.\nDiferença: teria direito a reaver tudo o que pagou.",
+ "sha256": "6b790576d5862907344bb9fd12fb3d66aeb0545de6c161f458e320c1675d4c61",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "The text is clear: the contract is deposited with the Direção-Geral do Consumidor and a copy goes to the client; periods are given, fine amounts are not.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356267",
+ "tituloSimples": "Levar ao Parlamento as novas regras do instituto que gere a reserva das pensões",
+ "cardText": "As novas regras do instituto público que gere a reserva para pensões futuras seriam analisadas no Parlamento, com vista a alterá-las. Em causa estão a independência técnica, os prémios e os serviços a outras entidades.",
+ "hoje": "Um instituto público gere o fundo de reserva que ajuda a garantir o pagamento futuro de pensões. Um decreto do Governo de fevereiro de 2026 mudou a sua missão, organização e gestão. Prevê prémios para quem lá trabalha e serviços a outras entidades, públicas ou privadas.",
+ "oQueMudaria": [
+  "O decreto do Governo seria analisado no Parlamento, com vista a ser alterado. O pedido não apresenta a redação das alterações, nem pede o fim do decreto.",
+  "Um objetivo seria reforçar a independência técnica do instituto na gestão do fundo.",
+  "As regras dos prémios passariam a ser mais claras na lei. O decreto deixa-as para regulamentação posterior do Governo.",
+  "A criação de estruturas internas com salários reforçados seria contida e proporcional à missão do instituto.",
+  "Haveria regras para prevenir conflitos de interesses e manter como prioridade a proteção do fundo das pensões."
+ ],
+ "quemSeriaAfetado": "O instituto que gere o fundo, a sua direção e os seus trabalhadores. O tema toca também quem desconta para a Segurança Social e quem conta com ela para a pensão.",
+ "porque": "Quem propõe diz que o decreto pode fragilizar a autonomia técnica do instituto e desviá-lo da sua missão principal. Diz também que faltam limites e critérios claros para os prémios.",
+ "quando": "O decreto é de 13 de fevereiro de 2026. O pedido é de 3 de março de 2026 e não marca data para a análise nem para as alterações.",
+ "naPratica": "Uma entidade privada quer que o instituto a aconselhe na gestão do seu dinheiro.\nHoje: o decreto alarga as funções do instituto a este tipo de serviço.\nSe o Parlamento alterasse o decreto como pretende quem propõe: haveria regras para prevenir conflitos de interesses, e o fundo das pensões viria primeiro.\nDiferença: o serviço a outros ficaria sujeito a mais limites. O pedido, sozinho, não muda nada.",
+ "sha256": "8795ac4fab39ee071635228d21aee7a5136a03861ee9e6f659b2c8e9ff07626a",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "The text describes the decree's contested changes and says the review is requested with a view to amending it, not ending it.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356269",
+ "tituloSimples": "Pedir ao Parlamento que reveja o mínimo de uma prova de ingresso no superior",
+ "cardText": "As regras que permitem às instituições de ensino superior exigir apenas uma prova de ingresso seriam apreciadas pelo Parlamento. Quem propõe defende mais justificação, apoio no primeiro ano e relatórios anuais.",
+ "hoje": "Cada instituição pode exigir entre uma e três provas de ingresso (exames para entrar no curso). Em 2025, o mínimo tinha passado a ser de duas provas. Em 2026, o Governo baixou-o para uma, depois de dados mostrarem menos estudantes colocados.",
+ "oQueMudaria": [
+  "O Parlamento apreciaria a lei do Governo que baixou o mínimo para uma prova. O pedido não altera, por si só, as regras nem traz propostas de alteração já redigidas.",
+  "Quem propõe questiona a regra de uma a três provas em cursos de elevada exigência técnica, risco ou responsabilidade pública, e em cursos com procura estruturalmente elevada.",
+  "Defende que a instituição que exija só uma prova tenha de justificar a decisão, com o impacto previsível nos alunos que entram, a coerência com o curso e dados que a apoiem.",
+  "Defende um compromisso formal com apoio no primeiro ano: diagnóstico inicial, tutoria e unidades de nivelamento.",
+  "Defende um relatório anual obrigatório, por curso e área científica, sobre colocação, abandono, sucesso, tempo de conclusão e emprego, sempre que haja dados. Se os resultados piorassem sem ganhos no acesso, deveria ponderar-se rever as regras."
+ ],
+ "quemSeriaAfetado": "Os candidatos ao ensino superior, os estudantes do primeiro ano, as universidades e os institutos politécnicos. A proposta não diz quem faria o relatório anual.",
+ "porque": "Quem propõe diz que uma única prova pode, sem salvaguardas adequadas, fragilizar a seleção e tornar mais desigual a preparação dos alunos que entram. Defende um equilíbrio entre acesso, exigência e autonomia das instituições.",
+ "quando": "O mínimo de uma prova vale desde 21 de fevereiro de 2026. O pedido é de 3 de março de 2026 e não fixa datas para eventuais mudanças.",
+ "naPratica": "Uma universidade quer exigir só uma prova de ingresso num curso.\nHoje: pode fazê-lo, porque o mínimo é uma prova.\nSe o Parlamento mudasse as regras como defende quem propõe: teria de aprovar uma decisão justificada, com o impacto previsível.\nDiferença: a escolha passaria a exigir essa justificação. O pedido, sozinho, não cria esta obrigação.",
+ "sha256": "b345f6cee830926d7106ecfde29dbad123cfba4b9f261ba2ef3207bb59eb0b6d",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "The text is a request for parliamentary review; the safeguards are presented as positions of the proposers, not as formal amendments, and no relevant number is ambiguous.",
+  "lane": "source",
+  "strict": false
+ }
+}

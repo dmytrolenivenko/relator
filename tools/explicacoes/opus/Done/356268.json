@@ -1,0 +1,29 @@
+{
+ "id": "356268",
+ "tituloSimples": "Levar ao Parlamento o decreto sobre a empresa Águas de Santo André",
+ "cardText": "As regras da empresa que tem o exclusivo da água, saneamento e resíduos de Santo André seriam analisadas no Parlamento. Em causa estão os seus deveres na qualidade da água e nos danos causados a outros.",
+ "hoje": "Um decreto do Governo de fevereiro de 2026 reforçou a Águas de Santo André como operadora única de água, saneamento e resíduos. A empresa capta, trata e fornece água, e recolhe e trata águas residuais, por 30 anos. Já tem de controlar a qualidade da água fornecida.",
+ "oQueMudaria": [
+  "O decreto do Governo seria analisado no Parlamento. O pedido, por si só, não muda nenhuma regra.",
+  "Um ponto em análise seria deixar claro que cabe à empresa cumprir todas as obrigações legais sobre a qualidade da água para abastecimento, também perante as autoridades.",
+  "Outro ponto seriam as obrigações da empresa para garantir que responde por danos causados a outros pela sua atividade.",
+  "O pedido não apresenta alterações concretas ao decreto, nem pede que ele deixe de valer."
+ ],
+ "quemSeriaAfetado": "A empresa Águas de Santo André e quem usa os seus serviços de água, saneamento e resíduos.",
+ "porque": "Quem propõe diz que falta deixar claro que é a empresa que responde por todas as obrigações de qualidade da água. Diz também que o decreto não explica as suas obrigações quanto a danos causados a outros.",
+ "quando": "O decreto é de 16 de fevereiro de 2026 e já está em vigor. O pedido é de 3 de março de 2026 e não marca data para a análise.",
+ "naPratica": "Uma moradora de Santo André recebe em casa água fornecida por esta empresa.\nHoje: a empresa tem o exclusivo e tem de controlar a qualidade da água.\nCom este pedido: o serviço continuaria igual, e o Parlamento analisaria os deveres da empresa.\nDiferença: para a moradora, nada mudaria de imediato. Só mudaria se as regras do decreto fossem alteradas.",
+ "sha256": "d1ef97387027b5ea5f9c7db8010a209091340e79cdddd00771b03bfcf1eac6d7",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "The text states what the decree gives the company and the two points the request raises; it asks for a parliamentary review, without specific amendments or a request to end the decree.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "356219",
+ "tituloSimples": "Recomendar mais medidas de apoio aos agricultores afetados pela depressão Kristin",
+ "cardText": "Os agricultores afetados pela depressão Kristin poderiam ter apoios revistos, que contassem também os estragos das chuvas seguintes e olhassem para cada parcela de terreno. É uma recomendação ao Governo.",
+ "hoje": "Há 40 milhões de euros para explorações afetadas. É preciso provar prejuízos acima de 30% do potencial produtivo e investir entre 5 000 e 400 000 euros. O apoio é total até 10 000 euros. Acima disso, é de 80% com seguro agrícola e 50% sem seguro.",
+ "oQueMudaria": [
+  "Os apoios passariam a contar também os prejuízos das chuvas intensas que vieram depois da depressão Kristin.",
+  "Seria revisto o limite de ajuda por parcela acima dos 30% de prejuízos. Contaria a parcela de terreno, e não o tamanho total da propriedade. A proposta não diz qual seria o novo limite.",
+  "Seria revisto o teto máximo dos apoios à agricultura, sem indicar um novo valor.",
+  "Seria autorizado o uso de drones nos tratamentos contra pragas e doenças das plantas.",
+  "As regras das medidas agroambientais (ligadas ao ambiente na agricultura) seriam revistas, para não penalizar agricultores que não as conseguiram cumprir.",
+  "Pedir apoios agrícolas ficaria mais simples, à semelhança do apoio para reconstruir a casa onde se vive."
+ ],
+ "quemSeriaAfetado": "Os agricultores portugueses afetados pela depressão Kristin e pelas chuvas intensas que se seguiram.",
+ "porque": "Quem propõe diz que as perdas declaradas até 19 de fevereiro passam os 384 milhões de euros, mais de nove vezes o apoio anunciado. Diz também que, na maioria dos casos, não foi possível contratar seguro.",
+ "quando": "A proposta não indica datas nem prazos para o Governo adotar as medidas.",
+ "naPratica": "Um agricultor perdeu toda a produção de uma parcela. Suponhamos que ela vale 20% do potencial produtivo da sua exploração.\nHoje: não chega aos mais de 30% exigidos para ter apoio.\nSe o Governo seguir a recomendação: seria tida em conta a perda naquela parcela, e não o tamanho total da propriedade.\nDiferença: poderia passar a ter apoio, conforme as novas regras. A recomendação não obriga o Governo.",
+ "sha256": "28494ed481771cfd15db64ee5c2ba30823593f64b147c3f27db1cd6f3626e5ad",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "Written from the text; the 30% is today's minimum loss to qualify, and the ambiguous wording on the per-plot limit is kept open, with no new value stated.",
+  "lane": "source",
+  "strict": false
+ }
+}

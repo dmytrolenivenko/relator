@@ -1,0 +1,29 @@
+{
+ "id": "356229",
+ "tituloSimples": "Permitir que os Açores e a Madeira aumentem os benefícios fiscais dos donativos",
+ "cardText": "Os donativos ligados aos Açores ou à Madeira poderiam dar um desconto maior nos impostos de quem doa, se o parlamento da região aprovasse esse aumento.",
+ "hoje": "O Estatuto dos Benefícios Fiscais já dá vantagens fiscais ao mecenato (donativos a atividades de interesse público). Segundo quem propõe, os parlamentos regionais não podem adaptar essas vantagens, mesmo quando só está em causa receita da região.",
+ "oQueMudaria": [
+  "Os parlamentos dos Açores e da Madeira poderiam aumentar, por decreto regional, as percentagens e os valores dos donativos que contam como custo nos impostos.",
+  "Poderiam também subir os limites desses benefícios que estão ligados ao volume de vendas ou de serviços prestados.",
+  "Bastaria que quem doa, ou quem recebe, tivesse sede, estabelecimento, atividade ou domicílio fiscal numa das regiões.",
+  "Os contribuintes e as entidades abrangidos seriam os indicados na lei das finanças das regiões autónomas."
+ ],
+ "quemSeriaAfetado": "Quem faz donativos e as entidades que os recebem, com ligação fiscal aos Açores ou à Madeira. Os parlamentos regionais ganhariam um novo poder.",
+ "porque": "Quem propõe diz que as entidades das ilhas têm mais dificuldade em captar investimento e financiamento. Diz também que o apoio privado completaria a ação pública, sem a substituir.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. Qualquer aumento dependeria depois de um decreto regional, para o qual não há prazo.",
+ "naPratica": "Uma empresa com sede na Madeira faz um donativo a uma associação cultural da região, e ambas cumprem as condições.\nHoje: o parlamento regional não pode aumentar o benefício fiscal desse donativo.\nCom esta lei: poderia aprovar um decreto que o aumentasse.\nDiferença: a empresa poderia ter um benefício maior, mas só depois desse decreto. A proposta não fixa o valor do aumento.",
+ "sha256": "a36619b83731605af9c96f3db6d5f10d4c4219d9ae989fd08b90d18f025c2aa1",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-30"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-30",
+  "reason": "Written from the official text; the number 62 is only the number of the new article, left out because the writing rules ban article numbers.",
+  "lane": "source",
+  "strict": false
+ }
+}

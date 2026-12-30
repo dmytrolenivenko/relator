@@ -146,7 +146,7 @@
    "last": "number(s) dropped from the whole package: 2, 138, 2019, 97. Keep every number, date and condition"
   },
   "356340": {
-   "n": 1,
+   "n": 2,
    "sha256": "99ed439c05f3523d93993e9fc2672f5433e087323fcb75c6b0f92c3afcdc7348",
    "last": "number(s) the text does not support: 2024. Use figures that are in the text (rounded naturally is fine, with «cerca de»); an invented figure is only allowed in the «Na prática» example"
   }
@@ -750,6 +750,22 @@
    "cost": 5.392,
    "tokensIn": 592049,
    "tokensOut": 185264,
+   "stopped": "queue ended"
+  },
+  {
+   "on": "2026-12-30T07:53:44.335Z",
+   "event": "schedule",
+   "lane": "source",
+   "ok": 0,
+   "fixed": 0,
+   "todo": 0,
+   "written": 13,
+   "human": 2,
+   "retry": 1,
+   "calls": 8,
+   "cost": 1.122,
+   "tokensIn": 151698,
+   "tokensOut": 22869,
    "stopped": "queue ended"
   }
  ]
