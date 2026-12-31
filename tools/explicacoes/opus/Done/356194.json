@@ -1,0 +1,31 @@
+{
+ "id": "356194",
+ "tituloSimples": "Criar apoios de emergência e adiar rendas após as tempestades de 2026",
+ "cardText": "Famílias, empresas e associações afetadas pelas tempestades de janeiro e fevereiro de 2026 teriam novos apoios. Certos arrendatários de imóveis danificados poderiam adiar rendas, e alguns despejos ficariam suspensos.",
+ "hoje": "O Governo já aprovou medidas para responder às tempestades de janeiro e fevereiro de 2026, incluindo apoios sociais até 1.074,26 euros por família.",
+ "oQueMudaria": [
+  "Nos territórios afetados, ficariam suspensos, sem prazo indicado, os fins de contrato de arrendamento pedidos pelo senhorio e a execução de hipotecas (cobrança da dívida através da casa) sobre a habitação própria permanente.",
+  "Parariam os despejos que pudessem deixar o arrendatário em situação frágil por falta de casa.",
+  "Nos imóveis danificados, as rendas dos meses de calamidade e dos três seguintes poderiam ser pagas nos 12 meses posteriores, em prestações mensais e sem penalizações.",
+  "Nas casas, isso exigiria perder mais de 20% do rendimento e gastar mais de 30% na renda. Nos espaços não habitacionais, os danos teriam de ter impossibilitado a atividade.",
+  "Um apoio de emergência daria duas vezes o IAS (valor de referência dos apoios sociais), mais 50% do IAS por membro adicional da família. Duraria até seis meses, renováveis uma vez.",
+  "Haveria dinheiro, sem devolução, para substituir bens essenciais e apoiar associações. Seriam compensados os custos extra de energia comprovados, causados por falhas prolongadas de eletricidade."
+ ],
+ "quemSeriaAfetado": "Famílias, arrendatários, senhorios, donos de casa com hipoteca e associações das zonas afetadas. As empresas poderiam ter acesso ao adiamento de rendas e à compensação de energia.",
+ "porque": "Quem propõe diz que as medidas do Governo deixaram falhas na proteção das famílias, dos arrendatários e das associações.",
+ "quando": "Começaria a valer no dia seguinte à publicação.",
+ "naPratica": "Uma família de três pessoas com despesas urgentes na casa danificada.\nHoje: o apoio social vai até 1.074,26 € por família.\nCom esta lei: 2 × IAS + 2 × 50% do IAS = 3 × IAS, sem passar o máximo a definir pelo Governo.\nDiferença: cada pessoa além da primeira acrescentaria metade do IAS.",
+ "sha256": "d189466e8bc0d255cefe28f6758500291f2c5c6b041d20adfbf052efafddf2af",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "Text is clear enough; the missing duration of the suspensions is stated, rent deferral is described once, and the measures covering companies are named.",
+  "lane": "source",
+  "strict": false
+ }
+}

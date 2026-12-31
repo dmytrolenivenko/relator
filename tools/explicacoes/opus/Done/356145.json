@@ -1,0 +1,31 @@
+{
+ "id": "356145",
+ "tituloSimples": "Recomendar ao Governo mais camas e equipas de cuidados paliativos para crianças",
+ "cardText": "As crianças com doença complexa ou avançada teriam mais camas, equipas de cuidados paliativos em todas as pediatrias e maternidades e apoio em casa. É uma recomendação ao Governo, que não o obriga.",
+ "hoje": "Segundo um inquérito de 2025 citado na proposta, o Alentejo e o Algarve não têm equipas de cuidados paliativos pediátricos. Só 40% das equipas dão apoio em casa, e de forma limitada. Nenhuma tem o pessoal mínimo exigido.",
+ "oQueMudaria": [
+  "O Governo deveria aumentar as camas e reforçar as equipas especializadas, com o objetivo de as ter em todos os serviços de pediatria e maternidades.",
+  "Deveria criar uma resposta efetiva no Alentejo e no Algarve.",
+  "Deveria haver apoio em casa, dado por equipas especializadas e por equipas generalistas que atendam um elevado número de crianças.",
+  "Os profissionais deveriam ter incentivos, como a progressão na carreira, e meios para prevenir o esgotamento. Os das equipas especializadas com horário nesta área deveriam ter formação específica.",
+  "Deveria ser reconhecida a necessidade de cuidados à grávida, ao feto e ao recém-nascido, e haver maior ligação aos cuidados de saúde primários e continuados.",
+  "Deveria haver alternativas ao internamento no hospital, com profissionais capacitados, para o cuidador descansar."
+ ],
+ "quemSeriaAfetado": "As crianças com doença complexa, avançada ou muito dependentes de tecnologia e as suas famílias. Também as grávidas, os recém-nascidos e os profissionais desta área.",
+ "porque": "Quem propõe diz que poucas crianças e jovens têm apoio especializado, o que deixa as famílias sem suporte. Quer também reduzir as diferenças entre regiões.",
+ "quando": "Não há prazo. É uma recomendação e caberia ao Governo decidir se e quando a seguia.",
+ "naPratica": "Uma família do Algarve cuida em casa de um filho com uma doença avançada.\nHoje: segundo o inquérito, a região não tem equipa de cuidados paliativos pediátricos.\nSe o Governo seguir a recomendação: haveria resposta na região, apoio em casa e uma alternativa ao hospital para os pais descansarem.\nDiferença: a família passaria a ter apoio especializado na região.\nA recomendação não obriga o Governo.",
+ "sha256": "d53705349722a6399abcba17de4f46d0ade489d37bc8fcb399fff62267289183",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "The reasons section clarifies the home-care item: the high number of children seen applies to the generalist teams.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356118",
+ "tituloSimples": "Aprovar o acordo entre a União Europeia e o Chile sobre comércio e parceria",
+ "cardText": "As empresas que negoceiam entre a União Europeia e o Chile deixariam de pagar a maior parte das taxas alfandegárias, com a aprovação de um acordo que também abriria mais os contratos públicos e os serviços.",
+ "hoje": "O acordo entre a União Europeia, os seus Estados-Membros e o Chile foi feito em Bruxelas, em 13 de dezembro de 2023. O Governo pede agora ao Parlamento que o aprove.",
+ "oQueMudaria": [
+  "Portugal aprovaria o Acordo-Quadro Avançado com o Chile, um acordo de parceria que inclui regras de comércio e investimento.",
+  "O acordo eliminaria a maior parte dos direitos aduaneiros (as taxas cobradas sobre produtos na fronteira), mas não todos. A proposta não diz quais ficariam.",
+  "O acesso aos contratos públicos seria alargado e o mercado de serviços seria aberto.",
+  "Os investidores teriam condições previsíveis.",
+  "O acordo ajudaria a prevenir a cópia ilegal de inovações e de produtos tradicionais da União Europeia."
+ ],
+ "quemSeriaAfetado": "As empresas e os investidores com negócios entre a União Europeia e o Chile. Também quem cria inovações ou faz produtos tradicionais da União Europeia.",
+ "porque": "Quem propõe diz que o acordo melhora a parceria com o Chile e reforça o papel da União Europeia na América do Sul. Diz também que assenta em valores partilhados, como a democracia e os direitos humanos.",
+ "quando": "A proposta não indica a data em que o acordo começaria a aplicar-se. A data de 13 de dezembro de 2023 é a do dia em que foi feito.",
+ "naPratica": "Uma empresa portuguesa quer vender ao Chile um produto que paga taxa na fronteira.\nHoje: a taxa é cobrada.\nCom o acordo em aplicação: a taxa acabaria, se o produto estivesse entre os abrangidos.\nDiferença: a venda deixaria de ter essa taxa. Se o produto ficasse de fora, a taxa manter-se-ia.",
+ "sha256": "9b6e36f09446200674a4874f51d7dc5083fb5be4287a72e02767ff81af89cd60",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "The text is short but clear; it gives no start date and does not detail exceptions, and the explanation says so.",
+  "lane": "source",
+  "strict": false
+ }
+}

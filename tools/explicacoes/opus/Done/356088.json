@@ -1,0 +1,31 @@
+{
+ "id": "356088",
+ "tituloSimples": "Mudar as regras para professores mudarem de escola por motivo de doença",
+ "cardText": "Os professores que pedem para mudar de escola por doença, sua ou de familiares a cargo, teriam resposta em 20 dias úteis após o pedido completo. Cuidar de um filho com deficiência profunda contaria para a prioridade.",
+ "hoje": "Os professores já podem pedir para mudar de escola por doença, sua ou de familiares a cargo. As regras foram alteradas em 2025. Quem propõe diz que as decisões dependem de critérios formais.",
+ "oQueMudaria": [
+  "O pedido teria de mostrar necessidade clínica de proximidade ou vantagem logística relevante para os cuidados. Quando se justificasse, a escola poderia ser no mesmo concelho ou num vizinho. Alguns docentes ficariam fora desta regra.",
+  "Cuidar de um filho com deficiência profunda (incapacidade de 60% ou mais e assistência permanente de outra pessoa) contaria no primeiro critério de prioridade. Outra doença com necessidade clínica mais intensa poderia passar à frente.",
+  "Poderia haver colocação sem vaga, quando necessária para os cuidados. Não contaria para a capacidade de acolhimento da escola, fixada em pelo menos 10% do quadro de professores.",
+  "Se a saúde do professor piorasse ou surgisse nova situação clínica durante o ano letivo, poderia fazer novo pedido. A colocação seria imediata e poderia ser sem vaga.",
+  "A decisão teria de sair em 20 dias úteis após o pedido estar completo. Sem resposta, ficaria aprovado.",
+  "A mudança duraria um ano escolar, renovável por mais dois se os requisitos se mantivessem. A reavaliação anual poderia ser dispensada em doença ou deficiência permanente e irreversível, certificada."
+ ],
+ "quemSeriaAfetado": "Professores com doença incapacitante ou com familiares doentes a cargo. Também as escolas que os recebem: se ficassem com professores a mais, o Governo autorizaria horários adicionais.",
+ "porque": "Quem propõe diz que esta mobilidade deve proteger quem precisa de cuidados, e não funcionar como um concurso por lugares.",
+ "quando": "No dia seguinte à publicação da lei.",
+ "naPratica": "Uma professora doente pede para mudar para uma escola perto do hospital onde é tratada.\nHoje: segundo quem propõe, a decisão depende de critérios formais.\nCom esta lei: mostraria a necessidade clínica com relatório médico. Sem decisão em 20 dias úteis após o pedido completo, ficaria aprovado.\nDiferença: a falta de resposta valeria como um sim.",
+ "sha256": "fa17c32e93c8aa7a49e3cf4bf892f7383221646e6831fc33adf231b44aa5632d",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "The articles support an honest explanation; the unclear points are worded as openly as the text leaves them.",
+  "lane": "source",
+  "strict": false
+ }
+}

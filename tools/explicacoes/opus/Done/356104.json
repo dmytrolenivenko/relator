@@ -1,0 +1,29 @@
+{
+ "id": "356104",
+ "tituloSimples": "Presumir tráfico quando alguém tem droga para mais de 10 dias de consumo",
+ "cardText": "Quem tivesse droga para mais de 10 dias de consumo médio passaria a ser tratado, à partida, como tendo-a para tráfico. Poderia afastar essa ideia se provasse que era só para consumo próprio.",
+ "hoje": "As regras sobre ter droga para consumo pessoal foram alteradas em 2023. Segundo quem propõe, essa mudança eliminou, na prática, o limite objetivo entre consumo e tráfico. Diz que basta alegar consumo próprio para justificar quantidades maiores.",
+ "oQueMudaria": [
+  "Comprar ou ter droga para mais de 10 dias de consumo médio de uma pessoa faria presumir que se destina a tráfico.",
+  "A pessoa poderia afastar essa presunção. Teria de apresentar prova bastante de que a droga era exclusivamente para consumo próprio.",
+  "A lei passaria a dizer expressamente que ter droga para consumo próprio, até ao limite de 10 dias, não é punível criminalmente. Quem propõe diz que o modelo de dissuasão do consumo se mantém.",
+  "Os ministros da Justiça e da Saúde fixariam em conjunto a quantidade média diária de cada droga."
+ ],
+ "quemSeriaAfetado": "Quem compra ou tem droga, em todo o país. Também as polícias, os tribunais e as comissões que tratam da dissuasão do consumo. As regiões autónomas manteriam as suas competências de saúde pública e prevenção.",
+ "porque": "Quem propõe diz que a lei de 2023 tornou menos clara a diferença entre consumo e tráfico e dificultou o combate aos pequenos traficantes. Diz querer repor limites objetivos sem voltar a tornar o consumo crime.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. A proposta não dá prazo para fixar as quantidades diárias.",
+ "naPratica": "Duas pessoas são apanhadas com droga e dizem que é para consumo próprio.\nHoje: segundo quem propõe, basta alegar consumo próprio, mesmo com quantidades maiores.\nCom esta lei, droga para 8 dias: se for para consumo próprio, não é crime.\nCom esta lei, droga para 15 dias: presume-se tráfico, salvo prova de consumo próprio.\nDiferença: acima de 10 dias, alegar deixa de bastar e é preciso provar.",
+ "sha256": "6456b094ec875fb90b458117ff348932570d7a93beef3e33c9a44d041a563168",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "The articles are clear; today's rules are described only through the proposers' account, so they are attributed.",
+  "lane": "source",
+  "strict": false
+ }
+}

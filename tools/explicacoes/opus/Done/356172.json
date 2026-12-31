@@ -1,0 +1,31 @@
+{
+ "id": "356172",
+ "tituloSimples": "Recomendar o alargamento da situação de calamidade a mais concelhos atingidos pelas tempestades",
+ "cardText": "Mais concelhos atingidos pelas tempestades de janeiro e fevereiro de 2026 passariam a estar em situação de calamidade, com efeitos retroativos. Os municípios teriam também mais apoio financeiro, recomenda a Assembleia ao Governo.",
+ "hoje": "O Governo declarou a calamidade em vários concelhos desde 28 de janeiro de 2026 e prolongou-a até 15 de fevereiro. Outros 49 concelhos ficaram em situação de contingência, de 5 a 15 de fevereiro.",
+ "oQueMudaria": [
+  "A calamidade seria alargada, entre outros, a Alenquer, Arruda dos Vinhos, Azambuja, Sobral de Monte Agraço, Arganil, Oliveira do Hospital, Tábua e aos concelhos da Lezíria do Tejo ainda de fora.",
+  "O Governo avaliaria depressa os danos nos concelhos em contingência. Os que cumprissem as condições seriam equiparados aos que estão em calamidade, com efeitos retroativos.",
+  "As comissões de coordenação regional, com as comunidades de municípios, fariam um relatório sobre os restantes concelhos. Estes seriam incluídos se cumprissem as condições.",
+  "A equipa criada para reconstruir a região Centro receberia orientação urgente para identificar as infraestruturas públicas com obras inadiáveis e definir prioridades, em conjunto com as entidades regionais e locais.",
+  "Seriam ativadas de imediato as ajudas financeiras aos municípios previstas no Decreto-Lei n.º 225/2009.",
+  "O Fundo de Emergência Municipal receberia logo um reforço extraordinário de dinheiro. A proposta não diz de quanto."
+ ],
+ "quemSeriaAfetado": "Os municípios atingidos que ficaram fora da calamidade e as suas populações, empresas e instituições. As ajudas financeiras destinam-se aos municípios.",
+ "porque": "Quem propõe diz que a calamidade abrange poucos municípios face aos danos e que falta um critério claro na escolha. Diz também que a declaração pode ajudar a obter mais dinheiro para reconstruir.",
+ "quando": "A proposta pede rapidez, mas não fixa prazos. O alargamento contaria desde que a primeira declaração de calamidade, de 30 de janeiro de 2026, teve efeito.",
+ "naPratica": "Uma pessoa vive em Alenquer, concelho atingido pelas tempestades.\nHoje: o concelho está fora da situação de calamidade.\nSe o Governo seguir a recomendação: Alenquer passaria a estar em calamidade, com efeitos retroativos.\nDiferença: passariam a aplicar-se ali as regras de proteção civil para a calamidade. A recomendação não obriga o Governo.",
+ "sha256": "7506b301a3b3de45712aac44afdc2e5ea9e144d9b75d8e37f36aec353d0c7448",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "Clear six-point recommendation; all points, conditions and the 225/2009 reference are kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

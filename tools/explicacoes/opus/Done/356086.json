@@ -1,0 +1,30 @@
+{
+ "id": "356086",
+ "tituloSimples": "Criar um programa permanente para medir e neutralizar a radioatividade em casas da Urgeiriça",
+ "cardText": "As casas e os espaços públicos que possam ter sido contaminados em zonas de minas de urânio, como a Urgeiriça, passariam a ter medições anuais de radioatividade e um plano de descontaminação.",
+ "hoje": "A área mineira da Urgeiriça já teve um plano de recuperação ambiental. Segundo quem propõe, parte dos antigos trabalhadores da Empresa Nacional de Urânio, já extinta, e familiares ainda vivem em casas construídas com materiais radioativos.",
+ "oQueMudaria": [
+  "Seria criado um programa permanente para medir e neutralizar a radioatividade. Abrangeria casas, os seus terrenos e instalações coletivas ou públicas, em zonas de minas de urânio, que possam ter sido contaminados.",
+  "As medições seriam anuais. Haveria um plano para descontaminar e reabilitar bairros, casas e ruas, ou reconstruir edifícios, quando a contaminação pudesse afetar a saúde de quem os usa.",
+  "Seria retirado o concentrado de óxido de urânio que existe na antiga Zona Industrial da Urgeiriça.",
+  "Haveria um orçamento planeado para a «descontaminação total de um ano». Não fica claro se um ano é o período do orçamento ou o prazo das obras.",
+  "A Empresa de Desenvolvimento Mineiro seria a responsável. Teria de entregar aos proprietários um certificado de que as obras cumprem as normas europeias e assegurar a manutenção e a garantia de trabalhos, materiais e equipamentos."
+ ],
+ "quemSeriaAfetado": "Moradores e proprietários de casas que possam ter sido contaminadas. Também a Empresa de Desenvolvimento Mineiro, que trabalharia com a associação dos antigos trabalhadores, as entidades de saúde locais e regionais e a Agência Portuguesa do Ambiente.",
+ "porque": "Quem propõe diz que viver nestas casas expôs trabalhadores e famílias, durante décadas, a radiação que agrava o risco de cancro. Defende que cabe ao Estado e à empresa responsável resolver o que falta.",
+ "quando": "A lei começaria a valer no dia seguinte ao da publicação. O Governo teria 60 dias, a contar da publicação, para fazer as regras de aplicação.",
+ "naPratica": "Uma família vive na Urgeiriça, numa casa construída com materiais da zona da mina.\nHoje: a casa pode continuar a expor a família a radiação.\nCom esta lei: a radioatividade seria medida todos os anos. Se o nível pudesse afetar a saúde, a casa entraria no plano de descontaminação ou reconstrução.\nDiferença: passaria a haver medições regulares e, depois das obras, um certificado para o proprietário.",
+ "sha256": "c67f22284e59619313ecc24146243312759efb3664080cf14ba5f348c6c1691f",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "Text is complete; the two ambiguous points (one-year budget, geographic scope) are kept as open as the text leaves them.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356175",
+ "tituloSimples": "Recomendar a proibição da apanha de perceves em maio na Costa Vicentina",
+ "cardText": "A apanha e a venda de perceves no Sudoeste Alentejano e Costa Vicentina ficariam proibidas em maio e de 15 de setembro a 15 de novembro, em vez de até 15 de dezembro, recomenda-se ao Governo.",
+ "hoje": "A apanha e a venda de perceves são proibidas entre 15 de setembro e 15 de dezembro. É o chamado defeso, a pausa que deixa a espécie renovar-se. A regra vem da Portaria n.º 385/2006, alterada em 2008.",
+ "oQueMudaria": [
+  "Passaria a haver dois períodos de proibição por ano, em vez de um.",
+  "O primeiro iria de 15 de setembro a 15 de novembro. Acabaria um mês mais cedo do que hoje.",
+  "O segundo seria novo e iria de 1 a 31 de maio.",
+  "Nos dois períodos, seriam proibidas a apanha e a venda de perceves."
+ ],
+ "quemSeriaAfetado": "Quem apanha perceves no Parque Natural do Sudoeste Alentejano e Costa Vicentina, para vender ou por lazer, e quem os comercializa.",
+ "porque": "Quem propõe diz que maio é um mês de intensa reprodução da espécie. Diz também que a regra atual está desatualizada face ao conhecimento científico.",
+ "quando": "A proposta não fixa uma data. A mudança só aconteceria se o Governo alterasse as regras atuais.",
+ "naPratica": "Uma pessoa apanha perceves na Costa Vicentina para vender.\nHoje: pode apanhá-los em maio, mas não no início de dezembro.\nSe o Governo seguir a recomendação: deixaria de poder em maio e passaria a poder no início de dezembro.\nDiferença: a pausa ficaria dividida em dois períodos. A recomendação não obriga o Governo.",
+ "sha256": "c5c0098860562c5ee3566994ddcc9adeba28aaf6f4b1c1777d3daa25bc0ede06",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "The text is clear; current and proposed closed periods are both stated, and all numbers are kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

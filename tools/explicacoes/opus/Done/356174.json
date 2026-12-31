@@ -1,0 +1,28 @@
+{
+ "id": "356174",
+ "tituloSimples": "Recomendar o fim da exigência de impostos em dia nos apoios às tempestades",
+ "cardText": "Famílias e empresas com casas ou instalações destruídas pelas tempestades de janeiro e fevereiro de 2026 poderiam ter apoio à reconstrução mesmo com dívidas ao fisco ou à Segurança Social. É uma recomendação ao Governo.",
+ "hoje": "Em fevereiro de 2026, o Governo criou apoios financeiros para reconstruir casas e instalações destruídas pelas tempestades. Para os receber, famílias e empresas têm de ter os impostos e as contribuições em dia.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que deixasse de exigir impostos e contribuições em dia para dar estes apoios à reconstrução.",
+  "Para isso, o Governo teria de alterar as duas regras que criaram os apoios: a Resolução do Conselho de Ministros n.º 17-A/2026, de 3 de fevereiro, e a Portaria n.º 63-A/2026/1, de 9 de fevereiro.",
+  "A mudança abrangeria os apoios ligados às tempestades que levaram o Governo a declarar a situação de calamidade em 30 de janeiro de 2026."
+ ],
+ "quemSeriaAfetado": "As famílias e as empresas com casas ou instalações destruídas por estas tempestades e que não têm os impostos ou as contribuições em dia.",
+ "porque": "Quem propõe diz que a exigência é injusta e desproporcionada para quem ficou muito vulnerável. Diz também que os apoios devem servir para reconstruir depressa, e não para premiar quem tem os impostos em dia.",
+ "quando": "A proposta não fixa um prazo para o Governo mudar as regras.",
+ "naPratica": "Uma família ficou com a casa destruída pela tempestade e tem um imposto em atraso.\nHoje: não cumpre uma das condições para receber o apoio à reconstrução.\nSe o Governo seguir a recomendação: o imposto em atraso deixaria de a excluir do apoio.\nDiferença: continuaria a ter de cumprir as outras condições que existam. A recomendação não obriga o Governo.",
+ "sha256": "d5b785c90a2b497b085fec9d37adf6f012540a0fcaf98ed03490ddd8c4060e29",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "Clear one-point recommendation; the two government acts to be changed are named once so their numbers are kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "356092",
+ "tituloSimples": "Recomendar ao Governo formação obrigatória para os técnicos das comissões de proteção de crianças",
+ "cardText": "Os técnicos das comissões de proteção de crianças e jovens passariam a ter formação obrigatória e certificada e requisitos mínimos de habilitações. As equipas seriam reforçadas, recomenda a Assembleia ao Governo.",
+ "hoje": "A lei de proteção de crianças e jovens em perigo (Lei n.º 147/99, de 1 de setembro) prevê comissões (CPCJ) com técnicos de várias áreas. Segundo quem propõe, não lhes exige formação especializada, e alguns também trabalham noutras entidades.",
+ "oQueMudaria": [
+  "Recomendaria ao Governo que fixasse requisitos mínimos de habilitações e competências técnicas para trabalhar nas CPCJ.",
+  "Recomendaria formação obrigatória e certificada, a nível nacional, para todos os técnicos das CPCJ. Incluiria áreas como proteção e psicologia infantil, trauma, avaliação de risco e intervenção familiar.",
+  "Recomendaria que apresentasse o relatório e as conclusões do grupo de trabalho nomeado em dezembro de 2024 para avaliar as CPCJ.",
+  "Recomendaria equipas mais estáveis, com profissionais suficientes e de várias áreas."
+ ],
+ "quemSeriaAfetado": "Os técnicos das CPCJ e as crianças, jovens e famílias que estas comissões acompanham. O Governo é quem recebe a recomendação.",
+ "porque": "Quem propõe diz que os casos são complexos e sensíveis e exigem preparação própria. Defende também que os técnicos trabalhem exclusivamente para a CPCJ, para haver mais disponibilidade e melhor resposta.",
+ "quando": "Não há data para o Governo agir. O relatório era esperado em março de 2025, o prazo passou para junho de 2025 e, segundo quem propõe, continua por apresentar.",
+ "naPratica": "Uma técnica de uma CPCJ acompanha uma criança com um trauma.\nHoje: segundo quem propõe, a lei não lhe exige formação especializada para estes casos.\nSe o Governo seguir a recomendação: teria de fazer formação certificada, que incluiria o trauma e a psicologia infantil.\nDiferença: a formação passaria a ser obrigatória. A recomendação não obriga o Governo.",
+ "sha256": "1005f6b166d32fe52b7fb45623e070cf8990513c7aad68b2a76b8493bc131f6b",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "The text is clear and complete; the law number and all dates are kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

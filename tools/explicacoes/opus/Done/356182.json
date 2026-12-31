@@ -1,0 +1,31 @@
+{
+ "id": "356182",
+ "tituloSimples": "Recomendar apoios a empresas, famílias, agricultores e municípios afetados pelas tempestades de 2026",
+ "cardText": "Empresas, trabalhadores, famílias, agricultores, setor do pescado e municípios afetados pelas tempestades de 2026 poderiam receber apoios para recuperar perdas, casas e infraestruturas. É uma recomendação ao Governo.",
+ "hoje": "As tempestades de janeiro e fevereiro de 2026 danificaram empresas, casas, explorações agrícolas e infraestruturas. Já há linhas de crédito para as empresas.",
+ "oQueMudaria": [
+  "O Estado de Calamidade iria até 30 de junho de 2026, prorrogável até 30 de setembro de 2026, em mais concelhos. Haveria isenção de portagens até ao fim de setembro, com reavaliação.",
+  "Parte dos empréstimos das empresas passaria a fundo perdido, com limites. Teriam de manter a atividade até ao reembolso e o emprego até, pelo menos, fevereiro de 2027.",
+  "Trabalhadores em lay-off (atividade suspensa, no todo ou em parte), sem formação possível, receberiam mais 33% da remuneração desse período, até 600 euros mensais. A empresa teria de manter o posto até dezembro de 2026.",
+  "Famílias com custos de recuperação da casa e bens essenciais acima de 10.000 euros, após seguros, teriam apoio. Em 2026, o esforço não passaria de 10% do rendimento do ano anterior, ou 30% com crédito à habitação.",
+  "Os agricultores teriam apoios até 100% dos custos aceites, pedidos simplificados até 50.000 euros e compensação anual até as novas culturas produzirem em pleno.",
+  "Os municípios teriam 85% dos investimentos de recuperação comparticipados. O setor do pescado teria compensações. Seria criado um fundo permanente para catástrofes naturais."
+ ],
+ "quemSeriaAfetado": "Empresas, trabalhadores, famílias, agricultores, setor do pescado e municípios afetados em Portugal continental.",
+ "porque": "Quem propõe diz que a dimensão dos prejuízos exige uma resposta pública robusta e coordenada.",
+ "quando": "Dependeria de decisões do Governo. A proposta não fixa data para criar os programas.",
+ "naPratica": "Uma família ganhou 20.000€ em 2025 e não tem crédito à habitação.\nHoje: pode ter de pagar o que o seguro não cobre.\nSe o Governo seguir a recomendação (não é obrigado):\nCustos de 8.000€: fica fora deste programa.\nCustos de 15.000€: esforço até 10% × 20.000€ = 2.000€ em 2026.",
+ "sha256": "98d3401628da479cb97def2457a6dbe7098dccea12cddf2b5f6c0040fb9e9e8c",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "The text settles the doubts: 10,000 euros is a real threshold, the up-to-100% grants refer to eligible costs, and measures for municipalities and the fish sector are described.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356187",
+ "tituloSimples": "Recomendar ao Governo uma tabela única e mais alta nos serviços remunerados da PSP e GNR",
+ "cardText": "Os polícias da PSP e os militares da GNR poderiam ter uma tabela única e valores mais altos nos serviços remunerados, atualizados todos os anos pela inflação, recomenda o texto ao Governo.",
+ "hoje": "Os serviços remunerados são policiamentos pedidos e pagos por entidades públicas ou privadas, por exemplo em jogos. Há duas tabelas, A e B, com valores diferentes. Em fevereiro de 2026, a Portaria n.º 64/2026/1 subiu a Tabela A de 2016 (Portaria n.º 298/2016) em 38%.",
+ "oQueMudaria": [
+  "O texto recomenda ao Governo que crie uma tabela única para os serviços remunerados da PSP e da GNR.",
+  "Para a fazer, o Governo consideraria um aumento de cerca de 65% sobre a Tabela A de 2016, em vez dos 38% já aplicados. Aos sábados, domingos e feriados, das 20:00 às 08:00, consideraria mais 10%.",
+  "Um serviço que abrangesse vários períodos seria pago pelo valor de cada um, e não pelo do período mais longo. A exceção seria quando o período mais longo fosse das 20:00 às 08:00.",
+  "A duração base seria de 3 horas. Poderia ser prolongada apenas 1 hora, com aviso até 30 minutos antes do fim do período inicial.",
+  "A tabela seria atualizada automaticamente todos os anos, segundo a inflação acumulada do ano anterior."
+ ],
+ "quemSeriaAfetado": "Os polícias da PSP e os militares da GNR que fazem serviços remunerados. Também as entidades públicas e privadas que os pedem e pagam.",
+ "porque": "Quem propõe diz que os valores não acompanham a inflação nem o custo de vida, após cerca de 10 anos sem revisão. Diz também que trabalho igual deve ter pagamento igual.",
+ "quando": "Não há prazo para o Governo agir. A atualização anual teria efeito a 1 de janeiro de cada ano.",
+ "naPratica": "Um polícia faz um serviço que, por hipótese, valia 100 € na Tabela A de 2016.\nHoje: 100 € + 38 € (38%) = 138 €.\nSe o Governo seguir a recomendação: 100 € + 65 € (cerca de 65%) = cerca de 165 €.\nDiferença: cerca de 27 € a mais. A recomendação não obriga o Governo.",
+ "sha256": "2ab1004bf9f433f6642a4a5e8865fdfed996c207228e1bb5923e15c4bba8dfd2",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "The text is clear and complete; both ordinance numbers, all percentages, hours and conditions are kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

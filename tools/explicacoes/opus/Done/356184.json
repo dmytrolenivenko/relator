@@ -1,0 +1,28 @@
+{
+ "id": "356184",
+ "tituloSimples": "Levar ao Parlamento o decreto-lei do lay-off nas zonas da tempestade Kristin",
+ "cardText": "Os trabalhadores em lay-off simplificado nas zonas da tempestade Kristin poderiam receber 100% do salário bruto normal, em vez de dois terços, se o Parlamento alterasse o decreto-lei como defende quem pede a apreciação.",
+ "hoje": "No lay-off simplificado, um regime de apoio criado para as zonas atingidas pela tempestade, o trabalhador recebe dois terços do salário bruto, nunca menos de 920 euros, o salário mínimo. Há outro apoio às empresas, para manter empregos, limitado a dois salários mínimos. Os dois não se acumulam.",
+ "oQueMudaria": [
+  "O Parlamento iria apreciar o decreto-lei que criou estes apoios. O pedido, por si só, não muda o que os trabalhadores recebem.",
+  "Quem pede a apreciação quer que o decreto-lei seja alterado. O pagamento no lay-off simplificado passaria a ser de 100% do salário bruto normal.",
+  "O pedido não traz a redação da alteração. Também fala em assegurar a totalidade do salário líquido, e não diz se haveria um limite máximo."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores em lay-off simplificado nas zonas atingidas pela tempestade Kristin que ganham mais do que o salário mínimo. Também as suas empresas e o Estado.",
+ "porque": "Quem propõe diz que o Governo anunciou 100% do salário líquido, até 2760 euros, com 80% pagos pela Segurança Social e 20% pelas empresas. Diz que o decreto-lei publicado ficou abaixo disso e corta salários.",
+ "quando": "O decreto-lei foi publicado a 5 de fevereiro de 2026 e o pedido é de 18 de fevereiro de 2026. Não há data para uma eventual alteração.",
+ "naPratica": "Dois trabalhadores estão em lay-off simplificado. Por hipótese, um ganha 920 € brutos e o outro 1 500 €.\nHoje: o primeiro recebe 920 €, o mínimo garantido. O segundo recebe 1 500 € × 2/3 = 1 000 €.\nSe o decreto-lei fosse alterado como se pede: receberiam 920 € e 1 500 €.\nDiferença: nada muda para o primeiro; o segundo teria mais 500 € brutos.",
+ "sha256": "c1bcbfbc8f2dad5ada388b6e3557866b0f84bf8ec60b4011644e2d6c7ffaabe0",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2026-12-31"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2026-12-31",
+  "reason": "The text only requests parliamentary review; 100% of gross pay is its stated aim, and the 2760 euro limit belongs to the Government's announcement.",
+  "lane": "source",
+  "strict": false
+ }
+}
