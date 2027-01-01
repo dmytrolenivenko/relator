@@ -1,0 +1,31 @@
+{
+ "id": "346029",
+ "tituloSimples": "Deixar de exigir impostos em dia para receber o subsídio de viagens das ilhas",
+ "cardText": "Os residentes e estudantes dos Açores e da Madeira deixariam de precisar de ter impostos e contribuições em dia para receber o subsídio das viagens. Na compra, pagariam apenas a sua parte, quando a plataforma digital o permitisse.",
+ "hoje": "O subsídio social de mobilidade ajuda a pagar viagens entre o continente e as ilhas, e entre os arquipélagos. Segundo quem propõe, as regras de janeiro de 2026 fazem o acesso depender de impostos e contribuições em dia.",
+ "oQueMudaria": [
+  "O subsídio deixaria de depender de impostos e contribuições em dia. O Governo não poderia criar outras condições de acesso por regulamento, nem poderiam ser pedidos documentos além dos previstos na lei.",
+  "Na compra, o passageiro pagaria apenas a sua parte. Se isso não fosse possível antes de a plataforma digital funcionar, pediria o subsídio desde a emissão do bilhete até 90 dias após o voo ou o regresso.",
+  "O Estado teria de assegurar balcões e apoio telefónico, com os Governos Regionais, para quem tem dificuldades digitais.",
+  "Quem não viajasse por um motivo extraordinário e comprovável, como uma emergência médica, não teria de devolver o subsídio. Nos outros casos de devolução, o prazo para pagar seria de pelo menos 10 dias úteis.",
+  "Acabariam as atuais regras do Governo sobre a plataforma e o cálculo do subsídio. O cálculo seria definido por decisão do Governo, depois de ouvidas as regiões.",
+  "Depois do período de transição, o subsídio passaria a chamar-se Tarifa Residente Insular. A proposta não diz quando acaba esse período."
+ ],
+ "quemSeriaAfetado": "Os residentes, as pessoas equiparadas a residentes e os estudantes com direito ao subsídio. O Estado teria de assegurar o atendimento.",
+ "porque": "Quem propõe diz que exigir impostos em dia trata os residentes das ilhas de forma diferente dos do continente. Defende também que não devem adiantar quantias elevadas.",
+ "quando": "Começaria a valer no dia seguinte ao da aprovação, com efeitos desde 7 de janeiro de 2026.",
+ "naPratica": "Uma residente na Madeira tem impostos em atraso e compra um bilhete para o continente.\nHoje: a dívida pode impedi-la de receber o subsídio.\nCom esta lei: a dívida não contaria. Se a plataforma ainda não permitisse pagar apenas a sua parte, pediria o subsídio até 90 dias após o voo.\nDiferença: teria acesso ao subsídio mesmo com a dívida, desde que cumprisse as outras condições.",
+ "sha256": "2de5517ee88bc5059d210cad30763997b8e5c5c0c23402ff3e30b01f93f42f23",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "The text settles the doubts: it starts the day after 'aprovação' with effects from 7 January 2026, and the new name applies after a transition period whose length it does not give.",
+  "lane": "source",
+  "strict": false
+ }
+}

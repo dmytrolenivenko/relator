@@ -1,0 +1,27 @@
+{
+ "id": "356080",
+ "tituloSimples": "Acabar com o adicional do imposto de circulação dos veículos a gasóleo",
+ "cardText": "Os donos de veículos a gasóleo das categorias A e B deixariam de pagar o adicional do imposto de circulação. A mudança começaria a valer com o Orçamento do Estado seguinte à publicação da lei.",
+ "hoje": "Os veículos a gasóleo das categorias A e B pagam um adicional ao Imposto Único de Circulação (IUC). O valor varia com a cilindrada e a idade do veículo. Está previsto no artigo 216.º da Lei n.º 82-B/2014, de 31 de dezembro.",
+ "oQueMudaria": [
+  "Acabaria o adicional do IUC cobrado aos veículos a gasóleo das categorias A e B, definidas no código deste imposto.",
+  "A proposta elimina apenas este adicional. Não altera o resto do IUC."
+ ],
+ "quemSeriaAfetado": "Os donos de veículos a gasóleo das categorias A e B que hoje pagam este adicional.",
+ "porque": "Quem propõe diz que o adicional foi criado como medida temporária, durante a assistência financeira ao país, e se mantém 10 anos depois. Diz também que pesa sobre famílias e trabalhadores que dependem de carros a gasóleo mais antigos.",
+ "quando": "A lei começaria a valer com o Orçamento do Estado seguinte à sua publicação.",
+ "naPratica": "Uma pessoa tem um carro a gasóleo da categoria A ou B, sujeito ao adicional.\nHoje: paga o IUC e ainda o adicional, que depende da cilindrada e da idade do carro.\nCom esta lei: pagaria o IUC sem o adicional.\nDiferença: pagaria menos, no valor exato do adicional que hoje lhe é cobrado.",
+ "sha256": "24c97d308f4cc6bfc73e625415d1d3807b2acd8f9bcee71813fc16ae40e087d8",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "Short, clear repeal; article 216 and all dates and conditions kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

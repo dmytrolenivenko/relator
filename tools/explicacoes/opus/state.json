@@ -1,11 +1,5 @@
 {
- "tries": {
-  "356163": {
-   "n": 1,
-   "sha256": "d63ab7c639c00d03a32c25f7308acdb6b3382ffbd9f20102dea560ef4ac54989",
-   "last": "number(s) the text does not support: 1999. Use figures that are in the text (rounded naturally is fine, with «cerca de»); an invented figure is only allowed in the «Na prática» example"
-  }
- },
+ "tries": {},
  "runs": [
   {
    "on": "2026-12-17T15:51:20.859Z",
@@ -669,6 +663,22 @@
    "cost": 0.556,
    "tokensIn": 57044,
    "tokensOut": 16705,
+   "stopped": "queue ended"
+  },
+  {
+   "on": "2027-01-01T08:08:13.298Z",
+   "event": "schedule",
+   "lane": "source",
+   "ok": 0,
+   "fixed": 0,
+   "todo": 0,
+   "written": 15,
+   "human": 0,
+   "retry": 0,
+   "calls": 8,
+   "cost": 1.021,
+   "tokensIn": 148446,
+   "tokensOut": 19125,
    "stopped": "queue ended"
   }
  ]

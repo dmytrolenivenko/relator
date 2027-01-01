@@ -1,0 +1,30 @@
+{
+ "id": "356163",
+ "tituloSimples": "Mudar as regras sobre o uso de armas de fogo pelas forças de segurança",
+ "cardText": "As forças de segurança poderiam usar arma de fogo para capturar suspeitos de crimes com pena superior a três anos, ou pessoas com armas, incluindo facas. O relato seria obrigatório mesmo com gravação.",
+ "hoje": "Já existe uma lei que diz em que situações as forças e serviços de segurança podem usar armas de fogo. Os polícias também já podem usar câmaras portáteis no corpo («bodycams»), que gravam imagem e som nas intervenções.",
+ "oQueMudaria": [
+  "A lei passaria a permitir o uso de arma de fogo para capturar, ou impedir a fuga, em duas situações alternativas.",
+  "A primeira é a pessoa ser suspeita de um crime que pode ter pena de prisão superior a três anos.",
+  "A segunda é a pessoa usar ou ter consigo certas armas: de fogo, com capacidade letal, elétricas que paralisam os músculos, brancas (como facas), explosivos, substâncias radioativas ou próprias para fabricar gases tóxicos ou asfixiantes.",
+  "A proposta não assinala quais destas armas são novas na lista.",
+  "Se uma câmara portátil gravasse o uso da arma de fogo, continuariam a aplicar-se as regras sobre relatar e comunicar o caso. A gravação nunca substituiria o relato, que seria sempre obrigatório."
+ ],
+ "quemSeriaAfetado": "Os agentes das forças e serviços de segurança. Também as pessoas que estes tentem capturar ou impedir de fugir nas situações descritas.",
+ "porque": "Quem propõe diz que quer dar maior proteção jurídica às forças e serviços de segurança. Diz também que quer mais transparência nos contactos com o público.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um agente usa a arma de fogo numa intervenção gravada pela sua câmara portátil.\nHoje: a câmara já pode gravar a intervenção, mas a lei das armas não tem um artigo próprio sobre essas gravações.\nCom esta lei: o agente teria de relatar o uso da arma, mesmo com tudo gravado.\nDiferença: ficaria escrito na lei que a gravação não substitui o relato.",
+ "sha256": "d63ab7c639c00d03a32c25f7308acdb6b3382ffbd9f20102dea560ef4ac54989",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "The text is clear enough: the conditions are alternatives («ou»), and the package says that new items in the weapons list are not marked.",
+  "lane": "source",
+  "strict": false
+ }
+}

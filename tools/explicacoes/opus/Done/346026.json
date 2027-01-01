@@ -1,0 +1,31 @@
+{
+ "id": "346026",
+ "tituloSimples": "Pagar só a sua parte do bilhete nas viagens das ilhas",
+ "cardText": "Os residentes e estudantes dos Açores e da Madeira pagariam apenas a sua parte do bilhete na compra, e o Estado pagaria o resto à transportadora. Até a plataforma digital o permitir, continuariam os reembolsos.",
+ "hoje": "O apoio chama-se subsídio social de mobilidade. Há procedimentos de reembolso e um mecanismo de crédito para reduzir a necessidade de os passageiros adiantarem dinheiro.",
+ "oQueMudaria": [
+  "O passageiro pagaria na compra a sua parte e o que passasse do valor máximo definido pelo Governo. O Estado pagaria o resto diretamente à transportadora, e o mecanismo de crédito acabaria.",
+  "O apoio passaria a chamar-se Direito Constitucional de Mobilidade. Deixaria de depender de impostos e contribuições em dia, e seria proibido exigir condições ou documentos além dos previstos na lei.",
+  "As regras do Governo não poderiam aumentar a parte paga pelo passageiro por o bilhete ser só de ida.",
+  "Quem não viajasse por sua responsabilidade, ou recebesse o apoio indevidamente, teria de devolver a parte do Estado. Seria ouvido antes e teria pelo menos 20 dias úteis para pagar.",
+  "Quem não devolvesse ficaria sem o apoio até regularizar a situação, e a dívida seria cobrada à força.",
+  "Se a transportadora cancelasse, o passageiro escolheria entre outro voo e o reembolso do que pagou."
+ ],
+ "quemSeriaAfetado": "Os residentes nas ilhas há pelo menos seis meses, as pessoas equiparadas a residentes e os estudantes. Também as transportadoras aéreas e marítimas.",
+ "porque": "Quem propõe diz que viajar entre as ilhas e o continente é uma questão de igualdade e coesão do território. Por isso, não deve depender de ter dinheiro para adiantar.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. O pagamento direto só se aplicaria por completo quando a plataforma validasse o direito na compra, o que seria anunciado no portal gov.pt.",
+ "naPratica": "Uma residente nos Açores compra um bilhete para o continente.\nHoje: pode ter de adiantar a parte do Estado e pedir o reembolso.\nCom esta lei: enquanto a plataforma não estivesse pronta, continuaria o reembolso. Depois, pagaria apenas a sua parte, mais o que passasse do valor máximo.\nDiferença: deixaria de adiantar a parte do Estado, mas teria de a devolver se faltasse ao voo por sua responsabilidade.",
+ "sha256": "63671c4e12165e9a95f63944216647160a40bf2043a70ad61f1cfd170b1353a4",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "The text settles the doubts: the 20 working days are for the passenger who must repay, and reimbursement procedures continue until the platform validates eligibility at purchase.",
+  "lane": "source",
+  "strict": false
+ }
+}

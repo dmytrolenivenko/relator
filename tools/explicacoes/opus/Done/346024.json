@@ -1,0 +1,28 @@
+{
+ "id": "346024",
+ "tituloSimples": "Permitir o estatuto de utilidade pública ao jornalismo sem fins lucrativos",
+ "cardText": "As organizações sem fins lucrativos que tenham o jornalismo como atividade principal passariam a poder receber o estatuto de utilidade pública, que dá direitos e benefícios, alguns com impacto financeiro.",
+ "hoje": "O estatuto de utilidade pública é um reconhecimento do Estado que dá direitos e benefícios, alguns com impacto financeiro. Pode ser dado a organizações de interesse geral, regional ou local que cooperem com a administração pública. O jornalismo sem fins lucrativos não aparece na lista de setores da lei.",
+ "oQueMudaria": [
+  "O jornalismo sem fins lucrativos passaria a ser um dos setores em que podem atuar as organizações com estatuto de utilidade pública.",
+  "As organizações sem fins lucrativos que tenham o jornalismo como atividade principal entrariam na lista de entidades que podem ter o estatuto.",
+  "As organizações deste setor ficariam dispensadas de uma das regras da lei do estatuto. A proposta não explica que regra é essa."
+ ],
+ "quemSeriaAfetado": "As organizações sem fins lucrativos que tenham o jornalismo como atividade principal.",
+ "porque": "Quem propõe diz que o jornalismo atravessa uma grave crise e é um bem público que o Estado deve apoiar. Diz também que a medida reconheceria o seu papel e incentivaria mais investimento, e mais diversificado, nestes órgãos.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação da lei.",
+ "naPratica": "Uma associação sem fins lucrativos tem como atividade principal um jornal local.\nHoje: o jornalismo sem fins lucrativos não está na lista de setores do estatuto de utilidade pública.\nCom esta lei: a associação poderia ter o estatuto com base no jornalismo, desde que cumprisse as outras condições.\nDiferença: o jornalismo passaria a contar para ter o estatuto, mas este não seria automático.",
+ "sha256": "a06be5db76ce318b3cc622150e0d51fdd8619259375fe30ab3798ff6a798b9e2",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "The text supports a full explanation; it does not reproduce the rule the exception refers to, nor detail the benefits, and the package says so plainly.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "356084",
+ "tituloSimples": "Recomendar energia de emergência para manter os serviços essenciais a funcionar",
+ "cardText": "Serviços essenciais, como a água, a saúde ou as comunicações, deveriam ter energia de emergência adequada, com pelo menos 72 horas de autonomia sempre que tecnicamente possível. É uma recomendação ao Governo.",
+ "hoje": "O Decreto-Lei n.º 22/2025, de 19 de março, define como se identificam e reforçam as entidades críticas, que asseguram serviços essenciais. Aplica em Portugal uma diretiva europeia. Depois disso, houve o apagão de 28 de abril de 2025 e a tempestade Kristin.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que continuasse a reforçar os serviços essenciais e as entidades e infraestruturas críticas nacionais de que dependem, segundo as regras já existentes.",
+  "Recomendaria que as entidades críticas tivessem energia de emergência adequada à natureza e à importância de cada infraestrutura.",
+  "Essa energia poderia vir de baterias que evitam cortes (UPS), de geradores ou de soluções combinadas com energia renovável e armazenamento.",
+  "Os sistemas deveriam ligar-se automaticamente. A autonomia seria adequada à importância da infraestrutura e, sempre que tecnicamente possível, de pelo menos 72 horas.",
+  "Deveria haver testes periódicos, incluindo com os equipamentos em carga, e registos e planos de manutenção documentados."
+ ],
+ "quemSeriaAfetado": "As entidades críticas e as suas infraestruturas, em áreas como energia, água, saúde, comunicações e redes digitais. Também as pessoas que usam esses serviços.",
+ "porque": "Quem propõe diz que o apagão e a tempestade mostraram a vulnerabilidade destas infraestruturas. Diz também que os outros serviços essenciais dependem da eletricidade e que é preciso prevenir, não apenas reagir às crises.",
+ "quando": "O texto não fixa prazos. Por ser uma recomendação, não obriga o Governo a agir.",
+ "naPratica": "Uma entidade crítica que abastece água fica sem eletricidade da rede.\nHoje: aplicam-se as regras em vigor para as entidades críticas.\nSe o Governo seguir a recomendação: a energia de emergência ligar-se-ia automaticamente e duraria pelo menos 72 horas, se tecnicamente possível.\nDiferença: haveria energia de emergência testada para manter o serviço. A recomendação não obriga o Governo.",
+ "sha256": "aa67fb62f95146fb7c938d7efac190f28a0be86c943dff4569d5e12f45a4aa29",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "Clear recommendation; every number, date and condition kept, including the decree-law reference.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "356064",
+ "tituloSimples": "Recomendar ao Governo mais camas e equipas de cuidados paliativos para crianças",
+ "cardText": "As crianças que precisam de cuidados paliativos passariam a ter mais camas e equipas especializadas reforçadas, no SNS e através de acordos com os setores privado e social, recomenda a Assembleia ao Governo.",
+ "hoje": "Quem propõe diz que cerca de 8 mil menores precisam de cuidados paliativos todos os anos e que 90% das crianças morrem sem chegar a tê-los. Contando todas as idades, cerca de 100 mil doentes são referenciados por ano e 30% recebem apoio especializado, segundo dados de 2024 da associação do setor.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que aumentasse o número de camas de cuidados paliativos para crianças. Estes cuidados aliviam a dor e dão apoio a quem tem uma doença grave.",
+  "Recomendaria também que reforçasse as equipas especializadas.",
+  "O reforço seria feito através do SNS e de acordos com os setores privado e social. A proposta não diz quantas camas ou profissionais seriam acrescentados."
+ ],
+ "quemSeriaAfetado": "As crianças que precisam de cuidados paliativos. Também o SNS, as equipas especializadas e as entidades privadas e sociais que fizessem acordos.",
+ "porque": "Quem propõe diz que a resposta atual é insuficiente e que as crianças são quem mais sofre com isso. Diz também que nenhuma das equipas existentes tem os recursos mínimos e que a cobertura é quase inexistente no Alentejo e no Algarve.",
+ "quando": "A proposta não fixa um prazo para o Governo fazer este reforço.",
+ "naPratica": "Uma criança com uma doença grave precisa de cuidados paliativos.\nHoje: pode não chegar a ter acompanhamento especializado.\nSe o Governo seguir a recomendação: haveria mais camas e equipas reforçadas, no SNS ou em entidades privadas e sociais com acordo.\nDiferença: haveria mais oferta de cuidados para crianças como esta. A recomendação não obriga o Governo.",
+ "sha256": "72345cbfff33e0b3aeff26b4287ac022aec465752b44d4ad8b15db8cafc07f0c",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "The text confirms 30% of about 100 thousand referred patients a year (all ages, APCP, 2024) and about 8 thousand minors needing care each year; it gives no base or period for the 90%, so its wording is kept and attributed.",
+  "lane": "source",
+  "strict": false
+ }
+}

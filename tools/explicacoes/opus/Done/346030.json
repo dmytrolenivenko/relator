@@ -1,0 +1,27 @@
+{
+ "id": "346030",
+ "tituloSimples": "Pedir ao Parlamento que aprecie a criação da Agência para a Investigação e Inovação",
+ "cardText": "A criação da nova Agência para a Investigação e Inovação, decidida pelo Governo, seria apreciada no Parlamento. O pedido critica a fusão que lhe dá origem, mas não propõe alterações concretas.",
+ "hoje": "O Governo já publicou o decreto-lei (uma lei feita pelo Governo) que cria a Agência para a Investigação e Inovação, uma entidade pública empresarial. A criação faz-se com a transformação da Agência Nacional de Inovação e a fusão da Fundação para a Ciência e a Tecnologia.",
+ "oQueMudaria": [
+  "O Parlamento passaria a apreciar o decreto-lei que cria a agência e aprova as suas regras.",
+  "O pedido, por si só, não altera as regras da agência. Também não diz se o objetivo é acabar com o decreto-lei ou mudá-lo."
+ ],
+ "quemSeriaAfetado": "O pedido dirige-se ao Parlamento. O decreto-lei em causa diz respeito às duas entidades envolvidas, aos investigadores, às instituições de ensino superior e a quem trabalha em inovação.",
+ "porque": "Quem propõe diz que não se conhece um estudo independente que mostre a necessidade da mudança e que faltou uma consulta pública ampla. Diz também que a fusão centraliza competências e não responde bem aos problemas da ciência.",
+ "quando": "O decreto-lei foi publicado a 24 de dezembro de 2025 e o pedido tem data de 21 de janeiro de 2026. O pedido não indica quando a agência começa a funcionar.",
+ "naPratica": "Uma investigadora quer saber o que vai acontecer à Fundação para a Ciência e a Tecnologia.\nHoje: o decreto-lei do Governo, já publicado, prevê a fusão da fundação na criação da nova agência.\nCom este pedido: os deputados apreciariam esse decreto-lei no Parlamento.\nDiferença: a decisão do Governo passaria a ser examinada também pelo Parlamento. O pedido não muda, por si só, as regras para a investigadora.",
+ "sha256": "2ab5bee2140561b8b70c3a17db151349cdcb201077a5ba8220cbd4c037a91c40",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "The text supports an honest explanation: it only requests parliamentary scrutiny of a published decree-law, and the start date and intended outcome are stated as open.",
+  "lane": "source",
+  "strict": false
+ }
+}

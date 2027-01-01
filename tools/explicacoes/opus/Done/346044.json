@@ -1,0 +1,28 @@
+{
+ "id": "346044",
+ "tituloSimples": "Recomendar ao Governo um plano nacional de inteligência artificial no SNS",
+ "cardText": "O Serviço Nacional de Saúde passaria a ter um plano nacional para usar inteligência artificial, se o Governo seguir esta recomendação. A proposta não define as medidas do plano.",
+ "hoje": "Quem propõe diz que o SNS tem muita procura, falta de pessoal e cada vez mais burocracia. Diz também que isso causa atrasos evitáveis e perda de tempo dos profissionais de saúde.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que adotasse um Plano Nacional de Inteligência Artificial no SNS. O Governo não ficaria obrigado a fazê-lo.",
+  "O conteúdo do plano ficaria em aberto. A recomendação não fixa medidas, custos nem regras de segurança.",
+  "A automatização de registos, a gestão de agendas e a ajuda na triagem (decidir quem é atendido primeiro) aparecem como vantagens da tecnologia, não como medidas recomendadas."
+ ],
+ "quemSeriaAfetado": "Os utentes e os profissionais do SNS, se o plano avançasse. A recomendação dirige-se ao Governo.",
+ "porque": "Quem propõe diz que a inteligência artificial reduz a burocracia, liberta tempo para os doentes e pode dar um acesso mais rápido ao SNS. Defende que seja usada com regras claras e supervisão humana, sem substituir a decisão clínica.",
+ "quando": "A proposta não fixa um prazo para o Governo adotar o plano.",
+ "naPratica": "Uma médica do SNS gasta parte do dia a fazer registos.\nHoje: faz esses registos sem um plano nacional que oriente o uso de inteligência artificial.\nSe o Governo seguir a recomendação: haveria um plano nacional, que poderia incluir a automatização de registos.\nDiferença: passaria a haver um plano, mas o efeito no trabalho dela dependeria do que lá ficasse escrito.\nA recomendação não obriga o Governo.",
+ "sha256": "b40633e22be78c9e9e7ebe049c5f5935e9770b46383b7d9a8eb08f60976790f8",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "The text has one recommendation (adopt the plan); automation, scheduling and triage appear only as reasons, and the package says so.",
+  "lane": "source",
+  "strict": false
+ }
+}

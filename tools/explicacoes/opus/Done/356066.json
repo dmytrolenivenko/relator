@@ -1,0 +1,30 @@
+{
+ "id": "356066",
+ "tituloSimples": "Recomendar isenção temporária de IVA para reparar casas afetadas pela tempestade Kristin",
+ "cardText": "As famílias com casas em municípios em calamidade pela tempestade Kristin poderiam ficar temporariamente isentas de IVA nos materiais e serviços de reparação. Poderiam também recuperar o IVA de certos geradores, recomenda a Assembleia ao Governo.",
+ "hoje": "Segundo o texto, as famílias afetadas tiveram de pagar o IVA por inteiro. Isso aconteceu na compra de materiais para proteger e reparar as casas e na compra de geradores durante as falhas de eletricidade.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo uma isenção excecional e temporária de IVA nos materiais comprovadamente destinados a tornar as casas habitáveis de imediato, como lonas ou telas impermeáveis.",
+  "A isenção abrangeria também os materiais de construção e os serviços necessários para reabilitar, reparar ou reconstruir essas casas.",
+  "O IVA dos geradores seria devolvido se a compra tivesse ocorrido entre 28 de janeiro de 2026 e o «início do mês de fevereiro de 2026».",
+  "Os geradores teriam de se destinar, comprovadamente, a casas nos municípios em calamidade. Teriam também de servir para responder a falhas de eletricidade causadas pelo mau tempo.",
+  "Os procedimentos seriam simples, por exemplo com comprovativos da compra e de residência ou de utilização do produto nas zonas afetadas."
+ ],
+ "quemSeriaAfetado": "As pessoas com casas nos municípios abrangidos pela situação de calamidade declarada devido à tempestade Kristin. O Governo prepararia as medidas com a Autoridade Tributária.",
+ "porque": "Quem propõe diz que cobrar o IVA por inteiro numa calamidade é um encargo desproporcionado. Defende que ninguém deve ser penalizado por despesas impostas por circunstâncias alheias à sua vontade.",
+ "quando": "A proposta não fixa o dia final para a compra dos geradores, nem a duração da isenção. Também não esclarece se a isenção abrange materiais já comprados.",
+ "naPratica": "Uma família num município em calamidade comprou um gerador a 29 de janeiro de 2026, por falta de luz causada pela tempestade. Agora precisa de materiais para reparar a casa.\nHoje: paga o IVA por inteiro nas duas compras.\nSe o Governo seguir a recomendação: poderia recuperar o IVA do gerador e comprar os materiais sem IVA, com comprovativos.\nDiferença: deixaria de suportar esse imposto. A recomendação não obriga o Governo.",
+ "sha256": "bb10dbac372b2b2eece41c0411eab16a9cbf22c6e7b97cec641f023d8f345d08",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "The text gives no exact end date for generator purchases and does not say whether the exemption covers materials already bought; both gaps are stated plainly.",
+  "lane": "source",
+  "strict": false
+ }
+}

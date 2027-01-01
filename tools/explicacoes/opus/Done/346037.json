@@ -1,0 +1,30 @@
+{
+ "id": "346037",
+ "tituloSimples": "Recomendar ao Governo uma carreira própria para motoristas de transportes coletivos municipais",
+ "cardText": "Os motoristas dos serviços municipalizados de transporte coletivo poderiam passar a ter uma carreira própria, com formação específica e outra tabela salarial. É uma recomendação ao Governo, para negociar com os representantes dos trabalhadores até ao final de 2026.",
+ "hoje": "Estes motoristas estão na carreira geral de assistente operacional. A carreira própria que tinham, a de Agente Único de Transportes Coletivos, acabou em 2008. Segundo o texto, a função exige carta de categoria D ou superior, certificados de motorista e de transporte de crianças, e formação em primeiros socorros.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que negociasse, com urgência, uma carreira especial para estes motoristas, urbanos e não urbanos. A negociação seria com os representantes dos trabalhadores da Administração Pública.",
+  "O Governo deveria considerar a exigência de formação e certificados específicos para entrar na carreira. Deveria também considerar o reconhecimento de que a função é especializada e de risco.",
+  "Os salários deveriam ter em conta as responsabilidades e os horários, incluindo turnos e trabalho noturno.",
+  "A tabela salarial partiria da que existia até 2008, corrigida com os aumentos legais e a inflação média acumulada até 2025.",
+  "A carreira existiria só na Administração Local, sem impacto financeiro direto no Orçamento do Estado. Quem propõe diz que a aplicação dependeria da vontade e do orçamento das autarquias que a adotassem."
+ ],
+ "quemSeriaAfetado": "Os motoristas dos serviços municipalizados de transporte coletivo, urbano e não urbano. Também as autarquias que optassem por adotar a carreira.",
+ "porque": "Quem propõe diz que a carreira geral não reconhece a especialização destes motoristas e os desmotiva. Diz também que é cada vez mais difícil preencher vagas, o que afeta a frequência, a fiabilidade e a segurança dos transportes.",
+ "quando": "A negociação e a aprovação legal deveriam ficar concluídas até ao final de 2026. A carreira teria efeitos a partir do início do ano civil seguinte.",
+ "naPratica": "Uma motorista conduz autocarros num serviço municipalizado, com turnos à noite.\nHoje: está na carreira geral de assistente operacional.\nSe o Governo seguir a recomendação e a autarquia adotar a carreira: teria uma carreira própria, com salários que têm em conta os turnos e o trabalho noturno.\nDiferença: passaria de uma carreira geral para uma específica da sua função.\nA recomendação não obriga o Governo.",
+ "sha256": "f32883f964a06ef6fac41b7f174abbfb71085c72b02b65349cd57d03212d4f26",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "The text is complete and clear; the package follows its four recommendations and the stated reasons.",
+  "lane": "source",
+  "strict": false
+ }
+}

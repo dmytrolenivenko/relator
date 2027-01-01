@@ -1,0 +1,29 @@
+{
+ "id": "356085",
+ "tituloSimples": "Alargar a compensação por morte aos ex-trabalhadores das minas de urânio que fiquem viúvos",
+ "cardText": "Os ex-trabalhadores das minas de urânio passariam a ter direito a compensação se o cônjuge morresse de cancro. Se o ex-trabalhador já não estivesse vivo, a compensação iria para os filhos.",
+ "hoje": "A lei já dá uma compensação aos familiares dos ex-trabalhadores da Empresa Nacional de Urânio que morreram por exposição a radioatividade. Segundo quem propõe, falta prever o caso contrário: quando morre o cônjuge e o ex-trabalhador sobrevive.",
+ "oQueMudaria": [
+  "O ex-trabalhador mineiro abrangido pela lei passaria a ter direito a compensação se o seu cônjuge, ou pessoa equiparada, morresse de cancro (neoplasia maligna).",
+  "A nova regra não menciona a necessidade de ligar esse cancro à radiação.",
+  "Se, nesse caso, o ex-trabalhador já não estivesse vivo, a compensação pela morte do cônjuge seria dada aos filhos.",
+  "A proposta não indica o valor da compensação."
+ ],
+ "quemSeriaAfetado": "Os ex-trabalhadores da Empresa Nacional de Urânio abrangidos pela lei cujo cônjuge, ou equiparado, morra de cancro. Também os filhos, quando o ex-trabalhador já não estiver vivo.",
+ "porque": "Quem propõe diz que a lei tem uma lacuna. Diz que as famílias também foram afetadas pelo trabalho nas minas, através de roupas, construções ou ambiente contaminados.",
+ "quando": "Valeria no dia seguinte à publicação, com efeitos a partir do Orçamento do Estado seguinte. O Governo decidiria os efeitos financeiros no ano em curso, conforme o dinheiro disponível, e teria 60 dias para regulamentar.",
+ "naPratica": "Uma mulher casada com um ex-trabalhador das minas de urânio morre de cancro.\nHoje: segundo quem propõe, a lei não prevê compensação para o marido, por ser ele o ex-trabalhador.\nCom esta lei: o marido teria direito à compensação. Se ele já tivesse morrido, o direito seria dos filhos.\nDiferença: a morte do cônjuge do ex-trabalhador também passaria a dar direito a compensação.",
+ "sha256": "0a53195f4adeed05cb263b2322c6377ba66190494400cbc59d77a6d221da800a",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "The new rule is clear: it requires death of the spouse by malignant neoplasm and states no radiation link; children come in only if no worker survives.",
+  "lane": "source",
+  "strict": false
+ }
+}

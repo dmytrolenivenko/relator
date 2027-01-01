@@ -1,0 +1,31 @@
+{
+ "id": "356072",
+ "tituloSimples": "Recomendar ao Governo que reveja a avaliação de desempenho dos enfermeiros",
+ "cardText": "Os enfermeiros, enfermeiros especialistas e enfermeiros gestores poderiam passar a ter uma avaliação de desempenho adaptada a cada categoria, com critérios equivalentes para os diferentes tipos de contrato. É uma recomendação ao Governo.",
+ "hoje": "A avaliação dos enfermeiros segue a Portaria n.º 242/2011, que adaptou à enfermagem o SIADAP, o sistema de avaliação da função pública. É anterior ao Decreto-Lei n.º 71/2019, que reconheceu as categorias de enfermeiro especialista e enfermeiro gestor.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que a avaliação incluísse as categorias de enfermeiro, enfermeiro especialista e enfermeiro gestor. Teria em conta as competências, responsabilidades e funções de cada uma.",
+  "Os critérios seriam equivalentes para enfermeiros com contrato de trabalho em funções públicas e com contrato individual de trabalho.",
+  "Os indicadores seriam claros, mensuráveis, verificáveis e ajustados à prática da enfermagem, para evitar demasiada margem de decisão de quem avalia.",
+  "Passariam a contar fatores como a formação contínua certificada, as funções diferenciadas, o trabalho extraordinário registado e o tempo de serviço relevante para progredir na carreira.",
+  "A avaliação seria ligada aos sistemas informáticos clínicos e administrativos. Os registos identificariam a categoria de cada profissional e permitiriam seguir os atos praticados.",
+  "O sistema seria acompanhado e revisto periodicamente, com resultados públicos sobre a progressão, a retenção de profissionais e a qualidade dos cuidados."
+ ],
+ "quemSeriaAfetado": "Os enfermeiros abrangidos por este sistema de avaliação, nas três categorias. O Governo teria a seu cargo a revisão das regras.",
+ "porque": "Quem propõe diz que a avaliação não acompanhou as mudanças na carreira. Diz também que isso afeta a motivação, a progressão, a retenção de profissionais e a qualidade dos cuidados.",
+ "quando": "A proposta não fixa um prazo para o Governo rever as regras.",
+ "naPratica": "Uma enfermeira especialista fez formação certificada e tem trabalho extraordinário registado.\nHoje: é avaliada por regras anteriores à criação da sua categoria.\nSe o Governo seguir a recomendação: a avaliação teria em conta a sua categoria, a formação e esse trabalho.\nDiferença: as funções de especialista passariam a estar expressamente previstas na avaliação. A recomendação não obriga o Governo.",
+ "sha256": "ad32a638d0619a9ee109dbaa5434e6726baf26913eb92c1640f0b285525afd49",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "The text is clear and complete; both legal act numbers (242/2011 and 71/2019) are kept.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "346048",
+ "tituloSimples": "Recomendar ao Governo apoios para quem foi afetado pelas depressões Ingrid e Kristin",
+ "cardText": "As pessoas, autarquias, empresas, cooperativas e instituições sociais afetadas pelas depressões Ingrid e Kristin teriam apoios que hoje só se aplicam aos incêndios, recomenda a Assembleia ao Governo. Haveria também apoio para associações de animais.",
+ "hoje": "As depressões causaram pelo menos 6 mortes e estragos por todo o país, sobretudo em Leiria e Coimbra. O Fundo de Emergência Municipal tem 10 milhões de euros em 2026. Quem propõe diz que os apoios criados em 2025 só se aplicam aos incêndios.",
+ "oQueMudaria": [
+  "O Governo ativaria depressa o auxílio financeiro aos municípios (Decreto-Lei 225/2009, de 14 de setembro). Se se justificasse, reforçaria o Fundo de Emergência Municipal (artigo 112.º, n.º 3, do Orçamento do Estado para 2026).",
+  "Os apoios dos incêndios (Decreto-Lei 98-A/2025, de 24 de agosto) chegariam aos afetados: famílias com carência ou perda de rendimentos, reconstrução de casas permanentes, alojamento urgente e recuperação da natureza.",
+  "Empresas, cooperativas e trabalhadores independentes diretamente afetados teriam isenção temporária, total ou parcial, de contribuições sociais. Haveria incentivos para manter empregos, se provada a necessidade, e para independentes com rendimento diretamente afetado.",
+  "Os prazos para pagar impostos e contribuições seriam alargados.",
+  "A Segurança Social teria mais técnicos e equipas próprias para acelerar os apoios ao rendimento. As instituições sociais solidárias com as zonas afetadas também teriam apoio.",
+  "Associações de animais e centros de recolha oficial afetados teriam um apoio extraordinário para alimentação e prejuízos. Se necessário, subiria a verba do bem-estar animal (artigo 125.º, n.º 4, do mesmo Orçamento)."
+ ],
+ "quemSeriaAfetado": "Pessoas, autarquias, empresas, cooperativas, trabalhadores independentes, instituições sociais, associações de animais e centros de recolha afetados pelas duas depressões.",
+ "porque": "Quem propõe diz que a situação exige ação rápida, além da declaração de calamidade. Diz também que os 10 milhões de euros do fundo podem não chegar.",
+ "quando": "A proposta pede rapidez e urgência, mas não fixa datas.",
+ "naPratica": "Uma trabalhadora independente perdeu rendimento diretamente por causa da depressão Kristin.\nHoje: os apoios criados para os incêndios não se aplicam ao seu caso.\nSe o Governo seguir a recomendação: poderia ter isenção, total ou parcial, de contribuições e um incentivo financeiro.\nDiferença: passaria a ter acesso a esses apoios. A recomendação não obriga o Governo.",
+ "sha256": "5f61957ab77a097dc055ed0609e951ac6f9b4e6a1b8dd3c565be7b9ef9cd7920",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "Text is clear and complete; law and article numbers are kept once each, next to a plain description, because the checks require them.",
+  "lane": "source",
+  "strict": false
+ }
+}

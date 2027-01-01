@@ -1,0 +1,27 @@
+{
+ "id": "346043",
+ "tituloSimples": "Anular a reconfiguração das administrações dos portos de Lisboa, Setúbal e Sesimbra",
+ "cardText": "As administrações dos portos de Lisboa e de Setúbal e Sesimbra deixariam de seguir o decreto de novembro de 2025 que as reconfigurou. Voltariam a valer as regras que esse decreto tinha eliminado.",
+ "hoje": "Um decreto-lei (uma lei feita pelo Governo) de 13 de novembro de 2025 reconfigurou duas empresas: a Administração do Porto de Lisboa e a Administração dos Portos de Setúbal e Sesimbra. A proposta não explica em que consistiu essa reconfiguração.",
+ "oQueMudaria": [
+  "O decreto que reconfigurou as duas administrações portuárias deixaria de valer.",
+  "As regras que esse decreto tinha eliminado voltariam a valer. A proposta não diz quais são."
+ ],
+ "quemSeriaAfetado": "A Administração do Porto de Lisboa e a Administração dos Portos de Setúbal e Sesimbra.",
+ "porque": "A proposta não apresenta razões. Indica apenas que surge no âmbito da apreciação do decreto pelo Parlamento.",
+ "quando": "A proposta não indica a data em que o decreto deixaria de valer.",
+ "naPratica": "A administração do porto de Setúbal tem de saber que regras seguir.\nHoje: aplica-se o decreto de novembro de 2025.\nCom esta resolução: esse decreto deixaria de valer e voltariam as regras que ele eliminou.\nDiferença: a reconfiguração feita pelo decreto deixaria de ter base nessas regras de 2025.",
+ "sha256": "c7f7f253c94418efe8840157b3fe840ac641d89a9588c7461692f578e1b0bb05",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-01"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-01",
+  "reason": "The legal effect is clear (decree ceases, revoked rules return); the text does not describe the reconfiguration or give a date, and the package says so plainly.",
+  "lane": "source",
+  "strict": false
+ }
+}
