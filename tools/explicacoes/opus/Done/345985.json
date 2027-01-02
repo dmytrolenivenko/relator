@@ -1,0 +1,31 @@
+{
+ "id": "345985",
+ "tituloSimples": "Integrar o trabalho doméstico no Código do Trabalho e mudar as suas regras",
+ "cardText": "Os trabalhadores domésticos passariam a estar abrangidos pelo Código do Trabalho. Receberiam pelo menos mais 25% se juntassem tarefas da casa e cuidados a pessoas, e o tempo de disponibilidade contaria como trabalho.",
+ "hoje": "O trabalho doméstico tem uma lei própria, de 1992, fora do Código do Trabalho. O horário normal é de 40 horas por semana, mas só conta o trabalho efetivo. O descanso de quem vive na casa pode ser interrompido para cuidar de idosos ou crianças até 3 anos.",
+ "oQueMudaria": [
+  "O trabalho doméstico passaria para o Código do Trabalho, com as regras gerais e algumas próprias. A lei de 1992 acabaria.",
+  "Quem juntasse tarefas da casa e cuidados a crianças, idosos ou doentes receberia pelo menos mais 25% do salário.",
+  "O tempo de disponibilidade contaria para o limite de 40 horas semanais. Para quem vive na casa, seria definido por acordo, pelo menos 7 dias antes de se aplicar.",
+  "Se um acidente impedisse o trabalho noutros empregos, as seguradoras de todos eles responderiam em conjunto pela reparação.",
+  "As visitas de inspeção à casa teriam de ser avisadas com pelo menos 48 horas. A inspeção e o empregador poderiam combinar outras formas de controlo.",
+  "Quem vive na casa teria direito a um espaço independente e privado. Se o contrato acabasse no período experimental, teria pelo menos 15 dias para sair. Falhar nas condições do alojamento daria multa."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores domésticos adultos com trabalho regular, as famílias que os empregam e as seguradoras. Ficariam de fora trabalhos ocasionais, tarefas pontuais intermitentes, voluntariado e serviços prestados através de empresas com fins lucrativos.",
+ "porque": "Quem propõe diz que manter uma lei à parte dá menos proteção a estes trabalhadores. Defende que a lei geral pode abrangê-los e respeitar as particularidades da profissão.",
+ "quando": "Começaria a valer 30 dias após a publicação. O Governo teria 90 dias para criar as regras de aplicação, incluindo sobre acidentes de trabalho.",
+ "naPratica": "Uma pessoa limpa uma casa e cuida de um idoso da família. Supondo um salário de 1 000 €:\nHoje: recebe 1 000 €, sem acréscimo obrigatório por juntar funções.\nCom esta lei: 1 000 € × 25% = 250 €; 1 000 € + 250 € = 1 250 €, no mínimo.\nDiferença: pelo menos mais 250 €.",
+ "sha256": "d030d104c396f1a3477cbcddc1bebacf177cec91d3321290d4df336961e283d1",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "The text is clear: the 7 days are minimum notice before the agreed availability time applies, and the extra pay is at least 25%.",
+  "lane": "source",
+  "strict": false
+ }
+}

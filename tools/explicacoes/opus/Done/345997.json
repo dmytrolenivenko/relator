@@ -1,0 +1,30 @@
+{
+ "id": "345997",
+ "tituloSimples": "Recomendar ao Governo que dê prioridade à aguardente do Douro no Vinho do Porto",
+ "cardText": "O Vinho do Porto e o Moscatel do Douro passariam a usar, com prioridade, aguardente feita de uvas da região do Douro. A recomendação ao Governo inclui incentivos à destilação regional e maior controlo da origem.",
+ "hoje": "A aguardente junta-se ao Vinho do Porto para parar a fermentação. Segundo o texto, a esmagadora maioria vem de fora da região. O «benefício», a quantidade de mosto que pode dar Vinho do Porto, desceu 36% em 2025 face aos dois anos anteriores.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo regras para dar prioridade à aguardente de uvas do Douro no fabrico do Vinho do Porto e do Moscatel do Douro.",
+  "Recomendaria um programa de incentivo à destilação na região, para aproveitar as uvas e o vinho a mais. Os pequenos e médios viticultores teriam prioridade, e o programa deveria ajudar a estabilizar os preços pagos à produção.",
+  "O controlo junto do instituto público dos vinhos do Douro e do Porto seria reforçado. Haveria um registo rigoroso da origem e das características técnicas da aguardente usada.",
+  "A redução das importações de aguardente passaria a fazer parte dos planos ambientais da região, para reduzir emissões de carbono e reaproveitar recursos.",
+  "O Governo deveria avaliar a revisão da forma de fixar o «benefício», para que não sirva para baixar o rendimento dos produtores quando os custos sobem."
+ ],
+ "quemSeriaAfetado": "Os viticultores do Douro, com prioridade para os pequenos e médios no programa de incentivo. Também as empresas que fazem estes vinhos e o instituto público que os controla.",
+ "porque": "Quem propõe diz que usar uvas da região ajudaria a escoar a produção a mais e reduziria o transporte de aguardente de fora. Diz também que reforçaria a autenticidade do Vinho do Porto.",
+ "quando": "A proposta não marca uma data para o Governo agir. Por ser uma recomendação, não o obriga.",
+ "naPratica": "Um pequeno viticultor do Douro tem uvas a mais, que não pode usar para Vinho do Porto.\nHoje: pode vendê-las a baixo valor para vinho de mesa ou ficar sem comprador.\nSe o Governo seguir a recomendação: essas uvas poderiam servir para fazer aguardente para o Vinho do Porto, com apoio à destilação.\nDiferença: teria mais uma saída para as uvas. A recomendação não obriga o Governo.",
+ "sha256": "4f45631e1b1330d954ab8174b4832377aa12b17e8bfa268f35844568b98cf064",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "Clear recommendation; the 200-300 million litres is in the text but covers wine and by-products for distillation, not spirit, so it is described that way; the 36% baseline is «biénio anterior» as written.",
+  "lane": "source",
+  "strict": false
+ }
+}

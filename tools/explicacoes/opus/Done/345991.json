@@ -1,0 +1,28 @@
+{
+ "id": "345991",
+ "tituloSimples": "Retirar à Segurança Social a cobrança de dívidas à caixa dos advogados e solicitadores",
+ "cardText": "As dívidas à caixa de previdência dos advogados e solicitadores deixariam de ser cobradas à força pela Segurança Social. Esses processos caberiam aos tribunais cíveis, que tratam de conflitos entre particulares.",
+ "hoje": "A Caixa de Previdência dos Advogados e Solicitadores (CPAS) paga pensões de reforma e subsídios por invalidez a estes profissionais. Uma alteração à lei, feita em 2020, deu à Segurança Social o poder de cobrar as contribuições em dívida a esta caixa.",
+ "oQueMudaria": [
+  "O instituto que gere as finanças da Segurança Social deixaria de poder abrir e preparar processos de execução (cobrança forçada) por dívidas à CPAS.",
+  "Ficaria claro que esses processos cabem aos tribunais cíveis, que tratam de conflitos entre particulares.",
+  "Para isso, deixariam de valer duas normas da lei que criou os serviços de cobrança da Segurança Social: o n.º 4 do artigo 2.º e o artigo 18.º-A do Decreto-Lei n.º 42/2001."
+ ],
+ "quemSeriaAfetado": "Os advogados, solicitadores e agentes de execução com dívidas à CPAS. Também a própria caixa, a Segurança Social e os tribunais cíveis.",
+ "porque": "Quem propõe diz que o Estado não deve cobrar dívidas de entidades que não administra e que não fazem parte da Segurança Social. Diz também que a CPAS vive só das contribuições dos seus membros e que estas não são impostos.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação. A proposta não diz o que aconteceria aos processos já em curso.",
+ "naPratica": "Uma advogada tem contribuições em atraso à CPAS.\nHoje: a Segurança Social pode abrir um processo para cobrar a dívida à força.\nCom esta lei: a Segurança Social já não o poderia fazer. O processo correria num tribunal cível.\nDiferença: muda quem trata da cobrança. A dívida não desaparece.",
+ "sha256": "e6bb8caa35141f4d5ab4a0703dc75633c88675008a7d3cc8a94ca2e966d8f3bc",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "Text is clear; the revoked provisions are cited once so that the numbers 4, 2, 18, 42 and 2001 are kept, as the doubt asks.",
+  "lane": "source",
+  "strict": false
+ }
+}

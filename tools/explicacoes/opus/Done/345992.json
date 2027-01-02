@@ -1,0 +1,27 @@
+{
+ "id": "345992",
+ "tituloSimples": "Baixar o IVA do gás engarrafado para a taxa mínima",
+ "cardText": "O gás propano, butano e as suas misturas, vendidos em garrafa, passariam a ter a taxa mínima de IVA. A mudança chegaria com o Orçamento do Estado seguinte à publicação da lei.",
+ "hoje": "O gás engarrafado não está na lista de produtos com a taxa mínima de IVA. Segundo quem propõe, a rede de gás natural concentra-se nos principais centros urbanos e deixa de fora vastas áreas rurais.",
+ "oQueMudaria": [
+  "O gás propano, o butano e as suas misturas entrariam na lista de produtos com a taxa mínima de IVA, o imposto incluído no preço do que se compra.",
+  "A descida aplicar-se-ia ao gás vendido em garrafa. A proposta não fixa o preço da garrafa."
+ ],
+ "quemSeriaAfetado": "As pessoas que compram gás engarrafado, incluindo famílias sem acesso à rede de gás natural. Também quem vende este gás, que passaria a aplicar a nova taxa.",
+ "porque": "Quem propõe diz que a medida reduz o peso da energia no orçamento das famílias e a diferença de preços face a Espanha. Diz também que promove a coesão entre territórios.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à publicação da lei. A proposta não indica um dia certo.",
+ "naPratica": "Uma família vive numa zona rural sem gás natural e aquece a água com gás de garrafa.\nHoje: compra a garrafa sem a taxa mínima de IVA.\nCom esta lei: a mesma garrafa teria a taxa mínima de IVA.\nDiferença: a parte do preço que é imposto seria menor. O preço final dependeria também do valor cobrado pelo vendedor.",
+ "sha256": "d2fd4c8332d855e964703da45d4c385e6a5bde1f8f7b9915a692c68cf9d8f7bb",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "Short, clear text: adds bottled propane, butane and their mixtures to the list of goods with the lowest VAT rate.",
+  "lane": "source",
+  "strict": false
+ }
+}

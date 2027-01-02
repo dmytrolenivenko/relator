@@ -1,0 +1,31 @@
+{
+ "id": "346011",
+ "tituloSimples": "Recomendar ao Governo que cumpra os prazos e planos da Lei de Bases do Clima",
+ "cardText": "Municípios e entidades regionais receberiam dinheiro específico para planos climáticos, e o país teria limites de emissões para 2026-2030, planos por setor e relatórios em falta. É uma recomendação ao Governo.",
+ "hoje": "A Lei de Bases do Clima fixa metas, planos e prazos. Segundo quem propõe, mais de metade dos municípios não aprovou o seu plano climático. Faltam também relatórios, planos por setor e a Estratégia Industrial Verde.",
+ "oQueMudaria": [
+  "Municípios e comissões de coordenação e desenvolvimento regional receberiam financiamento específico para aprovar e atualizar os seus planos climáticos.",
+  "O Governo entregaria ao Parlamento um relatório sobre segurança climática em 2024-2025. Declararia zonas críticas onde a qualidade do ambiente ameace, ou possa ameaçar, a saúde ou a segurança, com medidas especiais de proteção civil.",
+  "Seriam aprovados os orçamentos de carbono (limites totais de emissões) para 2026-2030. O texto chama «quadriénio» a este período, mas refere que estes orçamentos cobrem cinco anos.",
+  "Cada setor teria planos de cinco anos para reduzir emissões e adaptar-se ao clima, com urgência nos prioritários. A Estratégia Industrial Verde também seria aprovada com urgência.",
+  "O Governo identificaria as leis que chocam com os objetivos climáticos. Apresentaria ainda uma revisão das regras de concessão, prospeção e exploração de hidrocarbonetos (como petróleo e gás), para as compatibilizar com as metas climáticas.",
+  "As contas anuais do Estado mostrariam as medidas climáticas, o dinheiro executado e a redução de emissões estimada. Haveria regras para partilhar informação sobre o risco climático dos ativos financeiros."
+ ],
+ "quemSeriaAfetado": "O Governo, os municípios e as comissões regionais. Também os setores económicos com planos próprios e quem vive em zonas críticas.",
+ "porque": "Quem propõe diz que a lei tem sofrido atrasos sistemáticos e que isso compromete a segurança e a qualidade de vida das pessoas.",
+ "quando": "Relatório de segurança climática: até 31 de março de 2026. Orçamentos de carbono: primeiro trimestre de 2026. Leis em conflito e hidrocarbonetos: primeiro semestre de 2026. O resto não tem data.",
+ "naPratica": "Um município ainda não aprovou o seu plano climático.\nHoje: o plano está em atraso face ao prazo da lei.\nSe o Governo seguir a recomendação: o município receberia dinheiro específico para o aprovar.\nDiferença: passa a ter financiamento próprio para o plano. A recomendação não obriga o Governo.",
+ "sha256": "e1ff2bb20509dc8b812e001dcee50aaf95a5482fda9444e9923e620e8fb00f21",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "Text is clear; the «quadriénio 2026-2030» slip is in the original and is flagged, and the hydrocarbons review is now described.",
+  "lane": "source",
+  "strict": false
+ }
+}

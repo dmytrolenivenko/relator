@@ -1,0 +1,30 @@
+{
+ "id": "346010",
+ "tituloSimples": "Recomendar ao Governo que facilite às empresas descontar créditos fiscais nos impostos",
+ "cardText": "As empresas poderiam pedir no Portal das Finanças para descontar créditos fiscais nos impostos que devem e consultar o saldo disponível em tempo real. É uma recomendação ao Governo.",
+ "hoje": "As empresas já podem pedir para descontar créditos fiscais (valores de imposto a seu favor) nas dívidas de impostos. O fisco tem 10 dias para decidir; sem resposta, presume-se aceite. As faturas que o Estado lhes deve não entram.",
+ "oQueMudaria": [
+  "As empresas poderiam pedir esse desconto na sua área do Portal das Finanças. O desconto continuaria a depender de um pedido e a abranger créditos fiscais.",
+  "O fisco teria equipas dedicadas a estes pedidos, para decidir em 10 dias úteis.",
+  "As empresas poderiam ver em tempo real, no Portal das Finanças, o saldo que podem descontar.",
+  "O Governo fixaria um calendário vinculativo, com uma fase de testes e a extensão a todas as empresas.",
+  "Todos os anos seria publicado um relatório com o número de empresas que fizeram descontos, o valor total, os prazos médios de decisão e a percentagem de micro, pequenas e médias empresas beneficiadas."
+ ],
+ "quemSeriaAfetado": "As empresas com impostos a pagar e créditos fiscais a seu favor. Também a Autoridade Tributária e Aduaneira (o fisco), que trataria os pedidos.",
+ "porque": "Quem propõe diz que o Estado exige impostos a horas, mas paga tarde às empresas. Defende uma conta-corrente com descontos automáticos entre dívidas e créditos, para aliviar a tesouraria.",
+ "quando": "Testes até «31 de junho de 2026», data que não existe, porque junho tem 30 dias. Extensão a todas as empresas até 31 de dezembro de 2026. Relatório até 31 de março de cada ano.",
+ "naPratica": "Uma pequena empresa tem um crédito fiscal e um imposto por pagar.\nHoje: pode pedir o desconto de um no outro, com um requerimento individual.\nSe o Governo seguir a recomendação: veria o saldo em tempo real e faria o pedido no Portal das Finanças.\nDiferença: passa a ter consulta e pedido na sua área do portal, mas continua a ter de pedir. A recomendação não obriga o Governo.",
+ "sha256": "b71a1d33584221a6885b532084bf9f91a357da92e2074ed88c91f278f585c244",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "The impossible date «31 de junho de 2026» is in the original and is flagged; the recommendations provide for offsetting on request, while automatic offsetting appears only in the stated aims.",
+  "lane": "source",
+  "strict": false
+ }
+}

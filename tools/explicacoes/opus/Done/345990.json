@@ -1,0 +1,31 @@
+{
+ "id": "345990",
+ "tituloSimples": "Dar pelo menos 25 dias de férias e permitir faltar no aniversário",
+ "cardText": "Os trabalhadores do privado teriam pelo menos 25 dias úteis de férias por ano, e os funcionários públicos 25 a 28, conforme a idade. Todos poderiam faltar no dia de anos sem perder salário.",
+ "hoje": "Os trabalhadores têm direito a 22 dias úteis de férias por ano. Na administração pública soma-se um dia por cada 10 anos de serviço. Faltar no dia de anos já é um direito em vários setores, por acordos coletivos de trabalho.",
+ "oQueMudaria": [
+  "No setor privado, as férias passariam a ter, no mínimo, 25 dias úteis por ano.",
+  "Na administração pública seriam 25 dias úteis até completar 39 anos, 26 até completar 49, 27 até completar 59 e 28 a partir dos 59. Contaria a idade completada até 31 de dezembro desse ano.",
+  "Todos poderiam faltar no dia de anos, sem perder salário nem outros direitos. O dia contaria como trabalhado.",
+  "A falta passaria para o dia útil seguinte se o aniversário calhasse em descanso semanal, feriado ou tolerância de ponto. O mesmo aconteceria se o trabalhador não pudesse faltar por razões alheias a si.",
+  "Quem nasceu a 29 de fevereiro faltaria no dia útil seguinte, nos anos sem esse dia. Quem trabalha por turnos poderia escolher o dia útil seguinte ao aniversário.",
+  "Ninguém poderia perder direitos. Mudanças na organização do tempo de trabalho exigiriam ouvir antes os representantes dos trabalhadores ou, se não existirem, os próprios, e aviso escrito com pelo menos sete dias de antecedência."
+ ],
+ "quemSeriaAfetado": "Todos os trabalhadores do setor privado e da administração pública, seja qual for o tipo de contrato. Também os seus empregadores.",
+ "porque": "Quem propõe diz que a medida devolve direitos retirados aos trabalhadores e equilibra melhor o tempo de trabalho e o tempo de vida. Diz também que muitos gastam hoje um dia de férias para festejar os anos.",
+ "quando": "Começaria a valer com a aprovação do Orçamento do Estado seguinte à publicação da lei.",
+ "naPratica": "Uma trabalhadora do privado e um funcionário público de 45 anos, com menos de 10 anos de serviço.\nHoje: cada um tem 22 dias úteis de férias.\nCom esta lei: ela teria pelo menos 25 (25 - 22 = 3 dias a mais). Ele teria 26 (26 - 22 = 4 dias a mais).\nDiferença: mais férias, e ambos poderiam faltar no dia de anos sem perder salário.",
+ "sha256": "ae945184226c3d6fd6ff7796767bb3b7c8a512da722a0eb724e9b33cbe597f6b",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "The official text gives all four age bands and clear birthday rules, which resolves the doubt.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "345979",
+ "tituloSimples": "Proibir o comércio com colonatos ilegais em territórios ocupados",
+ "cardText": "Importar ou vender bens de colonatos ilegais em territórios ocupados, contratar os seus serviços ou extrair recursos desses territórios passaria a ser crime, com pena de prisão até 5 anos, salvo algumas exceções.",
+ "hoje": "A proposta não explica que regras existem hoje para este comércio. Descreve a ocupação de terras palestinianas por Israel e a criação de colonatos ilegais, ou seja, povoações de civis do país ocupante em território ocupado.",
+ "oQueMudaria": [
+  "Importar ou vender bens produzidos, no todo ou em parte, por colonos ilegais num território ocupado passaria a ser crime. Contratar serviços de colonatos também.",
+  "Seria igualmente crime extrair recursos naturais de um território ocupado ou das suas águas, como petróleo, minerais, madeira ou produtos agrícolas.",
+  "A pena seria de prisão até 5 anos. A tentativa também seria punida.",
+  "Não haveria crime com o consentimento de uma entidade que Portugal reconheça como autoridade legítima do território. Também não haveria se os bens, serviços ou recursos tivessem outra origem.",
+  "Contariam os territórios confirmados como ocupados por tribunais internacionais ou indicados em regulamento do Governo. O Governo teria de publicar e manter uma lista."
+ ],
+ "quemSeriaAfetado": "Os cidadãos portugueses, quem reside em Portugal, as empresas e outras organizações com atividade no país. O Governo ficaria responsável pela lista de territórios.",
+ "porque": "Quem propõe diz que a comunidade internacional deve responder à violência de Israel contra os palestinianos e à ocupação, incluindo com um boicote económico.",
+ "quando": "Teria efeitos no dia seguinte ao da aprovação. A proposta diz também que a entrada em vigor segue as regras gerais, sem explicar como se conjugam as duas datas.",
+ "naPratica": "Uma loja em Portugal quer vender fruta produzida por um colono ilegal num território ocupado.\nHoje: a proposta não refere nenhuma pena para esta venda.\nCom esta lei: vender ou importar essa fruta seria crime, com prisão até 5 anos.\nDiferença: a venda só não seria crime com o consentimento da autoridade legítima do território.",
+ "sha256": "20c8b102c35b68ab7ddf2abc9e47a42efabb1cb98a94fb478788ee54a0f4363d",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "Sale is expressly punished like import; the text itself says effects start the day after approval, alongside the general entry-into-force rules, and both are reported.",
+  "lane": "source",
+  "strict": false
+ }
+}

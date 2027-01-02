@@ -1,0 +1,29 @@
+{
+ "id": "346006",
+ "tituloSimples": "Recomendar ao Governo medidas para tornar o gás de botija mais acessível",
+ "cardText": "As famílias vulneráveis manteriam o apoio à compra de gás de botija durante 2026, com acesso mais simples. Os revendedores poderiam guardar mais botijas sem licença. É uma recomendação ao Governo.",
+ "hoje": "Existe um apoio extraordinário para famílias vulneráveis, a «Botija de Gás Solidária». Segundo quem propõe, permite-lhes comprar botijas por 15 euros, abaixo do preço de venda ao público. Os revendedores podem guardar até 20 botijas sem licença.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que mantivesse o apoio «Botija de Gás Solidária» para as famílias vulneráveis durante o ano de 2026.",
+  "Recomendaria também que o pedido deste apoio fosse mais simples e que o apoio fosse divulgado junto dos consumidores.",
+  "Recomendaria ainda que os revendedores pudessem guardar mais botijas sem licença. A proposta não fixa o novo limite.",
+  "Esse aumento deveria ser feito de forma a garantir que a poupança no transporte e armazenamento chegasse ao preço pago pelos consumidores."
+ ],
+ "quemSeriaAfetado": "As famílias vulneráveis que usam gás de botija, os revendedores e os restantes consumidores deste gás.",
+ "porque": "Quem propõe diz que, em 5 anos, o preço subiu até 36% no butano e quase 28% no propano. Diz também que guardar mais botijas reduziria custos e baixaria o preço final.",
+ "quando": "O apoio seria mantido durante o ano de 2026. Não há prazo para aumentar o número de botijas que se podem guardar sem licença.",
+ "naPratica": "Uma família vulnerável cozinha com gás de botija.\nHoje: segundo quem propõe, com o apoio pode comprar uma botija por 15 euros.\nSe o Governo seguir a recomendação: o apoio continuaria durante 2026 e seria mais simples de pedir.\nDiferença: a família manteria o desconto, com menos burocracia e deslocações.\nA recomendação não obriga o Governo.",
+ "sha256": "7d090b3d2726768397386803c0dead2fbbc9bb389825d1a7ab71a3d1ce729f6d",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "The text settles the doubt: it says vulnerable families can get bottles «com um custo de 15 euros», so 15 euros is the price paid, stated only in the reasons and attributed there.",
+  "lane": "source",
+  "strict": false
+ }
+}

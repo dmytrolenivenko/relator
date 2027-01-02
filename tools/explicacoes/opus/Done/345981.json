@@ -1,0 +1,30 @@
+{
+ "id": "345981",
+ "tituloSimples": "Proibir menores de 18 anos de trabalhar em touradas e de assistir",
+ "cardText": "Os menores de 18 anos deixariam de poder assistir a touradas e trabalhar nelas, mesmo como amadores. Também não poderiam participar em escolas de toureio, grupos de forcados e festas com contacto direto com touros.",
+ "hoje": "Os artistas e auxiliares profissionais das touradas têm de ter pelo menos 16 anos. Os amadores e os forcados não profissionais podem ser mais novos, com comunicação à comissão de proteção de crianças e jovens. Para assistir, a idade mínima é 12 anos.",
+ "oQueMudaria": [
+  "Os artistas e auxiliares de touradas teriam de ter pelo menos 18 anos, fossem profissionais ou amadores.",
+  "As touradas passariam a ser espetáculos para maiores de 18 anos.",
+  "Em caso de dúvida sobre a idade, o promotor teria de recusar a entrada. A exceção seria um dos pais ou um adulto identificado garantir que a pessoa não é menor e responsabilizar-se.",
+  "Os menores não poderiam participar em escolas de toureio com aulas práticas, em grupos de forcados, nem em festas populares com contacto direto com animais bravos ou outros bovinos.",
+  "Violar as regras de entrada daria multa de 250 a 2500 euros para pessoas e de 500 a 15 000 euros para empresas e outras entidades. Violar os limites de idade para trabalhar ou participar também seria punido."
+ ],
+ "quemSeriaAfetado": "Os menores de 18 anos que assistem a touradas ou participam nelas. Também os promotores de espetáculos, as escolas de toureio, os grupos de forcados e quem organiza festas com touros.",
+ "porque": "Quem propõe diz que a violência das touradas pode prejudicar a saúde mental das crianças. Lembra que um comité das Nações Unidas recomendou a Portugal a idade mínima de 18 anos, sem exceção.",
+ "quando": "Começaria a valer no dia seguinte ao da publicação.",
+ "naPratica": "Um jovem de 17 anos quer ver uma tourada e é forcado amador.\nHoje: tem idade para assistir e pode participar no grupo de forcados.\nCom esta lei: não poderia fazer nenhuma das duas coisas, mesmo acompanhado pelos pais.\nDiferença: teria de esperar até aos 18 anos.",
+ "sha256": "6263bd5e6e20b48ab50498aa88c0f218587cf674d8338b2b528fa7bb9536c9b9",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "The text is clear: under-18s are barred, and the accompanying adult only vouches that the person is not a minor, so it is no exception.",
+  "lane": "source",
+  "strict": false
+ }
+}

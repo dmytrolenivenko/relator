@@ -1,0 +1,28 @@
+{
+ "id": "346004",
+ "tituloSimples": "Recomendar ao Governo que pague mais depressa a fornecedores e a bombeiros",
+ "cardText": "Os fornecedores do Estado passariam a receber, em média, em 30 dias, e o financiamento das associações de bombeiros seria revisto para pagar os seus serviços a tempo. É uma recomendação ao Governo.",
+ "hoje": "Segundo o texto, as entidades públicas tinham 720,6 milhões de euros de pagamentos em atraso no final de novembro de 2025. A Liga dos Bombeiros Portugueses dizia, no final de 2025, que faltava pagar cerca de 30 milhões de euros pelo transporte de doentes urgentes.",
+ "oQueMudaria": [
+  "A Assembleia recomendaria ao Governo que acelerasse a redução do prazo médio de pagamento das faturas a fornecedores do Estado para 30 dias.",
+  "Recomendaria também que mudasse o modelo de financiamento do Estado às associações humanitárias de bombeiros. O objetivo seria pagar de forma justa e a tempo os serviços feitos em nome do Estado e ajudar a sustentar estas associações.",
+  "O Governo deveria ainda estudar regras especiais com um prazo máximo para as entidades públicas pagarem os serviços dos bombeiros. Essas regras abrangeriam também as dívidas já vencidas. A proposta não diz qual seria esse prazo."
+ ],
+ "quemSeriaAfetado": "As empresas que fornecem bens e serviços ao Estado e as associações humanitárias de bombeiros. Também as entidades públicas que lhes devem dinheiro, incluindo as da saúde.",
+ "porque": "Quem propõe diz que os atrasos deixam as empresas sem dinheiro disponível, sobretudo as micro, pequenas e médias. Diz também que as dívidas da saúde dificultam a subsistência dos bombeiros e a compra de equipamento.",
+ "quando": "A proposta não marca uma data para o Governo agir. Por ser uma recomendação, não o obriga.",
+ "naPratica": "Uma associação de bombeiros transporta um doente urgente para o hospital e espera que uma entidade pública lhe pague.\nHoje: o pagamento pode chegar com atraso.\nSe o Governo seguir a recomendação: o financiamento seria revisto e seria estudado um prazo máximo para pagar.\nDiferença: a associação poderia vir a ter um prazo máximo para receber, se essas regras fossem criadas. A recomendação não obriga o Governo.",
+ "sha256": "de2e24a62608e9edae487fcb0bb0feff147dcc89775ab8e85923d4ce2181faa8",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "Short, clear recommendation text; all three points and the figures are confirmed by the official text.",
+  "lane": "source",
+  "strict": false
+ }
+}

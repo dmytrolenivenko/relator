@@ -1,0 +1,31 @@
+{
+ "id": "345989",
+ "tituloSimples": "Manter os acordos coletivos de trabalho em vigor até serem substituídos",
+ "cardText": "Os acordos coletivos de trabalho deixariam de caducar por decisão de uma só parte e valeriam até serem substituídos. Também não poderiam ser menos favoráveis ao trabalhador do que a lei.",
+ "hoje": "Um acordo coletivo pode caducar (deixar de valer) por decisão de uma só parte. Depois, sem novo acordo, mantêm-se efeitos em algumas matérias, como o salário e o horário. Fora das matérias protegidas, um acordo pode ser menos favorável ao trabalhador do que a lei.",
+ "oQueMudaria": [
+  "O acordo coletivo continuaria a valer enquanto não fosse substituído por outro. As regras sobre a caducidade seriam eliminadas.",
+  "Os acordos coletivos só poderiam afastar a lei para melhorar as condições do trabalhador. O contrato individual só poderia afastar o acordo coletivo pela mesma razão.",
+  "As condições de um acordo só poderiam ser substituídas por novo acordo ou decisão arbitral (de árbitros). O conjunto teria de ser mais favorável, e reconhecido como tal por quem o assina.",
+  "A denúncia (comunicar que se quer pôr fim ao acordo) só seria possível dez meses após este começar a valer. A proposta negocial teria de ser apresentada na data da denúncia, ou seria inválida.",
+  "Se o acordo fosse revogado, os direitos dele resultantes manter-se-iam, salvo acordo expresso das partes em contrário.",
+  "Havendo vários acordos aplicáveis, valeria o da empresa ou o acordo coletivo. Nos outros casos, o sindicato mais representativo escolheria em 30 dias, contados da entrada em vigor do último. Depois, os trabalhadores teriam 30 dias; sem escolha, valeria o mais recente."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores abrangidos por acordos coletivos, os sindicatos e os empregadores.",
+ "porque": "Quem propõe diz que a caducidade por decisão de uma só parte desequilibra as negociações e piora o conteúdo dos acordos. Defende que a mudança reequilibraria a relação entre trabalhadores e empregadores.",
+ "quando": "Começaria a valer 30 dias depois de a lei ser publicada.",
+ "naPratica": "Uma empresa quer pôr fim ao acordo coletivo que aplica aos trabalhadores.\nHoje: o acordo pode caducar mesmo sem haver outro que o substitua.\nCom esta lei: a empresa poderia denunciá-lo passados dez meses, mas ele continuaria a valer até haver um substituto.\nDiferença: a decisão de uma só parte deixaria de bastar para o acordo acabar.",
+ "sha256": "61850bae03c86f6663c7682e77d52109b05e8b6dd2b9415d887c77043bf3945d",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "The text is clear; the rules on denúncia, revocation and the thirty-day choice are now spelled out from the articles.",
+  "lane": "source",
+  "strict": false
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "346007",
+ "tituloSimples": "Baixar para 6% o IVA do gás de uso doméstico",
+ "cardText": "O gás para uso doméstico passaria a ter IVA de 6% também no consumo. A medida abrangeria botijas até 13 kg e gás canalizado em baixa pressão até 10.000 m3 por ano.",
+ "hoje": "Segundo quem propõe, a taxa reduzida de IVA aplica-se só à parte fixa da tarifa de acesso às redes. O gás consumido paga a taxa normal. O gás de botija não tem uma redução significativa.",
+ "oQueMudaria": [
+  "A taxa reduzida de IVA, de 6%, passaria a abranger o gás natural, o propano, o butano e as suas misturas, em botija ou canalizado.",
+  "No gás canalizado em baixa pressão, a taxa reduzida valeria para consumos até 10.000 m3 por ano.",
+  "No gás engarrafado, valeria para botijas com capacidade até 13 kg.",
+  "A nova regra continua a começar por «componente fixa das tarifas». A redação não deixa totalmente claro que abrange o consumo, mas quem propõe diz que é esse o objetivo.",
+  "Na eletricidade, a regra referiria a parte fixa da tarifa de acesso às redes, para potências contratadas até 3,45 kVA."
+ ],
+ "quemSeriaAfetado": "As famílias que usam gás em casa, de botija ou canalizado, dentro destes limites. Os vendedores de gás teriam de aplicar a nova taxa.",
+ "porque": "Quem propõe diz que o gás é um bem essencial e que a medida baixaria a fatura das famílias. Diz também que quem depende de botijas paga preços mais altos, e que a descida deve ser temporária, até haver mais eletrificação.",
+ "quando": "Começaria a valer com o Orçamento do Estado seguinte à publicação da lei. A lei não fixa uma data para a medida acabar.",
+ "naPratica": "Uma família compra uma botija de 13 kg e outra compra uma botija maior.\nHoje: segundo quem propõe, o gás das duas paga a taxa normal de IVA.\nCom esta lei: a botija de 13 kg passaria a pagar 6%. A botija maior ficaria de fora.\nDiferença: a primeira família pagaria menos IVA. Para a segunda, nada mudaria.",
+ "sha256": "88f1038d879ed6335de702810c6d2713d34d779d2900cd80a3348de44a003d83",
+ "made": {
+  "by": "Claude (Opus)",
+  "reviewedBy": null,
+  "on": "2027-01-02"
+ },
+ "opus": {
+  "verdict": "written",
+  "on": "2027-01-02",
+  "reason": "Text is complete and its key numbers (6%, 10.000 m3, 13 kg, 3,45 kVA) are unambiguous; the loose wording of the article is flagged in the explanation.",
+  "lane": "source",
+  "strict": false
+ }
+}
